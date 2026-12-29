@@ -187,7 +187,8 @@
     (function () {
       var params = new URLSearchParams(location.search);
       var cfg = window.VPET_CONFIG || {};
-      var assetBase = params.get("assets") || cfg.assetBase || "";
+      var local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      var assetBase = (local && params.get("assets")) || cfg.assetBase || "";
       if (assetBase) window.VPET_ASSET_BASE = assetBase;
     })();
   </script>

@@ -2,6 +2,7 @@
 .github
 .wrangler
 .dev.vars
+.assetsignore
 node_modules
 worker
 package.json
@@ -10,3 +11,4 @@ wrangler.toml
 .gitignore
 README.md
 docs
+*.md

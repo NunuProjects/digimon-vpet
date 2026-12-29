@@ -24,7 +24,8 @@
   }
 
   function queryServer() {
-    return new URLSearchParams(location.search).get("server") || "";
+    const local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    return local ? (new URLSearchParams(location.search).get("server") || "") : "";
   }
 
   function candidateBase() {

@@ -23,9 +23,10 @@
     sleepEnergy: 7 * 1000,
   };
 
-  const params = new URLSearchParams(window.location.search);
+  const LOCAL_HOST = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  const params = new URLSearchParams(LOCAL_HOST ? window.location.search : "");
   const TIME_SCALE = clamp(Number(params.get("speed")) || 1, 1, 60);
-  const DEBUG = params.get("debug") === "1";
+  const DEBUG = LOCAL_HOST && params.get("debug") === "1";
   let paceId = loadPace();
 
   function loadPace() {

@@ -164,7 +164,7 @@ The owner needs to provide the Cloudflare account, Wrangler login, the D1 databa
 
 ## Try later stages quickly
 
-Add query parameters to the page URL. These overwrite the current save, so use them on a test browser profile if you want to keep a real pet.
+Add query parameters to the page URL. These work only on localhost. They overwrite the current save, so use them on a test browser profile if you want to keep a real pet. The live site ignores them.
 
 | URL | Effect |
 | --- | --- |
