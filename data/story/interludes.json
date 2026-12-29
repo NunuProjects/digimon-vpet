@@ -7,13 +7,13 @@
       "scene": "station",
       "lines": [
         {
-          "text": "This story is for grown readers. The handlers in it are working professionals with jobs, debts, and people waiting on them. There are no minors in the cast."
+          "text": "This story is for readers 18 and older."
         },
         {
-          "text": "It contains war, visceral injury, body horror, betrayal, trauma, and strong language. It does not contain explicit sexual content."
+          "text": "It contains war, visceral injury, body horror, betrayal, grief, trauma, and strong language."
         },
         {
-          "text": "Despair appears. It is never offered as a solution. If you need to stop, leave the story and care for your partner."
+          "text": "It does not contain explicit sexual content. You can leave the story at any time."
         }
       ],
       "choices": [
@@ -37,10 +37,10 @@
       "scene": "station",
       "lines": [
         {
-          "text": "The old story does not open from this save. Your partner's care is unchanged."
+          "text": "An older story save cannot open this edition. Your partner's care and stats are untouched."
         },
         {
-          "text": "The count starts again at the warning."
+          "text": "The count begins again from the warning."
         }
       ],
       "next": "content_warning"
@@ -50,17 +50,17 @@
       "scene": "quarters",
       "lines": [
         {
-          "text": "The badge still works. The partner beside you is not the body that walked in with it."
+          "text": "Your badge still clears the door. The body pacing beside you is not the one that walked in with it."
         },
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "Different shape. Same roster slot, if you can still sit a shift. Report fed."
+          "text": "New shape, same roster slot. If you can both still sit a shift, eat first and report."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "I'm here. Catch me up before someone else does."
+          "text": "I'm still here. Don't look at me like a stranger—tell me where we left off."
         }
       ],
       "next": "c1_hub"
@@ -70,12 +70,12 @@
       "scene": "quarters",
       "lines": [
         {
-          "text": "The bunk is made. Nobody is walking beside you."
+          "text": "The bunk is stripped. The floor beside the console is empty."
         },
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "Come back when you have a partner. I'm not putting a handler in a chair alone."
+          "text": "Come back when you have a partner on the floor. I don't put a handler in the chair alone."
         }
       ],
       "next": "c1_hub"
@@ -85,7 +85,7 @@
       "scene": "quarters",
       "lines": [
         {
-          "text": "You read back what the last shifts left behind."
+          "text": "You turn back through the pages the last shifts left behind."
         }
       ],
       "next": "journal_back"
@@ -96,7 +96,7 @@
       "scene": "quarters",
       "lines": [
         {
-          "text": "You close the journal."
+          "text": "You shut the logbook."
         }
       ],
       "next": "c1_hub"

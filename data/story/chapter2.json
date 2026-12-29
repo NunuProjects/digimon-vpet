@@ -3,329 +3,365 @@
     "c2_open": {
       "chapter": 2,
       "chapterTitle": "Chapter 2: The Hedge",
-      "area": "Handler quarters",
-      "scene": "quarters",
-      "needCare": true,
+      "area": "PENIEL — Intake Hall",
+      "scene": "gallery",
       "lines": [
         {
-          "text": "Morning card: TRAINING. NO CITY LEAVE. Voss adds, in pen, BRING THE PARTNER FED."
+          "text": "PENIEL's intake hall smells of bleach and burnt coffee. Two concrete stories underground, the city's rain is only a dull pressure in the pipes."
+        },
+        {
+          "text": "A man in a neat charcoal cardigan waits beside the glass security desk. No sidearm, no insignia—just a lanyard and reading glasses tucked in his pocket."
+        },
+        {
+          "speaker": "Ward",
+          "cast": "ward",
+          "text": "Director Elias Ward. Thank you for coming in before the count finished."
+        },
+        {
+          "text": "His handshake is dry and warm. He says it like a doctor thanking a patient for catching a fever early."
+        },
+        {
+          "speaker": "Ward",
+          "cast": "ward",
+          "text": "Your union badge won't get you past the cordon anymore, and your landlord will have a municipal notice by noon. While the Measure is active, you bunk here and draw hazard pay."
         },
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "You live on the grounds until the tower count is explained. No visitors. Your landlord can wait. Your loan officer can wait. The Glory won't."
+          "text": "You also sit a shift. We don't run a hotel."
+        }
+      ],
+      "choices": [
+        {
+          "label": "\"Why did you say 'before the count finished'?\"",
+          "next": "c2_ward_count",
+          "bond": 1
+        },
+        {
+          "label": "\"What happens to the forty-one workers in the East Yard?\"",
+          "next": "c2_ward_yard"
+        },
+        {
+          "label": "Sign the intake sheet without asking.",
+          "next": "c2_ward_sign"
+        }
+      ]
+    },
+    "c2_ward_count": {
+      "chapter": 2,
+      "area": "PENIEL — Intake Hall",
+      "scene": "gallery",
+      "lines": [
+        {
+          "speaker": "Ward",
+          "cast": "ward",
+          "text": "Because once a Glory finishes a count, the room locks. You'd still be standing by your console, breathing rain through a broken pane. Nobody can help Kiriath from inside a lock."
+        },
+        {
+          "text": "His smile is small and patient. Beside your leg, {partner}'s hackles stay flat—not calm, just watching his hands."
+        }
+      ],
+      "next": "c2_gallery"
+    },
+    "c2_ward_yard": {
+      "chapter": 2,
+      "area": "PENIEL — Intake Hall",
+      "scene": "gallery",
+      "lines": [
+        {
+          "speaker": "Ward",
+          "cast": "ward",
+          "text": "We bring them home. We've reopened two districts since the Lost Hour—South Foundry and Harbor Nine. The families don't ask how the math works; they ask when the men walk through the door."
+        },
+        {
+          "text": "Voss doesn't look at Ward when he says that. She checks her watch and motions you down the hall."
+        }
+      ],
+      "next": "c2_gallery"
+    },
+    "c2_ward_sign": {
+      "chapter": 2,
+      "area": "PENIEL — Intake Hall",
+      "scene": "gallery",
+      "lines": [
+        {
+          "text": "You sign your name on the carbon form. Your initials look the same as they did on the October log. Ward folds the yellow copy into his pocket."
+        }
+      ],
+      "next": "c2_gallery"
+    },
+    "c2_gallery": {
+      "chapter": 2,
+      "area": "PENIEL — Handler Bay",
+      "scene": "gallery",
+      "lines": [
+        {
+          "text": "The handler bay is a converted maintenance garage. Cots behind canvas curtains, a dented coffee urn, and two people who look like they haven't slept since Tuesday."
+        },
+        {
+          "text": "On a steel table, a woman with ink-stained knuckles wraps medical tape around the torn wing of a pale, quiet Digimon. Moth doesn't flinch when the tape pulls."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Sera Quinn. Former rail medic, current janitor for whatever the sky drops. Sit down before you drip on my clean gauze."
+        },
+        {
+          "text": "By the urn, a thin man with dark circles under his eyes grips a paper cup too tight. At his feet, his partner Rook shifts on hide scarred with pale heat-blisters."
         },
         {
           "speaker": "Nico",
           "cast": "nico",
-          "text": "Tomas packs my lunch on night shifts. Packed. Past tense, until somebody opens that yard. You were in the booth. Don't give me the signal-fault speech. I've heard it from three supervisors."
+          "text": "Nico Ardent. Voss said they pulled you out of Tower 4."
+        },
+        {
+          "text": "He steps closer. The paper cup bends in his fingers."
+        },
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "My husband Tomas was on the East Yard night crew when Freight 441 rolled onto the spur. Were you on the board that night?"
+        },
+        {
+          "text": "Sera tears a strip of tape with her teeth. She doesn't look up from Moth's wing."
         },
         {
           "speaker": "Sera",
           "cast": "sera",
-          "text": "Moth and I pulled a medic off the yard edge last month. The medic lived. Moth's side didn't close right. If you know something about the log, I'd rather hear it from you than from Ward's office."
+          "text": "Easy, Nico. Who signed the night log that shift, anyway? The union copy only had initials."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Nico wants his husband. Sera wants the paper. I want breakfast and one true sentence. In that order, if you're feeling generous."
-        },
-        {
-          "text": "The mess serves eggs and burnt coffee. A handler from the reserve line is arguing with payroll about hazard money. Another is on the phone with a spouse, promising to be home after the drill, knowing the promise is thin. You eat because {partner} is watching the tray."
-        },
-        {
-          "speaker": "Voss",
-          "cast": "voss",
-          "text": "Ward wants a public statement that the tower count was random. I told him random doesn't pause on one booth. He smiled and said the city needs calm. If you have a better story than signal fault, now is a cheaper time to tell it than after the next Glory."
-        },
-        {
-          "text": "Nico shows you a photo on his phone: Tomas at a yard picnic, sunburned, holding a paper plate. Nico puts the phone away before you can say anything useful."
-        },
-        {
-          "text": "After breakfast Voss walks you through the grounds. Kennels, clinic annex, chapel, training floor. She points out the cameras and the doors that lock at nine. She does not apologize. She says the last cohort went soft on the outside and died on a retreat she ordered. She keeps their tags in a drawer. She does not show you the drawer today."
-        },
-        {
-          "text": "You call your landlord from the quarters phone. He says the renewal can wait a week and not a day more. You say you understand. After you hang up, {partner} asks whether a week is enough to open a yard. You say no."
-        },
-        {
-          "text": "PENIEL's grounds are a converted rail depot. The old freight office is now operations. The old chapel is still a chapel, though Ruth keeps it plainer than the institute posters. You walk the path with {partner} and count the cameras without meaning to. Habit from the booth. A habit is not the same as trust."
-        },
-        {
-          "text": "In the mess, a handler named Pell shows you the scar on his tongue and jokes that he can still swear, just not whistle. He asks if you are the dispatcher. You say yes. He says the yard families have a list of people they want answers from, and dispatch is on it. He does not say it like a threat. He says it like weather."
-        },
-        {
-          "text": "Nico sits at the far table and eats nothing. When Tomas's mother calls, Nico steps outside to take it. Through the glass you see him nod, then shake his head, then nod again. When he comes back he looks at you and says, 'She asked if the signal fault has a name yet.' You look at your tray. {partner} looks at you."
-        },
-        {
-          "text": "Voss assigns you a locker. Inside is a spare coat and a card with the lock time. You put your dispatch badge beside the new PENIEL badge. Two jobs. One lie. {partner} sniffs both badges and sneezes at the new one."
-        },
-        {
-          "text": "You spend the morning learning which doors need a badge and which only need Voss's temper. {partner} learns the mess line and the shortest path to the clinic. By noon the grounds feel less like a maze and more like a shift you did not bid for."
-        },
-        {
-          "text": "After Voss leaves, you sit on the bunk and inventory what you still have. Dispatch badge. PENIEL badge. A phone with a landlord who wants an answer. A partner who wants a true sentence. The log, if you took it, is still in the coat. If you left it, the locked booth has it. Either way the page exists. Sera is already asking the right questions. Nico is already asking the angry ones. Ivo is already asking the careful ones. You have a day of drills before any of them gets a full answer. {partner} eats the last of the eggs and says the drills will not make the page go away. You know that. You go to training anyway, because standing still has started to feel like the yard."
-        },
-        {
-          "text": "You find a quiet corner of the depot and call your landlord. He gives you the week. You thank him and hang up before he can ask where you are. {partner} asks if the week includes the yard. You say the week includes drills, the clinic, and whatever Sera finds. The yard is longer than a week."
-        },
-        {
-          "text": "Nico leaves the mess without finishing his tray. You bus it without thinking, booth habit. Sera sees you do it and says, 'You can take the man out of dispatch.' She does not finish the joke. She does not need to."
+          "text": "The hum of the fluorescent tubes sounds twice as loud. {partner} goes completely still against your shin."
         }
       ],
       "choices": [
         {
-          "label": "Train with {partner}.",
-          "next": "c2_train"
+          "label": "\"Switch 14B threw a relay fault. Nobody could stop 441 once it cleared the main.\"",
+          "next": "c2_nico_fault",
+          "set": {
+            "toldNicoFault": true
+          },
+          "bond": -1
         },
         {
-          "label": "Find Lenore at the rail clinic.",
-          "next": "c2_lenore",
+          "label": "\"I was on duty that night. I'm sorry about Tomas.\"",
+          "next": "c2_nico_owned",
           "set": {
-            "met_lenore": true
-          }
+            "ownedShift": true
+          },
+          "bond": 1
         },
         {
-          "label": "Ask Ruth why the doors lock.",
-          "next": "c2_ruth",
-          "set": {
-            "asked_ruth": true
-          }
+          "label": "\"I just got dragged off a tower. Give me an hour before the inquest.\"",
+          "next": "c2_nico_quiet"
         }
       ]
     },
-    "c2_lenore": {
+    "c2_nico_fault": {
       "chapter": 2,
-      "area": "Rail clinic",
-      "scene": "wards",
+      "area": "PENIEL — Handler Bay",
+      "scene": "gallery",
       "lines": [
         {
-          "text": "The clinic is two rooms off the yard road. Lenore Soren is wrapping a porter's wrist. She looks up, sees your badge, and finishes the wrap before she speaks."
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "A relay fault. That's what the rail authority told us while my husband stood in the rain for ninety days."
         },
         {
-          "speaker": "Lenore",
-          "cast": "lenore",
-          "text": "Ivo's been asking about the night log. I told him paper lies easier than people. You look like someone who hasn't slept. Sit if you want. Don't sit if you're here to sell me PENIEL."
+          "text": "Sera finishes taping Moth's wing and finally looks at you. Her eyes are dry and sharp."
         },
         {
-          "speaker": "Lenore",
-          "cast": "lenore",
-          "text": "Those workers are my patients. If the fault story is thin, say so to someone who can use it. I'm a nurse, not a court."
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Funny how fast the board clears when nobody's name is on it."
         },
         {
-          "text": "Lenore asks how long you have been bonded. You tell her. She asks whether the partner was in the booth that night. You hesitate. She sees the hesitation and does not press, which is worse than pressing."
-        },
-        {
-          "speaker": "Lenore",
-          "cast": "lenore",
-          "text": "Ivo thinks the yard can be opened if PENIEL hits the Glory hard enough. I've watched three months of hard hits. The workers are still standing. If someone knows why that train went onto the spur, the clinic deserves the truth before the institute does."
-        },
-        {
-          "text": "She gives you a clean roll of tape for {partner}'s stitches and tells you to come back if the seam opens. Her hands are steady. Yours are not."
-        },
-        {
-          "text": "The clinic smells like antiseptic and raincoats. A yard wife sits in the corner with a thermos and a list of medications her husband will not be taking tonight. Lenore checks the list, adds a note, and tells the woman the clinic will keep the prescriptions ready. 'When he walks,' Lenore says, not if. The woman nods like she needs the word."
-        },
-        {
-          "text": "After the woman leaves, Lenore asks you to hold a tray while she restocks. The work is simple. Your hands remember how to be useful without a radio. {partner} lies by the door and watches the street. When a PENIEL car passes, {partner}'s ears go flat."
-        },
-        {
-          "text": "Lenore sees that and says, 'Your partner doesn't like the institute. Good. Neither do I. Liking isn't required. Telling the truth about my patients is.' She does not ask you for the truth again. She lets the silence do the asking."
-        },
-        {
-          "text": "On the way out of the clinic you pass Ivo going in. He nods at his wife. She nods back. The nod is careful. He looks at your PENIEL badge and says, 'Tell Ward the burn ward is full, if you see him before I do.' Then he goes to his patients."
-        },
-        {
-          "text": "Lenore sends you out with burn salve and a warning not to let PENIEL medics stitch {partner} with the cheap thread again. 'Bring them here if the seam opens,' she says. 'I don't care whose badge you're wearing.' Ivo, passing the door, hears that and almost smiles. Almost."
+          "text": "Across the wire, {partner} feels like a closed door."
         }
       ],
-      "next": "c2_train"
+      "next": "c2_chapel"
     },
-    "c2_ruth": {
+    "c2_nico_owned": {
       "chapter": 2,
-      "area": "Chapel",
+      "area": "PENIEL — Handler Bay",
+      "scene": "gallery",
+      "lines": [
+        {
+          "text": "Nico's jaw works. For a second it looks like he's going to throw the coffee at your shirt. Instead he sets the cup down hard enough to spill."
+        },
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "Sorry doesn't unfreeze forty-one men. If Ward has a way to open that yard, you better not get in its way."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Leave them alone, Nico. At least they didn't hide behind the switchboard."
+        }
+      ],
+      "next": "c2_chapel"
+    },
+    "c2_nico_quiet": {
+      "chapter": 2,
+      "area": "PENIEL — Handler Bay",
+      "scene": "gallery",
+      "lines": [
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "Take your hour. Tomas has been taking three months."
+        },
+        {
+          "text": "He walks out into the corridor, Rook limping close behind him. Sera rinses her hands at the utility sink and watches the door swing shut."
+        }
+      ],
+      "next": "c2_chapel"
+    },
+    "c2_chapel": {
+      "chapter": 2,
+      "area": "PENIEL — Upper Chapel",
       "scene": "chapel",
       "lines": [
         {
+          "text": "On the way to your bunk you pass an open door with four rows of folding chairs and a plain wooden table. No stained glass—only a concrete floor with a heavy steel floor-grate bolted shut near the back wall."
+        },
+        {
+          "text": "A tall woman in a worn wool sweater sits on the front chair with a battered King James open on her knee."
+        },
+        {
           "speaker": "Ruth",
-          "cast": "lenore",
-          "text": "Voss locks the doors so handlers don't wander into a count. That's the kind version. The other version is that locked people are easier to schedule. I've blessed two handlers who later stopped answering their phones. Ward said they transferred. Their boots are still in the chapel closet. I haven't asked why."
+          "cast": "ruth",
+          "text": "Ruth Adeyemi. Chaplain, when anybody remembers we have one. Come in or keep walking—both are honest."
         },
         {
-          "text": "Ruth shows you the closet without opening it all the way. You see boot toes, two pairs, polished. She shuts the door. 'Ward said transferred,' she says. 'Transferred people usually take their shoes.' Then she sends you to training before Voss comes looking."
+          "text": "She taps the page without looking down."
         },
         {
-          "text": "Ruth makes tea and does not bless you. She says blessings have been used badly in this building. She asks whether your partner is eating. You say yes. She says good, keep that true. Then she tells you about the two handlers who stopped answering their phones, and the boots, and Ward's word: transferred."
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "\"Hast not thou made an hedge about him, and about his house?\" That's what the Accuser asks about Job. People think a hedge is kindness. A hedge is also a pen."
         },
         {
-          "text": "Before you leave, Ruth points at the chapel floor. 'If you ever hear boots under there, come get me before you go looking. Curiosity has a cost in this building.' She says it lightly. Her hand stays on the closet door."
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "Ward's walls keep the rain off. Just make sure you notice when the gate only opens from the outside."
         }
       ],
-      "set": {
-        "heard_boots": true
-      },
-      "next": "c2_train"
+      "next": "c2_quarters"
     },
-    "c2_train": {
+    "c2_quarters": {
       "chapter": 2,
-      "area": "Training floor",
-      "scene": "gallery",
-      "needCare": true,
+      "area": "Handler Quarters",
+      "scene": "quarters",
       "lines": [
         {
-          "text": "The training floor smells like rubber and antiseptic. A drone comes in hot. Voss wants a clean run. Ivo watches from the rail with a clipboard and a physician's irritation."
+          "text": "Your room is six paces long: a metal bunk, a locker, and a high slit window facing east toward the rail lines."
         },
         {
-          "speaker": "Voss",
-          "cast": "voss",
-          "text": "Open the bond or keep a margin. If you close it, your partner loses your timing. If you open it, you feel the hit. I grade the run."
+          "text": "{partner} pulls the spare blanket off the foot of the bed and drags it to the far wall, turning their back squarely to the window."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "I'll match you. Just don't decide for me and then call it protection."
-        },
-        {
-          "text": "Sera runs the drill beside you and finishes first. Afterward she sits on the mat and retapes Moth's side. She talks about the yard the way medics talk about a ward: names, shifts, who owed who a cigarette. She mentions, lightly, that the night log used to live in the tower safe. The safe locked with the booth."
-        },
-        {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "If you took the book, keep it dry. If you left it, someone else has it now. Either way, paper has a habit of showing up."
-        },
-        {
-          "text": "The drone's first pass is a feint. The second is not. Voss calls the timing out loud. Ivo writes. Sera finishes her run and waits at the rail, arms folded, Moth pressed against her knee. Nico runs last and hits harder than the drill requires. Rook takes the extra force and does not complain."
-        },
-        {
-          "text": "Afterward your shirt sticks to your back. {partner}'s stitches hold. For a few minutes the work is only work, and that is a relief you do not trust."
-        },
-        {
-          "text": "Ivo stops you after the drill and asks whether dispatch boards ever show a spur as clear when a crew is still on the rails. You say boards can be wrong. He says yes, they can. He writes something and walks away. {partner} watches him go."
-        },
-        {
-          "text": "After drills, payroll posts a notice that hazard money is delayed. Handlers swear at the board. You think of your loan payment and say nothing. {partner} asks if delayed money means delayed food. You say no. You will feed them first."
-        },
-        {
-          "text": "Nico finishes his drill and asks Voss, loudly, whether dispatchers get combat pay. Voss says handlers get hazard pay when payroll remembers. Nico laughs. You do not. {partner} finishes the water bowl and asks for more."
+          "text": "You've got a new bed, a new badge, and three new people asking about October. How long are we doing this?",
+          "partner": {
+            "curious": "Sera knew the initials weren't enough. How long do you think it takes her to check the tower binder?",
+            "gentle": "I don't want to watch you carry this alone, and I don't want to carry a lie with you.",
+            "eager": "I can fight whatever drops from the sky. I can't fight what you won't say.",
+            "bold": "Say it out loud once, even just to me. Stop acting like I wasn't under the desk.",
+            "picky": "This mattress smells like mildew and you still haven't answered Nico's question.",
+            "sleepy": "I can't sleep with that window behind me. You know why.",
+            "steady": "We're inside their walls now. If you keep lying, we're going to run out of room.",
+            "stubborn": "I heard the relay throw. I heard the pen scratch. Don't ask me to forget it."
+          }
         }
       ],
       "choices": [
         {
-          "label": "Open the bond.",
-          "next": "c2_open_bond",
-          "set": {
-            "opened_bond": true
-          },
-          "bond": 2
+          "label": "\"I'm not going to bury it forever. Give me time to figure out what PENIEL is.\"",
+          "next": "c2_q_promise",
+          "bond": 1
         },
         {
-          "label": "Keep a margin.",
-          "next": "c2_margin",
-          "set": {
-            "kept_margin": true
-          },
+          "label": "\"If I hadn't thrown 14B, two commuter trains would have hit the bottleneck. Drop it.\"",
+          "next": "c2_q_snap",
           "bond": -1
+        },
+        {
+          "label": "\"Just get through tonight with me. Please.\"",
+          "next": "c2_q_tonight"
         }
       ]
     },
-    "c2_open_bond": {
+    "c2_q_promise": {
       "chapter": 2,
-      "area": "Training floor",
-      "scene": "gallery",
+      "area": "Handler Quarters",
+      "scene": "quarters",
       "lines": [
         {
-          "text": "You open. The drone hits. Pain arrives in {partner}'s body and then in yours. Your lip splits. A seam opens along yesterday's stitches. You stay in it. The second strike misses because you both move together."
+          "text": "{partner} studies your face for a long beat, then lets out a slow breath."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "That hurt. You stayed. Pass me the tape, and don't start explaining the log while the medic is listening."
-        },
-        {
-          "text": "The medic retapes the seam and tells you both to keep it dry. Ivo notes the shared bleed on his card and asks whether the pain arrived in the same second. You say yes. He writes that down and does not ask how it felt."
-        },
-        {
-          "text": "After the drill, Sera sits with you on the mat and says opening the bond gives the Glory a second door. She is not telling you to close it. She is telling you to know it is a door. {partner} hears her and says they would rather have the door open and you present than closed and alone."
+          "text": "Fine. Watch Ward. Watch the floor under that chapel. Just don't lie to me while we do it."
         }
       ],
       "next": "c2_hub"
     },
-    "c2_margin": {
+    "c2_q_snap": {
       "chapter": 2,
-      "area": "Training floor",
-      "scene": "gallery",
+      "area": "Handler Quarters",
+      "scene": "quarters",
       "lines": [
-        {
-          "text": "You keep a margin. {partner} takes the hit alone and recovers late. The second strike opens the hide. Your mouth stays clean. {partner} does not look at you while the medic tapes the seam."
-        },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Fine. You kept your head. I kept the wound. Remember which of us did which."
+          "text": "The commuter trains weren't on the spur, and you didn't write 'commuter bottleneck' in the log. Goodnight."
         },
         {
-          "text": "Ivo notes that you stayed stable and your partner did not. He calls it acceptable for combat. {partner} hears the word acceptable and walks out of the infirmary ahead of you. You catch up in the corridor. They let you walk beside them. They do not talk."
-        },
+          "text": "They curl tight against the concrete wall. The bond goes thin as fishing line."
+        }
+      ],
+      "next": "c2_hub"
+    },
+    "c2_q_tonight": {
+      "chapter": 2,
+      "area": "Handler Quarters",
+      "scene": "quarters",
+      "lines": [
         {
-          "text": "In quarters {partner} lets you change the dressing and then turns away to eat. You eat too. The silence is not peace. It is a margin, the same one you kept in the drill. You feel the cost of it and do not know yet how to close it."
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Tonight. Then we stop pretending the window isn't there."
         }
       ],
       "next": "c2_hub"
     },
     "c2_hub": {
-      "hub": true,
       "chapter": 2,
-      "chapterTitle": "Chapter 2: The Hedge",
-      "area": "Handler quarters",
+      "hub": true,
+      "area": "Handler Quarters",
       "scene": "quarters",
       "lines": [
         {
-          "text": "Three days of drills. On the fourth morning the hospital quarter fills with a walking heat."
-        },
-        {
-          "text": "The three drill days blur. You learn the mess hours, the lock time, the route to Lenore's clinic. You call the loan office and get a recorded voice. You call nobody about the log. {partner} notices the calls you do not make. They do not nag. They wait, which is harder."
-        },
-        {
-          "text": "On the third night you almost call Tomas's mother, then don't. Nico should make that call. You are not family. You are the booth. {partner} hears you put the phone down and says nothing, which is its own comment."
+          "text": "At 04:00 the corridor klaxon cuts through the quiet—two short blasts. Active Glory over Kiriath General."
         }
       ],
       "choices": [
         {
-          "label": "Talk with {partner}.",
-          "next": "c2_talk",
-          "bond": 1
-        },
-        {
-          "label": "Read the journal.",
-          "next": "journal"
-        },
-        {
-          "label": "Leave and care for {partner}.",
-          "next": "leave_story"
-        },
-        {
-          "label": "Go to the hospital.",
+          "label": "Report to the bay for deployment (Chapter 3: The Furnace).",
           "next": "c3_open"
+        },
+        {
+          "label": "Stop by Sera's table before gearing up.",
+          "next": "side_sera_tape",
+          "require": {
+            "notFlag": "seenSideSera"
+          }
         }
       ]
-    },
-    "c2_talk": {
-      "chapter": 2,
-      "area": "Handler quarters",
-      "scene": "quarters",
-      "lines": [
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "If Sera finds the log before you talk, I'm not going to cover for you. I'll still fight beside you. Covering is different."
-        },
-        {
-          "text": "You ask {partner} what they want if the truth comes out. They say they want you to still be the person who feeds them, and they want Tomas's name said correctly in the reports. Then they steal the last of your bread and pretend that was the whole conversation."
-        },
-        {
-          "text": "You tell {partner} about the loan office recording. They say money is a real problem and still not the problem. Then they ask, again, whether you will talk before Sera does. You say you are trying. They say trying is not a sentence."
-        }
-      ],
-      "next": "c2_hub"
     }
   }
 }

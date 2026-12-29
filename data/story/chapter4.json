@@ -3,331 +3,254 @@
     "c4_open": {
       "chapter": 4,
       "chapterTitle": "Chapter 4: The Log",
-      "area": "Handler quarters",
-      "scene": "quarters",
-      "needCare": true,
+      "area": "PENIEL — Handler Bay",
+      "scene": "gallery",
       "lines": [
         {
-          "text": "Sera sits on her bunk with the night log open. Your handwriting sits under SIGNAL FAULT. She does not raise her voice."
+          "text": "Voss drops a damp manila folder onto the steel table. Inside sits the October night log from Tower 4—and clipped beside it, a narrow strip of green-lined telemetry paper from the East Yard switchbox."
+        },
+        {
+          "text": "Sera stands at the sink with a mug going cold. Nico leans by the door, arms folded over his chest, Rook curled tight behind his heels."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Dr. Soren sent this over from the rail union archive. Page fourteen says 'signal relay fault, 14B' in your hand. The box strip says manual throw from Booth 4 at 02:13:48."
         },
         {
           "speaker": "Sera",
           "cast": "sera",
-          "text": "Signal records show a manual divert. Your initials. Then this line. I'm not Voss. I'm asking before I take it upstairs."
+          "text": "Say something. Don't make me read your initials out loud."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I'm not going to answer for you."
-        },
-        {
-          "text": "Outside, the lower wards start disagreeing with their own signs. A nurse asks for a pulse and says bread. The Confusion has come in with the morning shift."
-        },
-        {
-          "text": "The log smells like the booth: paper, dust, the metal clip you always used. Sera has marked the divert line with a strip of tape. She has also printed the signal record, which shows a manual command at 02:14 and no fault code at all."
-        },
-        {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "I can take this to Voss in ten minutes. I'd rather hear you say what happened. My brother-in-law's cousin was on that crew. I'm tired of official weather."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Whatever you say, say it looking at her. I'm done watching you talk to the floor."
-        },
-        {
-          "text": "Sera has not slept. The log is open to your page, and beside it she has set a cup of coffee she has not touched. Moth lies under the bunk, watching the door. The quarters are quiet in the way rooms get quiet when everyone is listening."
-        },
-        {
-          "text": "You think about the platforms that night, the stacked calls, the spur that looked empty. The memory is clear. The lie you wrote afterward is also clear. Sera waits. She is good at waiting."
-        },
-        {
-          "text": "You stand in Sera's doorway longer than you need to. The log on her bunk is the same book you closed in the tower, or left there, depending on the choice you made. Either way it is here now. Paper travels. Sera taps the divert line with one finger."
-        },
-        {
-          "text": "'I'm not asking you to hate yourself in front of me,' she says. 'I'm asking you to stop making me guess. Guessing got people killed on my old ward. Wrong chart, wrong drug, wrong minute.'"
-        },
-        {
-          "text": "{partner} sits on the floor between you and the door. Not blocking. Present. The Confusion starts in the wards while you are still deciding what your mouth will do. A nurse runs past shouting a word that is not the word she means. The choice about the log and the fight arrive together."
-        },
-        {
-          "text": "Moth watches you from under the bunk. Sera tells Moth to stay. Moth stays. The log sits between you like a third person. Outside, a nurse's wrong word floats down the corridor, and the ward begins to slip."
-        },
-        {
-          "text": "You remember the exact minute you wrote the false line. 02:19. The cameras had already died. The radio had gone to static. {partner} had asked, 'What are you writing?' and you had said, 'The report.' That was true and not true. Sera's finger on the page brings the minute back. You can smell the booth. You can hear the stalled freight's delay stacking up. You can hear yourself choosing the spur. The Confusion in the wards is almost a relief, because it gives your hands something to do besides hold the book."
-        },
-        {
-          "text": "Sera slides the signal printout across the bunk. Manual command, 02:14, your initials. No fault code. She does not raise her voice. 'I'm giving you the first word,' she says. 'Don't waste it.' {partner} sits between you and the door and waits."
-        },
-        {
-          "text": "You wipe your palms on your trousers. Sera waits. The log waits. Outside, the first wrong word from the ward reaches the corridor. The choice is running out of room."
+          "text": "Your throat feels dry as chalk. Beside your chair, {partner} doesn't nudge you, doesn't growl—just watches to see which version of you opens your mouth."
         }
       ],
       "choices": [
         {
-          "label": "Confess the divert to Sera.",
-          "next": "c4_confess",
+          "label": "Confess openly: \"I threw 14B. The passenger platforms were full, and I lied in the log.\"",
+          "next": "c4_confess_all",
           "set": {
-            "confessed": true
+            "confessedAll": true,
+            "confessedPartner": true
+          },
+          "bond": 2
+        },
+        {
+          "label": "Ask Voss to clear the room—tell {partner} the truth alone, and tell Voss nothing yet.",
+          "next": "c4_confess_partner",
+          "set": {
+            "confessedPartner": true,
+            "liedLog": true
           },
           "bond": 1
         },
         {
-          "label": "Stick to the signal-fault line.",
+          "label": "Hold the lie: \"The Glory scrambled the yard telemetry. I logged what the board showed.\"",
           "next": "c4_lie",
           "set": {
-            "lied": true
+            "liedLog": true
           },
-          "bond": -1
-        },
-        {
-          "label": "Ask for an hour. Talk to {partner} first.",
-          "next": "c4_delay",
-          "set": {
-            "delayed": true
-          }
+          "bond": -2
         }
       ]
     },
-    "c4_confess": {
+    "c4_confess_all": {
       "chapter": 4,
-      "area": "Handler quarters",
-      "scene": "quarters",
+      "area": "PENIEL — Handler Bay",
+      "scene": "gallery",
       "lines": [
         {
-          "text": "You tell her about the full platforms, the spur, the pen. Sera closes the book."
+          "text": "The words land flat in the fluorescent light. Nobody moves for five seconds."
+        },
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "You shoved 441 into my husband's yard to clear a commuter board. And you let us bury a relay fault for three months."
+        },
+        {
+          "text": "Nico takes one step forward, fists shaking, then stops when Rook whines low against his calf. He turns and slams out into the corridor."
         },
         {
           "speaker": "Sera",
           "cast": "sera",
-          "text": "Okay. I hate it. I'm still glad you said it before I had to drag it out. We get through this ward, then we decide who else hears it."
+          "text": "Goddamn it. I patched yard crews for six years. I hate you for the pen more than the switch—and I'm still glad you finally said it."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Ward already knew. That's why he wanted you off that tower before it sealed. Stay sharp—if you're done lying, we still have a district to hold."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Thank you. I know that cost you. I'm still here."
-        },
-        {
-          "text": "Sera writes nothing down. She says the writing can wait until the ward is clear. Her hands shake once, then stop. She asks whether the partner knew. You say yes. She looks at {partner} and nods, a small professional respect."
-        },
-        {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "Then we do the ward. After that, you tell Voss, or I do. I'm not carrying your secret into the next fight."
-        },
-        {
-          "text": "After the ward clears, Sera walks you to Voss's corridor and stops. 'You tell her,' she says. 'I'll be outside. If you walk out without saying it, I'll go in.' {partner} waits with her. You go in. Or you mean to. The scene of the telling can wait until the Accuser has finished with you. Sera's deadline does not."
-        },
-        {
-          "text": "Sera walks beside you to Voss's corridor and talks about the yard medic she pulled off the edge. 'I keep thinking if I'd been faster, Moth's side would have closed,' she says. 'Speed isn't the same as truth. Don't mix them up when you talk to Voss.'"
+          "text": "There. It's out in the air. Now I can actually stand beside you."
         }
       ],
-      "next": "c4_wards"
+      "next": "c4_siren"
+    },
+    "c4_confess_partner": {
+      "chapter": 4,
+      "area": "PENIEL — Handler Bay",
+      "scene": "gallery",
+      "lines": [
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Fine. Keep your lawyer's face. I'm taking the strip to Ward—though I'd bet half my pension he already has a copy."
+        },
+        {
+          "text": "Voss, Sera, and Nico file out, the steel door clicking shut behind them. In the quiet bay, you drop your forehead to your hands and say it out loud to {partner}: the commuter bottleneck, the lever, the pen."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "You finally said it to me. Good. Just don't think keeping it from the hallway saves us—half-truths rot faster than lies."
+        }
+      ],
+      "next": "c4_siren"
     },
     "c4_lie": {
       "chapter": 4,
-      "area": "Handler quarters",
-      "scene": "quarters",
+      "area": "PENIEL — Handler Bay",
+      "scene": "gallery",
       "lines": [
         {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "Signal fault. Right. I'll write that down next to the records that say otherwise."
+          "text": "Sera sets her mug in the sink without rinsing it and walks out without looking back at you."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Suit yourself. A Glory doesn't care what you tell me—it only cares what you signed."
+        },
+        {
+          "text": "She snaps the folder shut and leaves. Nico follows her, staring over his shoulder like he's memorizing your face."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "You looked at me while you said it. Don't."
-        },
-        {
-          "text": "Sera does not argue. She photographs the log page with her phone and puts the book in her bag. {partner} walks ahead of you into the ward and does not wait at the door."
-        },
-        {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "Fine. I'll let the records talk. Records don't get nosebleeds when they lie."
-        },
-        {
-          "text": "That night Sera does not come to mess. Moth eats alone. {partner} eats beside you and does not steal your bread. The absence of the joke is louder than an argument. You sleep badly. The yard window stays in the corner of your eye even when you face the wall."
+          "text": "You looked right at them and read the forged line again. Don't expect me to hold the wire wide open for a stranger."
         }
       ],
-      "next": "c4_wards"
+      "next": "c4_siren"
     },
-    "c4_delay": {
+    "c4_siren": {
       "chapter": 4,
-      "area": "Handler quarters",
-      "scene": "quarters",
+      "area": "East Ward — Transit Concourse",
+      "scene": "wards",
       "lines": [
         {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "One hour. Then I take the book to Voss with or without your sentence."
+          "text": "Ten minutes later the board goes red. A Glory has dropped into the East Ward commuter concourse—three hundred yards from the locked rail yard."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "An hour is enough to tell the truth. It's also enough to invent a better lie. I'll know which one you pick."
+          "text": "When you hit the tiled tunnel, Voss's voice on your earpiece turns into flat, chopped syllables—like a cassette chewed by a deck. You try to shout a warning and your own mouth produces dry clicks."
         },
         {
-          "text": "The hour goes badly. You walk the corridor with {partner} and almost tell the truth twice. Each time a medic passes and the sentence dies. {partner} finally says, 'Sera's going to Voss anyway. You're just choosing whether she hears it from you.'"
+          "text": "Babel. Confuse their language, that they may not understand one another's speech. Every paper excuse, every clean briefing, stripped off the tongue."
         },
         {
-          "text": "Sera's hour runs out while you are still in the corridor. She walks past you toward Voss's office with the log under her arm. She does not look angry. She looks finished with waiting. {partner} follows her. You follow them both."
+          "text": "Under the flickering departure board, a white-pelted lupine Glory—The Confusion—prowls between abandoned luggage carts, its howl splitting every word in the tunnel into static."
+        },
+        {
+          "text": "You can't call commands. You can only open the sync seam and let {partner} read your balance through your own knees."
         }
       ],
       "next": "c4_wards"
     },
     "c4_wards": {
       "chapter": 4,
-      "area": "Lower wards",
+      "area": "East Ward — Transit Concourse",
       "scene": "wards",
-      "needCare": true,
       "lines": [
         {
-          "text": "Signs no longer match rooms. A patient bites his lip trying to force the right word out. {partner} speaks, and for one sentence the voice is yours from the booth, reading the divert order back to you."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "That wasn't me. Something used the log. Get the patients upstairs."
-        },
-        {
-          "text": "A herald forms on the stair, fur wet, speaking in the radio voice from the night of the divert."
-        },
-        {
-          "text": "You move patients by the elbow. One man keeps turning back toward a room whose sign now reads LAUNDRY. You steer him. He thanks a person who is not there. The herald on the stair uses your radio cadence from the night of the divert, reading the spur order back in your own timing. {partner} hits it before it can finish the sentence."
-        },
-        {
-          "speaker": "Voss",
-          "cast": "voss",
-          "text": "Clear the stair. And if that thing is reading your logs, I want to know why after the patients are up."
-        },
-        {
-          "text": "The Confusion makes the ward clocks disagree. One says morning. One says the hour of the divert. You stop looking at clocks. You move people. {partner} stays at your left, correcting you when you reach for the wrong door."
-        },
-        {
-          "text": "A nurse grabs your arm and asks if you are real. You say yes. She asks again. You take her hand and put it on the rail until she nods. Then the herald speaks in your voice and the nurse starts crying."
-        },
-        {
-          "text": "The ward fight leaves your ears ringing. When speech returns, the first clear sentence you hear is a nurse saying a patient's real name and the patient answering to it. The relief in the room is physical. People sit down on the floor because their knees give out."
-        },
-        {
-          "text": "Voss arrives late, coat wet, and asks for a head count. Sera gives it. Then Sera looks at you, and Voss follows the look. 'After,' Voss says. 'Infirmary first. Then my office. I'm tired of hearing about this log in pieces.'"
-        },
-        {
-          "text": "{partner} stays close while the medic checks your ears for blood. There is a little. The medic wipes it away and says the Confusion does that. You nod. You do not say the herald used your voice."
-        },
-        {
-          "text": "When the herald uses your voice, a patient covers his ears and shouts for it to stop. You want to shout too. {partner} hits the herald instead. Afterward the patient apologizes to you, thinking the voice was yours. You tell him it was not. He does not look convinced."
+          "text": "The Confusion lunges out of the ticket barrier in dead, wordless speed."
         }
       ],
       "battle": {
         "foeId": "garurumon",
-        "name": "Confusion herald",
-        "power": 24,
-        "hp": 30,
-        "win": "c4_win",
-        "lose": "c4_lose",
-        "underleveled": "c4_lose"
+        "name": "The Confusion",
+        "power": 20,
+        "hp": 26,
+        "win": "c4_after_win",
+        "lose": "c4_after_lose",
+        "underleveled": "c4_after_lose"
       }
     },
-    "c4_win": {
+    "c4_after_win": {
       "chapter": 4,
-      "area": "Lower wards",
+      "area": "East Ward — Transit Concourse",
       "scene": "wards",
+      "set": {
+        "wonCh4": true
+      },
       "lines": [
         {
-          "text": "The herald breaks. Words come back. {partner} sits on the stair and asks you to say their name. You do. It comes out whole."
+          "text": "Without a single spoken order, you shift left—and {partner} pivots off the tile pillar on the exact same heartbeat, catching the Confusion across the ribs and driving it into the shuttered turnstiles."
         },
         {
-          "text": "You ask {partner} what they ate that morning. They answer, then add that the coffee was burnt and they drank it because you were watching. After the Confusion, that small true detail feels like a handhold."
-        },
-        {
-          "text": "Sera meets you on the stair with water. She does not mention the log until you are both sitting. Then she says, 'Ward is going to want this book. I'd rather Voss have it first.' She waits to see if you will argue."
+          "text": "The beast breaks into white frost. Instantly the tunnel fills with human sound again—coughing, distant sirens, Voss swearing on the open channel."
         }
       ],
-      "set": {
-        "won_confusion": true
-      },
-      "bond": 1,
-      "next": "c4_hub"
+      "next": "c4_after_sync"
     },
-    "c4_lose": {
+    "c4_after_lose": {
       "chapter": 4,
-      "area": "Lower wards",
+      "area": "East Ward — Transit Concourse",
       "scene": "wards",
       "lines": [
         {
-          "text": "The herald drives you off the stair. Sera and Moth break it. Speech returns in patches. Sera has a cut over one eye and the log still under her arm."
+          "text": "You reach for the seam and hit hesitation—half a second late. The Confusion rakes {partner} across the shoulder and throws them through a glass timetable case."
         },
         {
-          "text": "Sera wipes the cut over her eye with the back of her wrist and keeps the log under her arm. She tells you the herald used your radio voice. She does not ask why. She does not have to."
-        },
-        {
-          "text": "Moth licks the cut over Sera's eye. She lets them. Then she tells you the herald used your voice, and she wants to know why a Glory would bother. You look at {partner}. {partner} looks at the log under her arm."
+          "text": "Blood beads along your own collarbone where no glass touched you. Sera and Moth drop from the mezzanine and drive the beast back into the dark until it dissolves, returning speech in a wet rush."
         }
       ],
-      "set": {
-        "lost_confusion": true
-      },
+      "next": "c4_after_sync"
+    },
+    "c4_after_sync": {
+      "chapter": 4,
+      "area": "East Ward — Transit Concourse",
+      "scene": "wards",
+      "lines": [
+        {
+          "text": "Sera crouches by the broken glass, breathing hard, Moth's taped wing trembling behind her."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Listen to me while we're away from Ward's mics. Have you looked through the floor grate in the back of the chapel?"
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Ruth says it's old drainage. Drainage doesn't need a magnetic seal—and drainage doesn't have two pairs of boots standing behind it."
+        }
+      ],
       "next": "c4_hub"
     },
     "c4_hub": {
-      "hub": true,
       "chapter": 4,
-      "chapterTitle": "Chapter 4: The Log",
-      "area": "Handler quarters",
+      "hub": true,
+      "area": "PENIEL — Lower Corridor",
       "scene": "quarters",
       "lines": [
         {
-          "text": "The wards speak plainly again. Your tray card is blank in the morning. The garden gate is open."
-        },
-        {
-          "text": "Voss's summons comes on a card under your door: OFFICE, AFTER MESS. Sera's deadline and Voss's card land on the same night. {partner} reads the card and says, 'Good. I'm tired of being the only honest one in the room.'"
-        },
-        {
-          "text": "Voss's card is still under the door. You turn it over. On the back she has written, in blunt pencil, BRING THE BOOK IF YOU HAVE IT. {partner} reads it and looks at your coat."
-        },
-        {
-          "text": "You stand outside Voss's office with the card in your hand. Sera is already inside, or waiting, depending on what you told her. {partner} says, 'Go in. I'll be here when you come out. I want to hear which sentence you used.'"
+          "text": "The concourse is clear, but the city's siren grid never drops back to green. Another signal is building over the rail overpass."
         }
       ],
       "choices": [
         {
-          "label": "Talk with {partner}.",
-          "next": "c4_talk",
-          "bond": 1
-        },
-        {
-          "label": "Read the journal.",
-          "next": "journal"
-        },
-        {
-          "label": "Leave and care for {partner}.",
-          "next": "leave_story"
-        },
-        {
-          "label": "Go to the garden.",
+          "label": "Head up to the briefing room (Chapter 5: The Accuser).",
           "next": "c5_open"
+        },
+        {
+          "label": "Check on Nico and Rook in the maintenance bay.",
+          "next": "side_nico_rook",
+          "require": {
+            "notFlag": "seenSideNico"
+          }
         }
       ]
-    },
-    "c4_talk": {
-      "chapter": 4,
-      "area": "Handler quarters",
-      "scene": "quarters",
-      "lines": [
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "If you confessed, good. If you didn't, I'm running out of ways to stand next to you in a room full of people who lost someone on that yard."
-        },
-        {
-          "text": "You sit on the bunk and listen to the quarters settle. Someone down the hall is crying without hiding it. {partner} faces the yard window again. You tell them you heard them. They say hearing is cheap. Then they lie down, still facing east."
-        }
-      ],
-      "next": "c4_hub"
     }
   }
 }

@@ -1308,8 +1308,10 @@
     }
     if (!story.node) story.node = window.VPET_STORY.startNode();
     if (story.node && window.VPET_STORY.isReady() && !window.VPET_STORY.nodes()[story.node]) {
-      story.node = window.VPET_STORY.startNode();
+      story.flags.restartNotice = true;
+      story.node = "restart_notice";
       story.line = 0;
+      story.ending = "";
     }
     const partnerKey = state.hatched && !state.dead ? `${state.creatureId}:${state.stage}` : "none";
     if (story.partnerKey && story.partnerKey !== partnerKey && story.seenBridge !== partnerKey) {
@@ -1511,7 +1513,7 @@
       goStory(choice.next);
       return;
     }
-    goStory(node.next);
+    goStory();
   }
 
   function startStoryBattle(node) {

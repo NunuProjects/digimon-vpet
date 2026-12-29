@@ -70,7 +70,7 @@ This rewrite keeps the qualities people love — private damage, costly battles,
 - Escalation that only adds scale. A bigger monster does not raise stakes if the protagonist can still walk away unchanged. [Writers Helping Writers](https://writershelpingwriters.net/2026/09/your-stakes-are-clear/)
 - The previous V-pet story made the stake a blank line in a census. That is a clever mechanism and a weak emergency. The reader never saw a body in danger in a way that forced a choice under fire.
 
-**Rule for this story:** every Glory threatens a district the player has walked through, and every fight also threatens the bond. The Drawing Near threatens the player’s right to refuse. The father’s plan threatens the partner.
+**Rule for this story:** every Glory threatens a district the player has walked through, and every fight also threatens the bond. The East Yard is already locked. Ward’s Tithe threatens to spend the dispatcher and partner to ransom it.
 
 ## Reveals
 
@@ -87,7 +87,7 @@ This rewrite keeps the qualities people love — private damage, costly battles,
 - Evangelion’s TV ending is defended as psychology and attacked as an unfinished conspiracy plot. Both reactions can be true. This story has to finish both the inner question and the outer plot. [r/evangelion](https://www.reddit.com/r/evangelion/comments/1dylix5/why_do_people_hate_25_and_26/)
 - A reveal delivered as a lecture. If a character explains the theme and nothing in the room changes, the reveal has not happened yet.
 
-**Rule for this story:** three reveals, each changing what the player can do. (1) The Glories are measuring, not invading. (2) The player’s father designed the sync chairs to use opened adult handlers as signatures. (3) The Drawing Near would end loneliness by ending the right to refuse. Each reveal has at least two earlier plants.
+**Rule for this story:** three reveals, each changing what the player can do. (1) The Glories are measuring whether a district can still refuse, not invading. (2) The player diverted Freight 441 and forged the log, and the partner already knows. (3) Ward’s Tithe ransoms a locked district by sealing a bonded pair whose signature is already on that count. Each reveal has at least two earlier plants.
 
 ## Foreshadowing
 
@@ -103,7 +103,7 @@ This rewrite keeps the qualities people love — private damage, costly battles,
 - A clue so buried that a reread finds nothing. The reader then feels the ending was invented.
 - Foreshadowing that promises a payoff the ending never delivers. *Lost* trained viewers to expect answers about the island’s machinery. [NYT archive](https://archive.nytimes.com/douthat.blogs.nytimes.com/2010/05/24/the-lost-finale/index.html)
 
-**Rule for this story:** the father’s unused second chair, the chaplain’s unfinished blessing, Sera’s closed bond, and the Glory’s habit of counting are all ordinary on first sight.
+**Rule for this story:** the forged night log, Ruth’s spare boots, Sera’s bolt cutters, and the Glory’s habit of counting lit windows are all ordinary on first sight.
 
 ## Mystery
 
@@ -119,14 +119,14 @@ This rewrite keeps the qualities people love — private damage, costly battles,
 - Mystery as decoration. Evangelion’s lore can be fascinating and still leave viewers angry when the plot is dropped. [EvaGeeks](https://forum.evageeks.org/viewtopic.php?t=19942)
 - The previous rewrite’s mystery was linguistic: names, beads, blank lines. It asked the player to decode a mood.
 
-**Rule for this story:** each chapter answers one operational question (who summoned you, what a Glory does, what the chairs are for) and opens a harder one.
+**Rule for this story:** each chapter answers one operational question (why the Glory paused on the booth, what a Measure does, what the sealed room is for) and opens a harder one.
 
 ## Characters
 
 **What works**
 
 - Want drives the plot. A character who only reacts becomes a witness.
-- Wounds explain why a want is desperate, and they must show up as behavior. Ivo Soren does not give a speech about grief; he does not meet the train.
+- Wounds explain why a want is desperate, and they must show up as behavior. Ivo Soren does not give a speech about grief; he keeps asking for the yard telemetry.
 - Ishiguro’s Kathy H. is moving because her restraint is a survival strategy inside a punitive system. [DOI](https://doi.org/10.2478/amph-2022-0031)
 - Disco Elysium’s Harry works because every skill and every optional drink is a portrait of a man arguing with himself. [Alexander Winter](https://alexanderwinter.se/gaming-texts/literary-writing-in-disco-elysium-and-planescape-torment/)
 - Evangelion’s pilots are loved because their damage is specific: a father who cannot look, a rival who cannot bear being second, a child built for a purpose. [CNN](https://www.cnn.com/2012/07/05/living/why-neon-genesis-evangelion-keeps-fans-coming-back-for-more)
@@ -151,10 +151,10 @@ This rewrite keeps the qualities people love — private damage, costly battles,
 **What fails**
 
 - Evil that exists to be punched. If the Glories are only monsters, the later reveal has nothing to stand on.
-- An antagonist whose plan is stupid. The Veil’s plan has to be tempting.
-- A twist villain who was never present. The father, the director, and the chaplain are all on stage from chapter 1.
+- An antagonist whose plan is stupid. Ward’s Tithe has to be tempting.
+- A twist villain who was never present. Ward, Voss, and Ruth are on stage before the chapel reveal.
 
-**Rule for this story:** Director Elias Ward and the Veil are the Inquisitor’s heirs. Dr. Ivo Soren is the compromised parent. The Accuser Glory is Job’s question made physical. None of them twirl.
+**Rule for this story:** Director Elias Ward is the Inquisitor’s heir: he calls the Tithe mercy. The Accuser Glory is Job’s question made physical. None of them twirl.
 
 ## Dialogue
 
@@ -211,7 +211,7 @@ This rewrite keeps the qualities people love — private damage, costly battles,
 - A clean victory speech. A good ending costs something.
 - An ending that treats disappearance or self-erasure as peace. Despair can be shown. It cannot be offered as the solution.
 
-**Rule for this story:** five endings, each dramatized afterward. The hardest ending, *Watch With Me*, requires bond, truth-telling, and the night watch. None of the endings is a reward screen with no scene.
+**Rule for this story:** four endings, each dramatized afterward. The hardest ending, *Watch With Me*, requires bond, truth-telling, and the night watch. None of the endings is a reward screen with no scene.
 
 ## Player choice
 
@@ -269,7 +269,7 @@ The owner asked for an 18+ story: bleak, morally compromised, with war, body hor
 Public-domain King James Version. Quotations in the story come from this translation.
 
 - Genesis 11:1–9. Babel: one speech, a tower, a name, and a confounding that keeps people from becoming a single will. [Bible Gateway, KJV](https://www.biblegateway.com/passage/?search=Genesis+11%3A1-9&version=KJV)
-- Genesis 22. The binding: a father, a child, a knife, and a substitute. Used as structure for Ivo’s plan, not as decoration.
+- Genesis 22. The binding: a substitute offered in place of the one the demand named. Used as structure for Nico’s failed trade, not as decoration.
 - Job 1:8–12. The hedge, and the accusation that loyalty is only comfort. [Bible Gateway, KJV](https://www.biblegateway.com/passage/?search=Job+1%3A8-12&version=KJV)
 - Job 38. The whirlwind: an answer that refuses the friends’ explanations.
 - Ezekiel 1. Wheels within wheels, eyes, a living geometry. The first Glory is a measure, not a sermon.
@@ -293,8 +293,8 @@ Public-domain King James Version. Quotations in the story come from this transla
 11. The partner’s personality, care, and bond change lines and open or close the last choice. Low bond changes the ending. It does not trap the player in a dead hub.
 12. Endings are dramatized afterward. Each ending costs something. None is a clean victory speech.
 13. Despair is shown through injury, missed meals, unanswered calls, and tired voices. Violence and body horror may be visceral when they serve the story. No ending treats disappearance as peace. Self-harm is never a solution, and suicide is never framed as one.
-17. The protagonist, every recruit, and every partner’s handler is an adult, mid-twenties or older. The story bible and the story itself say so. There are no child soldiers and no minors in the cast.
+17. The protagonist, every recruit, and every partner’s handler is an adult, mid-twenties or older. Adulthood shows in work, debt, marriages, and history. There are no child soldiers and no minors in the cast.
 18. A content warning appears before the story starts.
 14. Prose stays present tense, concrete, and short enough for a phone. No stacked abstractions, no throat-clearing, no whimsy.
 15. Human characters appear as names with simple emblems. Digimon use only the supplied sprites.
-16. Old saves that point at the previous story restart this story cleanly and say so once.
+16. Old saves that point at the previous story, or at an earlier edition of this story, restart cleanly and say so once.

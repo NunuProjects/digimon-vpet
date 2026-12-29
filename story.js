@@ -2,6 +2,7 @@
   "use strict";
 
   const STORY_ID = "watch-with-me";
+  const STORY_EDITION = "manuscript-7749";
   const STORY_FILES = [
     "data/story/meta.json",
     "data/story/chapter1.json",
@@ -45,13 +46,25 @@
       seenBridge: "",
       chapter: 1,
       storyId: STORY_ID,
+      edition: STORY_EDITION,
       restarted: false,
     };
   }
 
+  function hadAnyProgress(story) {
+    return Boolean(
+      story.node ||
+      story.ending ||
+      story.chapter > 1 ||
+      (Array.isArray(story.journal) && story.journal.length) ||
+      (story.flags && Object.keys(story.flags).length)
+    );
+  }
+
   function hadOldProgress(story) {
     if (!story || typeof story !== "object") return false;
-    if (story.storyId === STORY_ID) return false;
+    if (story.storyId === STORY_ID && story.edition === STORY_EDITION) return false;
+    if (story.storyId === STORY_ID) return hadAnyProgress(story);
     return Boolean(
       story.node ||
       story.ending ||
@@ -64,7 +77,7 @@
   function progressOf(collection) {
     if (!collection.story || typeof collection.story !== "object") collection.story = freshProgress();
     let story = collection.story;
-    if (story.storyId !== STORY_ID) {
+    if (story.storyId !== STORY_ID || story.edition !== STORY_EDITION) {
       const restarted = hadOldProgress(story);
       story = freshProgress();
       story.restarted = restarted;
@@ -81,6 +94,7 @@
     story.seenBridge = typeof story.seenBridge === "string" ? story.seenBridge : "";
     story.chapter = Math.max(1, Number(story.chapter) || 1);
     story.storyId = STORY_ID;
+    story.edition = STORY_EDITION;
     story.restarted = Boolean(story.restarted);
     return story;
   }

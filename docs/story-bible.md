@@ -1,104 +1,104 @@
-# Watch With Me — story bible
+# Watch With Me — Story Bible
 
-Working document for the rewrite. Not loaded by the game. Spoilers throughout.
+*Manuscript reference for Nunu's Digimon V-pet game. Not loaded by the game engine. Contains full spoilers.*
 
-## Cast
+---
 
-This is a story for grown readers. Every handler and every named person in the cast is a grown professional. The story establishes that once, in the opening, through work and history. It does not keep announcing ages. There are no minors in the cast.
+## 1. Premise & Tone
 
-Content limits stay: war, visceral injury, body horror, betrayal, trauma, profanity. No explicit sexual content. Despair is shown. Self-harm is never a method or a solution. Suicide is never framed as a way out.
+Twelve years ago, the world lost an hour. Clocks ran; speech and motion stopped. Afterward, a fraction of adults woke able to bond with Digimon—living partners who share a nervous system with their handler. Pain, adrenaline, and deceit cross the seam.
 
-A content warning is the first page of the story.
+Three months ago, a **Glory**—a towering audit entity—finished a **Measure** over Kiriath's East Rail Yard. Forty-one night-shift workers froze mid-step in the rain. They are still standing there, breathing, eyes open, unblinking. The official report blames a relay fault that diverted Freight 441 onto the yard spur.
 
-## Premise
+**You** were the night dispatcher in Tower 4. Passenger platforms 2 and 3 were backed up. You threw switch 14B to shove 441 onto the East Yard spur, buying margin on the commuter board. Five minutes later the Glory dropped and sealed the yard. You wrote *"Signal relay fault, 14B"* in the permanent log, initialed it, and kept your badge, your June lease, and your overdue union loan.
 
-Twelve years ago the world lost an hour. Afterward some people could bond with partners, living Digimon who share a nervous system with a handler. The public story is that partners are a defense.
+Your partner (**{partner}**) was curled under the console. They heard the relay throw. They watched your pen hesitate and write the lie. For three months they have slept facing the booth door, never the yard.
 
-Three months ago a Glory finished a measure over Kiriath's east rail yard. Forty-one workers are still standing in the rain. The official cause is a signal fault that sent train 441 onto the yard spur.
+Now a Glory has returned to Tower 4 and is counting the lit windows one floor at a time. It paused on your booth. **Commander Hana Voss** pulls you out before the count finishes—not because PENIEL wants a hero, but because the audit already has your signature on the East Yard's ledger.
 
-You were the night dispatcher on duty. You sent 441 onto the spur because the passenger platforms were full. Then you wrote "signal fault" in the log. You have a lease, a union debt, and a partner who was in the booth with you and has not forgiven the lie.
+### Tone & Content Boundaries
+- **All-adult cast**, established once through work, debt, marriages, and history. Never announce ages or repeat "adult."
+- **Dark, intimate sci-fi**: psychological dread under institutional pressure, the fear of being truly seen, battles that bruise both bodies.
+- **Permitted**: visceral injury, body horror (sync seams, split hide, dry-lung pressure), betrayal, profanity, grief.
+- **Excluded**: explicit sexual content; self-harm methods; framing suicide or self-erasure as a solution or release.
+- **Scripture**: public-domain KJV only, structurally load-bearing rather than decorative.
 
-A Glory has come back and started counting the windows of your dispatch tower. Commander Hana Voss finds you because the count paused on your booth. You go to PENIEL because the tower will lock if the count finishes. Nobody's father summoned you.
+---
 
-## The hidden truth
+## 2. The Hidden Truth & Clues
 
-The lost hour was the first audit of an old covenant: many wills, the right to refuse. The Glories measure whether a city still contains separate people who can say no.
+### What the Glories Are
+The Lost Hour was the first audit of an old covenant (*Mene, Mene, Tekel, Upharsin*—numbered, weighed, divided). The Glories measure whether a city still contains separate people capable of **refusal**: saying *no* to convenience, erasure, and trading one life to buy quiet for the rest. When a district buries its dead in paperwork and nobody refuses, the Measure locks the district into the silence it already chose.
 
-PENIEL's public war is real. Director Elias Ward has a second practice, the Tithe. A finished measure can be ransomed. The audit will release a locked district if it is given a bonded pair whose signature is already on the count. The pair is not merged into anyone. They are locked themselves, standing in a closed room under the chapel, still breathing. Two districts were "saved" this way. Ward calls it mercy.
+### Director Ward's Tithe
+PENIEL's public defense of Kiriath is real; handlers bleed to hold Glories off residential wards. Beneath it, **Director Elias Ward** runs a secret second practice: **the Tithe**.
 
-The Tithe needs someone the audit has already counted. Your diversion put your hand on the yard's count. That is why the Glory returned to your tower. That is why Ward waited.
+A finished Measure can be ransomed. If the audit is handed a bonded pair whose signature is already on that district's count, the locked district wakes—and the pair takes the lock in a sealed concrete room under PENIEL's chapel. They do not die and do not merge. They stand upright in the dark, breathing in slow unison. Ward has already ransomed two districts (South Foundry and Harbor Nine). He calls it mercy.
 
-Ivo Soren is the yard's contract physician. His brother was on the night shift. Lenore Soren is alive and runs the rail clinic. She is not dead, and she is not inside a machine.
+Ward needed you pulled out of Tower 4 *before* the count finished because a locked dispatcher cannot step into the chapel room. Your diversion put your hand on the East Yard's count. Ward waited for the Glory to point at you.
 
-The partner bond is exposure. An open bond lets a Glory reach the handler. A closed bond leaves the partner fighting alone. Deep sync can open a seam in hide and put one body's pain in the other.
+### Planted Clues (Ordinary on First Read)
+1. **Ch. 1**: The Measure pauses its window-count specifically on Booth 4.
+2. **Ch. 2**: Ward thanks you for coming in *"before the count finished."*
+3. **Ch. 2**: Sera casually asks who signed the East Yard night log while taping Moth's wing.
+4. **Ch. 3**: Ivo notes that relay faults on 14B fail safe onto the dead siding, never the active yard spur.
+5. **Ch. 2–5**: {partner} refuses to sleep facing the East Yard window.
+6. **Ch. 5–6**: Behind the locked sub-chapel grate, two pairs of work boots stand side by side in dry dust. By morning in Chapter 7, Sera's badge lies on the concrete outside the seal.
 
-## Your guilt and agency
+---
 
-You chose the spur. You chose the false log. You choose whether to confess to Sera, to Voss, to your partner, or to no one. Confession changes who will still stand with you. Silence keeps you useful to Ward and alone with the partner.
+## 3. Cast & Voices
 
-The partner has their own agenda: they want the lie ended, and they want to live. If you keep lying, they start answering Voss without you.
+| Cast ID | Name | Role | Wants | Secret / Wound | Voice |
+| --- | --- | --- | --- | --- | --- |
+| `partner` | {partner} | Bonded Digimon | The lie ended; both of you alive and separate. | Heard you falsify the log. Will pull away and speak to Voss alone if you keep lying. | Direct, watchful, unsentimental; refuses false comfort. |
+| `voss` | Hana Voss | PENIEL Operations Commander | A district that holds; handlers who walk back. | Ordered a retreat four years ago that cost a cohort. Suspects Ward's chapel ledger. | Clipped, tactical, counts exits and casualties, hates speeches. |
+| `ward` | Elias Ward | PENIEL Director | Keep the Tithe running; ransom the East Yard. | Walked the locked yard; has already tithed two pairs. | Quiet, surgical warmth; frames atrocity as arithmetic and mercy. |
+| `sera` | Sera Quinn | Handler, former yard medic | The true night log; whoever is under the chapel freed. | **Dies irreversibly in Ch. 6** trying to cut a tithed handler loose. Moth survives. | Dry, sharp, hands busy with tape or coffee; calls bullshit immediately. |
+| `nico` | Nico Ardent | Handler | His husband Tomas woken from the East Yard. | Partner Rook is sync-burned from Nico pushing too hard. Will sell you out—or try to trade himself—if offered the Tithe. | Raw-nerved, defensive, love sharpened into desperation. |
+| `ivo` | Ivo Soren | Yard contract physician | His brother out of the yard; the real cause of 441. | Married to Lenore. Knows 14B doesn't fail toward the spur. | Clinical, guarded, notices physical details everyone else skips. |
+| `lenore` | Lenore Soren | Rail clinic director | Workers treated as people, not tally marks. | Alive, runs the union clinic; refuses PENIEL's clean hallways. | Blunt, fiercely practical, openly hostile to institutional polish. |
+| `ruth` | Ruth Adeyemi | PENIEL Chaplain | Handlers who still know how to say no. | Blessed the two pairs Ward later locked under the chapel; carries that blood. | Unhurried, low-voiced; quotes KJV only when it draws blood. |
 
-## Irreversible loss
+*Non-cast named figures*: **Tomas** (Nico's husband, frozen in the East Yard), **Moth** (Sera's partner, survives her), **Rook** (Nico's partner, heat-scarred hide).
 
-In the night watch, Sera Quinn goes under the chapel to cut a tithed handler free. The lock takes her. By morning she is dead. No ending brings her back. Her partner, Moth, remains.
+---
 
-## Timeline
+## 4. Chapter Structure & Biblical Spine
 
-- **Lost hour, twelve years back.** Speech stops. Some people wake able to bond.
-- **Three months ago.** You divert 441. The yard locks. You falsify the log.
-- **Now.** The Glory returns to your tower. You go to PENIEL.
-- **Chapter 1.** The count on the tower. You choose to go. First fight on the market stair, because the Measure follows you into the city.
-- **Chapter 2.** PENIEL's rules. Sera asks who was on duty. The partner wants the truth.
-- **Chapter 3.** The Furnace at the hospital. Kneel or stand.
-- **Chapter 4.** The log. Confess or lie. The Confusion takes speech.
-- **Chapter 5.** The Accuser. Comforts go. The partner may talk to Voss if you keep lying.
-- **Chapter 6.** The night watch. Sera goes under the chapel and does not come back.
-- **Chapter 7.** Ward explains the Tithe. The locked room. Sera is dead.
-- **Chapter 8.** The Cup offers an end to measures if you accept the Tithe. Endings.
+1. **Chapter 1: The Count** (*Daniel 5:27 — "weighed in the balances"*): Tower 4 in the rain. The Measure counts the windows and pauses on Booth 4. Voss extracts you. First battle on the market stair against **The Measure** (`kabuterimon`).
+2. **Chapter 2: The Hedge** (*Job 1:10 — "an hedge about him"*): PENIEL intake. Ward's welcome (*"before the count finished"*). Meet Sera, Nico, Ruth. Sera asks who signed the night log. Hub opens.
+3. **Chapter 3: The Furnace** (*Daniel 3:18 — "But if not... we will not serve"*): **The Furnace** (`greymon`) drops on Kiriath General Hospital. Ivo and Lenore evacuate the east wing. The heat demands everyone kneel. Ivo notes 14B fails to the dead siding.
+4. **Chapter 4: The Log** (*Genesis 11:7 — "confound their language"*): The original East Yard log surfaces. Core branching choice: confess openly, confess privately to {partner}, or hold the lie. **The Confusion** (`garurumon`) strips speech in the transit concourse.
+5. **Chapter 5: The Accuser** (*Job 1:9 — "Doth Job fear God for nought?"*): **The Accuser** (`metalgreymon`) strikes the rail overpass. Your lease is voided, Nico learns you ran Tower 4, and if you lied, {partner} starts answering Voss alone. You glimpse the sub-chapel grate and two pairs of boots.
+6. **Chapter 6: Watch With Me** (*Matthew 26:40 — "could ye not watch with me one hour?"*): The Night Watch. {partner} asks for one honest, unarmored hour awake together. Sera takes bolt cutters under the chapel and does not return.
+7. **Chapter 7: The Tithe** (*Exodus 30:12 — "a ransom for his soul"*): Morning. Sera's badge on the concrete; her body cold outside the inner seal; Moth silent on the rail. Ward opens the sub-chapel and lays out the Tithe. Ruth names the two pairs she blessed. Nico begs for the trade.
+8. **Chapter 8: The Cup** (*Matthew 26:39 — "let this cup pass from me"*): **The Cup Herald** (`magnaangemon`) descends on the chapel floor. Four earned endings shaped by confession, watching the hour, bond, and your final act.
 
-## Cast
+---
 
-| Name | Work | Wants | History |
-| --- | --- | --- | --- |
-| You | Night rail dispatcher | Keep the partner. Decide what to do with the lie. | Diverted 441. Falsified the log. |
-| Partner | Bonded Digimon | The lie ended. Both of you alive. | Was in the booth. Heard you write "signal fault." |
-| Hana Voss | PENIEL operations | A district that holds. Handlers who come back. | Buried a cohort after a retreat she ordered. |
-| Elias Ward | Director | The Tithe, sold as mercy. | Walked the locked yard. Has already ransomed two districts. |
-| Ivo Soren | Yard physician | His brother out of the yard. | Married to Lenore. Suspects the signal-fault story. |
-| Lenore Soren | Rail clinic | Workers treated as people. | Alive. Does not trust PENIEL. |
-| Ruth Adeyemi | Chaplain | Handlers who can still refuse. | Blessed the two handlers Ward later tithed. |
-| Nico Ardent | Handler | His husband Tomas out of the yard. | Will trade you if Ward offers the Tithe. |
-| Sera Quinn | Handler, former yard medic | The true log. | Dies under the chapel. |
-| Tomas | Yard worker, Nico's husband | — | Frozen in the yard. |
-| Moth | Sera's partner | Sera back. | Remains after Sera dies. |
-| Rook | Nico's partner | Nico safe. | Burned when Nico pushed a sync. |
+## 5. Key Flags & Four Earned Endings
 
-## Biblical weight
+- `confessedAll`: confessed 441 openly in Ch. 4.
+- `confessedPartner`: confessed privately to {partner} (Ch. 4 or Ch. 6).
+- `liedLog`: maintained the "signal fault" lie in Ch. 4.
+- `partnerSpokeAlone`: {partner} briefed Voss without you in Ch. 5 (triggered by `liedLog` or `bond <= 3`).
+- `watchedHour`: stayed awake and unarmored with {partner} during Ch. 6 Night Watch.
+- `helpedClinic`: prioritized Lenore's patients in Ch. 3.
+- `toldIvo`: admitted switch 14B to Ivo.
 
-- Job: the Accuser strips comfort and asks whether loyalty was only safety.
-- Gethsemane: the partner asks you to watch one hour.
-- Covenant and audit: the Glories measure refusal.
-- The Tithe is a ransom, not a merger and not a binding of a child.
+### Endings
+1. **Watch With Me** (`end_watch`): Requires confession (`confessedAll` or `confessedPartner`), `watchedHour`, and `minBond: 6`. Refuse the Tithe, speak the true log into the open audit, stay two separate wills. Five yard workers stagger free; thirty-six remain locked for now; Sera stays dead; you walk out to face the rail union with {partner} beside you.
+2. **Break the Ransom** (`end_break`): Refuse the Tithe and smash the sub-chapel seal with {partner}. One prior tithed handler survives broken; one dies on the floor. Ward's machine is ruined forever; Kiriath must fight clean or fall; Sera stays dead.
+3. **The Tithe** (`end_tithe`): Step into the sub-chapel room with {partner}. The lock closes over your ribs. Above, rain breaks over the East Yard and all forty-one workers wake—Tomas among them. You stand in the dark, breathing slow, eyes open. Not peace.
+4. **The Closed Bond** (`end_closed`): Either let Nico step into the room in your place (the trade fails—Nico wasn't on the yard's count, so he locks in vain while Tomas never blinks) OR hold the lie / low bond to the end. {partner} severs the sync from their side and walks out without you.
 
-## Clues
+---
 
-- The count pauses on your booth.
-- Sera asks who signed the night log, casually, while taping Moth.
-- Ivo asks whether signal faults usually divert a train toward a yard instead of a siding.
-- The partner will not sleep facing the yard.
-- Ward thanks you for coming in "before the count finished," which later means he needed you counted.
-- Under the chapel, two pairs of boots stand in a row. Sera's badge is on the floor by morning.
+## 6. Engine Compatibility
 
-The clues are ordinary on first reading. No stained sheet, no speech about new cables.
-
-## Endings
-
-- **Watch With Me.** Confess, watch the hour, refuse the Tithe. The yard does not fully open. Sera stays dead. You and the partner remain two.
-- **Break the Ransom.** Refuse and wreck the Tithe room's count. Districts can lock again. Sera stays dead.
-- **The Tithe.** Accept. The yard opens. You and the partner lock in the chapel room. Not peace.
-- **Nico's Trade.** You let Nico offer himself so Tomas might walk. Nico locks. Tomas does not wake. The trade fails.
-- **The Closed Bond.** Low bond, or a lie held to the end. The partner will not sync again. Sera stays dead.
-
-## Engine
-
-Story id remains `watch-with-me`. Start node remains `content_warning`. Old saves still restart once.
+- Story ID: `watch-with-me`, start node: `content_warning`.
+- Scenes: `station`, `wards`, `quarters`, `chapel`, `gallery`, `hospital`, `garden`, `ark`.
+- Cast IDs: `partner`, `voss`, `ward`, `sera`, `nico`, `ivo`, `lenore`, `ruth`.
+- Opponents (verified in `data/digimon.json`): `kabuterimon`, `greymon`, `garurumon`, `metalgreymon`, `magnaangemon`.
+- Line length cap: <= 60 words per line for mobile dialogue boxes.

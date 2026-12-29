@@ -1,14 +1,112 @@
 {
   "nodes": {
-    "side_placeholder": {
-      "area": "Handler quarters",
-      "scene": "quarters",
+    "side_radio": {
+      "chapter": 1,
+      "area": "PENIEL Transport",
+      "scene": "station",
+      "set": {
+        "seenSideRadio": true
+      },
       "lines": [
         {
-          "text": "The side rooms are quiet."
+          "text": "Before climbing out of the van, you lean over the dash and crack the rail authority emergency band."
+        },
+        {
+          "text": "Static hisses, then a tired night supervisor calls out: \"Tower 4, come in. Booth 4, respond. Signals east of the river are showing solid red.\""
+        },
+        {
+          "text": "Nobody answers. On the adjacent weather channel, the automated East Yard beacon repeats the October temperature in a flat, endless loop."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Turn it off. We don't work there anymore."
         }
       ],
       "next": "c1_hub"
+    },
+    "side_sera_tape": {
+      "chapter": 2,
+      "area": "PENIEL — Handler Bay",
+      "scene": "gallery",
+      "set": {
+        "seenSideSera": true
+      },
+      "bond": 1,
+      "lines": [
+        {
+          "text": "Sera is still at the steel table at 04:00, trimming fresh medical cloth while Moth holds their wing steady."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Before the Lost Hour I stitched up brakemen who caught fingers in couplers. Messy work, honest work. At least you knew what broke the bone."
+        },
+        {
+          "text": "She hands you a mug of bitter coffee without asking how you take it."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Watch yourself in clean hallways. Everybody in this building talks soft right before they ask for something expensive."
+        }
+      ],
+      "next": "c2_hub"
+    },
+    "side_ruth_boots": {
+      "chapter": 3,
+      "area": "PENIEL — Concrete Courtyard",
+      "scene": "garden",
+      "set": {
+        "seenSideRuth": true
+      },
+      "bond": 1,
+      "lines": [
+        {
+          "text": "Ruth stands under the concrete overhang watching rain sheet off the razor wire. Two chipped ceramic mugs sit on the windowsill beside her."
+        },
+        {
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "Martha Chen drank out of the blue one. Harbor Nine handler. Left her spare boots in the locker room because she thought she'd be back by Thursday."
+        },
+        {
+          "text": "She doesn't explain where Martha went. She just turns the blue mug half an inch so the crack faces the wall."
+        },
+        {
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "If someone ever asks you to step through a quiet door for the good of the city, ask to see the hinges first."
+        }
+      ],
+      "next": "c3_hub"
+    },
+    "side_nico_rook": {
+      "chapter": 4,
+      "area": "PENIEL — Maintenance Bay",
+      "scene": "gallery",
+      "set": {
+        "seenSideNico": true
+      },
+      "lines": [
+        {
+          "text": "Nico sits on an upturned crate with a jar of burn salve between his knees. Rook rests their scarred forepaw in his palm without flinching."
+        },
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "The morning before October fourteenth, Tomas burned the toast and left the kitchen window cracked because he swore the rain smelled like pine."
+        },
+        {
+          "text": "He caps the jar with shaking fingers. His voice drops flat."
+        },
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "I don't care what the Glories are measuring. I just want my husband back in our kitchen."
+        }
+      ],
+      "next": "c4_hub"
     }
   }
 }
