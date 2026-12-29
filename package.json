@@ -3,7 +3,8 @@
   "private": true,
   "description": "Static Digimon V-pet with an optional Cloudflare Worker backend.",
   "scripts": {
-    "dev": "wrangler dev --local --port 8787",
+    "stage": "node scripts/stage-public.mjs",
+    "dev": "npm run stage && wrangler dev --local --port 8787",
     "db:local": "wrangler d1 execute digimon-vpet --local --file worker/schema.sql"
   },
   "devDependencies": {

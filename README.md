@@ -139,9 +139,12 @@ Open Online on the handheld. The first visit creates a device account, a friend 
 
 ```bash
 npm install
+npm run stage
 npx wrangler d1 execute digimon-vpet --local --file worker/schema.sql
 npx wrangler dev --local --port 8787
 ```
+
+`npm run stage` copies only the public game files into `public/`, which Wrangler serves. That folder is generated and git-ignored, so `node_modules` and server source are not uploaded.
 
 Then open `http://127.0.0.1:8787/`. Use two browser profiles to try a battle, visit, or trade. `python3 -m http.server 8765` still runs single-player with no server.
 

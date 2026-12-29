@@ -5,6 +5,7 @@
   const RECOVERY_KEY = "digimon-vpet-online-recovery";
   const FRIEND_KEY = "digimon-vpet-online-friend";
   const NAME_KEY = "digimon-vpet-online-name";
+  const REV_KEY = "digimon-vpet-online-revision";
 
   const state = {
     ready: false,
@@ -14,6 +15,7 @@
     friendCode: localStorage.getItem(FRIEND_KEY) || "",
     name: localStorage.getItem(NAME_KEY) || "Tamer",
     recoveryCode: localStorage.getItem(RECOVERY_KEY) || "",
+    revision: Number(localStorage.getItem(REV_KEY) || 0),
     socket: null,
     battle: null,
     note: "",
@@ -139,6 +141,10 @@
     detect,
     api,
     ensureAccount,
+    rememberRevision(revision) {
+      state.revision = Number(revision) || 0;
+      localStorage.setItem(REV_KEY, String(state.revision));
+    },
     recover,
     connect,
     send,

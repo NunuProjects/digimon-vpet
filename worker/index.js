@@ -158,9 +158,23 @@ export class GameHub {
     this.env = env;
     this.queue = [];
     this.rooms = new Map();
+    this.loaded = false;
+  }
+
+  async load() {
+    if (this.loaded) return;
+    this.queue = (await this.ctx.storage.get("queue")) || [];
+    this.rooms = new Map((await this.ctx.storage.get("rooms")) || []);
+    this.loaded = true;
+  }
+
+  async save() {
+    await this.ctx.storage.put("queue", this.queue);
+    await this.ctx.storage.put("rooms", [...this.rooms.entries()]);
   }
 
   async fetch(request) {
+    await this.load();
     const url = new URL(request.url);
     if (request.headers.get("Upgrade") === "websocket") {
       const pair = new WebSocketPair();
@@ -196,6 +210,7 @@ export class GameHub {
   }
 
   async webSocketMessage(ws, raw) {
+    await this.load();
     let msg;
     try { msg = JSON.parse(typeof raw === "string" ? raw : new TextDecoder().decode(raw)); } catch (err) { return; }
     const info = ws.deserializeAttachment() || {};
@@ -205,15 +220,18 @@ export class GameHub {
       const card = publicCard(msg.card);
       if (!card) return this.send(ws, { type: "error", error: "That partner cannot battle online." });
       this.queue = this.queue.filter((entry) => entry.playerId !== info.playerId);
-      this.queue.push({ playerId: info.playerId, card, ws });
+      this.queue.push({ playerId: info.playerId, card });
       this.send(ws, { type: "queued", waiting: this.queue.length });
-      if (this.queue.length >= 2) this.startBattle(Math.min(4, this.queue.length));
+      if (this.queue.length >= 4) this.startBattle(4);
+      else if (this.queue.length >= 2) await this.ctx.storage.setAlarm(Date.now() + 2500);
+      await this.save();
       return;
     }
 
     if (msg.type === "cancel") {
       this.queue = this.queue.filter((entry) => entry.playerId !== info.playerId);
       this.send(ws, { type: "cancelled" });
+      await this.save();
       return;
     }
 
@@ -226,6 +244,7 @@ export class GameHub {
       fighter.move = msg.move;
       if (room.fighters.filter((f) => f.hp > 0).every((f) => f.move)) this.resolveRound(room);
       else this.broadcastRoom(room, { type: "waiting", roomId: room.id });
+      await this.save();
       return;
     }
 
@@ -246,7 +265,16 @@ export class GameHub {
     }
   }
 
+  async alarm() {
+    await this.load();
+    const live = this.queue.filter((entry) => this.socketsFor(entry.playerId).length);
+    this.queue = live;
+    if (this.queue.length >= 2) this.startBattle(Math.min(4, this.queue.length));
+    await this.save();
+  }
+
   async webSocketClose(ws) {
+    await this.load();
     const info = ws.deserializeAttachment() || {};
     this.queue = this.queue.filter((entry) => entry.playerId !== info.playerId);
     const room = info.roomId && this.rooms.get(info.roomId);
@@ -255,6 +283,7 @@ export class GameHub {
       if (fighter) fighter.hp = 0;
       this.finishIfNeeded(room, "A partner left the battle.");
     }
+    await this.save();
   }
 
   startBattle(count) {
@@ -273,10 +302,11 @@ export class GameHub {
     };
     this.rooms.set(id, room);
     group.forEach((entry) => {
-      const live = this.socketsFor(entry.playerId)[0] || entry.ws;
-      const attached = live.deserializeAttachment() || {};
-      live.serializeAttachment({ ...attached, roomId: id });
-      this.send(live, { type: "battle_start", room: this.publicRoom(room) });
+      this.socketsFor(entry.playerId).forEach((live) => {
+        const attached = live.deserializeAttachment() || {};
+        live.serializeAttachment({ ...attached, roomId: id });
+        this.send(live, { type: "battle_start", room: this.publicRoom(room) });
+      });
     });
   }
 
@@ -346,6 +376,7 @@ export class GameHub {
         ws.serializeAttachment({ ...info, roomId: null });
       });
     });
+    this.rooms.delete(room.id);
   }
 }
 
@@ -422,6 +453,9 @@ async function handleApi(request, env) {
     const problem = validateSave(body.save);
     if (problem) return json({ error: problem }, 400, cors);
     const current = await env.DB.prepare("SELECT revision FROM saves WHERE player_id = ?").bind(player.id).first();
+    if (current && Number(body.baseRevision) !== current.revision) {
+      return json({ error: "Cloud save changed. Download it first.", revision: current.revision }, 409, cors);
+    }
     const revision = (current ? current.revision : 0) + 1;
     await env.DB.prepare("INSERT OR REPLACE INTO saves (player_id, revision, payload, updated_at) VALUES (?, ?, ?, ?)")
       .bind(player.id, revision, JSON.stringify(body.save), Date.now()).run();
@@ -582,6 +616,13 @@ async function finishTrade(env, trade) {
     env.DB.prepare("UPDATE saves SET payload = ?, revision = ?, updated_at = ? WHERE player_id = ?").bind(JSON.stringify(saveB), b.revision + 1, Date.now(), trade.to_id),
     env.DB.prepare("UPDATE trades SET status = 'done', updated_at = ? WHERE id = ?").bind(Date.now(), trade.id),
   ]);
+  const hub = env.HUB.get(env.HUB.idFromName("lobby"));
+  for (const playerId of [trade.from_id, trade.to_id]) {
+    await hub.fetch("https://hub/notify", {
+      method: "POST",
+      body: JSON.stringify({ playerId, message: { type: "trade_done", tradeId: trade.id } }),
+    });
+  }
   return { ok: true };
 }
 

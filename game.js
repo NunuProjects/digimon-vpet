@@ -2573,7 +2573,8 @@
   async function uploadCloud(quiet) {
     const net = window.VPET_ONLINE;
     await net.ensureAccount();
-    await net.api("/api/save", { method: "POST", body: JSON.stringify({ save: cloudPayload() }) });
+    const saved = await net.api("/api/save", { method: "POST", body: JSON.stringify({ save: cloudPayload(), baseRevision: net.state.revision || 0 }) });
+    net.rememberRevision(saved.revision);
     if (!quiet) setOnlineLines("Cloud Save", "Save uploaded.", [
       { label: "Upload save", action: uploadCloud },
       { label: "Download save", action: downloadCloud },
@@ -2587,6 +2588,7 @@
       setOnlineLines("Cloud Save", "No cloud save yet.", []);
       return;
     }
+    net.rememberRevision(body.revision);
     applyCloudSave(body.save);
     setFeedback("Cloud save downloaded.");
   }
@@ -2837,6 +2839,10 @@
       }
     } else if (msg.type === "reaction") onlineNote = `Friend reaction: ${msg.reaction}`;
     else if (msg.type === "trade_offer") onlineNote = `Trade offer ${msg.tradeId}. Open Trade to confirm.`;
+    else if (msg.type === "trade_done") {
+      onlineNote = "Trade complete. Downloading the new partner.";
+      downloadCloud().catch((err) => { onlineNote = err.message; render(); });
+    }
     else if (msg.type === "visit" && msg.card) onlineNote = "A friend is visiting.";
     else if (msg.type === "error") onlineNote = msg.error;
     if (uiScreen === "online" || uiScreen === "online-panel") render();
