@@ -114,7 +114,53 @@
       "id": "calmribbon",
       "name": "Calmribbon",
       "hint": "Earned by answering discipline calls. Unlocks a steady ultimate route."
+    },
+    "dawncrest": {
+      "id": "dawncrest",
+      "name": "Dawncrest",
+      "hint": "Earned from a 3-day visit streak. Unlocks a bright champion route."
     }
+  },
+  "eggs": {
+    "plain": {
+      "id": "plain",
+      "name": "Plain Egg",
+      "hint": "Hatches a random baby.",
+      "starter": null
+    },
+    "dawn": {
+      "id": "dawn",
+      "name": "Dawn Egg",
+      "hint": "Unlocked by a 3-day visit streak. Starts happier.",
+      "starter": null,
+      "happiness": 4,
+      "discipline": 1
+    },
+    "spark": {
+      "id": "spark",
+      "name": "Spark Egg",
+      "hint": "Unlocked after 5 lifetime battle wins. Starts stronger.",
+      "starter": null,
+      "strengthHearts": 4
+    },
+    "botamon": { "id": "botamon", "name": "Botamon Egg", "hint": "Unlocked after raising Botamon.", "starter": "botamon" },
+    "punimon": { "id": "punimon", "name": "Punimon Egg", "hint": "Unlocked after raising Punimon.", "starter": "punimon" },
+    "poyomon": { "id": "poyomon", "name": "Poyomon Egg", "hint": "Unlocked after raising Poyomon.", "starter": "poyomon" },
+    "yuramon": { "id": "yuramon", "name": "Yuramon Egg", "hint": "Unlocked after raising Yuramon.", "starter": "yuramon" },
+    "nyokimon": { "id": "nyokimon", "name": "Nyokimon Egg", "hint": "Unlocked after raising Nyokimon.", "starter": "nyokimon" },
+    "pabumon": { "id": "pabumon", "name": "Pabumon Egg", "hint": "Unlocked after raising Pabumon.", "starter": "pabumon" },
+    "pichimon": { "id": "pichimon", "name": "Pichimon Egg", "hint": "Unlocked after raising Pichimon.", "starter": "pichimon" },
+    "yukimibotamon": { "id": "yukimibotamon", "name": "YukimiBotamon Egg", "hint": "Unlocked after raising YukimiBotamon.", "starter": "yukimibotamon" }
+  },
+  "personalities": {
+    "curious": { "id": "curious", "name": "Curious", "quirk": "Watches every new menu and settles with ordinary care." },
+    "gentle": { "id": "gentle", "name": "Gentle", "quirk": "Praise lands a little more easily." },
+    "eager": { "id": "eager", "name": "Eager", "quirk": "Training zones are a bit wider." },
+    "bold": { "id": "bold", "name": "Bold", "quirk": "Battles get a small power lift." },
+    "picky": { "id": "picky", "name": "Picky", "quirk": "Sometimes refuses protein." },
+    "sleepy": { "id": "sleepy", "name": "Sleepy", "quirk": "Sleep restores energy faster." },
+    "steady": { "id": "steady", "name": "Steady", "quirk": "Discipline slips more slowly." },
+    "stubborn": { "id": "stubborn", "name": "Stubborn", "quirk": "Sometimes refuses meat." }
   },
   "starterIds": [
     "botamon",

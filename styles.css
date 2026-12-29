@@ -144,10 +144,27 @@ body {
 }
 
 .pet-name { margin: 0; font-size: 1.2rem; color: var(--ink); }
-.pet-stage, .status, .menu-hint, .condition-line, .pad-help {
+.pet-stage, .pet-quirk, .status, .menu-hint, .condition-line, .pad-help {
   margin: 3px 0;
   color: var(--ink-soft);
 }
+
+.pet-quirk { font-size: 0.86rem; font-weight: 700; }
+
+.sprite.unknown {
+  filter: grayscale(1) brightness(0.35);
+  opacity: 0.7;
+}
+
+.egg.dawn { background:
+  radial-gradient(circle at 35% 30%, #fff6c8 0 12%, transparent 13%),
+  linear-gradient(#ffe08a, #e09a2a); }
+.egg.spark { background:
+  radial-gradient(circle at 35% 30%, #fff 0 12%, transparent 13%),
+  linear-gradient(#9ad0ff, #3d78c4); }
+.egg.line { background:
+  radial-gradient(circle at 35% 30%, #fff6c8 0 12%, transparent 13%),
+  linear-gradient(#d8f0b0, #5a9a3c); }
 
 .feedback {
   margin: 0 0 6px;

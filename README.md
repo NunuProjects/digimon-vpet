@@ -20,7 +20,7 @@ This repo publishes the playable site, the JSON roster, and the animation set in
 
 Hatch an egg, care for one partner, and keep the save in this browser.
 
-The handheld screen shows the pet. OK opens a compact menu. Left and Right change the highlighted choice. Back returns. Arrow keys, Enter, and Esc do the same thing.
+The handheld screen shows the pet. OK opens a compact menu. Left and Right change the highlighted choice. Back returns. Arrow keys, Enter, and Esc do the same thing. Book opens the collection. On the egg screen, Left and Right choose an unlocked egg.
 
 Care menu:
 
@@ -38,6 +38,7 @@ Special items use original names:
 - Glowseed: earned by praising well
 - Sparkchip: earned by winning battles
 - Calmribbon: earned by answering discipline calls
+- Dawncrest: earned from a 3-day visit streak
 
 Items sit in a small bag and can unlock evolution routes listed in `data/digimon.json`. A used item is consumed.
 
@@ -48,7 +49,7 @@ Other rules:
 - Battles unlock at Rookie and use attributes, power, and win rate.
 - Prolonged neglect can end the pet's life and return you to an egg.
 - New Egg asks for confirmation before wiping a living pet.
-- Sound is generated in the browser, muted by default, and can be toggled.
+- Music and effects are generated in the browser, muted by default, and have separate Options toggles.
 - Fast pace is the default. Classic pace uses longer clocks.
 - Sprites use `assets/animations/player.js`. If a sheet fails, the CSS placeholder is shown.
 
@@ -90,9 +91,24 @@ Edit `data/digimon.json`. Each entry looks like this:
 - Evolution rules are checked in order. The first match wins.
 - Useful rule fields include `minHappiness`, `minDiscipline`, `minTrain`, `minCareMistakes`, `minBattles`, `minWinRate`, `needItem`, and `minAgeMs`.
 - `needItem` must match an id in `data/game-config.json`.
-- Stage lengths and Fast/Classic clocks are in `data/game-config.json`.
+- Each Digimon entry also has an original `blurb` used by the Book.
+- Stage lengths, Fast/Classic clocks, items, eggs, and personalities are in `data/game-config.json`.
 
 Open `assets/animations/gallery.html` to preview every animation.
+
+## Polish / Extra Features
+
+- Daily login / care bonuses
+- Special evolution items or eggs
+- Digimon personalities or quirks based on care
+- Sound effects + simple music
+- Collection / encyclopedia view
+
+A first visit each calendar day grants a small happiness bonus and keeps a streak. Three care actions in a day grant a daily care bonus. A 3-day streak unlocks the Dawn Egg and Dawncrest. Five lifetime battle wins unlock the Spark Egg. Raising a baby unlocks that baby's egg for the next hatch.
+
+Care shapes a personality such as Gentle, Eager, Bold, Picky, Sleepy, Steady, or Stubborn. Each quirk slightly changes praise, training, battles, feeding, sleep, or discipline.
+
+The Book records Digimon you have raised or met. It uses the existing animation sprites and original notes. Book progress stays after death or New Egg.
 
 ## Planned features
 
@@ -121,10 +137,11 @@ Add query parameters to the page URL. These overwrite the current save, so use t
 | `?sick=1` | Start sick |
 | `?hungry=1` | Empty hunger |
 | `?debug=1` | Expose `window.__vpet` helpers in the console |
+| `?wins=5` | With a stage jump, set battle wins |
 
 Example: `index.html?stage=rookie&speed=10`
 
-`window.__vpet.forceEvolve()` jumps the current stage timer forward when debug mode is on.
+`window.__vpet.forceEvolve()` jumps the current stage timer forward when debug mode is on. `window.__vpet.setStreak(3)` unlocks the Dawn Egg and Dawncrest for testing.
 
 ## Local check
 

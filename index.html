@@ -18,8 +18,10 @@
       <div class="bezel">
         <div class="screen" id="screen">
           <div id="egg-view" class="view">
-            <div class="egg" aria-hidden="true"></div>
-            <p class="status">A Digi-Egg is waiting.</p>
+            <div class="egg" id="egg-shell" aria-hidden="true"></div>
+            <p id="egg-name" class="pet-name">Plain Egg</p>
+            <p id="egg-hint" class="status">A Digi-Egg is waiting.</p>
+            <p id="egg-help" class="menu-hint">Left and Right change the egg. OK hatches.</p>
             <button id="hatch-btn" type="button">Hatch</button>
           </div>
 
@@ -32,6 +34,7 @@
             <div id="mess-row" class="mess-row" aria-hidden="true"></div>
             <p id="pet-name" class="pet-name">Botamon</p>
             <p id="pet-stage" class="pet-stage">Baby</p>
+            <p id="pet-quirk" class="pet-quirk">Curious</p>
             <p id="pet-status" class="status">Just hatched.</p>
             <p id="pet-feedback" class="feedback" hidden></p>
             <p id="menu-hint" class="menu-hint">Menu: Care</p>
@@ -56,6 +59,18 @@
               <div><dt>Age</dt><dd id="stat-age">0m</dd></div>
             </dl>
             <p id="condition-line" class="condition-line"></p>
+            <p id="quirk-line" class="condition-line"></p>
+          </div>
+
+          <div id="book-view" class="view hidden">
+            <p class="panel-title">Book</p>
+            <p id="book-progress" class="status">0 / 32</p>
+            <div id="book-sprite" class="sprite mini" aria-hidden="true"></div>
+            <p id="book-name" class="pet-name">???</p>
+            <p id="book-stage" class="pet-stage">Unknown</p>
+            <p id="book-flags" class="status">Not met yet.</p>
+            <p id="book-blurb" class="status">Raise or battle this Digimon to fill the page.</p>
+            <p class="menu-hint">Left and Right browse. Progress stays after a new egg.</p>
           </div>
 
           <div id="menu-view" class="view hidden">

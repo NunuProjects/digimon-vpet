@@ -31,6 +31,8 @@
       IDEAL_WEIGHT: config.idealWeight,
       PACING: config.pacing,
       ITEMS: config.items || {},
+      EGGS: config.eggs || {},
+      PERSONALITIES: config.personalities || {},
       CREATURES: creatures,
       STARTER_IDS: config.starterIds || [],
       OPPONENTS: config.opponents || {},

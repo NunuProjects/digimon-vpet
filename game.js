@@ -5,6 +5,9 @@
   const SAVE_KEY_V1 = "digimon-vpet-save-v1";
   const SAVE_KEY = "digimon-vpet-save-v2";
   const MUTE_KEY = "digimon-vpet-muted";
+  const SFX_KEY = "digimon-vpet-sfx";
+  const MUSIC_KEY = "digimon-vpet-music";
+  const COLLECTION_KEY = "digimon-vpet-collection-v1";
 
   const PACE_KEY = "digimon-vpet-pace";
   const TIME = {
@@ -50,9 +53,21 @@
     evolveView: document.getElementById("evolve-view"),
     deathView: document.getElementById("death-view"),
     hatchBtn: document.getElementById("hatch-btn"),
+    eggShell: document.getElementById("egg-shell"),
+    eggName: document.getElementById("egg-name"),
+    eggHint: document.getElementById("egg-hint"),
     statusView: document.getElementById("status-view"),
     menuView: document.getElementById("menu-view"),
     bagView: document.getElementById("bag-view"),
+    bookView: document.getElementById("book-view"),
+    bookSprite: document.getElementById("book-sprite"),
+    bookProgress: document.getElementById("book-progress"),
+    bookName: document.getElementById("book-name"),
+    bookStage: document.getElementById("book-stage"),
+    bookFlags: document.getElementById("book-flags"),
+    bookBlurb: document.getElementById("book-blurb"),
+    petQuirk: document.getElementById("pet-quirk"),
+    quirkLine: document.getElementById("quirk-line"),
     menuTitle: document.getElementById("menu-title"),
     menuList: document.getElementById("menu-list"),
     menuHint: document.getElementById("menu-hint"),
@@ -116,8 +131,11 @@
     mainControls: document.getElementById("main-controls"),
   };
 
+  let collection = loadCollection();
   let state = loadState();
-  let muted = loadMuted();
+  let sfxOn = loadAudioFlag(SFX_KEY, false);
+  let musicOn = loadAudioFlag(MUSIC_KEY, false);
+  migrateLegacyMute();
   let mode = "idle";
   let trainSession = null;
   let battleSession = null;
@@ -136,6 +154,7 @@
     death: null,
     battlePlayer: null,
     battleEnemy: null,
+    book: null,
   };
   const spriteLoads = {};
   const BATTLE_ANIMS = ["battle_idle", "attack", "special", "guard", "dodge", "hit", "ko", "victory", "defeat"];
@@ -227,6 +246,9 @@
       deathCause: "",
       migratedFromV1: false,
       lastCatchUpAppliedMs: 0,
+      personality: "curious",
+      eggId: "plain",
+      disciplineAcc: 0,
     };
   }
 
@@ -247,14 +269,116 @@
     return Math.round((range.min + range.max) / 2);
   }
 
-  function loadMuted() {
-    const raw = localStorage.getItem(MUTE_KEY);
-    if (raw === null) return true;
-    return raw !== "0";
+  function loadAudioFlag(key, fallback) {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    return raw === "1";
   }
 
-  function saveMuted() {
-    localStorage.setItem(MUTE_KEY, muted ? "1" : "0");
+  function saveAudioFlags() {
+    localStorage.setItem(SFX_KEY, sfxOn ? "1" : "0");
+    localStorage.setItem(MUSIC_KEY, musicOn ? "1" : "0");
+    localStorage.setItem(MUTE_KEY, sfxOn || musicOn ? "0" : "1");
+  }
+
+  function migrateLegacyMute() {
+    if (localStorage.getItem(SFX_KEY) !== null || localStorage.getItem(MUSIC_KEY) !== null) return;
+    const legacy = localStorage.getItem(MUTE_KEY);
+    if (legacy === "0") sfxOn = true;
+    saveAudioFlags();
+  }
+
+  function todayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function yesterdayKey() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function freshCollection() {
+    return {
+      version: 1,
+      raised: {},
+      met: {},
+      lastLoginDay: "",
+      loginStreak: 0,
+      lifetimeWins: 0,
+      unlockedEggs: ["plain"],
+      selectedEgg: "plain",
+      careDay: "",
+      careActions: 0,
+      careBonusClaimed: false,
+      dawncrestAwarded: false,
+    };
+  }
+
+  function normalizeCollection(raw) {
+    const next = { ...freshCollection(), ...(raw || {}) };
+    next.raised = next.raised && typeof next.raised === "object" ? next.raised : {};
+    next.met = next.met && typeof next.met === "object" ? next.met : {};
+    next.loginStreak = Math.max(0, Number(next.loginStreak) || 0);
+    next.lifetimeWins = Math.max(0, Number(next.lifetimeWins) || 0);
+    next.unlockedEggs = Array.isArray(next.unlockedEggs) ? next.unlockedEggs.filter((id) => DATA.EGGS && DATA.EGGS[id]) : ["plain"];
+    if (!next.unlockedEggs.includes("plain")) next.unlockedEggs.unshift("plain");
+    if (!DATA.EGGS[next.selectedEgg] || !next.unlockedEggs.includes(next.selectedEgg)) next.selectedEgg = "plain";
+    next.careActions = Math.max(0, Number(next.careActions) || 0);
+    next.careBonusClaimed = Boolean(next.careBonusClaimed);
+    next.dawncrestAwarded = Boolean(next.dawncrestAwarded);
+    return next;
+  }
+
+  function loadCollection() {
+    try {
+      const raw = localStorage.getItem(COLLECTION_KEY);
+      if (raw) return normalizeCollection(JSON.parse(raw));
+    } catch (err) {
+      console.warn("Collection could not be read", err);
+    }
+    return freshCollection();
+  }
+
+  function saveCollection() {
+    localStorage.setItem(COLLECTION_KEY, JSON.stringify(collection));
+  }
+
+  function rosterIds() {
+    return Object.keys(DATA.CREATURES);
+  }
+
+  function recordRaised(id) {
+    if (!id || !DATA.CREATURES[id]) return;
+    collection.raised[id] = true;
+    if (DATA.STARTER_IDS.includes(id)) unlockEgg(id);
+    saveCollection();
+  }
+
+  function recordMet(id) {
+    if (!id || !DATA.CREATURES[id]) return;
+    collection.met[id] = true;
+    saveCollection();
+  }
+
+  function unlockEgg(id) {
+    if (!DATA.EGGS[id]) return;
+    if (!collection.unlockedEggs.includes(id)) collection.unlockedEggs.push(id);
+  }
+
+  function refreshEggUnlocks() {
+    if (collection.loginStreak >= 3) unlockEgg("dawn");
+    if (collection.lifetimeWins >= 5) unlockEgg("spark");
+    DATA.STARTER_IDS.forEach((id) => {
+      if (collection.raised[id]) unlockEgg(id);
+    });
+    if (!collection.unlockedEggs.includes(collection.selectedEgg)) collection.selectedEgg = "plain";
+    saveCollection();
+  }
+
+  function discoveredCount() {
+    return rosterIds().filter((id) => collection.raised[id] || collection.met[id]).length;
   }
 
   function migrateV1(old) {
@@ -332,6 +456,9 @@
     merged.careMistakes = Math.max(0, Number(merged.careMistakes) || 0);
     merged.battlesWon = Math.max(0, Number(merged.battlesWon) || 0);
     merged.battlesLost = Math.max(0, Number(merged.battlesLost) || 0);
+    merged.personality = DATA.PERSONALITIES && DATA.PERSONALITIES[merged.personality] ? merged.personality : "curious";
+    merged.eggId = DATA.EGGS && DATA.EGGS[merged.eggId] ? merged.eggId : "plain";
+    merged.disciplineAcc = Math.max(0, Number(merged.disciplineAcc) || 0);
     return merged;
   }
 
@@ -350,6 +477,90 @@
   function saveState() {
     state.lastTick = now();
     localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    saveCollection();
+  }
+
+  function personalityInfo() {
+    const id = (state && state.personality) || "curious";
+    return (DATA.PERSONALITIES && DATA.PERSONALITIES[id]) || { id: "curious", name: "Curious", quirk: "Settles with ordinary care." };
+  }
+
+  function updatePersonality() {
+    if (!state.hatched) return;
+    let next = "curious";
+    if ((state.overfeedCount || 0) >= 3 || (state.stageOverfeeds || 0) >= 2) next = "picky";
+    else if ((state.sleepDisturbances || 0) >= 3) next = "sleepy";
+    else if ((state.battlesWon || 0) + (state.battlesLost || 0) >= 4) next = "bold";
+    else if ((state.stageTrain || 0) >= 4 || (state.effort || 0) >= 8) next = "eager";
+    else if ((state.discipline || 0) >= 3) next = "steady";
+    else if ((state.happiness || 0) >= 3 && (state.careMistakes || 0) <= 1) next = "gentle";
+    else if ((state.careMistakes || 0) >= 4) next = "stubborn";
+    state.personality = next;
+  }
+
+  function noteCareAction() {
+    const today = todayKey();
+    if (collection.careDay !== today) {
+      collection.careDay = today;
+      collection.careActions = 0;
+      collection.careBonusClaimed = false;
+    }
+    collection.careActions += 1;
+    if (!collection.careBonusClaimed && collection.careActions >= 3 && state.hatched && !state.dead) {
+      collection.careBonusClaimed = true;
+      state.happiness = clamp(state.happiness + 1, 0, 4);
+      state.energy = clamp(state.energy + 1, 0, 4);
+      setFeedback("Daily care bonus: happiness and energy up.", 5200);
+      sfx("bonus");
+    }
+    saveCollection();
+  }
+
+  function awardDawncrest() {
+    if (collection.loginStreak < 3) return;
+    unlockEgg("dawn");
+    if (!state.hatched || state.dead) return;
+    if (state.earnedItems && state.earnedItems.dawncrest) {
+      collection.dawncrestAwarded = true;
+      return;
+    }
+    maybeAwardItem("dawncrest", true);
+    if (state.earnedItems && state.earnedItems.dawncrest) collection.dawncrestAwarded = true;
+  }
+
+  function applyDailyLogin() {
+    const today = todayKey();
+    if (collection.lastLoginDay === today) {
+      refreshEggUnlocks();
+      awardDawncrest();
+      return;
+    }
+    collection.loginStreak = collection.lastLoginDay === yesterdayKey() ? collection.loginStreak + 1 : 1;
+    collection.lastLoginDay = today;
+    collection.careDay = today;
+    collection.careActions = 0;
+    collection.careBonusClaimed = false;
+    refreshEggUnlocks();
+    if (state.hatched && !state.dead && !state.frozen) {
+      state.happiness = clamp(state.happiness + 1, 0, 4);
+      setFeedback(`Daily visit bonus. Streak ${collection.loginStreak}.`, 5600);
+      sfx("bonus");
+    }
+    awardDawncrest();
+    saveCollection();
+  }
+
+  function selectedEgg() {
+    return (DATA.EGGS && DATA.EGGS[collection.selectedEgg]) || DATA.EGGS.plain || { id: "plain", name: "Plain Egg", hint: "Hatches a random baby." };
+  }
+
+  function cycleEgg(delta) {
+    const eggs = collection.unlockedEggs.filter((id) => DATA.EGGS[id]);
+    if (!eggs.length) return;
+    const index = Math.max(0, eggs.indexOf(collection.selectedEgg));
+    collection.selectedEgg = eggs[(index + delta + eggs.length) % eggs.length];
+    saveCollection();
+    render();
   }
 
   function setFeedback(message, ms) {
@@ -412,7 +623,8 @@
 
   function currentPower() {
     const creature = currentCreature();
-    return (creature.power || 8) + state.strengthHearts * 2 + Math.floor(state.effort / 2);
+    const bold = state.personality === "bold" ? 2 : 0;
+    return (creature.power || 8) + state.strengthHearts * 2 + Math.floor(state.effort / 2) + bold;
   }
 
   function winRate() {
@@ -627,6 +839,16 @@
       playEvolveSequence();
       return;
     }
+    if (uiScreen === "book") {
+      const id = rosterIds()[bookIndex];
+      const known = Boolean(collection.raised[id] || collection.met[id]);
+      if (!known) {
+        destroySprite("book");
+        return;
+      }
+      await ensureSprite("book", els.bookSprite, id, { loop: "idle" });
+      return;
+    }
     const sprite = await ensureSprite("pet", els.sprite, currentCreature().id, { loop: restingLoop() });
     if (!sprite) return;
     if (wasSleeping && !state.sleeping) playSprite(sprite, "wake");
@@ -636,6 +858,7 @@
 
   let uiScreen = "home";
   let menuIndex = 0;
+  let bookIndex = 0;
 
   const MENUS = {
     root: [
@@ -643,6 +866,7 @@
       { id: "status", label: "Status" },
       { id: "battle", label: "Battle" },
       { id: "bag", label: "Bag" },
+      { id: "book", label: "Book" },
       { id: "options", label: "Options" },
     ],
     care: [
@@ -658,7 +882,8 @@
     options: [
       { id: "freeze", label: "Freeze" },
       { id: "pace", label: "Pace" },
-      { id: "sound", label: "Sound" },
+      { id: "music", label: "Music" },
+      { id: "sfx", label: "Effects" },
       { id: "reset", label: "New Egg" },
     ],
   };
@@ -670,6 +895,16 @@
   }
 
   function moveMenu(delta) {
+    if (!state.hatched) {
+      cycleEgg(delta);
+      return;
+    }
+    if (uiScreen === "book") {
+      const ids = rosterIds();
+      bookIndex = (bookIndex + delta + ids.length) % ids.length;
+      render();
+      return;
+    }
     if (uiScreen === "home" && state.hatched && !state.dead) uiScreen = "menu";
     const items = currentMenu();
     menuIndex = (menuIndex + delta + items.length) % items.length;
@@ -710,12 +945,13 @@
       openMenu();
       return;
     }
-    if (uiScreen === "status" || uiScreen === "bag") return;
+    if (uiScreen === "status" || uiScreen === "bag" || uiScreen === "book") return;
     const item = currentMenu()[menuIndex];
     if (!item) return;
     if (uiScreen === "menu") {
       if (item.id === "status") uiScreen = "status";
       else if (item.id === "bag") uiScreen = "bag";
+      else if (item.id === "book") { uiScreen = "book"; bookIndex = 0; }
       else if (item.id === "battle") startBattle();
       else if (item.id === "care") { uiScreen = "care"; menuIndex = 0; }
       else if (item.id === "options") { uiScreen = "options"; menuIndex = 0; }
@@ -732,7 +968,8 @@
     else if (item.id === "praise") praise();
     else if (item.id === "freeze") toggleFreeze();
     else if (item.id === "pace") togglePace();
-    else if (item.id === "sound") toggleSound();
+    else if (item.id === "music") toggleMusic();
+    else if (item.id === "sfx") toggleSfx();
     else if (item.id === "reset") requestNewEgg();
   }
 
@@ -745,7 +982,8 @@
       let label = item.label;
       if (item.id === "freeze") label = state.frozen ? "Thaw" : "Freeze";
       if (item.id === "pace") label = `Pace: ${pace().label}`;
-      if (item.id === "sound") label = muted ? "Sound: Off" : "Sound: On";
+      if (item.id === "music") label = musicOn ? "Music: On" : "Music: Off";
+      if (item.id === "sfx") label = sfxOn ? "Effects: On" : "Effects: Off";
       if (item.id === "lights") label = state.lightsOn ? "Lights Off" : "Lights On";
       li.textContent = label;
       if (index === menuIndex) li.classList.add("active");
@@ -755,6 +993,44 @@
       });
       els.menuList.appendChild(li);
     });
+  }
+
+  function renderEgg() {
+    const egg = selectedEgg();
+    els.eggName.textContent = egg.name;
+    els.eggHint.textContent = egg.hint;
+    els.eggShell.className = "egg";
+    if (egg.id === "dawn") els.eggShell.classList.add("dawn");
+    else if (egg.id === "spark") els.eggShell.classList.add("spark");
+    else if (egg.starter) els.eggShell.classList.add("line");
+  }
+
+  function renderBook() {
+    const ids = rosterIds();
+    const id = ids[bookIndex] || ids[0];
+    const creature = creatureById(id);
+    const raised = Boolean(collection.raised[id]);
+    const met = Boolean(collection.met[id]);
+    const known = raised || met;
+    els.bookProgress.textContent = `${discoveredCount()} / ${ids.length} · ${bookIndex + 1}/${ids.length}`;
+    els.bookSprite.classList.toggle("unknown", !known);
+    if (!known) {
+      els.bookSprite.classList.remove("anim-ready");
+      els.bookSprite.style.background = "#7a8a72";
+      els.bookName.textContent = "???";
+      els.bookStage.textContent = stageInfo(creature.stage).label;
+      els.bookFlags.textContent = "Not raised or met yet.";
+      els.bookBlurb.textContent = "Raise or battle this Digimon to fill the page.";
+      return;
+    }
+    paintSprite(els.bookSprite, creature);
+    els.bookName.textContent = creature.name;
+    els.bookStage.textContent = stageInfo(creature.stage).label;
+    const flags = [];
+    if (raised) flags.push("Raised");
+    if (met) flags.push("Met");
+    els.bookFlags.textContent = flags.join(" · ");
+    els.bookBlurb.textContent = creature.blurb || "A partner from this handheld's records.";
   }
 
   function renderBag() {
@@ -781,6 +1057,7 @@
       status: els.statusView,
       menu: els.menuView,
       bag: els.bagView,
+      book: els.bookView,
       feed: els.feedView,
       train: els.trainView,
       battle: els.battleView,
@@ -823,7 +1100,7 @@
     }
     if (state.calling) {
       state.callAgeMs = 0;
-      beep(740, 0.08);
+      sfx("call");
     }
   }
 
@@ -834,7 +1111,7 @@
     state.calling = null;
     state.callAgeMs = 0;
     setFeedback(`Care mistake: ${reason}.`);
-    beep(180, 0.12);
+    sfx("mistake");
   }
 
   function startSleep() {
@@ -872,7 +1149,7 @@
     state.medicineDoses = Math.max(state.medicineDoses, 1);
     state.health = clamp(state.health - 1, 0, 4);
     setFeedback(`${currentCreature().name} got sick (${reason}).`);
-    beep(160, 0.16);
+    sfx("sick");
   }
 
   function makeInjured(reason) {
@@ -899,7 +1176,7 @@
     state.calling = null;
     state.deathCause = cause;
     mode = "idle";
-    beep(140, 0.3);
+    sfx("death");
   }
 
   function pickEvolution(creature) {
@@ -945,6 +1222,7 @@
     const next = creatureById(nextId);
     state.creatureId = next.id;
     state.stage = next.stage;
+    recordRaised(next.id);
     state.stageAgeMs = 0;
     state.weight = clamp(state.weight + 3, 1, 80);
     state.happiness = clamp(state.happiness + 1, 0, 4);
@@ -959,9 +1237,7 @@
     };
     if (!silent) {
       mode = "evolve";
-      beep(520, 0.08);
-      setTimeout(() => beep(660, 0.08), 90);
-      setTimeout(() => beep(880, 0.14), 180);
+      sfx("evolve");
     }
     return true;
   }
@@ -978,8 +1254,9 @@
       state.sleepEnergyAcc += dt;
       state.hungerAcc += dt * 0.45;
       state.strengthAcc += dt * 0.45;
-      while (state.sleepEnergyAcc >= TIME.sleepEnergy) {
-        state.sleepEnergyAcc -= TIME.sleepEnergy;
+      const sleepNeed = state.personality === "sleepy" ? TIME.sleepEnergy * 0.65 : TIME.sleepEnergy;
+      while (state.sleepEnergyAcc >= sleepNeed) {
+        state.sleepEnergyAcc -= sleepNeed;
         state.energy = clamp(state.energy + 1, 0, 4);
       }
       if (state.sleepLeftMs <= 0 || !isBedtime()) wakeUp();
@@ -1011,6 +1288,13 @@
     while (state.happyAcc >= clock.happyDrop) {
       state.happyAcc -= clock.happyDrop;
       if (!state.sleeping) state.happiness = clamp(state.happiness - 1, 0, 4);
+      if (!state.sleeping && state.personality !== "steady") {
+        state.disciplineAcc = (state.disciplineAcc || 0) + 1;
+        if (state.disciplineAcc >= 2) {
+          state.disciplineAcc = 0;
+          state.discipline = clamp(state.discipline - 1, 0, 4);
+        }
+      }
     }
     while (state.energyAcc >= clock.energyDrop) {
       state.energyAcc -= clock.energyDrop;
@@ -1095,12 +1379,22 @@
   }
 
   function hatch() {
-    const starter = DATA.STARTER_IDS[Math.floor(Math.random() * DATA.STARTER_IDS.length)];
+    const egg = selectedEgg();
+    const starter = egg.starter && DATA.CREATURES[egg.starter]
+      ? egg.starter
+      : DATA.STARTER_IDS[Math.floor(Math.random() * DATA.STARTER_IDS.length)];
     state = hatchedPet(starter);
+    state.eggId = egg.id || "plain";
+    if (egg.happiness != null) state.happiness = clamp(egg.happiness, 0, 4);
+    if (egg.discipline != null) state.discipline = clamp(egg.discipline, 0, 4);
+    if (egg.strengthHearts != null) state.strengthHearts = clamp(egg.strengthHearts, 0, 4);
     pendingEvolve = null;
     mode = "idle";
-    setFeedback(`${currentCreature().name} hatched!`);
-    beep(660, 0.1);
+    recordRaised(state.creatureId);
+    updatePersonality();
+    awardDawncrest();
+    setFeedback(`${currentCreature().name} hatched from a ${egg.name}!`);
+    sfx("hatch");
     deathAnimPlayed = false;
     saveState();
     render();
@@ -1129,7 +1423,11 @@
     if (mode !== "feed") return;
     markAction();
     const name = currentCreature().name;
-    if (state.hunger >= 4) {
+    if (state.personality === "stubborn" && state.hunger < 4 && Math.random() < 0.25) {
+      setFeedback(`${name} is feeling stubborn and refused meat.`);
+      playPet("refuse");
+      sfx("refuse");
+    } else if (state.hunger >= 4) {
       if (!state.stuffed) {
         state.stuffed = true;
         state.stageOverfeeds += 1;
@@ -1149,9 +1447,12 @@
       clearCallIf("hungry");
       setFeedback(`${name} ate meat.`);
       playPet("eat");
+      sfx("feed");
+      noteCareAction();
     }
     mode = "idle";
     uiScreen = "home";
+    updatePersonality();
     saveState();
     render();
   }
@@ -1160,7 +1461,11 @@
     if (mode !== "feed") return;
     markAction();
     const name = currentCreature().name;
-    if (state.strengthHearts >= 4) {
+    if (state.personality === "picky" && state.strengthHearts < 4 && Math.random() < 0.3) {
+      setFeedback(`${name} is feeling picky and refused protein.`);
+      playPet("refuse");
+      sfx("refuse");
+    } else if (state.strengthHearts >= 4) {
       setFeedback(`${name} refused protein.`);
       playPet("refuse");
     } else {
@@ -1170,9 +1475,12 @@
       clearCallIf("strength");
       setFeedback(`${name} took protein.`);
       playPet("eat");
+      sfx("feed");
+      noteCareAction();
     }
     mode = "idle";
     uiScreen = "home";
+    updatePersonality();
     saveState();
     render();
   }
@@ -1195,8 +1503,9 @@
       state.happiness = clamp(state.happiness + 1, 0, 4);
       clearCallIf("dirty");
       setFeedback(`${currentCreature().name} is clean again.`);
-      beep(500, 0.07);
+      sfx("clean");
       playPet("clean");
+      noteCareAction();
     }
     uiScreen = "home";
     saveState();
@@ -1235,11 +1544,13 @@
       maybeAwardItem("calmribbon", state.scoldWins >= 3);
       setFeedback(`${currentCreature().name} was scolded.`);
       playPet("angry");
+      noteCareAction();
     } else {
       setFeedback("No need to scold right now.");
       playPet("refuse");
     }
     uiScreen = "home";
+    updatePersonality();
     saveState();
     render();
   }
@@ -1261,7 +1572,8 @@
       return;
     }
     markAction();
-    const cooldown = paceId === "classic" ? 3 * 60 * 1000 : 45 * 1000;
+    const baseCooldown = paceId === "classic" ? 3 * 60 * 1000 : 45 * 1000;
+    const cooldown = state.personality === "gentle" ? Math.round(baseCooldown * 0.7) : baseCooldown;
     if (state.calling === "discipline") {
       setFeedback("That call needs a scold, not praise.");
       playPet("refuse");
@@ -1280,8 +1592,10 @@
       maybeAwardItem("glowseed", state.praiseWins >= 3);
       setFeedback(`${currentCreature().name} looks proud.`);
       playPet("petted");
+      noteCareAction();
     }
     uiScreen = "home";
+    updatePersonality();
     saveState();
     render();
   }
@@ -1347,8 +1661,10 @@
       }
       state.health = clamp(state.health + 1, 0, 4);
       playPet("happy");
+      noteCareAction();
     }
     uiScreen = "home";
+    updatePersonality();
     saveState();
     render();
   }
@@ -1399,14 +1715,15 @@
       locked: false,
     };
     setupTrainRound();
-    beep(480, 0.06);
+    sfx("menu");
     render();
     loopTrain();
   }
 
   function setupTrainRound() {
     const widths = [28, 20, 14];
-    trainSession.zoneWidth = widths[trainSession.round - 1];
+    const bonus = state.personality === "eager" ? 6 : 0;
+    trainSession.zoneWidth = widths[trainSession.round - 1] + bonus;
     trainSession.zoneStart = 12 + Math.random() * (76 - trainSession.zoneWidth);
     trainSession.speed = 0.75 + trainSession.round * 0.28;
     trainSession.pos = 0;
@@ -1437,10 +1754,10 @@
     const hit = center >= trainSession.zoneStart && center <= trainSession.zoneStart + trainSession.zoneWidth;
     if (hit) {
       trainSession.hits += 1;
-      beep(760, 0.07);
+      sfx("train");
       playSprite(sprites.train, "happy", 1200);
     } else {
-      beep(190, 0.09);
+      sfx("refuse");
       playSprite(sprites.train, "sad", 1200);
     }
     els.trainScore.textContent = `Hits: ${trainSession.hits} / 3`;
@@ -1477,6 +1794,7 @@
       clearCallIf("lonely");
       setFeedback(`${name} trained well (${hits}/3). Strength up.`);
       playPet("cheer");
+      noteCareAction();
     } else if (hits === 1) {
       state.effort += 1;
       setFeedback(`${name} barely kept up (1/3). Effort counted, no strength gain.`);
@@ -1487,6 +1805,7 @@
       playPet("sad");
     }
     uiScreen = "home";
+    updatePersonality();
     saveState();
     render();
   }
@@ -1538,6 +1857,7 @@
     }
     const pool = DATA.OPPONENTS[state.stage] || DATA.OPPONENTS.rookie;
     const foe = pool[Math.floor(Math.random() * pool.length)];
+    recordMet(foe.id);
     const playerMax = 16 + stage.order * 4 + state.strength * 2;
     mode = "battle";
     battleSession = {
@@ -1553,7 +1873,7 @@
     state.energy = clamp(state.energy - 1, 0, 4);
     markAction();
     els.battleLog.textContent = `${foe.name} wants to battle!`;
-    beep(360, 0.08);
+    sfx("menu");
     render();
     setBattleButtons(false);
     preloadBattle().then(() => {
@@ -1621,7 +1941,7 @@
       } else {
         session.enemyHp = Math.max(0, session.enemyHp - dmg);
         playSprite(enemy, "hit", 1000);
-        beep(620, 0.07);
+        sfx("hit");
       }
       updateBattleHud();
     }
@@ -1652,7 +1972,7 @@
       }
       session.playerHp = Math.max(0, session.playerHp - enemyDmg);
       log += ` ${session.foe.name} hit for ${enemyDmg}.`;
-      beep(240, 0.07);
+      sfx("hit");
     }
 
     els.battleLog.textContent = log;
@@ -1692,11 +2012,13 @@
       state.battlesWon += 1;
       state.stageBattlesWon += 1;
       maybeAwardItem("sparkchip", state.battlesWon >= 3);
+      collection.lifetimeWins += 1;
+      refreshEggUnlocks();
       state.happiness = clamp(state.happiness + 1, 0, 4);
       if (Math.random() < 0.2) makeInjured("battle strain");
       setFeedback(`Won against ${battleSession.foe.name}!`);
       els.battleLog.textContent = "Victory! Returning soon...";
-      beep(700, 0.12);
+      sfx("win");
     } else {
       state.battlesLost += 1;
       state.stageBattlesLost += 1;
@@ -1704,8 +2026,9 @@
       state.happiness = clamp(state.happiness - 1, 0, 4);
       setFeedback(`Lost to ${battleSession.foe.name}. Your pet is injured.`);
       els.battleLog.textContent = "Defeat... Returning soon...";
-      beep(150, 0.16);
+      sfx("lose");
     }
+    updatePersonality();
     checkDeath();
     saveState();
     setTimeout(() => {
@@ -1738,6 +2061,7 @@
     state = freshEgg();
     uiScreen = "home";
     menuIndex = 0;
+    bookIndex = 0;
     els.confirmModal.classList.add("hidden");
     saveState();
     render();
@@ -1764,13 +2088,13 @@
     return audioCtx;
   }
 
-  function beep(freq, dur) {
-    if (muted) return;
+  function beep(freq, dur, type) {
+    if (!sfxOn) return;
     const ctx = ensureAudio();
     if (!ctx) return;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-    osc.type = "square";
+    osc.type = type || "square";
     osc.frequency.value = freq;
     gain.gain.value = 0.04;
     osc.connect(gain);
@@ -1780,13 +2104,94 @@
     osc.stop(ctx.currentTime + dur + 0.02);
   }
 
-  function toggleSound() {
-    muted = !muted;
-    saveMuted();
-    if (!muted) {
-      ensureAudio();
+  function sfx(kind) {
+    if (!sfxOn) return;
+    if (kind === "hatch") {
       beep(520, 0.08);
+      setTimeout(() => beep(700, 0.1), 80);
+    } else if (kind === "feed") beep(540, 0.07);
+    else if (kind === "refuse") beep(180, 0.09);
+    else if (kind === "clean") beep(500, 0.07);
+    else if (kind === "train") beep(760, 0.07);
+    else if (kind === "hit") beep(620, 0.07);
+    else if (kind === "win") beep(700, 0.12);
+    else if (kind === "lose") beep(150, 0.16);
+    else if (kind === "evolve") {
+      beep(520, 0.08);
+      setTimeout(() => beep(660, 0.08), 90);
+      setTimeout(() => beep(880, 0.14), 180);
+    } else if (kind === "death") beep(140, 0.3);
+    else if (kind === "call") beep(740, 0.08);
+    else if (kind === "mistake") beep(180, 0.12);
+    else if (kind === "sick") beep(160, 0.16);
+    else if (kind === "bonus") {
+      beep(660, 0.08);
+      setTimeout(() => beep(880, 0.1), 90);
+    } else beep(480, 0.06);
+  }
+
+  const MUSIC_NOTES = [
+    [392, 0.2], [440, 0.2], [494, 0.2], [440, 0.2],
+    [392, 0.2], [330, 0.2], [349, 0.2], [392, 0.32],
+    [330, 0.2], [349, 0.2], [392, 0.2], [349, 0.2],
+    [330, 0.2], [294, 0.2], [330, 0.32], [0, 0.24],
+  ];
+  let musicTimer = 0;
+  let musicStep = 0;
+
+  function stopMusic() {
+    if (musicTimer) {
+      clearTimeout(musicTimer);
+      musicTimer = 0;
     }
+  }
+
+  function playMusicStep() {
+    if (!musicOn) {
+      stopMusic();
+      return;
+    }
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const note = MUSIC_NOTES[musicStep % MUSIC_NOTES.length];
+    musicStep += 1;
+    if (note[0] > 0) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = note[0];
+      gain.gain.value = 0.025;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + note[1]);
+      osc.stop(ctx.currentTime + note[1] + 0.02);
+    }
+    musicTimer = setTimeout(playMusicStep, Math.round(note[1] * 1000));
+  }
+
+  function startMusic() {
+    stopMusic();
+    if (musicOn) playMusicStep();
+  }
+
+  function toggleMusic() {
+    musicOn = !musicOn;
+    saveAudioFlags();
+    if (musicOn) startMusic();
+    else stopMusic();
+    uiScreen = "home";
+    render();
+  }
+
+  function toggleSfx() {
+    sfxOn = !sfxOn;
+    saveAudioFlags();
+    if (sfxOn) {
+      ensureAudio();
+      sfx("menu");
+    }
+    uiScreen = "home";
     render();
   }
 
@@ -1798,6 +2203,8 @@
       state.careMistakes = Number(params.get("mistakes") || 0);
       state.battlesWon = Number(params.get("wins") || 0);
       state.battlesLost = Number(params.get("losses") || 0);
+      recordRaised(state.creatureId);
+      updatePersonality();
       setFeedback(`Test jump: ${currentCreature().name}.`);
     }
     if (params.get("mistakes") && state.hatched) {
@@ -1825,6 +2232,7 @@
       els.deathText.textContent = `${currentCreature().name} passed away from ${state.deathCause || "neglect"}.${awayNote}`;
     } else if (!hatched) {
       showView("egg");
+      renderEgg();
     } else if (mode === "feed") {
       showView("feed");
     } else if (mode === "train") {
@@ -1867,11 +2275,17 @@
       if (state.injured) bits.push("Injured");
       bits.push(currentCreature().attribute || "Free");
       bits.push(`Discipline ${state.discipline}/4`);
+      bits.push(`Streak ${collection.loginStreak}`);
       if (range) bits.push(`Ideal ${range.min}-${range.max}g`);
       els.condition.textContent = bits.join(" · ");
+      const quirk = personalityInfo();
+      els.quirkLine.textContent = `${quirk.name}: ${quirk.quirk}`;
     } else if (uiScreen === "bag") {
       showView("bag");
       renderBag();
+    } else if (uiScreen === "book") {
+      showView("book");
+      renderBook();
     } else if (uiScreen === "menu" || uiScreen === "care" || uiScreen === "options") {
       showView("menu");
       renderMenuList();
@@ -1881,6 +2295,7 @@
       paintSprite(els.sprite, creature);
       els.petName.textContent = creature.name;
       els.petStage.textContent = stageInfo(creature.stage).label;
+      els.petQuirk.textContent = personalityInfo().name;
       els.petStatus.textContent = conditionStatus();
       const showFeedback = state.feedback && now() < state.feedbackUntil;
       els.petFeedback.hidden = !showFeedback;
@@ -1975,11 +2390,20 @@
     }
   });
 
+  if (state.hatched && state.creatureId) recordRaised(state.creatureId);
+  collection.lifetimeWins = Math.max(collection.lifetimeWins, state.battlesWon || 0);
+  refreshEggUnlocks();
   applyDebugParams();
+  applyDailyLogin();
   catchUp();
+  if (musicOn) startMusic();
   saveState();
   render();
   setInterval(liveTick, TIME.liveTick);
+
+  document.addEventListener("pointerdown", () => {
+    if (musicOn) startMusic();
+  }, { once: true });
 
   if (DEBUG) {
     window.__vpet = {
@@ -2007,6 +2431,20 @@
       },
       giveItem: (id) => {
         if (DATA.ITEMS[id] && !state.inventory.includes(id)) state.inventory.push(id);
+        saveState();
+        render();
+      },
+      getCollection: () => collection,
+      unlockEgg: (id) => {
+        unlockEgg(id);
+        saveCollection();
+        render();
+      },
+      setStreak: (n) => {
+        collection.loginStreak = Math.max(0, Number(n) || 0);
+        collection.lastLoginDay = todayKey();
+        refreshEggUnlocks();
+        awardDawncrest();
         saveState();
         render();
       },
