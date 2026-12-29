@@ -1,0 +1,700 @@
+{
+  "digimon": [
+    {
+      "id": "botamon",
+      "name": "Botamon",
+      "stage": "baby",
+      "color": "#2b2b2b",
+      "accent": "#6b6b6b",
+      "shape": "blob",
+      "attribute": "Free",
+      "power": 6,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "agumon"
+        }
+      ]
+    },
+    {
+      "id": "agumon",
+      "name": "Agumon",
+      "stage": "rookie",
+      "color": "#f0a030",
+      "accent": "#ffe0a0",
+      "shape": "tall",
+      "attribute": "Vaccine",
+      "power": 18,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "greymon",
+          "maxCareMistakes": 3,
+          "minTrain": 4,
+          "minHappiness": 2,
+          "minDiscipline": 1
+        },
+        {
+          "to": "garurumon",
+          "minCareMistakes": 4
+        },
+        {
+          "to": "kabuterimon",
+          "maxTrain": 3
+        },
+        {
+          "to": "greymon"
+        }
+      ]
+    },
+    {
+      "id": "greymon",
+      "name": "Greymon",
+      "stage": "champion",
+      "color": "#d47820",
+      "accent": "#ffd0a0",
+      "shape": "crest",
+      "attribute": "Vaccine",
+      "power": 32,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "magnaangemon",
+          "needItem": "sparkchip",
+          "minHappiness": 3
+        },
+        {
+          "to": "metalgreymon",
+          "minBattles": 5,
+          "minWinRate": 0.6,
+          "minDiscipline": 1
+        },
+        {
+          "to": "weregarurumon",
+          "minBattles": 5,
+          "maxWinRate": 0.59
+        },
+        {
+          "to": "megakabuterimon",
+          "minAgeMs": 720000
+        }
+      ]
+    },
+    {
+      "id": "metalgreymon",
+      "name": "MetalGreymon",
+      "stage": "ultimate",
+      "color": "#c45c26",
+      "accent": "#f0d0b0",
+      "shape": "crown",
+      "attribute": "Vaccine",
+      "power": 48,
+      "sprite": "",
+      "evolves": []
+    },
+    {
+      "id": "punimon",
+      "name": "Punimon",
+      "stage": "baby",
+      "color": "#f08aa8",
+      "accent": "#c45d7c",
+      "shape": "round",
+      "attribute": "Free",
+      "power": 6,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "gabumon"
+        }
+      ]
+    },
+    {
+      "id": "gabumon",
+      "name": "Gabumon",
+      "stage": "rookie",
+      "color": "#f0d060",
+      "accent": "#fff0b0",
+      "shape": "tall",
+      "attribute": "Data",
+      "power": 18,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "garurumon",
+          "maxCareMistakes": 3,
+          "minTrain": 4,
+          "minHappiness": 2,
+          "minDiscipline": 1
+        },
+        {
+          "to": "greymon",
+          "minCareMistakes": 4
+        },
+        {
+          "to": "angemon",
+          "maxTrain": 3
+        },
+        {
+          "to": "garurumon"
+        }
+      ]
+    },
+    {
+      "id": "garurumon",
+      "name": "Garurumon",
+      "stage": "champion",
+      "color": "#d8c070",
+      "accent": "#fff4d0",
+      "shape": "crest",
+      "attribute": "Data",
+      "power": 32,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "zudomon",
+          "needItem": "calmribbon",
+          "minDiscipline": 2
+        },
+        {
+          "to": "weregarurumon",
+          "minBattles": 5,
+          "minWinRate": 0.6,
+          "minDiscipline": 1
+        },
+        {
+          "to": "metalgreymon",
+          "minBattles": 5,
+          "maxWinRate": 0.59
+        },
+        {
+          "to": "magnaangemon",
+          "minAgeMs": 720000
+        }
+      ]
+    },
+    {
+      "id": "weregarurumon",
+      "name": "WereGarurumon",
+      "stage": "ultimate",
+      "color": "#c8b060",
+      "accent": "#f8ecc0",
+      "shape": "crown",
+      "attribute": "Data",
+      "power": 48,
+      "sprite": "",
+      "evolves": []
+    },
+    {
+      "id": "poyomon",
+      "name": "Poyomon",
+      "stage": "baby",
+      "color": "#f4f0ea",
+      "accent": "#c8c0b4",
+      "shape": "puff",
+      "attribute": "Free",
+      "power": 6,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "patamon"
+        }
+      ]
+    },
+    {
+      "id": "patamon",
+      "name": "Patamon",
+      "stage": "rookie",
+      "color": "#f0c070",
+      "accent": "#ffe8c0",
+      "shape": "puff",
+      "attribute": "Vaccine",
+      "power": 16,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "angemon",
+          "maxCareMistakes": 3,
+          "minTrain": 4,
+          "minHappiness": 2,
+          "minDiscipline": 1
+        },
+        {
+          "to": "birdramon",
+          "minCareMistakes": 4
+        },
+        {
+          "to": "angewomon",
+          "maxTrain": 3
+        },
+        {
+          "to": "angemon"
+        }
+      ]
+    },
+    {
+      "id": "angemon",
+      "name": "Angemon",
+      "stage": "champion",
+      "color": "#f0e8d0",
+      "accent": "#ffffff",
+      "shape": "crest",
+      "attribute": "Vaccine",
+      "power": 30,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "magnadramon",
+          "needItem": "glowseed",
+          "minHappiness": 3
+        },
+        {
+          "to": "magnaangemon",
+          "minBattles": 5,
+          "minWinRate": 0.6,
+          "minHappiness": 2
+        },
+        {
+          "to": "garudamon",
+          "minBattles": 5,
+          "maxWinRate": 0.59
+        },
+        {
+          "to": "magnadramon",
+          "minAgeMs": 720000
+        }
+      ]
+    },
+    {
+      "id": "magnaangemon",
+      "name": "MagnaAngemon",
+      "stage": "ultimate",
+      "color": "#e8d8a0",
+      "accent": "#fff8e0",
+      "shape": "crown",
+      "attribute": "Vaccine",
+      "power": 46,
+      "sprite": "",
+      "evolves": []
+    },
+    {
+      "id": "yuramon",
+      "name": "Yuramon",
+      "stage": "baby",
+      "color": "#7dce6a",
+      "accent": "#4a9a3c",
+      "shape": "seed",
+      "attribute": "Free",
+      "power": 6,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "palmon"
+        }
+      ]
+    },
+    {
+      "id": "palmon",
+      "name": "Palmon",
+      "stage": "rookie",
+      "color": "#6fbf4a",
+      "accent": "#d8f0b0",
+      "shape": "seed",
+      "attribute": "Data",
+      "power": 16,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "togemon",
+          "maxCareMistakes": 3,
+          "minTrain": 4
+        },
+        {
+          "to": "kabuterimon",
+          "minCareMistakes": 4
+        },
+        {
+          "to": "ikkakumon",
+          "maxTrain": 3
+        },
+        {
+          "to": "togemon"
+        }
+      ]
+    },
+    {
+      "id": "togemon",
+      "name": "Togemon",
+      "stage": "champion",
+      "color": "#3d8a38",
+      "accent": "#c8e8a0",
+      "shape": "bulk",
+      "attribute": "Data",
+      "power": 30,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "lillymon",
+          "minBattles": 5,
+          "minWinRate": 0.6
+        },
+        {
+          "to": "megakabuterimon",
+          "minBattles": 5,
+          "maxWinRate": 0.59
+        },
+        {
+          "to": "zudomon",
+          "minAgeMs": 720000
+        }
+      ]
+    },
+    {
+      "id": "lillymon",
+      "name": "Lillymon",
+      "stage": "ultimate",
+      "color": "#e070a0",
+      "accent": "#ffd0e4",
+      "shape": "crown",
+      "attribute": "Data",
+      "power": 46,
+      "sprite": "",
+      "evolves": []
+    },
+    {
+      "id": "nyokimon",
+      "name": "Nyokimon",
+      "stage": "baby",
+      "color": "#f3d36a",
+      "accent": "#c4a03a",
+      "shape": "seed",
+      "attribute": "Free",
+      "power": 6,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "piyomon"
+        }
+      ]
+    },
+    {
+      "id": "piyomon",
+      "name": "Piyomon",
+      "stage": "rookie",
+      "color": "#f08ab0",
+      "accent": "#ffd0e0",
+      "shape": "round",
+      "attribute": "Virus",
+      "power": 16,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "birdramon",
+          "maxCareMistakes": 3,
+          "minTrain": 4
+        },
+        {
+          "to": "angemon",
+          "minCareMistakes": 4
+        },
+        {
+          "to": "togemon",
+          "maxTrain": 3
+        },
+        {
+          "to": "birdramon"
+        }
+      ]
+    },
+    {
+      "id": "birdramon",
+      "name": "Birdramon",
+      "stage": "champion",
+      "color": "#e06040",
+      "accent": "#ffd0c0",
+      "shape": "crest",
+      "attribute": "Virus",
+      "power": 30,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "garudamon",
+          "minBattles": 5,
+          "minWinRate": 0.6
+        },
+        {
+          "to": "magnaangemon",
+          "minBattles": 5,
+          "maxWinRate": 0.59
+        },
+        {
+          "to": "lillymon",
+          "minAgeMs": 720000
+        }
+      ]
+    },
+    {
+      "id": "garudamon",
+      "name": "Garudamon",
+      "stage": "ultimate",
+      "color": "#d05038",
+      "accent": "#f0c0b0",
+      "shape": "crown",
+      "attribute": "Virus",
+      "power": 46,
+      "sprite": "",
+      "evolves": []
+    },
+    {
+      "id": "pabumon",
+      "name": "Pabumon",
+      "stage": "baby",
+      "color": "#f0a0c8",
+      "accent": "#c46a96",
+      "shape": "round",
+      "attribute": "Free",
+      "power": 6,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "tentomon"
+        }
+      ]
+    },
+    {
+      "id": "tentomon",
+      "name": "Tentomon",
+      "stage": "rookie",
+      "color": "#d05050",
+      "accent": "#f0c0c0",
+      "shape": "wide",
+      "attribute": "Virus",
+      "power": 17,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "kabuterimon",
+          "maxCareMistakes": 3,
+          "minTrain": 4
+        },
+        {
+          "to": "togemon",
+          "minCareMistakes": 4
+        },
+        {
+          "to": "greymon",
+          "maxTrain": 3
+        },
+        {
+          "to": "kabuterimon"
+        }
+      ]
+    },
+    {
+      "id": "kabuterimon",
+      "name": "Kabuterimon",
+      "stage": "champion",
+      "color": "#3a6ad0",
+      "accent": "#c0d4f8",
+      "shape": "bulk",
+      "attribute": "Virus",
+      "power": 31,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "megakabuterimon",
+          "minBattles": 5,
+          "minWinRate": 0.6
+        },
+        {
+          "to": "lillymon",
+          "minBattles": 5,
+          "maxWinRate": 0.59
+        },
+        {
+          "to": "metalgreymon",
+          "minAgeMs": 720000
+        }
+      ]
+    },
+    {
+      "id": "megakabuterimon",
+      "name": "MegaKabuterimon",
+      "stage": "ultimate",
+      "color": "#c04040",
+      "accent": "#f0c0c0",
+      "shape": "crown",
+      "attribute": "Virus",
+      "power": 47,
+      "sprite": "",
+      "evolves": []
+    },
+    {
+      "id": "pichimon",
+      "name": "Pichimon",
+      "stage": "baby",
+      "color": "#7ec8ff",
+      "accent": "#3d8ec4",
+      "shape": "puff",
+      "attribute": "Free",
+      "power": 6,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "gomamon"
+        }
+      ]
+    },
+    {
+      "id": "gomamon",
+      "name": "Gomamon",
+      "stage": "rookie",
+      "color": "#f0f0f0",
+      "accent": "#d0d8e0",
+      "shape": "wide",
+      "attribute": "Data",
+      "power": 16,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "ikkakumon",
+          "maxCareMistakes": 3,
+          "minTrain": 4
+        },
+        {
+          "to": "garurumon",
+          "minCareMistakes": 4
+        },
+        {
+          "to": "kabuterimon",
+          "maxTrain": 3
+        },
+        {
+          "to": "ikkakumon"
+        }
+      ]
+    },
+    {
+      "id": "ikkakumon",
+      "name": "Ikkakumon",
+      "stage": "champion",
+      "color": "#e8eef4",
+      "accent": "#ffffff",
+      "shape": "bulk",
+      "attribute": "Data",
+      "power": 30,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "zudomon",
+          "minBattles": 5,
+          "minWinRate": 0.6
+        },
+        {
+          "to": "weregarurumon",
+          "minBattles": 5,
+          "maxWinRate": 0.59
+        },
+        {
+          "to": "megakabuterimon",
+          "minAgeMs": 720000
+        }
+      ]
+    },
+    {
+      "id": "zudomon",
+      "name": "Zudomon",
+      "stage": "ultimate",
+      "color": "#d0d8e0",
+      "accent": "#ffffff",
+      "shape": "crown",
+      "attribute": "Data",
+      "power": 46,
+      "sprite": "",
+      "evolves": []
+    },
+    {
+      "id": "yukimibotamon",
+      "name": "YukimiBotamon",
+      "stage": "baby",
+      "color": "#eef4ff",
+      "accent": "#9bb4d8",
+      "shape": "blob",
+      "attribute": "Free",
+      "power": 6,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "tailmon"
+        }
+      ]
+    },
+    {
+      "id": "tailmon",
+      "name": "Tailmon",
+      "stage": "rookie",
+      "color": "#f4f0ea",
+      "accent": "#ffffff",
+      "shape": "tall",
+      "attribute": "Vaccine",
+      "power": 17,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "angewomon",
+          "maxCareMistakes": 3,
+          "minTrain": 4
+        },
+        {
+          "to": "angemon",
+          "minCareMistakes": 4
+        },
+        {
+          "to": "birdramon",
+          "maxTrain": 3
+        },
+        {
+          "to": "angewomon"
+        }
+      ]
+    },
+    {
+      "id": "angewomon",
+      "name": "Angewomon",
+      "stage": "champion",
+      "color": "#f0e8f4",
+      "accent": "#ffffff",
+      "shape": "crest",
+      "attribute": "Vaccine",
+      "power": 31,
+      "sprite": "",
+      "evolves": [
+        {
+          "to": "magnadramon",
+          "minBattles": 5,
+          "minWinRate": 0.6
+        },
+        {
+          "to": "magnaangemon",
+          "minBattles": 5,
+          "maxWinRate": 0.59
+        },
+        {
+          "to": "garudamon",
+          "minAgeMs": 720000
+        }
+      ]
+    },
+    {
+      "id": "magnadramon",
+      "name": "Magnadramon",
+      "stage": "ultimate",
+      "color": "#e8c0d8",
+      "accent": "#fff0f8",
+      "shape": "crown",
+      "attribute": "Vaccine",
+      "power": 47,
+      "sprite": "",
+      "evolves": []
+    }
+  ]
+}

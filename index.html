@@ -11,138 +11,135 @@
     <header class="top">
       <p class="eyebrow">Browser V-Pet</p>
       <h1>Digimon V-Pet</h1>
-      <p class="sub">Hatch an egg, raise it through life stages, train, and battle.</p>
+      <p class="sub">One partner, a small handheld, and a care loop that keeps going.</p>
     </header>
 
     <section class="device" aria-live="polite">
-      <div class="screen" id="screen">
-        <div id="egg-view" class="view">
-          <div class="egg" aria-hidden="true"></div>
-          <p class="status">A Digi-Egg is waiting.</p>
-          <button id="hatch-btn" type="button">Hatch</button>
-        </div>
-
-        <div id="pet-view" class="view hidden">
-          <div class="pet-top">
-            <span id="call-badge" class="call-badge hidden" aria-label="Calling for attention">CALL</span>
-            <span id="sleep-badge" class="sleep-badge hidden">Zzz</span>
-          </div>
-          <div id="sprite" class="sprite" aria-hidden="true"></div>
-          <div id="mess-row" class="mess-row" aria-hidden="true"></div>
-          <p id="pet-name" class="pet-name">Botamon</p>
-          <p id="pet-stage" class="pet-stage">Baby</p>
-          <p id="pet-status" class="status">Just hatched.</p>
-          <p id="pet-feedback" class="feedback" hidden></p>
-
-          <div class="meters">
-            <div class="meter">
-              <span>Hunger</span>
-              <span id="meter-hunger" class="hearts" aria-label="Hunger"></span>
-            </div>
-            <div class="meter">
-              <span>Strength</span>
-              <span id="meter-strength" class="hearts" aria-label="Strength"></span>
-            </div>
-            <div class="meter">
-              <span>Happy</span>
-              <span id="meter-happy" class="hearts" aria-label="Happiness"></span>
-            </div>
-            <div class="meter">
-              <span>Energy</span>
-              <span id="meter-energy" class="hearts" aria-label="Energy"></span>
-            </div>
-            <div class="meter">
-              <span>Health</span>
-              <span id="meter-health" class="hearts" aria-label="Health"></span>
-            </div>
+      <div class="bezel">
+        <div class="screen" id="screen">
+          <div id="egg-view" class="view">
+            <div class="egg" aria-hidden="true"></div>
+            <p class="status">A Digi-Egg is waiting.</p>
+            <button id="hatch-btn" type="button">Hatch</button>
           </div>
 
-          <dl class="stats">
-            <div><dt>Weight</dt><dd id="stat-weight">0g</dd></div>
-            <div><dt>Power</dt><dd id="stat-power">0</dd></div>
-            <div><dt>Effort</dt><dd id="stat-effort">0</dd></div>
-            <div><dt>Mistakes</dt><dd id="stat-mistakes">0</dd></div>
-            <div><dt>Win %</dt><dd id="stat-battles">0-0</dd></div>
-            <div><dt>Age</dt><dd id="stat-age">0m</dd></div>
-          </dl>
-          <p id="condition-line" class="condition-line"></p>
-        </div>
-
-        <div id="feed-view" class="view hidden">
-          <p class="panel-title">Feed</p>
-          <p class="status">Meat fills hunger. Protein fills strength.</p>
-          <div class="feed-choices">
-            <button id="meat-btn" type="button">Meat</button>
-            <button id="protein-btn" type="button">Protein</button>
-            <button id="feed-cancel-btn" type="button" class="ghost-ink">Back</button>
-          </div>
-        </div>
-
-        <div id="train-view" class="view hidden">
-          <p class="panel-title">Training</p>
-          <div id="train-sprite" class="sprite" aria-hidden="true"></div>
-          <p id="train-round" class="status">Stop the marker in the green zone.</p>
-          <div class="timing-track" id="timing-track" aria-hidden="true">
-            <div id="timing-zone" class="timing-zone"></div>
-            <div id="timing-marker" class="timing-marker"></div>
-          </div>
-          <p id="train-score" class="status">Hits: 0 / 3</p>
-          <button id="train-stop-btn" type="button">Stop!</button>
-        </div>
-
-        <div id="battle-view" class="view hidden">
-          <p class="panel-title">Battle</p>
-          <div class="battle-row">
-            <div>
-              <div id="battle-player-sprite" class="sprite mini" aria-hidden="true"></div>
-              <p id="battle-player-name" class="mini-name">You</p>
-              <div class="hp-bar"><span id="battle-player-hp"></span></div>
-              <p id="battle-player-hp-text" class="hp-text">0</p>
+          <div id="pet-view" class="view hidden">
+            <div class="pet-top">
+              <span id="call-badge" class="call-badge hidden" aria-label="Calling for attention">CALL</span>
+              <span id="sleep-badge" class="sleep-badge hidden">Zzz</span>
             </div>
-            <p class="vs">VS</p>
-            <div>
-              <div id="battle-enemy-sprite" class="sprite mini" aria-hidden="true"></div>
-              <p id="battle-enemy-name" class="mini-name">Foe</p>
-              <div class="hp-bar enemy"><span id="battle-enemy-hp"></span></div>
-              <p id="battle-enemy-hp-text" class="hp-text">0</p>
+            <div id="sprite" class="sprite" aria-hidden="true"></div>
+            <div id="mess-row" class="mess-row" aria-hidden="true"></div>
+            <p id="pet-name" class="pet-name">Botamon</p>
+            <p id="pet-stage" class="pet-stage">Baby</p>
+            <p id="pet-status" class="status">Just hatched.</p>
+            <p id="pet-feedback" class="feedback" hidden></p>
+            <p id="menu-hint" class="menu-hint">Menu: Care</p>
+          </div>
+
+          <div id="status-view" class="view hidden">
+            <p class="panel-title">Status</p>
+            <div class="meters">
+              <div class="meter"><span>Hunger</span><span id="meter-hunger" class="hearts"></span></div>
+              <div class="meter"><span>Strength</span><span id="meter-strength" class="hearts"></span></div>
+              <div class="meter"><span>Happy</span><span id="meter-happy" class="hearts"></span></div>
+              <div class="meter"><span>Discipline</span><span id="meter-discipline" class="hearts"></span></div>
+              <div class="meter"><span>Energy</span><span id="meter-energy" class="hearts"></span></div>
+              <div class="meter"><span>Health</span><span id="meter-health" class="hearts"></span></div>
+            </div>
+            <dl class="stats">
+              <div><dt>Weight</dt><dd id="stat-weight">0g</dd></div>
+              <div><dt>Power</dt><dd id="stat-power">0</dd></div>
+              <div><dt>Effort</dt><dd id="stat-effort">0</dd></div>
+              <div><dt>Mistakes</dt><dd id="stat-mistakes">0</dd></div>
+              <div><dt>Win %</dt><dd id="stat-battles">0%</dd></div>
+              <div><dt>Age</dt><dd id="stat-age">0m</dd></div>
+            </dl>
+            <p id="condition-line" class="condition-line"></p>
+          </div>
+
+          <div id="menu-view" class="view hidden">
+            <p class="panel-title" id="menu-title">Care</p>
+            <ul id="menu-list" class="menu-list"></ul>
+            <p id="menu-help" class="status">Left and Right change the choice. OK confirms.</p>
+          </div>
+
+          <div id="feed-view" class="view hidden">
+            <p class="panel-title">Feed</p>
+            <p class="status">Meat fills hunger. Protein fills strength.</p>
+            <div class="feed-choices">
+              <button id="meat-btn" type="button">Meat</button>
+              <button id="protein-btn" type="button">Protein</button>
+              <button id="feed-cancel-btn" type="button" class="ghost-ink">Back</button>
             </div>
           </div>
-          <p id="battle-log" class="status">Choose a move.</p>
-          <div class="battle-moves">
-            <button id="battle-attack-btn" type="button">Attack</button>
-            <button id="battle-guard-btn" type="button">Guard</button>
-            <button id="battle-burst-btn" type="button">Burst</button>
+
+          <div id="bag-view" class="view hidden">
+            <p class="panel-title">Bag</p>
+            <ul id="bag-list" class="menu-list"></ul>
+            <p id="bag-help" class="status">Items unlock special evolution routes.</p>
           </div>
-        </div>
 
-        <div id="evolve-view" class="view hidden">
-          <p class="panel-title">Evolution</p>
-          <div id="evolve-sprite" class="sprite" aria-hidden="true"></div>
-          <p id="evolve-text" class="status">Evolved!</p>
-          <button id="evolve-ok-btn" type="button">Continue</button>
-        </div>
+          <div id="train-view" class="view hidden">
+            <p class="panel-title">Training</p>
+            <div id="train-sprite" class="sprite" aria-hidden="true"></div>
+            <p id="train-round" class="status">Stop the marker in the green zone.</p>
+            <div class="timing-track" id="timing-track" aria-hidden="true">
+              <div id="timing-zone" class="timing-zone"></div>
+              <div id="timing-marker" class="timing-marker"></div>
+            </div>
+            <p id="train-score" class="status">Hits: 0 / 3</p>
+            <button id="train-stop-btn" type="button">Stop!</button>
+          </div>
 
-        <div id="death-view" class="view hidden">
-          <div id="death-sprite" class="sprite" aria-hidden="true"></div>
-          <p class="panel-title">Goodbye</p>
-          <p id="death-text" class="status">Your pet passed away.</p>
-          <button id="death-egg-btn" type="button">New Egg</button>
+          <div id="battle-view" class="view hidden">
+            <p class="panel-title">Battle</p>
+            <div class="battle-row">
+              <div>
+                <div id="battle-player-sprite" class="sprite mini" aria-hidden="true"></div>
+                <p id="battle-player-name" class="mini-name">You</p>
+                <div class="hp-bar"><span id="battle-player-hp"></span></div>
+                <p id="battle-player-hp-text" class="hp-text">0</p>
+              </div>
+              <p class="vs">VS</p>
+              <div>
+                <div id="battle-enemy-sprite" class="sprite mini" aria-hidden="true"></div>
+                <p id="battle-enemy-name" class="mini-name">Foe</p>
+                <div class="hp-bar enemy"><span id="battle-enemy-hp"></span></div>
+                <p id="battle-enemy-hp-text" class="hp-text">0</p>
+              </div>
+            </div>
+            <p id="battle-log" class="status">Choose a move.</p>
+            <div class="battle-moves">
+              <button id="battle-attack-btn" type="button">Attack</button>
+              <button id="battle-guard-btn" type="button">Guard</button>
+              <button id="battle-burst-btn" type="button">Burst</button>
+            </div>
+          </div>
+
+          <div id="evolve-view" class="view hidden">
+            <p class="panel-title">Evolution</p>
+            <div id="evolve-sprite" class="sprite" aria-hidden="true"></div>
+            <p id="evolve-text" class="status">Evolved!</p>
+            <button id="evolve-ok-btn" type="button">Continue</button>
+          </div>
+
+          <div id="death-view" class="view hidden">
+            <div id="death-sprite" class="sprite" aria-hidden="true"></div>
+            <p class="panel-title">Goodbye</p>
+            <p id="death-text" class="status">Your pet passed away.</p>
+            <button id="death-egg-btn" type="button">New Egg</button>
+          </div>
         </div>
       </div>
 
       <div class="controls" id="main-controls">
-        <button id="feed-btn" type="button" disabled>Feed</button>
-        <button id="train-btn" type="button" disabled>Train</button>
-        <button id="clean-btn" type="button" disabled>Clean</button>
-        <button id="lights-btn" type="button" disabled>Lights</button>
-        <button id="heal-btn" type="button" disabled>Heal</button>
-        <button id="battle-btn" type="button" disabled>Battle</button>
-        <button id="scold-btn" type="button" disabled>Scold</button>
-        <button id="freeze-btn" type="button" disabled>Freeze</button>
-        <button id="pace-btn" type="button" class="ghost">Pace: Fast</button>
-        <button id="sound-btn" type="button" class="ghost">Sound: Off</button>
-        <button id="reset-btn" type="button" class="ghost">New Egg</button>
+        <button id="left-btn" type="button" aria-label="Previous">◀</button>
+        <button id="ok-btn" type="button">OK</button>
+        <button id="right-btn" type="button" aria-label="Next">▶</button>
+        <button id="back-btn" type="button">Back</button>
       </div>
+      <p class="pad-help">Arrows move, Enter confirms, Esc goes back.</p>
     </section>
 
     <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
@@ -160,6 +157,15 @@
   </main>
   <script src="creatures.js"></script>
   <script src="assets/animations/player.js"></script>
-  <script src="game.js"></script>
+  <script>
+    window.VPET_DATA_READY.then(function () {
+      var script = document.createElement("script");
+      script.src = "game.js";
+      document.body.appendChild(script);
+    }).catch(function () {
+      var note = document.querySelector(".note");
+      if (note) note.textContent = "Could not load Digimon data. Serve this folder over HTTP and reload.";
+    });
+  </script>
 </body>
 </html>

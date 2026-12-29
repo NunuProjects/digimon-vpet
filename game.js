@@ -12,7 +12,9 @@
     trainCooldown: 6000,
     battleCooldown: 8000,
     feedbackMs: 4200,
-    offlineCap: 8 * 60 * 60 * 1000,
+    offlineFineMs: 2 * 60 * 60 * 1000,
+    offlineCap: 72 * 60 * 60 * 1000,
+    offlineCoarseStep: 60 * 1000,
     liveTick: 1000,
     simStep: 5000,
     sleepEnergy: 7 * 1000,
@@ -48,21 +50,22 @@
     evolveView: document.getElementById("evolve-view"),
     deathView: document.getElementById("death-view"),
     hatchBtn: document.getElementById("hatch-btn"),
-    feedBtn: document.getElementById("feed-btn"),
-    trainBtn: document.getElementById("train-btn"),
-    cleanBtn: document.getElementById("clean-btn"),
-    lightsBtn: document.getElementById("lights-btn"),
-    healBtn: document.getElementById("heal-btn"),
-    battleBtn: document.getElementById("battle-btn"),
-    scoldBtn: document.getElementById("scold-btn"),
-    freezeBtn: document.getElementById("freeze-btn"),
-    paceBtn: document.getElementById("pace-btn"),
-    soundBtn: document.getElementById("sound-btn"),
+    statusView: document.getElementById("status-view"),
+    menuView: document.getElementById("menu-view"),
+    bagView: document.getElementById("bag-view"),
+    menuTitle: document.getElementById("menu-title"),
+    menuList: document.getElementById("menu-list"),
+    menuHint: document.getElementById("menu-hint"),
+    bagList: document.getElementById("bag-list"),
+    leftBtn: document.getElementById("left-btn"),
+    okBtn: document.getElementById("ok-btn"),
+    rightBtn: document.getElementById("right-btn"),
+    backBtn: document.getElementById("back-btn"),
+    meterDiscipline: document.getElementById("meter-discipline"),
     feedView: document.getElementById("feed-view"),
     meatBtn: document.getElementById("meat-btn"),
     proteinBtn: document.getElementById("protein-btn"),
     feedCancelBtn: document.getElementById("feed-cancel-btn"),
-    resetBtn: document.getElementById("reset-btn"),
     sprite: document.getElementById("sprite"),
     petName: document.getElementById("pet-name"),
     petStage: document.getElementById("pet-stage"),
@@ -185,6 +188,12 @@
       ailmentCount: 0,
       discipline: 0,
       stuffed: false,
+      inventory: [],
+      stagePraise: 0,
+      lastPraiseAt: 0,
+      praiseWins: 0,
+      scoldWins: 0,
+      earnedItems: {},
       weight: 8,
       ageMs: 0,
       stageAgeMs: 0,
@@ -307,6 +316,12 @@
     merged.medicineDoses = Math.max(0, Number(merged.medicineDoses) || 0);
     merged.ailmentCount = Math.max(0, Number(merged.ailmentCount) || 0);
     merged.discipline = clamp(Number(merged.discipline) || 0, 0, 4);
+    merged.inventory = Array.isArray(merged.inventory) ? merged.inventory.filter((id) => DATA.ITEMS && DATA.ITEMS[id]) : [];
+    merged.stagePraise = Math.max(0, Number(merged.stagePraise) || 0);
+    merged.lastPraiseAt = Number(merged.lastPraiseAt) || 0;
+    merged.praiseWins = Math.max(0, Number(merged.praiseWins) || 0);
+    merged.scoldWins = Math.max(0, Number(merged.scoldWins) || 0);
+    merged.earnedItems = merged.earnedItems && typeof merged.earnedItems === "object" ? merged.earnedItems : {};
     merged.stuffed = Boolean(merged.stuffed);
     merged.energy = clamp(Number(merged.energy) || 0, 0, 4);
     merged.health = clamp(Number(merged.health) || 0, 0, 4);
@@ -619,10 +634,153 @@
     sprite.setLoop(restingLoop());
   }
 
+  let uiScreen = "home";
+  let menuIndex = 0;
+
+  const MENUS = {
+    root: [
+      { id: "care", label: "Care" },
+      { id: "status", label: "Status" },
+      { id: "battle", label: "Battle" },
+      { id: "bag", label: "Bag" },
+      { id: "options", label: "Options" },
+    ],
+    care: [
+      { id: "feed", label: "Feed" },
+      { id: "train", label: "Train" },
+      { id: "clean", label: "Clean" },
+      { id: "sleep", label: "Sleep" },
+      { id: "lights", label: "Lights" },
+      { id: "heal", label: "Heal" },
+      { id: "scold", label: "Scold" },
+      { id: "praise", label: "Praise" },
+    ],
+    options: [
+      { id: "freeze", label: "Freeze" },
+      { id: "pace", label: "Pace" },
+      { id: "sound", label: "Sound" },
+      { id: "reset", label: "New Egg" },
+    ],
+  };
+
+  function currentMenu() {
+    if (uiScreen === "care") return MENUS.care;
+    if (uiScreen === "options") return MENUS.options;
+    return MENUS.root;
+  }
+
+  function moveMenu(delta) {
+    if (uiScreen === "home" && state.hatched && !state.dead) uiScreen = "menu";
+    const items = currentMenu();
+    menuIndex = (menuIndex + delta + items.length) % items.length;
+    render();
+  }
+
+  function openMenu() {
+    if (!state.hatched || state.dead) return;
+    uiScreen = "menu";
+    menuIndex = 0;
+    render();
+  }
+
+  function closeMenu() {
+    if (uiScreen === "care" || uiScreen === "options") {
+      uiScreen = "menu";
+      menuIndex = 0;
+    } else {
+      uiScreen = "home";
+    }
+    render();
+  }
+
+  function confirmMenu() {
+    if (mode === "train") {
+      stopTrainMarker();
+      return;
+    }
+    if (!state.hatched) {
+      hatch();
+      return;
+    }
+    if (state.dead) {
+      resetPet();
+      return;
+    }
+    if (uiScreen === "home") {
+      openMenu();
+      return;
+    }
+    if (uiScreen === "status" || uiScreen === "bag") return;
+    const item = currentMenu()[menuIndex];
+    if (!item) return;
+    if (uiScreen === "menu") {
+      if (item.id === "status") uiScreen = "status";
+      else if (item.id === "bag") uiScreen = "bag";
+      else if (item.id === "battle") startBattle();
+      else if (item.id === "care") { uiScreen = "care"; menuIndex = 0; }
+      else if (item.id === "options") { uiScreen = "options"; menuIndex = 0; }
+      render();
+      return;
+    }
+    if (item.id === "feed") openFeed();
+    else if (item.id === "train") startTrain();
+    else if (item.id === "clean") clean();
+    else if (item.id === "sleep") sleepNow();
+    else if (item.id === "lights") toggleLights();
+    else if (item.id === "heal") heal();
+    else if (item.id === "scold") scold();
+    else if (item.id === "praise") praise();
+    else if (item.id === "freeze") toggleFreeze();
+    else if (item.id === "pace") togglePace();
+    else if (item.id === "sound") toggleSound();
+    else if (item.id === "reset") requestNewEgg();
+  }
+
+  function renderMenuList() {
+    const items = currentMenu();
+    els.menuTitle.textContent = uiScreen === "care" ? "Care" : uiScreen === "options" ? "Options" : "Menu";
+    els.menuList.innerHTML = "";
+    items.forEach((item, index) => {
+      const li = document.createElement("li");
+      let label = item.label;
+      if (item.id === "freeze") label = state.frozen ? "Thaw" : "Freeze";
+      if (item.id === "pace") label = `Pace: ${pace().label}`;
+      if (item.id === "sound") label = muted ? "Sound: Off" : "Sound: On";
+      if (item.id === "lights") label = state.lightsOn ? "Lights Off" : "Lights On";
+      li.textContent = label;
+      if (index === menuIndex) li.classList.add("active");
+      li.addEventListener("click", () => {
+        menuIndex = index;
+        confirmMenu();
+      });
+      els.menuList.appendChild(li);
+    });
+  }
+
+  function renderBag() {
+    els.bagList.innerHTML = "";
+    const bag = state.inventory || [];
+    if (!bag.length) {
+      const li = document.createElement("li");
+      li.textContent = "No items yet.";
+      els.bagList.appendChild(li);
+      return;
+    }
+    bag.forEach((id) => {
+      const item = DATA.ITEMS[id];
+      const li = document.createElement("li");
+      li.textContent = item ? `${item.name}: ${item.hint}` : id;
+      els.bagList.appendChild(li);
+    });
+  }
+
   function showView(name) {
     const views = {
       egg: els.eggView,
       pet: els.petView,
+      status: els.statusView,
+      menu: els.menuView,
+      bag: els.bagView,
       feed: els.feedView,
       train: els.trainView,
       battle: els.battleView,
@@ -765,7 +923,10 @@
       if (rule.maxWeight != null && state.weight > rule.maxWeight) continue;
       if (rule.minWeight != null && state.weight < rule.minWeight) continue;
       if (rule.minAgeMs != null && state.stageAgeMs < rule.minAgeMs * ageScale) continue;
-      return rule.to;
+      if (rule.minHappiness != null && state.happiness < rule.minHappiness) continue;
+      if (rule.minDiscipline != null && state.discipline < rule.minDiscipline) continue;
+      if (rule.needItem && !(state.inventory || []).includes(rule.needItem)) continue;
+      return rule;
     }
     return null;
   }
@@ -774,8 +935,12 @@
     if (!state.hatched || state.dead || state.frozen) return false;
     const duration = stageDuration(state.stage);
     if (!duration || state.stageAgeMs < duration) return false;
-    const nextId = pickEvolution(currentCreature());
+    const rule = pickEvolution(currentCreature());
+    const nextId = rule && rule.to;
     if (!nextId || !DATA.CREATURES[nextId]) return false;
+    if (rule.needItem) {
+      state.inventory = (state.inventory || []).filter((id) => id !== rule.needItem);
+    }
     const from = currentCreature();
     const next = creatureById(nextId);
     state.creatureId = next.id;
@@ -784,6 +949,7 @@
     state.weight = clamp(state.weight + 3, 1, 80);
     state.happiness = clamp(state.happiness + 1, 0, 4);
     resetStageCounters();
+    state.stagePraise = 0;
     pendingEvolve = {
       fromId: pendingEvolve && pendingEvolve.fromId ? pendingEvolve.fromId : from.id,
       fromName: pendingEvolve && pendingEvolve.fromName ? pendingEvolve.fromName : from.name,
@@ -904,22 +1070,25 @@
 
   function catchUp() {
     const elapsed = Math.max(0, now() - (state.lastTick || now()));
-    if (!state.hatched || state.dead) {
+    if (!state.hatched || state.dead || state.frozen) {
       state.lastTick = now();
       return;
     }
     const capped = Math.min(elapsed, TIME.offlineCap);
     state.lastCatchUpAppliedMs = capped;
     let remaining = capped;
+    let simulated = 0;
     while (remaining > 0 && !state.dead) {
-      const step = Math.min(TIME.simStep, remaining);
+      const stepSize = simulated < TIME.offlineFineMs ? TIME.simStep : TIME.offlineCoarseStep;
+      const step = Math.min(stepSize, remaining);
       advance(step, true);
       remaining -= step;
+      simulated += step;
     }
     state.lastTick = now();
     if (elapsed > 15000) {
       const mins = Math.max(1, Math.round(capped / 60000));
-      const capNote = elapsed > TIME.offlineCap ? " Catch-up was capped at 8 hours." : "";
+      const capNote = elapsed > TIME.offlineCap ? " Catch-up was capped at 72 hours." : "";
       setFeedback(`Caught up ${mins} min while you were away.${capNote}`, 6000);
     }
     if (pendingEvolve && !state.dead) mode = "evolve";
@@ -982,6 +1151,7 @@
       playPet("eat");
     }
     mode = "idle";
+    uiScreen = "home";
     saveState();
     render();
   }
@@ -1002,6 +1172,7 @@
       playPet("eat");
     }
     mode = "idle";
+    uiScreen = "home";
     saveState();
     render();
   }
@@ -1027,6 +1198,7 @@
       beep(500, 0.07);
       playPet("clean");
     }
+    uiScreen = "home";
     saveState();
     render();
   }
@@ -1048,6 +1220,7 @@
       state.lightsOn = !state.lightsOn;
       setFeedback(state.lightsOn ? "Lights on." : "Lights off.");
     }
+    uiScreen = "home";
     saveState();
     render();
   }
@@ -1057,13 +1230,73 @@
     markAction();
     if (state.calling === "discipline") {
       state.discipline = clamp(state.discipline + 1, 0, 4);
+      state.scoldWins += 1;
       clearCallIf("discipline");
+      maybeAwardItem("calmribbon", state.scoldWins >= 3);
       setFeedback(`${currentCreature().name} was scolded.`);
       playPet("angry");
     } else {
       setFeedback("No need to scold right now.");
       playPet("refuse");
     }
+    uiScreen = "home";
+    saveState();
+    render();
+  }
+
+  function maybeAwardItem(id, ready) {
+    if (!ready || !DATA.ITEMS[id] || state.earnedItems[id]) return;
+    if ((state.inventory || []).length >= 6) return;
+    state.earnedItems[id] = true;
+    state.inventory.push(id);
+    setFeedback(`Found ${DATA.ITEMS[id].name}.`);
+  }
+
+  function praise() {
+    if (!canAct()) return;
+    if (state.sleeping) {
+      setFeedback("Let them sleep.");
+      playPet("refuse");
+      render();
+      return;
+    }
+    markAction();
+    const cooldown = paceId === "classic" ? 3 * 60 * 1000 : 45 * 1000;
+    if (state.calling === "discipline") {
+      setFeedback("That call needs a scold, not praise.");
+      playPet("refuse");
+    } else if (now() - (state.lastPraiseAt || 0) < cooldown) {
+      setFeedback("Give the praise a moment to sink in.");
+      playPet("refuse");
+    } else if (state.stagePraise >= 4) {
+      setFeedback("Too much praise this stage. Try care or training.");
+      playPet("refuse");
+    } else {
+      state.lastPraiseAt = now();
+      state.stagePraise += 1;
+      state.praiseWins += 1;
+      state.happiness = clamp(state.happiness + 1, 0, 4);
+      if (state.happiness >= 3) state.discipline = clamp(state.discipline + 1, 0, 4);
+      maybeAwardItem("glowseed", state.praiseWins >= 3);
+      setFeedback(`${currentCreature().name} looks proud.`);
+      playPet("petted");
+    }
+    uiScreen = "home";
+    saveState();
+    render();
+  }
+
+  function sleepNow() {
+    if (!canAct()) return;
+    markAction();
+    if (state.sleeping) {
+      setFeedback("Already sleeping.");
+    } else {
+      startSleep();
+      setFeedback(`${currentCreature().name} went to sleep.`);
+      playPet("sleep");
+    }
+    uiScreen = "home";
     saveState();
     render();
   }
@@ -1072,6 +1305,7 @@
     if (!state.hatched || state.dead || busy()) return;
     state.frozen = !state.frozen;
     setFeedback(state.frozen ? `${currentCreature().name} is frozen.` : `${currentCreature().name} thawed.`);
+    uiScreen = "home";
     saveState();
     render();
   }
@@ -1080,6 +1314,7 @@
     paceId = paceId === "classic" ? "fast" : "classic";
     localStorage.setItem(PACE_KEY, paceId);
     setFeedback(`Pace set to ${pace().label}.`);
+    uiScreen = "home";
     saveState();
     render();
   }
@@ -1113,6 +1348,7 @@
       state.health = clamp(state.health + 1, 0, 4);
       playPet("happy");
     }
+    uiScreen = "home";
     saveState();
     render();
   }
@@ -1250,6 +1486,7 @@
       setFeedback(`${name} missed the drill. No strength gain.`);
       playPet("sad");
     }
+    uiScreen = "home";
     saveState();
     render();
   }
@@ -1454,6 +1691,7 @@
     if (won) {
       state.battlesWon += 1;
       state.stageBattlesWon += 1;
+      maybeAwardItem("sparkchip", state.battlesWon >= 3);
       state.happiness = clamp(state.happiness + 1, 0, 4);
       if (Math.random() < 0.2) makeInjured("battle strain");
       setFeedback(`Won against ${battleSession.foe.name}!`);
@@ -1474,6 +1712,7 @@
       battleSession = null;
       battleBusy = false;
       mode = "idle";
+      uiScreen = "home";
       render();
     }, 700);
   }
@@ -1497,6 +1736,8 @@
     wasSleeping = false;
     destroyAllSprites();
     state = freshEgg();
+    uiScreen = "home";
+    menuIndex = 0;
     els.confirmModal.classList.add("hidden");
     saveState();
     render();
@@ -1505,6 +1746,7 @@
   function closeEvolve() {
     pendingEvolve = null;
     mode = "idle";
+    uiScreen = "home";
     if (state.hatched && !state.dead) {
       setFeedback(`${currentCreature().name} is ready.`);
     }
@@ -1575,7 +1817,6 @@
 
   function render() {
     const hatched = Boolean(state.hatched && state.creatureId);
-    els.soundBtn.textContent = muted ? "Sound: Off" : "Sound: On";
     els.screen.classList.toggle("sleeping", Boolean(hatched && state.sleeping && !state.dead));
 
     if (state.dead) {
@@ -1605,6 +1846,35 @@
       const evolveLine = `${pendingEvolve.fromName} evolved into ${pendingEvolve.toName} (${pendingEvolve.stageLabel})!`;
       const awayNote = state.feedback && now() < state.feedbackUntil ? ` ${state.feedback}` : "";
       els.evolveText.textContent = evolveLine + awayNote;
+    } else if (uiScreen === "status") {
+      showView("status");
+      els.meterHunger.textContent = hearts(state.hunger);
+      els.meterStrength.textContent = hearts(state.strengthHearts);
+      els.meterHappy.textContent = hearts(state.happiness);
+      els.meterDiscipline.textContent = hearts(state.discipline);
+      els.meterEnergy.textContent = hearts(state.energy);
+      els.meterHealth.textContent = hearts(state.health);
+      els.weight.textContent = weightLabel();
+      els.power.textContent = String(currentPower());
+      els.effort.textContent = `${Math.floor(state.effort / 4)} / ${state.stageTrain}`;
+      els.mistakes.textContent = String(state.stageCareMistakes);
+      els.battles.textContent = `${Math.round(winRate() * 100)}%`;
+      els.age.textContent = formatAge(state.ageMs);
+      const range = DATA.IDEAL_WEIGHT[state.stage];
+      const bits = [];
+      if (state.frozen) bits.push("Frozen");
+      if (state.sick) bits.push("Sick");
+      if (state.injured) bits.push("Injured");
+      bits.push(currentCreature().attribute || "Free");
+      bits.push(`Discipline ${state.discipline}/4`);
+      if (range) bits.push(`Ideal ${range.min}-${range.max}g`);
+      els.condition.textContent = bits.join(" · ");
+    } else if (uiScreen === "bag") {
+      showView("bag");
+      renderBag();
+    } else if (uiScreen === "menu" || uiScreen === "care" || uiScreen === "options") {
+      showView("menu");
+      renderMenuList();
     } else {
       showView("pet");
       const creature = currentCreature();
@@ -1616,48 +1886,16 @@
       els.petFeedback.hidden = !showFeedback;
       els.petFeedback.textContent = showFeedback ? state.feedback : "";
       els.callBadge.classList.toggle("hidden", !state.calling);
-      els.sleepBadge.classList.toggle("hidden", !state.sleeping);
+      els.sleepBadge.classList.toggle("hidden", !state.sleeping || state.frozen);
+      els.menuHint.textContent = state.frozen ? "Frozen. Options can thaw." : "OK opens the menu.";
       els.messRow.innerHTML = "";
       for (let i = 0; i < state.mess; i += 1) {
         const dot = document.createElement("span");
         dot.className = "mess-dot";
         els.messRow.appendChild(dot);
       }
-      els.meterHunger.textContent = hearts(state.hunger);
-      els.meterStrength.textContent = hearts(state.strengthHearts);
-      els.meterHappy.textContent = hearts(state.happiness);
-      els.meterEnergy.textContent = hearts(state.energy);
-      els.meterHealth.textContent = hearts(state.health);
-      els.weight.textContent = weightLabel();
-      els.power.textContent = String(currentPower());
-      els.effort.textContent = `${Math.floor(state.effort / 4)}♥ / ${state.stageTrain}`;
-      els.mistakes.textContent = String(state.stageCareMistakes);
-      els.battles.textContent = `${Math.round(winRate() * 100)}%`;
-      els.age.textContent = formatAge(state.ageMs);
-      const range = DATA.IDEAL_WEIGHT[state.stage];
-      const bits = [];
-      if (state.frozen) bits.push("Frozen");
-      if (state.sick) bits.push("Sick");
-      if (state.injured) bits.push(`Injured${state.medicineDoses ? ` · ${state.medicineDoses} dose` : ""}`);
-      bits.push(currentCreature().attribute || "Free");
-      if (range) bits.push(`Ideal weight ${range.min}-${range.max}g`);
-      if (stageInfo(state.stage).canBattle) bits.push("Battles unlocked");
-      else bits.push("Battles at Rookie");
-      els.condition.textContent = bits.join(" · ");
     }
 
-    const live = hatched && !state.dead && mode === "idle" && !state.frozen;
-    els.feedBtn.disabled = !live;
-    els.trainBtn.disabled = !live;
-    els.cleanBtn.disabled = !live;
-    els.lightsBtn.disabled = !hatched || state.dead || state.frozen || mode !== "idle";
-    els.healBtn.disabled = !live;
-    els.scoldBtn.disabled = !live;
-    els.battleBtn.disabled = !live || !stageInfo(state.stage).canBattle;
-    els.freezeBtn.disabled = !hatched || state.dead || (mode !== "idle" && !state.frozen);
-    els.freezeBtn.textContent = state.frozen ? "Thaw" : "Freeze";
-    els.lightsBtn.textContent = state.lightsOn ? "Lights Off" : "Lights On";
-    els.paceBtn.textContent = `Pace: ${pace().label}`;
     els.screen.classList.toggle("lights-off", Boolean(hatched && !state.lightsOn && !state.dead));
     els.screen.classList.toggle("frozen", Boolean(state.frozen && !state.dead));
     els.mainControls.classList.toggle("hidden", mode === "train" || mode === "battle" || mode === "evolve" || mode === "feed");
@@ -1667,6 +1905,14 @@
   function liveTick() {
     if (document.hidden) return;
     if (mode === "train" || mode === "battle" || mode === "evolve" || mode === "feed") {
+      render();
+      return;
+    }
+    if (uiScreen !== "home" && uiScreen !== "status") {
+      if (state.hatched && !state.dead) {
+        advance(TIME.liveTick, false);
+        saveState();
+      }
       render();
       return;
     }
@@ -1680,20 +1926,16 @@
   }
 
   els.hatchBtn.addEventListener("click", hatch);
-  els.feedBtn.addEventListener("click", openFeed);
   els.meatBtn.addEventListener("click", feedMeat);
   els.proteinBtn.addEventListener("click", feedProtein);
   els.feedCancelBtn.addEventListener("click", closeFeed);
-  els.trainBtn.addEventListener("click", startTrain);
-  els.cleanBtn.addEventListener("click", clean);
-  els.lightsBtn.addEventListener("click", toggleLights);
-  els.healBtn.addEventListener("click", heal);
-  els.scoldBtn.addEventListener("click", scold);
-  els.freezeBtn.addEventListener("click", toggleFreeze);
-  els.battleBtn.addEventListener("click", startBattle);
-  els.paceBtn.addEventListener("click", togglePace);
-  els.soundBtn.addEventListener("click", toggleSound);
-  els.resetBtn.addEventListener("click", requestNewEgg);
+  els.leftBtn.addEventListener("click", () => moveMenu(-1));
+  els.rightBtn.addEventListener("click", () => moveMenu(1));
+  els.okBtn.addEventListener("click", confirmMenu);
+  els.backBtn.addEventListener("click", () => {
+    if (mode === "feed") closeFeed();
+    else closeMenu();
+  });
   els.trainStopBtn.addEventListener("click", stopTrainMarker);
   els.battleAttackBtn.addEventListener("click", () => playerMove("attack"));
   els.battleGuardBtn.addEventListener("click", () => playerMove("guard"));
@@ -1707,6 +1949,21 @@
     if (event.code === "Space" && mode === "train") {
       event.preventDefault();
       stopTrainMarker();
+      return;
+    }
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      moveMenu(-1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      moveMenu(1);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      confirmMenu();
+    } else if (event.key === "Escape" || event.key === "Backspace") {
+      event.preventDefault();
+      if (mode === "feed") closeFeed();
+      else closeMenu();
     }
   });
 
@@ -1745,6 +2002,11 @@
       },
       setStageTrain: (n) => {
         state.stageTrain = Math.max(0, Number(n) || 0);
+        saveState();
+        render();
+      },
+      giveItem: (id) => {
+        if (DATA.ITEMS[id] && !state.inventory.includes(id)) state.inventory.push(id);
         saveState();
         render();
       },

@@ -2,70 +2,109 @@
 
 Static browser V-pet hosted on GitHub Pages from the repo root at `/digimon-vpet/`.
 
-No build step is required. Open `index.html` through any static server, or use the published Pages site. Paths are relative.
+No build step is required. Serve the folder over HTTP so the browser can load the JSON data files. Paths are relative.
 
-This repo publishes the playable site and the animation set in `assets/animations/`.
+This repo publishes the playable site, the JSON roster, and the animation set in `assets/animations/`.
+
+## Core V-pet Systems
+
+- Care actions: Feed, Train, Clean, Sleep, Scold/Praise
+- Core stats that decay/rise over time: Hunger, Strength, Weight, Happiness, Discipline, Energy, Mistakes
+- Time-based care loop (stats change even when the game is closed)
+- Evolution system with conditions (stats, care quality, time, mistakes, special items)
+- Branching evolutions (same Digimon can go different routes)
+- Death / Game Over if neglected too long
+- Digivice-style interface (simple, focused on one Digimon at a time)
 
 ## Play
 
-Hatch an egg, care for the Baby, and keep the save in this browser.
+Hatch an egg, care for one partner, and keep the save in this browser.
 
-The core loop:
+The handheld screen shows the pet. OK opens a compact menu. Left and Right change the highlighted choice. Back returns. Arrow keys, Enter, and Esc do the same thing.
 
-- Hunger, strength, happiness, energy, and health use heart meters.
-- Feed offers meat for hunger or protein for strength. Stuffing meat until the pet refuses counts as an overfeed.
-- Lights should go off at bedtime. Leaving them on, or waking a sleeper, is tracked separately from care mistakes.
-- Freeze pauses aging and care until you thaw the pet.
-- Pace can be Fast or Classic. Fast is the default for a browser tab.
-- The pet calls for attention when hungry, dirty, sick, tired, or lonely. Ignoring a call is a care mistake.
-- Mess appears over time and after meals. Clean it before it piles up.
-- Feeding when full overfeeds, adds weight, and can cause sickness.
-- Weight matters in battle and is shown against an ideal range for the current stage.
-- Rest puts the pet to sleep so energy can recover.
-- Heal cures sickness or battle injuries.
-- Train is a short timing minigame. Strength only rises on a good result, and energy is spent either way.
-- Battles unlock at Rookie. Wins and losses are recorded and affect later evolution.
+Care menu:
+
+- Feed offers meat for hunger or protein for strength.
+- Train is a short timing minigame.
+- Clean removes mess.
+- Sleep puts the pet to bed. Lights should go off while it sleeps.
+- Scold answers a false discipline call and raises Discipline.
+- Praise raises Happiness, and can raise Discipline when the pet is already happy. Praise has a cooldown and a per-stage limit. A discipline call needs Scold, not Praise.
+
+Status shows Hunger, Strength, Happiness, Discipline, Energy, Health, Weight, Power, Effort, Mistakes, win rate, and age.
+
+Special items use original names:
+
+- Glowseed: earned by praising well
+- Sparkchip: earned by winning battles
+- Calmribbon: earned by answering discipline calls
+
+Items sit in a small bag and can unlock evolution routes listed in `data/digimon.json`. A used item is consumed.
+
+Other rules:
+
+- Hunger, strength, happiness, energy, and discipline change over time, including while the tab is closed.
+- Offline catch-up simulates up to 72 hours. The first 2 hours use fine steps, then coarser steps. Freeze is the way to pause.
+- Battles unlock at Rookie and use attributes, power, and win rate.
 - Prolonged neglect can end the pet's life and return you to an egg.
 - New Egg asks for confirmation before wiping a living pet.
 - Sound is generated in the browser, muted by default, and can be toggled.
-- Sprites use the animation player in `assets/animations/player.js`. If a sheet fails to load, the CSS placeholder is shown instead.
+- Fast pace is the default. Classic pace uses longer clocks.
+- Sprites use `assets/animations/player.js`. If a sheet fails, the CSS placeholder is shown.
 
-Stages are Baby, Rookie, Champion, and Ultimate. Each starter has a usual line, for example Botamon to Agumon to Greymon to MetalGreymon. Care mistakes, training, and battle results can cross a pet onto another species already in the animation set.
+Stages are Baby, Rookie, Champion, and Ultimate. Each starter has a usual line. Care, training, battles, happiness, discipline, and items can send the same Digimon down different routes, using only species already in the animation set.
 
-Fast pace keeps Baby short so a new player sees a Rookie quickly. Classic pace uses longer hearts, calls, and stage timers. Switch Pace on the device.
+Existing saves are migrated. Old starter ids and placeholder ids still map onto the current roster.
 
-More detail on the source rules is in `docs/vpet-research.md`.
+## Technical / Backend
 
-If the tab was closed, the game catches up on return, capped at 8 hours.
+- Data-driven design (JSON entries for every Digimon)
+- Local save + optional cloud save
+- Web-based (runs in browser)
+- WebSocket multiplayer
 
-Existing `digimon-vpet-save-v1` saves are migrated to the new format. Saves from the earlier placeholder roster are also remapped onto the matching species. A migrated starter keeps its identity, age, weight, and strength, and growth continues from Baby.
+Cloud save and WebSocket multiplayer are planned and are not implemented. The current game saves in this browser only.
+
+Every Digimon is a JSON entry in `data/digimon.json`. Shared clocks, items, and opponents live in `data/game-config.json`. `creatures.js` loads those files at runtime.
 
 ## Edit the creature roster
 
-All creatures, evolution rules, stage timing, and computer opponents live in `creatures.js`.
+Edit `data/digimon.json`. Each entry looks like this:
 
-Each creature looks like this:
-
-```js
-botamon: {
-  id: "botamon",
-  name: "Botamon",
-  stage: "baby",
-  color: "#2b2b2b",
-  accent: "#6b6b6b",
-  shape: "blob",
-  sprite: "",
-  evolves: [{ to: "agumon" }],
+```json
+{
+  "id": "botamon",
+  "name": "Botamon",
+  "stage": "baby",
+  "color": "#2b2b2b",
+  "accent": "#6b6b6b",
+  "shape": "blob",
+  "attribute": "Free",
+  "power": 6,
+  "sprite": "",
+  "evolves": [{ "to": "agumon" }]
 }
 ```
 
-- Keep species ids matching `assets/animations/index.json` if you want the animated sprites.
+- Keep `id` matching `assets/animations/index.json` if you want the animated sprites.
 - Evolution rules are checked in order. The first match wins.
-- `minAgeMs` can delay a fallback evolution so care, training, and battles still matter.
-- Stage lengths are `durationMs` in `STAGES`.
-- `LEGACY_IDS` maps old placeholder save ids onto the current species.
+- Useful rule fields include `minHappiness`, `minDiscipline`, `minTrain`, `minCareMistakes`, `minBattles`, `minWinRate`, `needItem`, and `minAgeMs`.
+- `needItem` must match an id in `data/game-config.json`.
+- Stage lengths and Fast/Classic clocks are in `data/game-config.json`.
 
 Open `assets/animations/gallery.html` to preview every animation.
+
+## Planned features
+
+### Multiplayer
+
+These are planned and are not in the current game:
+
+- Online battles (1v1 or more)
+- Trading Digimon
+- Friend visits (see someone else's Digimon)
+- Leaderboards / rankings
+- Shared or asynchronous care events
 
 ## Try later stages quickly
 
@@ -78,14 +117,10 @@ Add query parameters to the page URL. These overwrite the current save, so use t
 | `?stage=rookie` | Jump to Agumon |
 | `?stage=champion` | Jump to Greymon |
 | `?stage=ultimate` | Jump to MetalGreymon |
-| `?stage=rookie&wins=3&effort=4` | Rookie with a battle and training record |
 | `?mistakes=4` | Set care mistakes |
 | `?sick=1` | Start sick |
-| `?mess=3` | Start with mess |
 | `?hungry=1` | Empty hunger |
 | `?debug=1` | Expose `window.__vpet` helpers in the console |
-
-Older aliases still work: `child` jumps to Rookie, `adult` to Champion, and `perfect` to Ultimate.
 
 Example: `index.html?stage=rookie&speed=10`
 

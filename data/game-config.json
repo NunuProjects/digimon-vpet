@@ -1,0 +1,288 @@
+{
+  "stages": {
+    "egg": {
+      "id": "egg",
+      "label": "Egg",
+      "order": 0,
+      "canBattle": false
+    },
+    "baby": {
+      "id": "baby",
+      "label": "Baby",
+      "order": 1,
+      "canBattle": false
+    },
+    "rookie": {
+      "id": "rookie",
+      "label": "Rookie",
+      "order": 2,
+      "canBattle": true
+    },
+    "champion": {
+      "id": "champion",
+      "label": "Champion",
+      "order": 3,
+      "canBattle": true
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "label": "Ultimate",
+      "order": 4,
+      "canBattle": true
+    }
+  },
+  "idealWeight": {
+    "baby": {
+      "min": 5,
+      "max": 14
+    },
+    "rookie": {
+      "min": 14,
+      "max": 28
+    },
+    "champion": {
+      "min": 20,
+      "max": 36
+    },
+    "ultimate": {
+      "min": 28,
+      "max": 48
+    }
+  },
+  "pacing": {
+    "fast": {
+      "id": "fast",
+      "label": "Fast",
+      "hungerDrop": 180000,
+      "strengthDrop": 210000,
+      "happyDrop": 240000,
+      "energyDrop": 300000,
+      "messSpawn": 150000,
+      "sickTick": 150000,
+      "weightTick": 240000,
+      "callTimeout": 90000,
+      "lightsTimeout": 90000,
+      "untreatedDeath": 600000,
+      "emptyHeartDeath": 720000,
+      "neglectDeath": 840000,
+      "sleepHours": 8,
+      "useRealClock": false,
+      "dayMs": 1440000,
+      "stageMs": {
+        "baby": 90000,
+        "rookie": 360000,
+        "champion": 480000
+      }
+    },
+    "classic": {
+      "id": "classic",
+      "label": "Classic",
+      "hungerDrop": 480000,
+      "strengthDrop": 600000,
+      "happyDrop": 720000,
+      "energyDrop": 900000,
+      "messSpawn": 480000,
+      "sickTick": 360000,
+      "weightTick": 720000,
+      "callTimeout": 300000,
+      "lightsTimeout": 300000,
+      "untreatedDeath": 1800000,
+      "emptyHeartDeath": 2400000,
+      "neglectDeath": 2700000,
+      "sleepHours": 8,
+      "useRealClock": true,
+      "dayMs": 86400000,
+      "stageMs": {
+        "baby": 600000,
+        "rookie": 2400000,
+        "champion": 3000000
+      }
+    }
+  },
+  "items": {
+    "glowseed": {
+      "id": "glowseed",
+      "name": "Glowseed",
+      "hint": "Earned by praising well. Unlocks a bright champion route."
+    },
+    "sparkchip": {
+      "id": "sparkchip",
+      "name": "Sparkchip",
+      "hint": "Earned by winning battles. Unlocks a special ultimate route."
+    },
+    "calmribbon": {
+      "id": "calmribbon",
+      "name": "Calmribbon",
+      "hint": "Earned by answering discipline calls. Unlocks a steady ultimate route."
+    }
+  },
+  "starterIds": [
+    "botamon",
+    "punimon",
+    "poyomon",
+    "yuramon",
+    "nyokimon",
+    "pabumon",
+    "pichimon",
+    "yukimibotamon"
+  ],
+  "opponents": {
+    "rookie": [
+      {
+        "id": "gabumon",
+        "name": "Gabumon",
+        "stage": "rookie",
+        "color": "#f0d060",
+        "accent": "#fff0b0",
+        "shape": "tall",
+        "attribute": "Data",
+        "power": 18,
+        "strength": 4,
+        "hp": 34
+      },
+      {
+        "id": "patamon",
+        "name": "Patamon",
+        "stage": "rookie",
+        "color": "#f0c070",
+        "accent": "#ffe8c0",
+        "shape": "puff",
+        "attribute": "Vaccine",
+        "power": 16,
+        "strength": 3,
+        "hp": 32
+      },
+      {
+        "id": "tentomon",
+        "name": "Tentomon",
+        "stage": "rookie",
+        "color": "#d05050",
+        "accent": "#f0c0c0",
+        "shape": "wide",
+        "attribute": "Virus",
+        "power": 17,
+        "strength": 3,
+        "hp": 33
+      }
+    ],
+    "champion": [
+      {
+        "id": "garurumon",
+        "name": "Garurumon",
+        "stage": "champion",
+        "color": "#d8c070",
+        "accent": "#fff4d0",
+        "shape": "crest",
+        "attribute": "Data",
+        "power": 32,
+        "strength": 6,
+        "hp": 48
+      },
+      {
+        "id": "angemon",
+        "name": "Angemon",
+        "stage": "champion",
+        "color": "#f0e8d0",
+        "accent": "#ffffff",
+        "shape": "crest",
+        "attribute": "Vaccine",
+        "power": 30,
+        "strength": 6,
+        "hp": 46
+      },
+      {
+        "id": "kabuterimon",
+        "name": "Kabuterimon",
+        "stage": "champion",
+        "color": "#3a6ad0",
+        "accent": "#c0d4f8",
+        "shape": "bulk",
+        "attribute": "Virus",
+        "power": 31,
+        "strength": 6,
+        "hp": 47
+      }
+    ],
+    "ultimate": [
+      {
+        "id": "weregarurumon",
+        "name": "WereGarurumon",
+        "stage": "ultimate",
+        "color": "#c8b060",
+        "accent": "#f8ecc0",
+        "shape": "crown",
+        "attribute": "Data",
+        "power": 48,
+        "strength": 10,
+        "hp": 64
+      },
+      {
+        "id": "magnaangemon",
+        "name": "MagnaAngemon",
+        "stage": "ultimate",
+        "color": "#e8d8a0",
+        "accent": "#fff8e0",
+        "shape": "crown",
+        "attribute": "Vaccine",
+        "power": 46,
+        "strength": 9,
+        "hp": 62
+      },
+      {
+        "id": "zudomon",
+        "name": "Zudomon",
+        "stage": "ultimate",
+        "color": "#d0d8e0",
+        "accent": "#ffffff",
+        "shape": "crown",
+        "attribute": "Data",
+        "power": 46,
+        "strength": 9,
+        "hp": 62
+      }
+    ]
+  },
+  "testStageForms": {
+    "baby": "botamon",
+    "baby1": "botamon",
+    "rookie": "agumon",
+    "child": "agumon",
+    "champion": "greymon",
+    "adult": "greymon",
+    "ultimate": "metalgreymon",
+    "perfect": "metalgreymon"
+  },
+  "legacyIds": {
+    "baby2-a": "agumon",
+    "baby2-b": "gabumon",
+    "baby2-c": "patamon",
+    "baby2-d": "palmon",
+    "child-a": "agumon",
+    "child-b": "gabumon",
+    "child-c": "patamon",
+    "child-d": "palmon",
+    "child-e": "agumon",
+    "child-f": "gabumon",
+    "child-g": "patamon",
+    "child-h": "palmon",
+    "adult-a": "greymon",
+    "adult-b": "garurumon",
+    "adult-c": "angemon",
+    "adult-d": "togemon",
+    "adult-e": "greymon",
+    "adult-f": "garurumon",
+    "adult-g": "angemon",
+    "adult-h": "togemon",
+    "perfect-a": "metalgreymon",
+    "perfect-b": "weregarurumon",
+    "ultimate-a": "metalgreymon",
+    "ultimate-b": "weregarurumon"
+  },
+  "legacyStages": {
+    "baby1": "baby",
+    "baby2": "rookie",
+    "child": "rookie",
+    "adult": "champion",
+    "perfect": "ultimate"
+  }
+}
