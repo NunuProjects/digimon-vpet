@@ -888,42 +888,93 @@ button:disabled { opacity: 0.45; }
   .story-panel { max-height: 46%; }
 }
 
-.hub-body { display: grid; gap: 8px; }
-.hub-card {
+.hub-body { display: grid; gap: 10px; }
+.hub-card, .quest-card, .cup-card {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   padding: 12px;
   border: 2px solid var(--line);
-  border-radius: 16px;
-  background: #fffaf1;
-}
-.hub-card strong, .hub-pet strong { display: block; }
-.hub-card span, .hub-pet span { display: block; color: var(--ink-soft); font-size: 0.86rem; }
-.hub-btn { width: 100%; }
-.hub-pet { grid-template-columns: 108px 1fr; align-items: center; }
-.hub-pet .hub-btn { grid-column: 1 / -1; }
-.hub-sprite, .farm-sprite { width: 108px; height: 108px; overflow: visible; }
-.farm-slot { width: 116px; }
-.farm-pasture {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  min-height: 120px;
-  padding: 10px;
   border-radius: 18px;
-  background: linear-gradient(#d7f0c8, #b7d98a);
+  background: #fffaf1;
+  box-shadow: var(--shadow);
 }
-.farm-slot { width: 116px; display: grid; justify-items: center; gap: 4px; }
-.farm-slot span { font-size: 0.78rem; color: var(--ink); }
-.raid-arena {
+.hub-card strong, .hub-pet strong, .quest-banner strong { display: block; }
+.hub-card span, .hub-pet span, .quest-banner span { display: block; color: var(--ink-soft); font-size: 0.86rem; }
+.hub-btn { width: 100%; }
+.hub-pet, .evolve-card { grid-template-columns: 108px 1fr; align-items: center; }
+.hub-pet .hub-btn, .evolve-card .hub-btn { grid-column: 1 / -1; }
+.hub-sprite, .farm-sprite, .quest-sprite { width: 108px; height: 108px; overflow: visible; }
+.quest-sprite { width: 72px; height: 72px; }
+.data-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin: 0;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  background: #1f8f78;
+  color: white;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+.data-badge .icon { width: 18px; height: 18px; }
+.menu-mode { display: flex; align-items: center; gap: 10px; }
+.menu-mode .icon { width: 22px; height: 22px; color: #1f8f78; }
+.shop-tabs, .hub-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.quest-card { padding: 0; overflow: hidden; }
+.quest-banner { padding: 14px 12px 10px; color: white; }
+.quest-banner span { color: rgba(255,255,255,0.9); }
+.theme-reed .quest-banner { background: linear-gradient(135deg, #3f9a62, #1f6d5c); }
+.theme-tide .quest-banner { background: linear-gradient(135deg, #3d8ec4, #1f5f8a); }
+.theme-kiln .quest-banner { background: linear-gradient(135deg, #e08a3a, #a34428); }
+.theme-lantern .quest-banner { background: linear-gradient(135deg, #6a4ea8, #2f3d78); }
+.theme-glass .quest-banner { background: linear-gradient(135deg, #4aa88a, #2a6d78); }
+.theme-storm .quest-banner { background: linear-gradient(135deg, #4d5d78, #243044); }
+.quest-ladder, .cup-bracket, .raid-party { display: flex; gap: 8px; overflow-x: auto; padding: 8px 10px; }
+.quest-step, .cup-bout, .raid-mate { min-width: 78px; display: grid; justify-items: center; gap: 4px; opacity: 0.72; }
+.quest-step.current, .cup-bout.current, .quest-step.done, .cup-bout.done { opacity: 1; }
+.quest-step.done, .cup-bout.done { filter: saturate(0.7); }
+.quest-step span, .cup-bout span, .raid-mate span { font-size: 0.72rem; text-align: center; color: var(--ink); }
+.quest-card .status, .quest-card .hub-btn, .cup-card .status { margin: 0 10px 10px; }
+.farm-pasture {
+  position: relative;
+  min-height: 214px;
+  padding-top: 8px;
+  border-radius: 18px;
+  overflow: visible;
+  background:
+    radial-gradient(circle at 20% 80%, #8fbf62, transparent 36%),
+    linear-gradient(#b7e08a, #6fa24a);
+}
+.farm-sprite { width: 92px; height: 108px; }
+.farm-walker {
+  position: absolute;
+  bottom: 8px;
+  width: 96px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  transition: left 0.2s linear;
+}
+.farm-walker span { font-size: 0.72rem; color: #1c2b24; font-weight: 800; background: rgba(255,255,255,0.72); border-radius: 999px; padding: 0 6px; }
+.raid-battle {
   display: grid;
   place-items: end center;
-  min-height: 168px;
-  padding: 8px;
+  min-height: 180px;
   border-radius: 18px;
-  background: linear-gradient(#c9e7f6, #8fbf7a);
+  background: linear-gradient(#f0a15a, #c45b3a);
 }
-.raid-sprite { width: min(70%, 180px); height: 150px; }
+.raid-sprite { width: min(72%, 190px); height: 160px; }
+.raid-telegraph {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #ffe0b0;
+  color: #7a2e12;
+  font-weight: 800;
+}
+.raid-mate.away { opacity: 0.5; }
 .raid-meter { display: grid; gap: 4px; }
 .raid-meter i {
   display: block;
@@ -948,12 +999,35 @@ button:disabled { opacity: 0.45; }
   padding: 8px 10px;
   font: inherit;
 }
+.evolve-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,0.92), rgba(255, 196, 92, 0.35) 42%, transparent 70%);
+  animation: flash-pop 0.7s ease;
+}
+@keyframes flash-pop { from { opacity: 0; } 40% { opacity: 1; } to { opacity: 0; } }
 .habitat-decor { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .habitat-pet .sprite { z-index: 1; }
 .decor { position: absolute; display: block; }
-.decor-moss-bed { left: 18px; bottom: 18%; width: 54px; height: 18px; border-radius: 50%; background: #3f8a45; }
-.decor-wind-charm { right: 22px; top: 42%; width: 10px; height: 28px; border-radius: 6px; background: #f0c14a; }
-.decor-lantern-post { right: 36px; bottom: 22%; width: 8px; height: 36px; background: #8d4e28; box-shadow: 0 -10px 0 4px #ffb14a; }
+.decor-moss-bed {
+  left: 6px;
+  bottom: 2%;
+  width: 132px;
+  height: 54px;
+  border-radius: 60% 40% 46% 54%;
+  background:
+    radial-gradient(circle at 28% 38%, #b6ef78 0 10px, transparent 11px),
+    radial-gradient(circle at 62% 46%, #8ed85a 0 12px, transparent 13px),
+    linear-gradient(#6fbf4a, #2f7a34);
+  border: 3px solid #1f5a28;
+  box-shadow: 0 4px 0 rgba(20, 60, 24, 0.28);
+}
+.decor-wind-charm { right: 10px; top: 18%; width: 18px; height: 54px; border-radius: 9px; background: #f0c14a; border: 2px solid #b8860b; box-shadow: 0 22px 0 -6px #e08a3a; }
+.decor-lantern-post { right: 14px; bottom: 6%; width: 14px; height: 72px; background: #8d4e28; border-radius: 4px; box-shadow: 0 -18px 0 8px #ffb14a, 0 0 0 2px #6a3418; }
+.decor-reed-screen { left: 8px; top: 16%; width: 22px; height: 110px; background: repeating-linear-gradient(#efe0a0 0 9px, #c4a24e 9px 13px); border: 2px solid #8a7030; border-radius: 8px; }
+.decor-stone-path { left: 18%; bottom: 1%; width: 150px; height: 22px; background: radial-gradient(circle, #efe6d6 42%, transparent 44%) 0 0 / 30px 22px; }
 
 @media (prefers-reduced-motion: reduce) {
   .cloud-drift, .bird-drift, .leaf-sway, .sun-disc, .battle-view.hit { animation: none; }

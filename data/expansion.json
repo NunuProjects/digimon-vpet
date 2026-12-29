@@ -5,87 +5,230 @@
     "tickMs": 60000,
     "effortPerTick": 1,
     "dailyEffortCap": 12,
-    "happinessEveryTicks": 8
+    "happinessEveryTicks": 8,
+    "forageData": 3,
+    "forageDailyCap": 6
   },
   "lineage": {
     "maxGenerationBonus": 3,
     "strengthHeartBonusCap": 1,
     "powerBonusCap": 4
   },
+  "traits": [
+    { "id": "battlewise", "name": "Battlewise", "hint": "A life of hard fights leaves a sharper strike.", "power": 2 },
+    { "id": "kindhearted", "name": "Kindhearted", "hint": "Gentle care carries into the next hatch.", "happiness": 1 },
+    { "id": "drilled", "name": "Well Drilled", "hint": "Training habits start the next life ahead.", "effort": 4 },
+    { "id": "steady", "name": "Steady Heart", "hint": "A balanced life leaves a small, reliable bonus.", "power": 1 }
+  ],
   "rewards": {
-    "battleWin": 6,
-    "battleLoss": 2,
-    "questClear": 18,
-    "colosseumWin": 24,
-    "raidClear": 40,
-    "soloRaidClear": 16
+    "battleWin": 5,
+    "battleLoss": 1,
+    "raidClear": 36,
+    "soloRaidClear": 14
   },
   "shop": [
-    { "id": "field-ration", "name": "Field ration", "hint": "Restores one hunger heart.", "price": 8, "kind": "food", "effect": "hunger" },
-    { "id": "bright-paste", "name": "Bright paste", "hint": "Restores one happiness heart.", "price": 8, "kind": "food", "effect": "happiness" },
-    { "id": "drill-token", "name": "Drill token", "hint": "Adds 4 effort to the active partner.", "price": 14, "kind": "training", "effect": "effort" },
-    { "id": "pasture-bell", "name": "Pasture bell", "hint": "Raises the farm's daily effort cap by 4.", "price": 30, "kind": "farm", "effect": "farmCap" },
-    { "id": "moss-bed", "name": "Moss bed", "hint": "A soft bed for the habitat.", "price": 20, "kind": "decor", "effect": "decor" },
-    { "id": "wind-charm", "name": "Wind charm", "hint": "A hanging charm for the habitat.", "price": 20, "kind": "decor", "effect": "decor" },
-    { "id": "lantern-post", "name": "Lantern post", "hint": "A warm post beside the path.", "price": 26, "kind": "decor", "effect": "decor" },
-    { "id": "armor-digimental", "name": "Plate Crest", "hint": "An armor item for a later recipe.", "price": 36, "kind": "recipe", "effect": "recipeItem", "itemId": "armor-digimental" },
-    { "id": "x-antibody", "name": "Cross Serum", "hint": "An antibody item for a later recipe.", "price": 40, "kind": "recipe", "effect": "recipeItem", "itemId": "x-antibody" },
-    { "id": "spirit-ember", "name": "Spirit Ember", "hint": "A spirit item for a later recipe.", "price": 34, "kind": "recipe", "effect": "recipeItem", "itemId": "spirit-ember" }
+    { "id": "field-ration", "name": "Field ration", "hint": "Restores one hunger heart.", "price": 8, "kind": "food", "effect": "hunger", "category": "Food" },
+    { "id": "bright-paste", "name": "Bright paste", "hint": "Restores one happiness heart.", "price": 8, "kind": "food", "effect": "happiness", "category": "Food" },
+    { "id": "warm-broth", "name": "Warm broth", "hint": "Restores one energy heart.", "price": 9, "kind": "food", "effect": "energy", "category": "Food" },
+    { "id": "drill-token", "name": "Drill token", "hint": "Adds 4 effort to the active partner.", "price": 16, "kind": "training", "effect": "effort", "category": "Training" },
+    { "id": "focus-band", "name": "Focus band", "hint": "Raises discipline by one heart.", "price": 18, "kind": "training", "effect": "discipline", "category": "Training" },
+    { "id": "clean-cloth", "name": "Clean cloth", "hint": "Clears mess from the habitat.", "price": 7, "kind": "care", "effect": "clean", "category": "Care" },
+    { "id": "field-bandage", "name": "Field bandage", "hint": "Restores one health heart.", "price": 12, "kind": "care", "effect": "health", "category": "Care" },
+    { "id": "rest-tea", "name": "Rest tea", "hint": "Eases sickness without a full heal.", "price": 14, "kind": "care", "effect": "sick", "category": "Care" },
+    { "id": "pasture-bell", "name": "Pasture bell", "hint": "Raises the farm effort cap by 4.", "price": 32, "kind": "farm", "effect": "farmCap", "category": "Farm" },
+    { "id": "shade-tree", "name": "Shade tree", "hint": "Lets stored partners rest for happiness once a day.", "price": 28, "kind": "farm", "effect": "shade", "category": "Farm" },
+    { "id": "forage-basket", "name": "Forage basket", "hint": "Lets the farm gather a little Data once a day.", "price": 26, "kind": "farm", "effect": "forage", "category": "Farm" },
+    { "id": "moss-bed", "name": "Moss bed", "hint": "A wide moss bed for the habitat floor.", "price": 20, "kind": "decor", "effect": "decor", "category": "Decorations" },
+    { "id": "wind-charm", "name": "Wind charm", "hint": "A hanging charm beside the habitat.", "price": 20, "kind": "decor", "effect": "decor", "category": "Decorations" },
+    { "id": "lantern-post", "name": "Lantern post", "hint": "A warm post beside the path.", "price": 26, "kind": "decor", "effect": "decor", "category": "Decorations" },
+    { "id": "reed-screen", "name": "Reed screen", "hint": "A tall reed screen at the habitat edge.", "price": 22, "kind": "decor", "effect": "decor", "category": "Decorations" },
+    { "id": "stone-path", "name": "Stone path", "hint": "Stepping stones across the habitat floor.", "price": 24, "kind": "decor", "effect": "decor", "category": "Decorations" },
+    { "id": "armor-digimental", "name": "Plate Crest", "hint": "An armor item for a later recipe.", "price": 36, "kind": "recipe", "effect": "recipeItem", "itemId": "armor-digimental", "category": "Care" },
+    { "id": "x-antibody", "name": "Cross Serum", "hint": "An antibody item for a later recipe.", "price": 40, "kind": "recipe", "effect": "recipeItem", "itemId": "x-antibody", "category": "Care" },
+    { "id": "spirit-ember", "name": "Spirit Ember", "hint": "A spirit item for a later recipe.", "price": 34, "kind": "recipe", "effect": "recipeItem", "itemId": "spirit-ember", "category": "Care" }
   ],
   "quests": [
     {
       "id": "reed-path",
       "name": "Reed Path",
-      "hint": "Three challengers, then the path keeper.",
+      "theme": "reed",
+      "hint": "A first trail for Rookie partners.",
       "minStage": "rookie",
       "ladder": ["gabumon", "patamon", "tentomon"],
-      "boss": "garurumon",
-      "rewardData": 18
+      "boss": "palmon",
+      "firstReward": 20,
+      "repeatReward": 7
+    },
+    {
+      "id": "tide-steps",
+      "name": "Tide Steps",
+      "theme": "tide",
+      "hint": "Wet stone stairs above the shallows.",
+      "minStage": "rookie",
+      "unlockAfter": "reed-path",
+      "ladder": ["gomamon", "palmon", "gabumon"],
+      "boss": "ikkakumon",
+      "firstReward": 24,
+      "repeatReward": 8
     },
     {
       "id": "kiln-rise",
       "name": "Kiln Rise",
-      "hint": "A hotter ladder for grown partners.",
+      "theme": "kiln",
+      "hint": "A hot climb for Champion partners.",
       "minStage": "champion",
+      "unlockAfter": "tide-steps",
       "ladder": ["greymon", "birdramon", "kabuterimon"],
       "boss": "metalgreymon",
-      "rewardData": 28
+      "firstReward": 30,
+      "repeatReward": 10
+    },
+    {
+      "id": "lantern-ridge",
+      "name": "Lantern Ridge",
+      "theme": "lantern",
+      "hint": "Night lamps mark a harder Champion road.",
+      "minStage": "champion",
+      "unlockAfter": "kiln-rise",
+      "ladder": ["angemon", "togemon", "garurumon"],
+      "boss": "weregarurumon",
+      "firstReward": 34,
+      "repeatReward": 11
+    },
+    {
+      "id": "glass-orchard",
+      "name": "Glass Orchard",
+      "theme": "glass",
+      "hint": "Bright fruit and Ultimate challengers.",
+      "minStage": "ultimate",
+      "unlockAfter": "lantern-ridge",
+      "ladder": ["lillymon", "garudamon", "zudomon"],
+      "boss": "megakabuterimon",
+      "firstReward": 40,
+      "repeatReward": 12
+    },
+    {
+      "id": "storm-shelf",
+      "name": "Storm Shelf",
+      "theme": "storm",
+      "hint": "The last shelf, under a hard wind.",
+      "minStage": "ultimate",
+      "unlockAfter": "glass-orchard",
+      "ladder": ["magnaangemon", "angewomon", "weregarurumon"],
+      "boss": "magnadramon",
+      "firstReward": 46,
+      "repeatReward": 14
     }
   ],
   "cups": [
     {
       "id": "reed-cup",
       "name": "Reed Cup",
-      "hint": "Rookie only. Entry costs 10 Data.",
+      "hint": "A short Rookie bracket.",
       "stage": "rookie",
-      "entryFee": 10,
+      "entryFee": 12,
+      "dailyLimit": 2,
       "rounds": ["gomamon", "palmon", "gabumon"],
-      "prizeData": 24
+      "firstPrize": 26,
+      "repeatPrize": 10,
+      "trophy": "Reed Laurel"
+    },
+    {
+      "id": "tide-cup",
+      "name": "Tide Cup",
+      "hint": "A longer Rookie bracket.",
+      "stage": "rookie",
+      "entryFee": 14,
+      "dailyLimit": 2,
+      "rounds": ["patamon", "tentomon", "gomamon", "palmon"],
+      "firstPrize": 30,
+      "repeatPrize": 12,
+      "trophy": "Tide Cup"
     },
     {
       "id": "kiln-cup",
       "name": "Kiln Cup",
-      "hint": "Champion only. Entry costs 16 Data.",
+      "hint": "Champion bracket with a rising field.",
       "stage": "champion",
-      "entryFee": 16,
-      "rounds": ["ikkakumon", "togemon", "angemon"],
-      "prizeData": 36
+      "entryFee": 18,
+      "dailyLimit": 2,
+      "rounds": ["ikkakumon", "togemon", "angemon", "greymon"],
+      "firstPrize": 38,
+      "repeatPrize": 14,
+      "trophy": "Kiln Crest"
+    },
+    {
+      "id": "crown-cup",
+      "name": "Crown Cup",
+      "hint": "Ultimate bracket. Entry is costly.",
+      "stage": "ultimate",
+      "entryFee": 24,
+      "dailyLimit": 1,
+      "rounds": ["metalgreymon", "lillymon", "zudomon", "magnaangemon"],
+      "firstPrize": 48,
+      "repeatPrize": 16,
+      "trophy": "Crown Mark"
+    }
+  ],
+  "raids": [
+    {
+      "id": "reedback",
+      "name": "Reedback",
+      "hint": "A reef brute that gathers its strength before a crash.",
+      "visualSpecies": "zudomon",
+      "minStage": "rookie",
+      "hp": 240,
+      "soloHp": 120,
+      "playerHp": 96,
+      "soloPlayerHp": 84,
+      "rewardData": 32,
+      "soloReward": 12,
+      "phases": [
+        { "at": 1, "name": "Opening", "telegraph": "" },
+        { "at": 0.6, "name": "Rising tide", "telegraph": "Tide crash incoming. Guard!" },
+        { "at": 0.3, "name": "Last stand", "telegraph": "Shell slam incoming. Guard!" }
+      ]
+    },
+    {
+      "id": "kilnback",
+      "name": "Kilnback",
+      "hint": "A furnace beast. Its heavy blows are easy to see coming.",
+      "visualSpecies": "metalgreymon",
+      "minStage": "champion",
+      "hp": 320,
+      "soloHp": 160,
+      "playerHp": 110,
+      "soloPlayerHp": 96,
+      "rewardData": 42,
+      "soloReward": 16,
+      "phases": [
+        { "at": 1, "name": "Heating", "telegraph": "" },
+        { "at": 0.55, "name": "Flare", "telegraph": "Kiln flare incoming. Guard!" },
+        { "at": 0.25, "name": "Meltdown", "telegraph": "Meltdown incoming. Guard!" }
+      ]
+    },
+    {
+      "id": "shelfback",
+      "name": "Shelfback",
+      "hint": "A storm sovereign. Co-op partners make the last phase safer.",
+      "visualSpecies": "magnadramon",
+      "minStage": "ultimate",
+      "hp": 420,
+      "soloHp": 200,
+      "playerHp": 120,
+      "soloPlayerHp": 100,
+      "rewardData": 54,
+      "soloReward": 18,
+      "phases": [
+        { "at": 1, "name": "High wind", "telegraph": "" },
+        { "at": 0.5, "name": "Crosswind", "telegraph": "Crosswind incoming. Guard!" },
+        { "at": 0.22, "name": "Skybreak", "telegraph": "Skybreak incoming. Guard!" }
+      ]
     }
   ],
   "raid": {
-    "id": "reef-tyrant",
-    "name": "Reef Tyrant",
-    "hint": "A shared boss. Results are decided by the server.",
-    "visualSpecies": "zudomon",
-    "hp": 220,
-    "soloHp": 110,
-    "soloPlayerHp": 80,
-    "soloRetaliation": 4,
-    "minStage": "rookie",
     "maxPlayers": 4,
     "soloDailyLimit": 3,
-    "playerHp": 96,
-    "bossRetaliation": 3,
-    "rewardData": 40
+    "onlineDailyLimit": 4
   }
 }

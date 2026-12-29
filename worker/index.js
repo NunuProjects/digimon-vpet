@@ -10,7 +10,7 @@ const SPECIES = new Set([
 ]);
 const SPECIES_POWER = new Map();
 let rosterReady = null;
-let raidConfig = { hp: 220, playerHp: 96, maxPlayers: 4, rewardData: 40, bossRetaliation: 3 };
+let raidConfig = { maxPlayers: 4, bosses: {} };
 
 async function refreshRoster(env) {
   if (!rosterReady) {
@@ -29,13 +29,14 @@ async function refreshRoster(env) {
       try {
         const raidRes = await env.ASSETS.fetch(new Request("https://assets.local/data/expansion.json"));
         const expansion = await raidRes.json();
-        if (expansion && expansion.raid) {
+        if (expansion) {
+          const bosses = {};
+          (expansion.raids || []).forEach((boss) => {
+            if (boss && boss.id) bosses[boss.id] = boss;
+          });
           raidConfig = {
-            hp: clampInt(expansion.raid.hp, 40, 2000, 220),
-            playerHp: clampInt(expansion.raid.playerHp, 10, 160, 96),
-            maxPlayers: clampInt(expansion.raid.maxPlayers, 1, 4, 4),
-            rewardData: clampInt((expansion.rewards && expansion.rewards.raidClear) || expansion.raid.rewardData, 1, 200, 40),
-            bossRetaliation: clampInt(expansion.raid.bossRetaliation, 1, 12, 3),
+            maxPlayers: clampInt(expansion.raid && expansion.raid.maxPlayers, 1, 4, 4),
+            bosses,
           };
         }
       } catch (err) {
@@ -359,22 +360,64 @@ export class GameHub {
     const creatureId = card.creatureId || "agumon";
     return {
       creatureId,
+      name: card.name || creatureId,
       stage: card.stage || "rookie",
       power: SPECIES_POWER.get(creatureId) || clampInt(card.power, 1, 80, 12),
     };
   }
 
+  bossDef(id) {
+    return raidConfig.bosses[id] || Object.values(raidConfig.bosses)[0] || {
+      id: "reedback",
+      name: "Reedback",
+      visualSpecies: "zudomon",
+      hp: 240,
+      playerHp: 96,
+      rewardData: 32,
+      phases: [{ at: 1, name: "Opening", telegraph: "" }],
+    };
+  }
+
+  phaseFor(raid) {
+    const boss = this.bossDef(raid.bossId);
+    const ratio = raid.bossHp / Math.max(1, raid.bossMax);
+    const phases = boss.phases || [];
+    let current = phases[0] || { name: "Opening", telegraph: "" };
+    phases.forEach((phase) => {
+      if (ratio <= Number(phase.at)) current = phase;
+    });
+    return current;
+  }
+
   publicRaid(raid, playerId) {
     const you = raid.players.find((entry) => entry.playerId === playerId);
+    const phase = this.phaseFor(raid);
+    const boss = this.bossDef(raid.bossId);
     return {
       type: "raid_state",
       raidId: raid.id,
+      bossId: raid.bossId,
+      bossName: boss.name,
+      visualSpecies: boss.visualSpecies,
       bossHp: raid.bossHp,
       bossMax: raid.bossMax,
       yourHp: you ? you.hp : 0,
+      yourMax: you ? you.maxHp : 0,
       players: raid.players.length,
       disconnected: raid.players.filter((entry) => !entry.connected).length,
       status: raid.status,
+      phase: phase.name,
+      telegraph: raid.telegraph || "",
+      log: raid.log || "",
+      rewardData: raid.rewardData,
+      teammates: raid.players.map((entry) => ({
+        creatureId: entry.card.creatureId,
+        name: entry.card.name || entry.card.creatureId,
+        hp: entry.hp,
+        maxHp: entry.maxHp,
+        connected: entry.connected,
+        you: entry.playerId === playerId,
+      })),
     };
   }
 
@@ -387,12 +430,20 @@ export class GameHub {
   async handleRaid(ws, info, msg) {
     if (msg.type === "raid_create") {
       const id = randomCode(6);
+      const boss = this.bossDef(msg.bossId);
+      const hp = clampInt(boss.hp, 40, 2000, 240);
+      const playerHp = clampInt(boss.playerHp, 20, 200, 96);
       const raid = {
         id,
-        bossHp: raidConfig.hp,
-        bossMax: raidConfig.hp,
+        bossId: boss.id,
+        bossHp: hp,
+        bossMax: hp,
+        rewardData: clampInt(boss.rewardData, 1, 200, 32),
         status: "open",
-        players: [{ playerId: info.playerId, hp: raidConfig.playerHp, connected: true, damage: 0, card: this.raidCard(msg.card) }],
+        telegraph: "",
+        log: `${boss.name} is waiting.`,
+        turns: 0,
+        players: [{ playerId: info.playerId, hp: playerHp, maxHp: playerHp, connected: true, damage: 0, card: this.raidCard(msg.card) }],
       };
       this.raids.set(id, raid);
       ws.serializeAttachment({ ...info, raidId: id });
@@ -406,7 +457,8 @@ export class GameHub {
     if (msg.type === "raid_join") {
       if (!member) {
         if (raid.players.length >= raidConfig.maxPlayers || raid.status !== "open") return this.send(ws, { type: "raid_error", error: "That raid is closed." });
-        member = { playerId: info.playerId, hp: raidConfig.playerHp, connected: true, damage: 0, card: this.raidCard(msg.card) };
+        const playerHp = raid.players[0] ? raid.players[0].maxHp : 96;
+        member = { playerId: info.playerId, hp: playerHp, maxHp: playerHp, connected: true, damage: 0, card: this.raidCard(msg.card) };
         raid.players.push(member);
       } else {
         member.connected = true;
@@ -426,12 +478,31 @@ export class GameHub {
     }
     if (msg.type === "raid_move") {
       if (raid.status !== "open" || member.hp <= 0) return;
-      const dmg = 6 + Math.floor((member.card.power || 12) / 6);
-      raid.bossHp = Math.max(0, raid.bossHp - dmg);
-      member.damage += dmg;
-      if (raid.bossHp <= 0) raid.status = "won";
-      else member.hp = Math.max(0, member.hp - raidConfig.bossRetaliation);
-      if (raid.players.every((entry) => entry.hp <= 0)) raid.status = "lost";
+      const action = msg.action === "guard" ? "guard" : "attack";
+      const phase = this.phaseFor(raid);
+      if (action === "attack") {
+        const dmg = 6 + Math.floor((member.card.power || 12) / 6);
+        raid.bossHp = Math.max(0, raid.bossHp - dmg);
+        member.damage += dmg;
+        raid.log = `${member.card.name || "A partner"} hit for ${dmg}.`;
+      } else {
+        raid.log = `${member.card.name || "A partner"} guarded.`;
+      }
+      raid.turns += 1;
+      if (raid.bossHp <= 0) {
+        raid.status = "won";
+        raid.telegraph = "";
+        const helpers = raid.players.filter((entry) => entry.damage > 0).length;
+        raid.rewardData = clampInt((this.bossDef(raid.bossId).rewardData || 32) + Math.max(0, helpers - 1) * 8, 1, 200, 32);
+        raid.log = `${this.bossDef(raid.bossId).name} fell.`;
+      } else {
+        const heavy = Boolean(raid.telegraph);
+        const hit = heavy ? (action === "guard" ? 2 : 10) : (action === "guard" ? 1 : 3);
+        member.hp = Math.max(0, member.hp - hit);
+        if (heavy) raid.telegraph = "";
+        else if (raid.turns % 3 === 0) raid.telegraph = this.phaseFor(raid).telegraph || phase.telegraph || "";
+        if (raid.players.every((entry) => entry.hp <= 0)) raid.status = "lost";
+      }
       await this.save();
       this.broadcastRaid(raid);
       return;
@@ -444,7 +515,7 @@ export class GameHub {
         return;
       }
       await this.env.DB.prepare("INSERT INTO raid_claims (raid_id, player_id, claimed_at) VALUES (?, ?, ?)").bind(raid.id, info.playerId, Date.now()).run();
-      this.send(ws, { type: "raid_reward", raidId: raid.id, data: raidConfig.rewardData, already: false });
+      this.send(ws, { type: "raid_reward", raidId: raid.id, data: raid.rewardData || 32, already: false });
     }
   }
 

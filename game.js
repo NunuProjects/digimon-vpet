@@ -260,6 +260,8 @@
       formUntil: 0,
       formPower: 0,
       formBase: "",
+      formHold: null,
+      trait: "",
       stagePraise: 0,
       lastPraiseAt: 0,
       praiseWins: 0,
@@ -524,6 +526,8 @@
     merged.formUntil = Math.max(0, Number(merged.formUntil) || 0);
     merged.formPower = Math.max(0, Number(merged.formPower) || 0);
     merged.formBase = merged.formBase || "";
+    merged.formHold = merged.formHold && typeof merged.formHold === "object" ? merged.formHold : null;
+    merged.trait = merged.trait || "";
     if (window.VPET_EXPANSION) window.VPET_EXPANSION.ensurePetUid(merged);
     return merged;
   }
@@ -699,7 +703,7 @@
   function goNav(section) {
     const stored = window.VPET_EXPANSION && window.VPET_EXPANSION.vault().pets.length;
     if ((!state.hatched || state.dead) && !stored) return;
-    if ((!state.hatched || state.dead) && section !== "more" && section !== "home") return;
+    if ((!state.hatched || state.dead) && section !== "more" && section !== "home" && section !== "status") return;
     if (busy()) return;
     menuIndex = 0;
     if (section === "home") uiScreen = stored && (!state.hatched || state.dead) ? "storage" : "home";
@@ -1043,14 +1047,14 @@
 
   const MENUS = {
     root: [
-      { id: "bag", label: "Bag" },
-      { id: "storage", label: "Storage" },
-      { id: "farm", label: "Farm" },
-      { id: "quests", label: "Quests" },
-      { id: "colosseum", label: "Colosseum" },
-      { id: "raid", label: "Raid" },
-      { id: "shop", label: "Shop" },
-      { id: "evolve", label: "Evolve" },
+      { id: "bag", label: "Bag", icon: "i-book" },
+      { id: "storage", label: "Storage", icon: "i-storage" },
+      { id: "farm", label: "Farm", icon: "i-farm" },
+      { id: "quests", label: "Quests", icon: "i-quest" },
+      { id: "colosseum", label: "Colosseum", icon: "i-cup" },
+      { id: "raid", label: "Raid", icon: "i-raid" },
+      { id: "shop", label: "Shop", icon: "i-shop" },
+      { id: "evolve", label: "Evolve", icon: "i-evolve" },
       { id: "online", label: "Online" },
       { id: "options", label: "Settings" },
     ],
@@ -1241,7 +1245,10 @@
       if (item.id === "music") label = musicOn ? "Music: On" : "Music: Off";
       if (item.id === "sfx") label = sfxOn ? "Effects: On" : "Effects: Off";
       if (item.id === "lights") label = state.lightsOn ? "Lights Off" : "Lights On";
-      li.textContent = label;
+      if (item.icon) {
+        li.classList.add("menu-mode");
+        li.innerHTML = `<svg class="icon"><use href="#${item.icon}"/></svg><span>${label}</span>`;
+      } else li.textContent = label;
       if (index === menuIndex) li.classList.add("active");
       li.addEventListener("click", () => {
         menuIndex = index;
@@ -2045,6 +2052,7 @@
       stored.stored = false;
       stored.lastTick = now();
       state = normalizeState(stored);
+      uiScreen = "home";
       saveState();
       render();
       return "";
@@ -2731,7 +2739,7 @@
       maybeAwardItem("sparkchip", state.battlesWon >= 3);
       if (window.VPET_EXPANSION) {
         const rewards = window.VPET_EXPANSION.expansion().rewards || {};
-        window.VPET_EXPANSION.addData(rewards.battleWin || 6);
+        if (!battleSession.challenge) window.VPET_EXPANSION.addData(rewards.battleWin || 5);
         window.VPET_EXPANSION.onBattleEnd(true, battleSession);
       }
       els.battleLog.textContent = "Victory! Returning soon...";
@@ -2743,7 +2751,7 @@
       state.happiness = clamp(state.happiness - 1, 0, 4);
       if (window.VPET_EXPANSION) {
         const rewards = window.VPET_EXPANSION.expansion().rewards || {};
-        window.VPET_EXPANSION.addData(rewards.battleLoss || 2);
+        if (!battleSession.challenge) window.VPET_EXPANSION.addData(rewards.battleLoss || 1);
         window.VPET_EXPANSION.onBattleEnd(false, battleSession);
       }
       setFeedback(`Lost to ${battleSession.foe.name}. Your pet is injured.`);
@@ -3314,7 +3322,7 @@
       els.deathText.textContent = `${currentCreature().name} passed away from ${state.deathCause || "neglect"}.${awayNote}`;
       const stored = window.VPET_EXPANSION && window.VPET_EXPANSION.vault().pets.length;
       if (els.deathStorageBtn) els.deathStorageBtn.classList.toggle("hidden", !stored);
-    } else if (!hatched && (uiScreen === "storage" || uiScreen === "farm")) {
+    } else if (!hatched && ["storage", "farm", "quests", "colosseum", "raid", "shop", "evolve"].includes(uiScreen)) {
       showView("hub");
       if (window.VPET_EXPANSION) window.VPET_EXPANSION.renderHub(uiScreen);
     } else if (!hatched && uiScreen === "menu") {
@@ -3382,6 +3390,8 @@
         bits.push(`${vault.data} Data`);
         bits.push(`Gen ${state.generation || vault.lineage.generation || 1}`);
         if (vault.lineage.parentName) bits.push(`From ${vault.lineage.parentName}`);
+        const trait = state.trait && window.VPET_EXPANSION.traitInfo ? window.VPET_EXPANSION.traitInfo(state.trait) : null;
+        if (trait) bits.push(trait.name);
       }
       els.condition.textContent = bits.join(" · ");
       const quirk = personalityInfo();
@@ -3422,6 +3432,11 @@
       els.petFeedback.hidden = true;
       els.callBadge.classList.toggle("hidden", !state.calling);
       els.sleepBadge.classList.toggle("hidden", !state.sleeping || state.frozen);
+      const dataBadge = document.getElementById("data-badge");
+      if (dataBadge && window.VPET_EXPANSION) {
+        dataBadge.classList.remove("hidden");
+        dataBadge.querySelector("span").textContent = `${window.VPET_EXPANSION.vault().data} Data`;
+      }
       if (els.menuHint) els.menuHint.textContent = state.frozen ? "Frozen. Settings can thaw." : "";
       els.messRow.innerHTML = "";
       for (let i = 0; i < state.mess; i += 1) {
@@ -3458,7 +3473,10 @@
     } else {
       state.lastTick = now();
     }
-    if (window.VPET_EXPANSION) window.VPET_EXPANSION.tickFarm(TIME.liveTick);
+    if (window.VPET_EXPANSION) {
+      window.VPET_EXPANSION.tickFarm(TIME.liveTick);
+      if (window.VPET_EXPANSION.syncForms) window.VPET_EXPANSION.syncForms();
+    }
     render();
   }
 

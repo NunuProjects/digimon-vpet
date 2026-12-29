@@ -9,11 +9,15 @@
     { "id": "fixanti", "name": "Fixture Cross", "stage": "champion", "attribute": "Data", "power": 33, "animation": "garurumon", "color": "#68c", "blurb": "Test-only X form." },
     { "id": "fixwarp", "name": "Fixture Leap", "stage": "ultimate", "attribute": "Vaccine", "power": 40, "animation": "metalgreymon", "color": "#da4", "blurb": "Test-only warp result." },
     { "id": "fixslide", "name": "Fixture Slide", "stage": "champion", "attribute": "Data", "power": 31, "animation": "garurumon", "color": "#6a8", "blurb": "Test-only slide result." },
-    { "id": "fixspirit", "name": "Fixture Ember", "stage": "champion", "attribute": "Vaccine", "power": 32, "animation": "birdramon", "color": "#e84", "blurb": "Test-only spirit form." }
+    { "id": "fixspirit", "name": "Fixture Ember", "stage": "champion", "attribute": "Vaccine", "power": 32, "animation": "birdramon", "color": "#e84", "blurb": "Test-only spirit form." },
+    { "id": "fixfolder", "name": "Fixture Folder", "stage": "rookie", "attribute": "Free", "power": 29, "animation": "togemon", "color": "#7a6", "blurb": "Test-only species mapped through its animation field." }
   ],
   "recipes": [
-    { "id": "test-jogress", "type": "jogress", "name": "Test Jogress", "partners": ["agumon", "gabumon"], "to": "fixtwin", "permanent": true, "hint": "Agumon and Gabumon combine." },
-    { "id": "test-fusion", "type": "fusion", "name": "Test Fusion", "materials": 3, "minStage": "rookie", "to": "fixfuse", "permanent": true, "hint": "Three stored partners combine." },
+    { "id": "test-jogress", "type": "jogress", "name": "Test Jogress", "partners": ["agumon", "gabumon"], "to": "fixtwin", "permanent": true, "hint": "Agumon and Gabumon combine, sharing both lives." },
+    { "id": "test-jogress-temp", "type": "jogress", "name": "Test Brief Jogress", "partners": ["agumon", "gabumon"], "to": "fixtwin", "permanent": false, "durationMs": 120000, "hint": "A temporary pairing. Both partners return." },
+    { "id": "test-fusion", "type": "fusion", "name": "Test Fusion", "materials": 3, "minStage": "rookie", "to": "fixfuse", "permanent": true, "hint": "Three stored partners combine. Power grows with the group." },
+    { "id": "test-fusion-temp", "type": "fusion", "name": "Test Brief Fusion", "materials": 3, "minStage": "rookie", "to": "fixfuse", "permanent": false, "durationMs": 120000, "hint": "A temporary chorus. The stored partners return." },
+    { "id": "test-folder", "type": "slide", "name": "Test Folder Form", "from": ["agumon"], "to": "fixfolder", "permanent": true, "hint": "Uses a species mapped to its own animation id." },
     { "id": "test-armor", "type": "armor", "name": "Test Armor", "from": ["agumon"], "item": "armor-digimental", "to": "fixarmor", "permanent": true, "hint": "Use a Plate Crest." },
     { "id": "test-mode", "type": "modeChange", "name": "Test Mode", "from": ["greymon"], "to": "fixmode", "permanent": false, "durationMs": 120000, "hint": "Temporary stance." },
     { "id": "test-burst", "type": "burstMode", "name": "Test Burst", "from": ["metalgreymon"], "to": "fixburst", "permanent": false, "durationMs": 90000, "powerBonus": 6, "hint": "Temporary burst." },

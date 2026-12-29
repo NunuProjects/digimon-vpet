@@ -24,9 +24,9 @@ The home screen shows the partner in a habitat. Care buttons sit under the pet. 
 
 ## Expansion
 
-More opens Storage, Farm, Quests, Colosseum, Raid, Shop, and Evolve.
+More opens Storage, Farm, Quests, Colosseum, Raid, Shop, and Evolve. Each mode has its own icon.
 
-Storage keeps extra partners. A stored partner does not age, starve, or die. The Farm gives stored partners a small daily effort gain. Quests are ladders of opponents with a boss. The Colosseum runs stage-locked cups with a Data entry fee. Raids can be fought solo, or online with server-decided damage and a reward that can be claimed once. Data is the shop currency. When a partner's life ends, the next egg inherits a small capped bonus and the generation count rises.
+Storage keeps extra partners. A stored partner does not age, starve, or die. The Farm is a shared pasture with rest, play, and forage once the matching upgrades are bought. Quests are six areas with visible ladders, a boss, a first-clear reward, and a smaller repeat reward. Later areas stay locked until the previous one is cleared. The Colosseum runs Rookie, Champion, and Ultimate cups with round tracking, trophies, a daily entry limit, and a smaller prize after the first win. Raids have several bosses with telegraphed attacks. Solo play works offline. Online raids show the party and shared boss health, and co-op pays a bonus. Data is the shop currency. The shop is split into food, training, care, farm upgrades, and decorations. When a partner's life ends, the next egg inherits a named trait based on that life, plus a capped bonus and a lineage history.
 
 Alternate evolutions are recipes in `data/evolutions.json`. A recipe stays hidden until its target species exists in the roster. See `docs/alternate-evolutions.md`. Check recipes with `node scripts/validate-recipes.mjs`.
 

@@ -35,9 +35,11 @@ Copy an existing entry in `data/digimon.json` and change the fields. `id` must m
 
 `stage` must be `baby`, `rookie`, `champion`, or `ultimate`.
 
+If the new species has its own animation folder, add that folder to `assets/animations/index.json` under the species id, or set `"animation"` to an existing id. The game reads that field at runtime.
+
 ## Jogress
 
-Two specific partners. One must be active and the other stored. Both are consumed into the new form.
+Two specific partners. One must be active and the other stored. Jogress blends both partners' care and battle history into one form. A permanent Jogress uses both partners up. A temporary Jogress returns both partners when the form ends.
 
 ```json
 {
@@ -53,7 +55,7 @@ Two specific partners. One must be active and the other stored. Both are consume
 
 ## Fusion
 
-Three or more stored partners. The active partner is not consumed. The result is stored.
+Three or more stored partners of any species that meet the stage rule. Fusion does not need a named pair. The active partner stays. The result is stored, and its starting effort grows with the number and stage of the materials. A temporary Fusion returns the materials when the form ends.
 
 ```json
 {
