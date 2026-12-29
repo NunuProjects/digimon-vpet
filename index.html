@@ -40,6 +40,10 @@
               <span id="meter-hunger" class="hearts" aria-label="Hunger"></span>
             </div>
             <div class="meter">
+              <span>Strength</span>
+              <span id="meter-strength" class="hearts" aria-label="Strength"></span>
+            </div>
+            <div class="meter">
               <span>Happy</span>
               <span id="meter-happy" class="hearts" aria-label="Happiness"></span>
             </div>
@@ -55,13 +59,23 @@
 
           <dl class="stats">
             <div><dt>Weight</dt><dd id="stat-weight">0g</dd></div>
-            <div><dt>Strength</dt><dd id="stat-strength">0</dd></div>
+            <div><dt>Power</dt><dd id="stat-power">0</dd></div>
             <div><dt>Effort</dt><dd id="stat-effort">0</dd></div>
             <div><dt>Mistakes</dt><dd id="stat-mistakes">0</dd></div>
-            <div><dt>Battles</dt><dd id="stat-battles">0-0</dd></div>
+            <div><dt>Win %</dt><dd id="stat-battles">0-0</dd></div>
             <div><dt>Age</dt><dd id="stat-age">0m</dd></div>
           </dl>
           <p id="condition-line" class="condition-line"></p>
+        </div>
+
+        <div id="feed-view" class="view hidden">
+          <p class="panel-title">Feed</p>
+          <p class="status">Meat fills hunger. Protein fills strength.</p>
+          <div class="feed-choices">
+            <button id="meat-btn" type="button">Meat</button>
+            <button id="protein-btn" type="button">Protein</button>
+            <button id="feed-cancel-btn" type="button" class="ghost-ink">Back</button>
+          </div>
         </div>
 
         <div id="train-view" class="view hidden">
@@ -120,9 +134,12 @@
         <button id="feed-btn" type="button" disabled>Feed</button>
         <button id="train-btn" type="button" disabled>Train</button>
         <button id="clean-btn" type="button" disabled>Clean</button>
-        <button id="rest-btn" type="button" disabled>Rest</button>
+        <button id="lights-btn" type="button" disabled>Lights</button>
         <button id="heal-btn" type="button" disabled>Heal</button>
         <button id="battle-btn" type="button" disabled>Battle</button>
+        <button id="scold-btn" type="button" disabled>Scold</button>
+        <button id="freeze-btn" type="button" disabled>Freeze</button>
+        <button id="pace-btn" type="button" class="ghost">Pace: Fast</button>
         <button id="sound-btn" type="button" class="ghost">Sound: Off</button>
         <button id="reset-btn" type="button" class="ghost">New Egg</button>
       </div>
@@ -139,7 +156,7 @@
       </div>
     </div>
 
-    <p class="note">Sprites come from the animation set in this repo. <a href="assets/animations/gallery.html">View all animations</a></p>
+    <p class="note">Sprites come from the animation set in this repo. <a href="assets/animations/gallery.html">View all animations</a> · <a href="docs/vpet-research.md">Care research</a></p>
   </main>
   <script src="creatures.js"></script>
   <script src="assets/animations/player.js"></script>

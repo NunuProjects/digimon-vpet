@@ -12,7 +12,11 @@ Hatch an egg, care for the Baby, and keep the save in this browser.
 
 The core loop:
 
-- Hunger, happiness, energy, and health use heart meters.
+- Hunger, strength, happiness, energy, and health use heart meters.
+- Feed offers meat for hunger or protein for strength. Stuffing meat until the pet refuses counts as an overfeed.
+- Lights should go off at bedtime. Leaving them on, or waking a sleeper, is tracked separately from care mistakes.
+- Freeze pauses aging and care until you thaw the pet.
+- Pace can be Fast or Classic. Fast is the default for a browser tab.
 - The pet calls for attention when hungry, dirty, sick, tired, or lonely. Ignoring a call is a care mistake.
 - Mess appears over time and after meals. Clean it before it piles up.
 - Feeding when full overfeeds, adds weight, and can cause sickness.
@@ -26,9 +30,11 @@ The core loop:
 - Sound is generated in the browser, muted by default, and can be toggled.
 - Sprites use the animation player in `assets/animations/player.js`. If a sheet fails to load, the CSS placeholder is shown instead.
 
-Stages are Baby, Rookie, Champion, and Ultimate. Each starter follows one usual line, for example Botamon to Agumon to Greymon to MetalGreymon.
+Stages are Baby, Rookie, Champion, and Ultimate. Each starter has a usual line, for example Botamon to Agumon to Greymon to MetalGreymon. Care mistakes, training, and battle results can cross a pet onto another species already in the animation set.
 
-Early stages are short so a new player can see a Rookie in about a minute and a half. Champion and Ultimate arrive sooner if care, training, and battles go well, and still arrive later if the pet is neglected.
+Fast pace keeps Baby short so a new player sees a Rookie quickly. Classic pace uses longer hearts, calls, and stage timers. Switch Pace on the device.
+
+More detail on the source rules is in `docs/vpet-research.md`.
 
 If the tab was closed, the game catches up on return, capped at 8 hours.
 
@@ -68,6 +74,7 @@ Add query parameters to the page URL. These overwrite the current save, so use t
 | URL | Effect |
 | --- | --- |
 | `?speed=20` | 20x faster clocks, including evolution timers |
+| `?pace=classic` | Use the slower Classic clocks |
 | `?stage=rookie` | Jump to Agumon |
 | `?stage=champion` | Jump to Greymon |
 | `?stage=ultimate` | Jump to MetalGreymon |

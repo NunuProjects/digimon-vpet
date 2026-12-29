@@ -6,19 +6,8 @@
   const SAVE_KEY = "digimon-vpet-save-v2";
   const MUTE_KEY = "digimon-vpet-muted";
 
+  const PACE_KEY = "digimon-vpet-pace";
   const TIME = {
-    hungerDrop: 180 * 1000,
-    happyDrop: 240 * 1000,
-    energyDrop: 300 * 1000,
-    messSpawn: 210 * 1000,
-    sickTick: 150 * 1000,
-    weightTick: 240 * 1000,
-    callTimeout: 90 * 1000,
-    neglectDeath: 12 * 60 * 1000,
-    sickDeath: 10 * 60 * 1000,
-    starveDeath: 8 * 60 * 1000,
-    sleepDuration: 22 * 1000,
-    sleepEnergy: 7 * 1000,
     actionCooldown: 1200,
     trainCooldown: 6000,
     battleCooldown: 8000,
@@ -26,11 +15,29 @@
     offlineCap: 8 * 60 * 60 * 1000,
     liveTick: 1000,
     simStep: 5000,
+    sleepEnergy: 7 * 1000,
   };
 
   const params = new URLSearchParams(window.location.search);
   const TIME_SCALE = clamp(Number(params.get("speed")) || 1, 1, 60);
   const DEBUG = params.get("debug") === "1";
+  let paceId = loadPace();
+
+  function loadPace() {
+    const fromQuery = params.get("pace");
+    if (fromQuery === "classic" || fromQuery === "fast") return fromQuery;
+    const saved = localStorage.getItem(PACE_KEY);
+    return saved === "classic" ? "classic" : "fast";
+  }
+
+  function pace() {
+    return DATA.PACING[paceId] || DATA.PACING.fast;
+  }
+
+  function stageDuration(stageId) {
+    const table = pace().stageMs || {};
+    return table[stageId] || 0;
+  }
 
   const els = {
     screen: document.getElementById("screen"),
@@ -44,10 +51,17 @@
     feedBtn: document.getElementById("feed-btn"),
     trainBtn: document.getElementById("train-btn"),
     cleanBtn: document.getElementById("clean-btn"),
-    restBtn: document.getElementById("rest-btn"),
+    lightsBtn: document.getElementById("lights-btn"),
     healBtn: document.getElementById("heal-btn"),
     battleBtn: document.getElementById("battle-btn"),
+    scoldBtn: document.getElementById("scold-btn"),
+    freezeBtn: document.getElementById("freeze-btn"),
+    paceBtn: document.getElementById("pace-btn"),
     soundBtn: document.getElementById("sound-btn"),
+    feedView: document.getElementById("feed-view"),
+    meatBtn: document.getElementById("meat-btn"),
+    proteinBtn: document.getElementById("protein-btn"),
+    feedCancelBtn: document.getElementById("feed-cancel-btn"),
     resetBtn: document.getElementById("reset-btn"),
     sprite: document.getElementById("sprite"),
     petName: document.getElementById("pet-name"),
@@ -58,11 +72,12 @@
     sleepBadge: document.getElementById("sleep-badge"),
     messRow: document.getElementById("mess-row"),
     meterHunger: document.getElementById("meter-hunger"),
+    meterStrength: document.getElementById("meter-strength"),
     meterHappy: document.getElementById("meter-happy"),
     meterEnergy: document.getElementById("meter-energy"),
     meterHealth: document.getElementById("meter-health"),
     weight: document.getElementById("stat-weight"),
-    strength: document.getElementById("stat-strength"),
+    power: document.getElementById("stat-power"),
     effort: document.getElementById("stat-effort"),
     mistakes: document.getElementById("stat-mistakes"),
     battles: document.getElementById("stat-battles"),
@@ -151,11 +166,25 @@
       creatureId: null,
       stage: "egg",
       hunger: 3,
+      strengthHearts: 3,
       happiness: 3,
       energy: 4,
       health: 4,
       strength: 1,
       effort: 0,
+      stageTrain: 0,
+      stageCareMistakes: 0,
+      stageOverfeeds: 0,
+      sleepDisturbances: 0,
+      stageBattlesWon: 0,
+      stageBattlesLost: 0,
+      recentBattles: [],
+      lightsOn: true,
+      frozen: false,
+      medicineDoses: 0,
+      ailmentCount: 0,
+      discipline: 0,
+      stuffed: false,
       weight: 8,
       ageMs: 0,
       stageAgeMs: 0,
@@ -175,6 +204,7 @@
       lastBattleAt: 0,
       hungerAcc: 0,
       happyAcc: 0,
+      strengthAcc: 0,
       energyAcc: 0,
       messAcc: 0,
       sickAcc: 0,
@@ -199,6 +229,7 @@
     next.stage = creature.stage;
     next.weight = creature.stage === "baby" ? 8 : idealMid(creature.stage);
     next.strength = Math.max(1, stageInfo(creature.stage).order);
+    next.strengthHearts = 3;
     return next;
   }
 
@@ -262,10 +293,24 @@
       merged.stage = "baby";
     }
     merged.hunger = clamp(Number(merged.hunger) || 0, 0, 4);
+    merged.strengthHearts = clamp(Number(merged.strengthHearts == null ? 3 : merged.strengthHearts) || 0, 0, 4);
     merged.happiness = clamp(Number(merged.happiness) || 0, 0, 4);
+    merged.stageTrain = Math.max(0, Number(merged.stageTrain) || 0);
+    merged.stageCareMistakes = Math.max(0, Number(merged.stageCareMistakes) || 0);
+    merged.stageOverfeeds = Math.max(0, Number(merged.stageOverfeeds) || 0);
+    merged.sleepDisturbances = Math.max(0, Number(merged.sleepDisturbances) || 0);
+    merged.stageBattlesWon = Math.max(0, Number(merged.stageBattlesWon) || 0);
+    merged.stageBattlesLost = Math.max(0, Number(merged.stageBattlesLost) || 0);
+    merged.recentBattles = Array.isArray(merged.recentBattles) ? merged.recentBattles.slice(-15) : [];
+    merged.lightsOn = merged.lightsOn !== false;
+    merged.frozen = Boolean(merged.frozen);
+    merged.medicineDoses = Math.max(0, Number(merged.medicineDoses) || 0);
+    merged.ailmentCount = Math.max(0, Number(merged.ailmentCount) || 0);
+    merged.discipline = clamp(Number(merged.discipline) || 0, 0, 4);
+    merged.stuffed = Boolean(merged.stuffed);
     merged.energy = clamp(Number(merged.energy) || 0, 0, 4);
     merged.health = clamp(Number(merged.health) || 0, 0, 4);
-    merged.mess = clamp(Number(merged.mess) || 0, 0, 4);
+    merged.mess = clamp(Number(merged.mess) || 0, 0, 8);
     merged.weight = Math.max(1, Number(merged.weight) || 8);
     merged.strength = Math.max(0, Number(merged.strength) || 0);
     merged.effort = Math.max(0, Number(merged.effort) || 0);
@@ -321,20 +366,67 @@
   function conditionStatus() {
     if (!state.hatched || state.dead) return "";
     const name = currentCreature().name;
+    if (state.frozen) return `${name} is frozen.`;
+    if (state.sleeping && state.lightsOn) return `${name} is asleep with the lights on.`;
     if (state.sleeping) return `${name} is sleeping.`;
     if (state.sick && state.injured) return `${name} is sick and injured.`;
     if (state.sick) return `${name} is sick.`;
     if (state.injured) return `${name} is injured.`;
     if (state.calling === "hungry") return `${name} is hungry!`;
-    if (state.calling === "dirty") return `${name} needs cleaning!`;
-    if (state.calling === "sick") return `${name} needs medicine!`;
-    if (state.calling === "tired") return `${name} is exhausted!`;
-    if (state.calling === "lonely") return `${name} wants attention!`;
+    if (state.calling === "strength") return `${name} needs protein or training!`;
+    if (state.calling === "lights") return `${name} wants the lights off!`;
+    if (state.calling === "discipline") return `${name} is calling for no reason.`;
     if (state.hunger <= 1) return `${name} is getting hungry.`;
+    if (state.strengthHearts <= 1) return `${name} looks weak.`;
     if (state.mess > 0) return `${name} made a mess.`;
     if (state.energy <= 1) return `${name} looks tired.`;
     if (state.happiness <= 1) return `${name} looks bored.`;
     return `${name} is doing fine.`;
+  }
+
+  function petHour() {
+    if (pace().useRealClock) return new Date().getHours();
+    const dayMs = pace().dayMs || 24 * 60 * 1000;
+    return (Math.floor((state.ageMs / dayMs) * 24) + 9) % 24;
+  }
+
+  function isBedtime() {
+    const hour = petHour();
+    return hour >= 20 || hour < 8;
+  }
+
+  function currentPower() {
+    const creature = currentCreature();
+    return (creature.power || 8) + state.strengthHearts * 2 + Math.floor(state.effort / 2);
+  }
+
+  function winRate() {
+    const recent = state.recentBattles || [];
+    if (!recent.length) {
+      const total = state.battlesWon + state.battlesLost;
+      return total ? state.battlesWon / total : 0;
+    }
+    const wins = recent.filter(Boolean).length;
+    return wins / recent.length;
+  }
+
+  function attributeBonus(playerAttr, enemyAttr) {
+    if (!playerAttr || !enemyAttr || playerAttr === "Free" || enemyAttr === "Free") return 0;
+    if (playerAttr === enemyAttr) return 0;
+    const beats = { Vaccine: "Virus", Virus: "Data", Data: "Vaccine" };
+    if (beats[playerAttr] === enemyAttr) return 0.1;
+    if (beats[enemyAttr] === playerAttr) return -0.1;
+    return 0;
+  }
+
+  function resetStageCounters() {
+    state.stageTrain = 0;
+    state.stageCareMistakes = 0;
+    state.stageOverfeeds = 0;
+    state.sleepDisturbances = 0;
+    state.stageBattlesWon = 0;
+    state.stageBattlesLost = 0;
+    state.ailmentCount = 0;
   }
 
   function paintSprite(el, creature) {
@@ -364,10 +456,12 @@
   }
 
   function restingLoop() {
+    if (state.frozen) return "sleep";
     if (state.sleeping) return "sleep";
     if (state.sick) return "sick";
     if (state.injured) return "injured";
     if (state.hunger <= 1) return "hungry";
+    if (state.strengthHearts <= 1) return "tired";
     if (state.mess >= 2) return "dirty";
     if (state.energy <= 1) return "tired";
     if (state.happiness <= 1) return "sad";
@@ -389,6 +483,7 @@
     if (!el) return null;
     const creature = creatureById(species);
     paintSprite(el, creature);
+    if (window.DigimonAnimations) el.classList.add("anim-pending");
     if (!window.DigimonAnimations) return null;
     if (!sprites[key] && el.digimonSprite) sprites[key] = el.digimonSprite;
     if (sprites[key] && sprites[key].species === species) {
@@ -410,17 +505,20 @@
         );
       }
       if (sprites[key]) {
+        el.classList.remove("anim-pending");
         el.classList.add("anim-ready");
         el.style.background = "none";
         if (opts && opts.facing) sprites[key].setFacing(opts.facing);
         if (opts && opts.loop) sprites[key].setLoop(opts.loop);
       } else {
         el.classList.remove("anim-ready");
+        el.classList.remove("anim-pending");
         paintSprite(el, creature);
       }
       return sprites[key];
     } catch (err) {
       el.classList.remove("anim-ready");
+      el.classList.remove("anim-pending");
       paintSprite(el, creature);
       return null;
     } finally {
@@ -525,6 +623,7 @@
     const views = {
       egg: els.eggView,
       pet: els.petView,
+      feed: els.feedView,
       train: els.trainView,
       battle: els.battleView,
       evolve: els.evolveView,
@@ -536,11 +635,11 @@
   }
 
   function busy() {
-    return mode === "train" || mode === "battle" || mode === "evolve";
+    return mode === "train" || mode === "battle" || mode === "evolve" || mode === "feed";
   }
 
   function canAct() {
-    if (!state.hatched || state.dead || busy()) return false;
+    if (!state.hatched || state.dead || state.frozen || busy()) return false;
     if (now() - lastActionAt < TIME.actionCooldown) return false;
     return true;
   }
@@ -557,12 +656,13 @@
   }
 
   function maybeStartCall() {
-    if (state.calling || state.sleeping || state.dead) return;
-    if (state.sick || state.injured) state.calling = "sick";
-    else if (state.hunger <= 1) state.calling = "hungry";
-    else if (state.mess >= 2) state.calling = "dirty";
-    else if (state.energy <= 1) state.calling = "tired";
-    else if (state.happiness <= 1) state.calling = "lonely";
+    if (state.calling || state.dead || state.frozen) return;
+    if (state.sleeping && state.lightsOn) state.calling = "lights";
+    else if (!state.sleeping && state.hunger <= 0) state.calling = "hungry";
+    else if (!state.sleeping && state.strengthHearts <= 0) state.calling = "strength";
+    else if (!state.sleeping && state.hunger >= 4 && state.happiness >= 3 && state.discipline < 4 && Math.random() < 0.002) {
+      state.calling = "discipline";
+    }
     if (state.calling) {
       state.callAgeMs = 0;
       beep(740, 0.08);
@@ -571,6 +671,7 @@
 
   function registerMistake(reason) {
     state.careMistakes += 1;
+    state.stageCareMistakes += 1;
     state.happiness = clamp(state.happiness - 1, 0, 4);
     state.calling = null;
     state.callAgeMs = 0;
@@ -580,32 +681,60 @@
 
   function startSleep() {
     state.sleeping = true;
-    state.sleepLeftMs = TIME.sleepDuration;
-    state.calling = state.calling === "tired" ? null : state.calling;
-    if (!state.calling) state.callAgeMs = 0;
+    state.sleepLeftMs = (pace().sleepHours || 8) * ((pace().dayMs || 86400000) / 24);
+    if (state.lightsOn) {
+      state.calling = "lights";
+      state.callAgeMs = 0;
+    }
   }
 
   function wakeUp() {
     state.sleeping = false;
     state.sleepLeftMs = 0;
     state.sleepEnergyAcc = 0;
+    state.lightsOn = true;
+    if (state.calling === "lights") {
+      state.calling = null;
+      state.callAgeMs = 0;
+    }
+  }
+
+  function disturbSleep() {
+    if (!state.sleeping) return false;
+    state.sleepDisturbances += 1;
+    wakeUp();
+    setFeedback(`${currentCreature().name} was woken up.`);
+    return true;
   }
 
   function makeSick(reason) {
     if (state.sick) return;
     state.sick = true;
+    state.ailmentCount += 1;
+    state.medicineDoses = Math.max(state.medicineDoses, 1);
     state.health = clamp(state.health - 1, 0, 4);
     setFeedback(`${currentCreature().name} got sick (${reason}).`);
     beep(160, 0.16);
+  }
+
+  function makeInjured(reason) {
+    if (state.injured) return;
+    state.injured = true;
+    state.ailmentCount += 1;
+    state.medicineDoses = Math.max(state.medicineDoses, 1 + (Math.random() < 0.35 ? 1 : 0));
+    state.health = clamp(state.health - 1, 0, 4);
+    setFeedback(`${currentCreature().name} is injured (${reason}).`);
   }
 
   function checkDeath() {
     if (!state.hatched || state.dead) return;
     let cause = "";
     if (state.health <= 0) cause = "health ran out";
-    else if (state.starveMs >= TIME.starveDeath) cause = "starvation";
-    else if (state.sickMs >= TIME.sickDeath) cause = "untreated sickness";
-    else if (state.neglectMs >= TIME.neglectDeath) cause = "prolonged neglect";
+    else if (state.starveMs >= pace().emptyHeartDeath) cause = "empty hearts";
+    else if (state.sickMs >= pace().untreatedDeath) cause = "untreated sickness or injury";
+    else if (state.ailmentCount >= 15) cause = "too many illnesses";
+    else if (state.stageCareMistakes >= 20) cause = "too many care mistakes";
+    else if (state.neglectMs >= pace().neglectDeath) cause = "prolonged neglect";
     if (!cause) return;
     state.dead = true;
     state.sleeping = false;
@@ -617,28 +746,34 @@
 
   function pickEvolution(creature) {
     const rules = creature.evolves || [];
-    const battles = state.battlesWon + state.battlesLost;
-    const winRate = battles ? state.battlesWon / battles : 0;
+    const battles = state.stageBattlesWon + state.stageBattlesLost;
+    const rate = winRate();
+    const ageScale = paceId === "classic" ? 5 : 1;
     for (let i = 0; i < rules.length; i += 1) {
       const rule = rules[i];
-      if (rule.maxCareMistakes != null && state.careMistakes > rule.maxCareMistakes) continue;
-      if (rule.minCareMistakes != null && state.careMistakes < rule.minCareMistakes) continue;
+      if (rule.maxCareMistakes != null && state.stageCareMistakes > rule.maxCareMistakes) continue;
+      if (rule.minCareMistakes != null && state.stageCareMistakes < rule.minCareMistakes) continue;
+      if (rule.minTrain != null && state.stageTrain < rule.minTrain) continue;
+      if (rule.maxTrain != null && state.stageTrain > rule.maxTrain) continue;
       if (rule.minEffort != null && state.effort < rule.minEffort) continue;
-      if (rule.minWins != null && state.battlesWon < rule.minWins) continue;
+      if (rule.minWins != null && state.stageBattlesWon < rule.minWins) continue;
       if (rule.minBattles != null && battles < rule.minBattles) continue;
-      if (rule.minWinRate != null && battles > 0 && winRate < rule.minWinRate) continue;
+      if (rule.minWinRate != null && battles > 0 && rate < rule.minWinRate) continue;
+      if (rule.maxWinRate != null && rate > rule.maxWinRate) continue;
+      if (rule.minOverfeeds != null && state.stageOverfeeds < rule.minOverfeeds) continue;
+      if (rule.maxSleepDisturbances != null && state.sleepDisturbances > rule.maxSleepDisturbances) continue;
       if (rule.maxWeight != null && state.weight > rule.maxWeight) continue;
       if (rule.minWeight != null && state.weight < rule.minWeight) continue;
-      if (rule.minAgeMs != null && state.stageAgeMs < rule.minAgeMs) continue;
+      if (rule.minAgeMs != null && state.stageAgeMs < rule.minAgeMs * ageScale) continue;
       return rule.to;
     }
     return null;
   }
 
   function evolveIfReady(silent) {
-    if (!state.hatched || state.dead || state.sleeping) return false;
-    const stage = stageInfo(state.stage);
-    if (!stage.durationMs || state.stageAgeMs < stage.durationMs) return false;
+    if (!state.hatched || state.dead || state.frozen) return false;
+    const duration = stageDuration(state.stage);
+    if (!duration || state.stageAgeMs < duration) return false;
     const nextId = pickEvolution(currentCreature());
     if (!nextId || !DATA.CREATURES[nextId]) return false;
     const from = currentCreature();
@@ -648,6 +783,7 @@
     state.stageAgeMs = 0;
     state.weight = clamp(state.weight + 3, 1, 80);
     state.happiness = clamp(state.happiness + 1, 0, 4);
+    resetStageCounters();
     pendingEvolve = {
       fromId: pendingEvolve && pendingEvolve.fromId ? pendingEvolve.fromId : from.id,
       fromName: pendingEvolve && pendingEvolve.fromName ? pendingEvolve.fromName : from.name,
@@ -666,6 +802,8 @@
 
   function advance(dtMs, silent) {
     if (!state.hatched || state.dead || dtMs <= 0) return;
+    if (state.frozen) return;
+    const clock = pace();
     const dt = dtMs * TIME_SCALE;
     state.ageMs += dt;
 
@@ -673,19 +811,21 @@
       state.sleepLeftMs -= dt;
       state.sleepEnergyAcc += dt;
       state.hungerAcc += dt * 0.45;
+      state.strengthAcc += dt * 0.45;
       while (state.sleepEnergyAcc >= TIME.sleepEnergy) {
         state.sleepEnergyAcc -= TIME.sleepEnergy;
         state.energy = clamp(state.energy + 1, 0, 4);
       }
-      if (state.sleepLeftMs <= 0 || state.energy >= 4) wakeUp();
+      if (state.sleepLeftMs <= 0 || !isBedtime()) wakeUp();
     } else {
       state.stageAgeMs += dt;
       state.hungerAcc += dt;
+      state.strengthAcc += dt;
       state.happyAcc += dt;
       state.energyAcc += dt;
       state.messAcc += dt;
       state.weightAcc += dt;
-      if (state.sick) {
+      if (state.sick || state.injured) {
         state.sickAcc += dt;
         state.sickMs += dt;
       } else {
@@ -693,52 +833,60 @@
       }
     }
 
-    while (state.hungerAcc >= TIME.hungerDrop) {
-      state.hungerAcc -= TIME.hungerDrop;
+    while (state.hungerAcc >= clock.hungerDrop) {
+      state.hungerAcc -= clock.hungerDrop;
       state.hunger = clamp(state.hunger - 1, 0, 4);
+      state.stuffed = false;
     }
-    while (state.happyAcc >= TIME.happyDrop) {
-      state.happyAcc -= TIME.happyDrop;
+    while (state.strengthAcc >= clock.strengthDrop) {
+      state.strengthAcc -= clock.strengthDrop;
+      if (!state.sleeping) state.strengthHearts = clamp(state.strengthHearts - 1, 0, 4);
+    }
+    while (state.happyAcc >= clock.happyDrop) {
+      state.happyAcc -= clock.happyDrop;
       if (!state.sleeping) state.happiness = clamp(state.happiness - 1, 0, 4);
     }
-    while (state.energyAcc >= TIME.energyDrop) {
-      state.energyAcc -= TIME.energyDrop;
+    while (state.energyAcc >= clock.energyDrop) {
+      state.energyAcc -= clock.energyDrop;
       if (!state.sleeping) state.energy = clamp(state.energy - 1, 0, 4);
     }
-    while (state.messAcc >= TIME.messSpawn) {
-      state.messAcc -= TIME.messSpawn;
-      if (state.mess < 4) state.mess += 1;
+    while (state.messAcc >= clock.messSpawn) {
+      state.messAcc -= clock.messSpawn;
+      if (state.mess < 8) state.mess += 1;
     }
-    while (state.weightAcc >= TIME.weightTick) {
-      state.weightAcc -= TIME.weightTick;
+    while (state.weightAcc >= clock.weightTick) {
+      state.weightAcc -= clock.weightTick;
       if (state.weight > 6) state.weight -= 1;
     }
-    while (state.sickAcc >= TIME.sickTick) {
-      state.sickAcc -= TIME.sickTick;
+    while (state.sickAcc >= clock.sickTick) {
+      state.sickAcc -= clock.sickTick;
       state.health = clamp(state.health - 1, 0, 4);
     }
 
-    if (state.hunger <= 0) state.starveMs += dt;
+    if (state.hunger <= 0 || state.strengthHearts <= 0) state.starveMs += dt;
     else state.starveMs = 0;
 
-    const neglected = state.hunger <= 0 || state.mess >= 3 || state.sick || state.health <= 1;
+    const neglected = state.hunger <= 0 || state.strengthHearts <= 0 || state.sick || state.injured || state.health <= 1;
     if (neglected) state.neglectMs += dt;
     else state.neglectMs = Math.max(0, state.neglectMs - dt * 0.5);
 
-    if (state.mess >= 3 && !state.sick && state.messAcc > TIME.messSpawn * 0.2) {
-      makeSick("left in mess");
-    }
-    if (state.energy <= 0 && !state.sleeping) startSleep();
+    if (state.mess >= 8 && !state.sick) makeSick("too much mess");
+    if (!state.sleeping && isBedtime() && state.stage !== "baby") startSleep();
 
     if (state.calling) {
       state.callAgeMs += dt;
-      if (state.callAgeMs >= TIME.callTimeout) {
-        const reason = state.calling === "hungry" ? "ignored hunger"
-          : state.calling === "dirty" ? "ignored mess"
-          : state.calling === "sick" ? "ignored sickness"
-          : state.calling === "tired" ? "ignored fatigue"
-          : "ignored a call";
-        registerMistake(reason);
+      const timeout = state.calling === "lights" ? clock.lightsTimeout : clock.callTimeout;
+      if (state.callAgeMs >= timeout) {
+        if (state.calling === "discipline") {
+          state.calling = null;
+          state.callAgeMs = 0;
+        } else {
+          const reason = state.calling === "hungry" ? "ignored hunger"
+            : state.calling === "strength" ? "ignored weakness"
+            : state.calling === "lights" ? "left the lights on"
+            : "ignored a call";
+          registerMistake(reason);
+        }
       }
     } else {
       maybeStartCall();
@@ -790,35 +938,70 @@
     playPet("hatch");
   }
 
-  function feed() {
+  function openFeed() {
     if (!canAct()) return;
     if (state.sleeping) {
-      setFeedback("Let them sleep.");
-      playPet("refuse");
+      disturbSleep();
+      playPet("wake");
+      saveState();
       render();
       return;
     }
+    mode = "feed";
+    render();
+  }
+
+  function closeFeed() {
+    mode = "idle";
+    render();
+  }
+
+  function feedMeat() {
+    if (mode !== "feed") return;
     markAction();
     const name = currentCreature().name;
     if (state.hunger >= 4) {
-      state.overfeedCount += 1;
-      state.weight += 3;
-      state.happiness = clamp(state.happiness - 1, 0, 4);
-      setFeedback(`${name} is already full. Overfeeding added weight.`);
-      if (state.overfeedCount >= 2) makeSick("overfeeding");
-      beep(200, 0.1);
+      if (!state.stuffed) {
+        state.stuffed = true;
+        state.stageOverfeeds += 1;
+        state.overfeedCount += 1;
+        state.weight += 1;
+        setFeedback(`${name} refused more meat. That counts as an overfeed.`);
+        if (state.stageOverfeeds >= 3) makeSick("overfeeding");
+      } else {
+        setFeedback(`${name} will not eat more until a hunger heart empties.`);
+      }
       playPet("refuse");
     } else {
       state.hunger = clamp(state.hunger + 1, 0, 4);
-      state.weight += 2;
-      state.mess = clamp(state.mess + 1, 0, 4);
+      state.weight += 1;
+      state.mess = clamp(state.mess + 1, 0, 8);
       state.happiness = clamp(state.happiness + 1, 0, 4);
-      state.overfeedCount = 0;
       clearCallIf("hungry");
-      setFeedback(`${name} ate a meal.`);
-      beep(420, 0.08);
+      setFeedback(`${name} ate meat.`);
       playPet("eat");
     }
+    mode = "idle";
+    saveState();
+    render();
+  }
+
+  function feedProtein() {
+    if (mode !== "feed") return;
+    markAction();
+    const name = currentCreature().name;
+    if (state.strengthHearts >= 4) {
+      setFeedback(`${name} refused protein.`);
+      playPet("refuse");
+    } else {
+      state.strengthHearts = clamp(state.strengthHearts + 1, 0, 4);
+      state.weight += 2;
+      state.energy = clamp(state.energy + 1, 0, 4);
+      clearCallIf("strength");
+      setFeedback(`${name} took protein.`);
+      playPet("eat");
+    }
+    mode = "idle";
     saveState();
     render();
   }
@@ -826,8 +1009,9 @@
   function clean() {
     if (!canAct()) return;
     if (state.sleeping) {
-      setFeedback("Let them sleep.");
-      playPet("refuse");
+      disturbSleep();
+      playPet("wake");
+      saveState();
       render();
       return;
     }
@@ -847,24 +1031,55 @@
     render();
   }
 
-  function rest() {
-    if (!canAct()) return;
+  function toggleLights() {
+    if (!state.hatched || state.dead || state.frozen || busy()) return;
     markAction();
     if (state.sleeping) {
-      setFeedback("Already sleeping.");
-      playPet("refuse");
-    } else if (state.energy >= 4 && state.happiness >= 3) {
-      setFeedback("Not tired yet.");
-      playPet("refuse");
+      if (state.lightsOn) {
+        state.lightsOn = false;
+        clearCallIf("lights");
+        setFeedback("Lights off.");
+      } else {
+        state.lightsOn = true;
+        disturbSleep();
+        playPet("wake");
+      }
     } else {
-      startSleep();
-      state.happiness = clamp(state.happiness + 1, 0, 4);
-      clearCallIf("tired");
-      clearCallIf("lonely");
-      setFeedback(`${currentCreature().name} went to sleep.`);
-      beep(300, 0.12);
-      playPet("sleep");
+      state.lightsOn = !state.lightsOn;
+      setFeedback(state.lightsOn ? "Lights on." : "Lights off.");
     }
+    saveState();
+    render();
+  }
+
+  function scold() {
+    if (!canAct()) return;
+    markAction();
+    if (state.calling === "discipline") {
+      state.discipline = clamp(state.discipline + 1, 0, 4);
+      clearCallIf("discipline");
+      setFeedback(`${currentCreature().name} was scolded.`);
+      playPet("angry");
+    } else {
+      setFeedback("No need to scold right now.");
+      playPet("refuse");
+    }
+    saveState();
+    render();
+  }
+
+  function toggleFreeze() {
+    if (!state.hatched || state.dead || busy()) return;
+    state.frozen = !state.frozen;
+    setFeedback(state.frozen ? `${currentCreature().name} is frozen.` : `${currentCreature().name} thawed.`);
+    saveState();
+    render();
+  }
+
+  function togglePace() {
+    paceId = paceId === "classic" ? "fast" : "classic";
+    localStorage.setItem(PACE_KEY, paceId);
+    setFeedback(`Pace set to ${pace().label}.`);
     saveState();
     render();
   }
@@ -881,15 +1096,21 @@
     if (!state.sick && !state.injured) {
       setFeedback("No medicine needed.");
       playPet("refuse");
+    } else if (Math.random() < 0.2) {
+      setFeedback(`${currentCreature().name} refused the medicine.`);
+      playPet("refuse");
     } else {
-      state.sick = false;
-      state.injured = false;
-      state.sickMs = 0;
-      state.sickAcc = 0;
-      state.health = clamp(state.health + 2, 0, 4);
-      clearCallIf("sick");
-      setFeedback(`${currentCreature().name} took medicine.`);
-      beep(540, 0.1);
+      state.medicineDoses = Math.max(0, (state.medicineDoses || 1) - 1);
+      if (state.medicineDoses <= 0) {
+        state.sick = false;
+        state.injured = false;
+        state.sickMs = 0;
+        state.sickAcc = 0;
+        setFeedback(`${currentCreature().name} recovered.`);
+      } else {
+        setFeedback(`${currentCreature().name} needs another dose.`);
+      }
+      state.health = clamp(state.health + 1, 0, 4);
       playPet("happy");
     }
     saveState();
@@ -899,8 +1120,9 @@
   function startTrain() {
     if (!canAct()) return;
     if (state.sleeping) {
-      setFeedback("Let them sleep.");
-      playPet("refuse");
+      disturbSleep();
+      playPet("wake");
+      saveState();
       render();
       return;
     }
@@ -1007,11 +1229,14 @@
     state.lastTrainAt = now();
     state.energy = clamp(state.energy - 1, 0, 4);
     state.hunger = clamp(state.hunger - 1, 0, 4);
+    state.stageTrain += 1;
+    state.effort += 1;
+    state.weight = Math.max(4, state.weight - 2);
     const name = currentCreature().name;
     if (hits >= 2) {
       state.strength += hits === 3 ? 2 : 1;
-      state.effort += 1;
-      state.weight = Math.max(4, state.weight - 1);
+      state.strengthHearts = clamp(state.strengthHearts + 1, 0, 4);
+      clearCallIf("strength");
       state.happiness = clamp(state.happiness + 1, 0, 4);
       clearCallIf("lonely");
       setFeedback(`${name} trained well (${hits}/3). Strength up.`);
@@ -1047,8 +1272,9 @@
       return;
     }
     if (state.sleeping) {
-      setFeedback("Let them sleep.");
-      playPet("refuse");
+      disturbSleep();
+      playPet("wake");
+      saveState();
       render();
       return;
     }
@@ -1060,6 +1286,11 @@
     }
     if (state.energy <= 0) {
       setFeedback("Too tired to battle.");
+      render();
+      return;
+    }
+    if (state.strengthHearts <= 0) {
+      setFeedback("Strength is empty. Train or give protein first.");
       render();
       return;
     }
@@ -1122,18 +1353,26 @@
       log = `${currentCreature().name} guards.`;
       await playSprite(player, "guard", 1200);
     } else {
-      let dmg = 4 + Math.floor(state.strength / 2) + Math.floor(Math.random() * 4) - weightPenalty();
+      const playerPower = currentPower();
+      const enemyPower = (session.foe.power || 16) + (session.foe.strength || 3);
+      let hitRate = (playerPower * 100) / (playerPower + enemyPower);
+      hitRate = Math.min(99, hitRate + attributeBonus(currentCreature().attribute, session.foe.attribute) * 100);
+      const missedHit = Math.random() * 100 > hitRate;
+      let dmg = 4 + Math.floor(playerPower / 8) + Math.floor(Math.random() * 4) - weightPenalty();
       dmg = Math.max(2, dmg);
-      const missed = kind === "burst" && Math.random() < 0.3;
+      if (missedHit) dmg = 0;
+      const missed = missedHit || (kind === "burst" && Math.random() < 0.3);
+      if (missed) dmg = 0;
       if (kind === "burst") {
         session.burstsLeft -= 1;
         if (missed) {
-          dmg = 0;
           log = `${currentCreature().name} burst and missed!`;
         } else {
           dmg = Math.round(dmg * 1.7);
           log = `${currentCreature().name} burst for ${dmg}!`;
         }
+      } else if (missed) {
+        log = `${currentCreature().name} attacked and missed.`;
       } else {
         log = `${currentCreature().name} attacked for ${dmg}.`;
       }
@@ -1210,17 +1449,20 @@
     battleSession.over = true;
     setBattleButtons(false);
     state.lastBattleAt = now();
-    state.weight = Math.max(4, state.weight - 1);
+    state.weight = Math.max(4, state.weight - 4);
+    state.recentBattles = (state.recentBattles || []).concat([won]).slice(-15);
     if (won) {
       state.battlesWon += 1;
+      state.stageBattlesWon += 1;
       state.happiness = clamp(state.happiness + 1, 0, 4);
+      if (Math.random() < 0.2) makeInjured("battle strain");
       setFeedback(`Won against ${battleSession.foe.name}!`);
       els.battleLog.textContent = "Victory! Returning soon...";
       beep(700, 0.12);
     } else {
       state.battlesLost += 1;
-      state.injured = true;
-      state.health = clamp(state.health - 1, 0, 4);
+      state.stageBattlesLost += 1;
+      if (Math.random() < 0.45) makeInjured("lost battle");
       state.happiness = clamp(state.happiness - 1, 0, 4);
       setFeedback(`Lost to ${battleSession.foe.name}. Your pet is injured.`);
       els.battleLog.textContent = "Defeat... Returning soon...";
@@ -1342,6 +1584,8 @@
       els.deathText.textContent = `${currentCreature().name} passed away from ${state.deathCause || "neglect"}.${awayNote}`;
     } else if (!hatched) {
       showView("egg");
+    } else if (mode === "feed") {
+      showView("feed");
     } else if (mode === "train") {
       showView("train");
       els.trainScore.textContent = `Hits: ${trainSession ? trainSession.hits : 0} / 3`;
@@ -1380,39 +1624,49 @@
         els.messRow.appendChild(dot);
       }
       els.meterHunger.textContent = hearts(state.hunger);
+      els.meterStrength.textContent = hearts(state.strengthHearts);
       els.meterHappy.textContent = hearts(state.happiness);
       els.meterEnergy.textContent = hearts(state.energy);
       els.meterHealth.textContent = hearts(state.health);
       els.weight.textContent = weightLabel();
-      els.strength.textContent = String(state.strength);
-      els.effort.textContent = String(state.effort);
-      els.mistakes.textContent = String(state.careMistakes);
-      els.battles.textContent = `${state.battlesWon}-${state.battlesLost}`;
+      els.power.textContent = String(currentPower());
+      els.effort.textContent = `${Math.floor(state.effort / 4)}♥ / ${state.stageTrain}`;
+      els.mistakes.textContent = String(state.stageCareMistakes);
+      els.battles.textContent = `${Math.round(winRate() * 100)}%`;
       els.age.textContent = formatAge(state.ageMs);
       const range = DATA.IDEAL_WEIGHT[state.stage];
       const bits = [];
+      if (state.frozen) bits.push("Frozen");
       if (state.sick) bits.push("Sick");
-      if (state.injured) bits.push("Injured");
+      if (state.injured) bits.push(`Injured${state.medicineDoses ? ` · ${state.medicineDoses} dose` : ""}`);
+      bits.push(currentCreature().attribute || "Free");
       if (range) bits.push(`Ideal weight ${range.min}-${range.max}g`);
       if (stageInfo(state.stage).canBattle) bits.push("Battles unlocked");
       else bits.push("Battles at Rookie");
       els.condition.textContent = bits.join(" · ");
     }
 
-    const live = hatched && !state.dead && mode === "idle";
+    const live = hatched && !state.dead && mode === "idle" && !state.frozen;
     els.feedBtn.disabled = !live;
     els.trainBtn.disabled = !live;
     els.cleanBtn.disabled = !live;
-    els.restBtn.disabled = !live;
+    els.lightsBtn.disabled = !hatched || state.dead || state.frozen || mode !== "idle";
     els.healBtn.disabled = !live;
+    els.scoldBtn.disabled = !live;
     els.battleBtn.disabled = !live || !stageInfo(state.stage).canBattle;
-    els.mainControls.classList.toggle("hidden", mode === "train" || mode === "battle" || mode === "evolve");
+    els.freezeBtn.disabled = !hatched || state.dead || (mode !== "idle" && !state.frozen);
+    els.freezeBtn.textContent = state.frozen ? "Thaw" : "Freeze";
+    els.lightsBtn.textContent = state.lightsOn ? "Lights Off" : "Lights On";
+    els.paceBtn.textContent = `Pace: ${pace().label}`;
+    els.screen.classList.toggle("lights-off", Boolean(hatched && !state.lightsOn && !state.dead));
+    els.screen.classList.toggle("frozen", Boolean(state.frozen && !state.dead));
+    els.mainControls.classList.toggle("hidden", mode === "train" || mode === "battle" || mode === "evolve" || mode === "feed");
     syncAnims();
   }
 
   function liveTick() {
     if (document.hidden) return;
-    if (mode === "train" || mode === "battle" || mode === "evolve") {
+    if (mode === "train" || mode === "battle" || mode === "evolve" || mode === "feed") {
       render();
       return;
     }
@@ -1426,12 +1680,18 @@
   }
 
   els.hatchBtn.addEventListener("click", hatch);
-  els.feedBtn.addEventListener("click", feed);
+  els.feedBtn.addEventListener("click", openFeed);
+  els.meatBtn.addEventListener("click", feedMeat);
+  els.proteinBtn.addEventListener("click", feedProtein);
+  els.feedCancelBtn.addEventListener("click", closeFeed);
   els.trainBtn.addEventListener("click", startTrain);
   els.cleanBtn.addEventListener("click", clean);
-  els.restBtn.addEventListener("click", rest);
+  els.lightsBtn.addEventListener("click", toggleLights);
   els.healBtn.addEventListener("click", heal);
+  els.scoldBtn.addEventListener("click", scold);
+  els.freezeBtn.addEventListener("click", toggleFreeze);
   els.battleBtn.addEventListener("click", startBattle);
+  els.paceBtn.addEventListener("click", togglePace);
   els.soundBtn.addEventListener("click", toggleSound);
   els.resetBtn.addEventListener("click", requestNewEgg);
   els.trainStopBtn.addEventListener("click", stopTrainMarker);
@@ -1473,8 +1733,18 @@
         render();
       },
       forceEvolve: () => {
-        state.stageAgeMs = Math.max(stageInfo(state.stage).durationMs, 20 * 60 * 1000);
+        state.stageAgeMs = Math.max(stageDuration(state.stage), 20 * 60 * 1000);
         evolveIfReady(false);
+        saveState();
+        render();
+      },
+      setStageCareMistakes: (n) => {
+        state.stageCareMistakes = Math.max(0, Number(n) || 0);
+        saveState();
+        render();
+      },
+      setStageTrain: (n) => {
+        state.stageTrain = Math.max(0, Number(n) || 0);
         saveState();
         render();
       },
