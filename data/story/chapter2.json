@@ -2,897 +2,451 @@
   "nodes": {
     "c2_open": {
       "chapter": 2,
-      "chapterTitle": "Chapter 2: Glasswater",
-      "area": "Ferry",
+      "chapterTitle": "Chapter 2: The Hedge",
+      "area": "Handler quarters",
+      "scene": "quarters",
+      "needCare": true,
       "lines": [
         {
-          "text": "Glasswater doesn't splash the way Lowtide does. The lake holds the ferry, the reeds, and a wreck that wasn't here last season. The reflection lags half a second behind the real boat."
+          "text": "Morning arrives as a tone in the ceiling. The door unlocks at 06:00. A printed card on the tray says: TRAINING. GARDEN CLOSED. CITY LEAVE REVOKED. Under that, in Voss's handwriting: ADULT HANDLERS. ACT LIKE IT."
         },
         {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "I'm Brin. I pole this ferry. Nim sat there. Then the seat remembered Nim and the lake didn't. You can look. Looking's free. Answers cost a favor."
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "You live inside the hedge now. No city friends. No unsupervised grief. No walking the market because you feel like it. The last cohort went soft on the outside and died on the inside. Two of them were older than you. Age did not save them. I will not repeat that funeral."
+        },
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "Welcome to the kennel. Smile for the cameras on the training floor. My mother likes a clean shot. If you cry, do it in the shower. She hates a wet face on the feed."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
           "partner": {
-            "curious": "The reflection's late. I want to know what it's waiting for.",
-            "bold": "I don't like water that behaves like a witness.",
-            "sleepy": "I almost napped. Then the empty seat showed up and I stayed awake.",
-            "gentle": "Brin looks tired. We can pay the favor by helping.",
-            "eager": "Let's find Nim's seat and the wreck before the light changes.",
-            "picky": "The lake smells clean. Too clean. I don't trust clean water.",
-            "steady": "We'll look first. Then we'll ask.",
-            "stubborn": "If the lake wants to show Nim, it can show the real one."
+            "curious": "What's a hedge if there's no garden?",
+            "gentle": "They locked the door to keep us safe. It still feels like a punishment.",
+            "eager": "Training means we get stronger. I can live with a locked door for that.",
+            "bold": "If they want a hedge, they can say prison.",
+            "picky": "The card doesn't mention breakfast. I mention breakfast.",
+            "sleepy": "06:00 is a cruel invention.",
+            "steady": "We learn the rules. Then we see which rules are fear.",
+            "stubborn": "I'm going to the garden anyway if the lock is lazy."
           }
         },
         {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "A clerk asked if the ferry could run with one less name. I said the ferry runs on weight, not names. He smiled like I'd agreed. I didn't agree."
+          "text": "The mess is quieter than yesterday. A reserve handler eats with one hand because the other is wrapped to the wrist. Nobody asks. Asking is how you get a story you then have to carry into a chair."
+        },
+        {
+          "text": "Outside the window, civil defense trucks move toward the hospital quarter even though no alarm has sounded yet. The city is practicing grief in advance. You drink the coffee because your hands need something to do."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "If you dream about the platform, write it down or tell the chaplain. Don't tell Ivo unless you want it turned into a number. He'll take the dream and leave you the shaking."
+        },
+        {
+          "text": "You check the tray card twice because the rules changed overnight and you do not trust paper that arrives without a person. Voss's handwriting is blunt. The hedge is not a metaphor to her. It is a schedule, a lock, and a list of handlers she intends to keep breathing."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Ask Voss what happened to the last cohort.",
+          "next": "c2_cohort",
+          "set": {
+            "asked_cohort": true
+          }
+        },
+        {
+          "label": "Go to the training floor with {partner}.",
+          "next": "c2_train"
+        },
+        {
+          "label": "Find Ruth before training.",
+          "next": "c2_ruth",
+          "set": {
+            "saw_ruth_morning": true
+          }
+        }
+      ]
+    },
+    "c2_cohort": {
+      "chapter": 2,
+      "area": "Corridor",
+      "scene": "quarters",
+      "lines": [
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Four handlers. All adults. A Glory over the south tanks. I ordered a retreat because the bond readings spiked. Two came back. Two stayed in the tanks. We pulled one body out three days later. The chair cables had fused into the spine. The partner was still alive and would not leave the body. We had to sedate them both. The official line is equipment failure. The true line is that I chose the city over a clean rescue."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "I live with that. You will live with my rules. If you want comfort, the chaplain has some. I have schedules and a drawer of unused tags."
+        },
+        {
+          "text": "Voss opens a drawer and shows you two tags, not to shock you, she says, but because handlers who never see the tags start believing the work is clean. The tags are adult names. The metal is scratched. She puts them back and closes the drawer with more care than she uses on living people."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "I keep them so I don't get to forget. You don't have to carry my ghosts. You do have to understand why I lock the doors."
+        }
+      ],
+      "next": "c2_train"
+    },
+    "c2_ruth": {
+      "chapter": 2,
+      "area": "Chapel",
+      "scene": "chapel",
+      "lines": [
+        {
+          "text": "The chapel is small and plain. Rain from last night still shines on the roof glass. Ruth is stacking cups. She does not light anything. A pair of dog tags hangs from a nail by the door, adult names, dates from two years ago."
+        },
+        {
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "Voss calls it a hedge. In an old book, a hedge is what keeps harm out. It can also keep a person from finding out what their loyalty is worth. Remember that when the doors lock. You are old enough to notice the difference."
+        },
+        {
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "I used to bless handlers before a sit. I stopped finishing the blessing. Ask me why when you are ready to hear an ugly answer. And if last night's quiet is still sitting on your chest, say so. I have heard worse. I have also heard people pretend they were fine until they weren't."
+        },
+        {
+          "text": "Ruth tells you the names on the dog tags without being asked. Both handlers were in their thirties. Both had partners. One partner survived and would not eat for a week. Ruth fed that partner by hand until the partner decided to live. She says this without making it a parable. It is just what she did."
+        }
+      ],
+      "set": {
+        "ruth_hedge": true
+      },
+      "next": "c2_train"
+    },
+    "c2_train": {
+      "chapter": 2,
+      "area": "Training floor",
+      "scene": "gallery",
+      "needCare": true,
+      "lines": [
+        {
+          "text": "The training floor is a circle of mats under the gallery glass. Ivo is above, already writing. Sera stands at the edge with Moth. Nico is in chair one, grinning at a camera that may or may not be on. The mats are stained in places the cleaners could not lift."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Today you open the bond on purpose. A target drone will come in hot. If you close the bond, your partner loses your timing. If you open it wide, you will feel the hit. You may bleed. You may taste their blood. Choose how you sit. I will grade the result, not the feeling."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Wide open is how they get their hooks in. I'm not saying close it. I'm saying know the door is a door. Last time I closed mine, Moth's side opened. I still have the scar on my own ribs and nobody ever cut me."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I'll match whatever you choose. I want you to choose it with me, not for me. If I tear, stay. If you tear, I'll stay."
+        },
+        {
+          "text": "The drone comes in low and loud. On the gallery glass, Ivo's reflection writes while the real man does not look down. A tech at the wall holds a tray of clean pads. The pads are for blood. Everyone on this floor knows that and nobody says it."
+        },
+        {
+          "text": "Sera watches your hands, not the drone. Nico watches the camera. You watch {partner}. The bond, when it opens, is not a warm light. It is a door in the skull, and behind the door is weather."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Open the bond. Stay with {partner} through the hit.",
+          "next": "c2_open_bond",
+          "set": {
+            "opened_bond": true
+          },
+          "bond": 2
+        },
+        {
+          "label": "Keep a margin. Protect yourself so you can keep fighting.",
+          "next": "c2_margin",
+          "set": {
+            "kept_margin": true
+          }
+        }
+      ]
+    },
+    "c2_open_bond": {
+      "chapter": 2,
+      "area": "Training floor",
+      "scene": "gallery",
+      "lines": [
+        {
+          "text": "You open. {partner}'s focus floods in, clean and fierce. The drone strikes. Pain arrives twice: once in {partner}'s body, once in yours. Your lip splits on a tooth that is not being hit. {partner}'s hide opens along yesterday's stitches. You do not shut the door. The second strike misses because you both move on the same breath. Blood from two bodies hits the same mat."
+        },
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "Amplitude excellent. Pain sharing confirmed. Shared laceration confirmed. Note for later work."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "That hurt. You stayed anyway. I won't forget which one you did. Help me hold the stitch until the medic comes. Don't let Ivo call this useful in front of me."
+        }
+      ],
+      "next": "c2_after_train"
+    },
+    "c2_margin": {
+      "chapter": 2,
+      "area": "Training floor",
+      "scene": "gallery",
+      "lines": [
+        {
+          "text": "You keep a margin. The drone strikes. {partner} takes it alone and recovers a half-second late. The second strike clips a shoulder and opens the hide. You stay clear-headed. Your mouth stays clean. {partner} does not look at you right away. The blood on the mat is only theirs."
+        },
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "Handler stable. Partner compensation required. Acceptable for combat. Poor for deep work."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "partner": {
+            "curious": "Why did you step back? I could have used you.",
+            "gentle": "It's all right to be afraid. Tell me next time.",
+            "eager": "We still hit the drone. Next time come closer.",
+            "bold": "I can take a hit. I don't like taking it alone.",
+            "picky": "If you're going to leave me the pain, say so before the sit.",
+            "sleepy": "I felt you far away. Don't do that when I'm tired.",
+            "steady": "Margin kept us standing. We should still talk about the cost.",
+            "stubborn": "Don't call it protection if I didn't agree."
+          }
+        }
+      ],
+      "bond": -1,
+      "next": "c2_after_train"
+    },
+    "c2_after_train": {
+      "chapter": 2,
+      "area": "Training floor",
+      "scene": "gallery",
+      "lines": [
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "Cute. Ivo wrote your numbers down like a recipe. He never writes mine that long. Enjoy being the favorite experiment. When the favorite breaks, they just order another adult."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "He's not wrong about the writing. Watch what your father keeps. And get that shoulder looked at. Pride is how infections start."
+        },
+        {
+          "text": "Through the glass, a woman in a pale coat watches Nico and does not wave. When his drill ends with a clean hit, she nods once. When it doesn't, she looks at her phone. She is old enough to be his mother because she is. She does not come down."
+        },
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "That's my mother. She comes for results. If you're going to pity me, do it somewhere I can't hear. I'm twenty-nine. I don't need a stranger's soft voice."
+        },
+        {
+          "text": "A medic tapes the worst of the damage and tells you to keep the wound dry. The tape smells like the infirmary. In the corridor, two adult techs argue about cable tolerances as if the argument is about machines and not about the bodies the machines open."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "You bled, or your partner did, or both. That's the job now. If you want out, say it before the next Glory. After that, Voss will call leaving desertion, and desertion gets you a locked room, not a train ticket."
+        },
+        {
+          "text": "In the washroom you rinse the blood off your mouth or off {partner}'s hide. The water runs pink and then clear. Your face in the mirror looks like an adult who has been in a fight, which is the truth. You hold on to the truth. This building prefers softer words."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Tell Nico the favorite experiment line was cheap.",
+          "next": "c2_nico_clash",
+          "set": {
+            "clashed_nico": true
+          }
+        },
+        {
+          "label": "Ask Sera what Ivo keeps.",
+          "next": "c2_sera_files",
+          "set": {
+            "asked_files": true
+          }
+        },
+        {
+          "label": "Take {partner} to the closed garden gate.",
+          "next": "c2_garden",
+          "bond": 1
+        }
+      ]
+    },
+    "c2_nico_clash": {
+      "chapter": 2,
+      "area": "Training floor",
+      "scene": "gallery",
+      "lines": [
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "Cheap is what works. You want a friend, sit with Sera. I want the first chair when the next Glory comes. Stay out of my lane. If you get in it, I'll put you on the mat and call it training."
+        }
+      ],
+      "next": "c2_garden"
+    },
+    "c2_sera_files": {
+      "chapter": 2,
+      "area": "Corridor",
+      "scene": "quarters",
+      "lines": [
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "He keeps speech interruptions, bond spikes, shared wounds, and anything a handler says while half under. Moth heard a tech say the Ark likes unguarded sentences. I don't know what the Ark is. I know Ivo smiled when they said it. I also know the last handler who asked too many questions got transferred to the tanks and didn't come back with all their fingers. Adult or not, this place spends people."
+        }
+      ],
+      "set": {
+        "heard_ark": true
+      },
+      "next": "c2_garden"
+    },
+    "c2_garden": {
+      "chapter": 2,
+      "area": "Closed garden",
+      "scene": "garden",
+      "lines": [
+        {
+          "text": "The garden gate is chained. Beyond it, wet paths and a stone bench. A camera over the gate turns when you stop. Someone has scratched a name into the chain link and then scratched it out."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "If the next fight goes badly, will you stay? Not the heroic version. The real one. Even if you're scared. Even if I look wrong."
+        },
+        {
+          "text": "The chain on the gate is new. The scratches in the link are not. You put your hand on the cold metal and feel the camera's attention like a second weather. {partner} asks the hard question anyway. The hedge can lock a door. It cannot stop a partner from wanting a true answer."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Promise to stay, even if it hurts.",
+          "next": "c2_promise",
+          "set": {
+            "promised_stay": true
+          },
+          "bond": 1
+        },
+        {
+          "label": "Say you will stay if staying keeps you both alive.",
+          "next": "c2_conditional",
+          "set": {
+            "conditional_stay": true
+          }
+        },
+        {
+          "label": "Admit you don't know yet.",
+          "next": "c2_unknown",
+          "set": {
+            "unknown_stay": true
+          },
+          "bond": -1
+        }
+      ]
+    },
+    "c2_promise": {
+      "chapter": 2,
+      "area": "Closed garden",
+      "scene": "garden",
+      "lines": [
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Then I'll hold you to it. Promises are heavier than badges. If I start looking like the heralds, stay anyway and tell me my name."
+        }
+      ],
+      "next": "c2_hub"
+    },
+    "c2_conditional": {
+      "chapter": 2,
+      "area": "Closed garden",
+      "scene": "garden",
+      "lines": [
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "That's honest. Honest is better than a pretty lie. I'll still ask again when it's ugly."
+        }
+      ],
+      "next": "c2_hub"
+    },
+    "c2_unknown": {
+      "chapter": 2,
+      "area": "Closed garden",
+      "scene": "garden",
+      "lines": [
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Then I'll watch what you do, not what you say. Don't make me do that alone. I've already been alone inside a closed bond once, even if it wasn't with you."
         }
       ],
       "next": "c2_hub"
     },
     "c2_hub": {
-      "chapter": 2,
-      "chapterTitle": "Chapter 2: Glasswater",
-      "area": "Glasswater",
       "hub": true,
+      "chapter": 2,
+      "chapterTitle": "Chapter 2: The Hedge",
+      "area": "Handler quarters",
+      "scene": "quarters",
       "lines": [
         {
-          "text": "The ferry knocks the post. Reeds, wreck, and dam are all a short walk or a shorter argument. {partner} waits."
+          "text": "The hedge holds for three days. On the fourth morning the hospital quarter fills with a heat that has a walking pace. The smell reaches the quarters before the alarm does: hair, plastic, and meat."
         }
       ],
       "choices": [
         {
-          "label": "Talk with Brin",
-          "next": "c2_brin"
-        },
-        {
-          "label": "Tell Brin about the left knot",
-          "next": "c2_knot",
-          "require": {
-            "flag": "metNim",
-            "notFlag": "toldKnot"
-          },
-          "locked": "Nim hasn't told you about the knot, or you already passed it on."
-        },
-        {
-          "label": "Reed village",
-          "next": "c2_reeds"
-        },
-        {
-          "label": "Find Orris on the lifted path",
-          "next": "c2_orris",
-          "require": {
-            "flag": "metQuill"
-          },
-          "locked": "Quill hasn't shown you the blank on the map."
-        },
-        {
-          "label": "The wreck",
-          "next": "c2_wreck"
-        },
-        {
-          "label": "Watch the lake remember a seat",
-          "next": "c2_reflect"
-        },
-        {
-          "label": "Find Brin's buoy",
-          "next": "side_buoy",
-          "require": {
-            "notFlag": "buoyDone"
-          }
-        },
-        {
-          "label": "Holt's dam",
-          "next": "side_gauge",
-          "require": {
-            "notFlag": "gaugeDone"
-          }
-        },
-        {
-          "label": "Night on the ferry",
-          "next": "c2_night",
-          "require": {
-            "flag": "metQuill"
-          },
-          "locked": "Brin won't keep you overnight until you've met the reed village."
-        },
-        {
-          "label": "Read the journal",
-          "next": "journal"
-        },
-        {
-          "label": "Hold Quill's drying map",
-          "next": "c2_map",
-          "require": {
-            "flag": "metQuill"
-          },
-          "locked": "Quill hasn't let you near the map yet."
-        },
-        {
-          "label": "Watch the neighbors miss Orris",
-          "next": "c2_miss",
-          "require": {
-            "flag": "metOrris"
-          },
-          "locked": "You haven't found Orris yet."
-        },
-        {
-          "label": "Sit with {partner} on the ferry rail",
-          "next": "c2_rail"
-        },
-        {
-          "label": "Ask Brin what the clerk wrote",
-          "next": "c2_slate"
-        },
-        {
-          "label": "Ask Dace about the guard order",
-          "next": "i2_dace",
-          "require": {
-            "flag": "wreckDone"
-          },
-          "locked": "Dace won't talk shop until the notebook is settled."
-        },
-        {
-          "label": "Help Orris redraw one door",
-          "next": "i2_orris",
-          "require": {
-            "flag": "metOrris"
-          },
-          "locked": "You haven't found Orris yet."
-        },
-        {
-          "label": "Ask Holt about the flood winter",
-          "next": "i2_holt"
-        },
-        {
-          "label": "Ask Brin about Nim's seat",
-          "next": "i2_seat"
-        },
-        {
-          "label": "See Quill update the map",
-          "next": "i2_quill",
-          "require": {
-            "flag": "orrisDoor"
-          },
-          "locked": "Orris hasn't redrawn a door yet."
-        },
-        {
-          "label": "Fetch Brin's spare rope",
-          "next": "side_rope",
-          "require": {
-            "notFlag": "ropeDone"
-          }
-        },
-        {
-          "label": "Walk the shore after the ferry ties up",
-          "next": "i2_nightwalk",
-          "require": {
-            "flag": "metOrris"
-          },
-          "locked": "Find Orris before the shore walk."
-        },
-        {
-          "label": "Take the lantern road",
-          "next": "c2_leave",
-          "require": {
-            "flag": "wreckDone"
-          },
-          "locked": "The wreck still has the route."
-        },
-        {
-          "label": "Return to care",
-          "next": "leave_story"
-        }
-      ]
-    },
-    "c2_brin": {
-      "chapter": 2,
-      "area": "Ferry",
-      "lines": [
-        {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "People ask me if I miss Nim. I miss the weight. The boat sits wrong without it. Missing is a feeling. The boat is a fact."
-        },
-        {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "If you see Nim in Lowtide, tell Nim the seat's still here. I can't put a name back in a book. I can keep a seat from being used as storage."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll tell Nim. And we'll look at the wreck."
-        }
-      ],
-      "next": "c2_hub"
-    },
-    "c2_knot": {
-      "chapter": 2,
-      "area": "Ferry",
-      "lines": [
-        {
-          "text": "You tell Brin that Nim said the ferry knot was the left one."
-        },
-        {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "Nim would say that. Nim's wrong, and also the only person who notices which knot I tied."
-        },
-        {
-          "text": "Brin checks the knot, reties it on the left, and doesn't comment on the correction."
-        },
-        {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "Thanks. Don't make a speech about it."
-        }
-      ],
-      "set": {
-        "toldKnot": true
-      },
-      "bond": 1,
-      "next": "c2_hub"
-    },
-    "c2_reeds": {
-      "chapter": 2,
-      "area": "Reed village",
-      "lines": [
-        {
-          "text": "The reed village sits on platforms. A Tentomon is repairing a map with thread, missing the needle once and pretending the miss was a measurement."
-        },
-        {
-          "speaker": "Quill",
-          "cast": "tentomon",
-          "text": "I'm Quill. I map Glasswater. My apprentice Orris mapped the reed doors. Orris isn't missing from the village. Orris is missing from the map. The ink lifted. That's a different crime."
-        },
-        {
-          "speaker": "Quill",
-          "cast": "tentomon",
-          "text": "If you find the notebook, bring it back. If you follow it alone, say so. I can be angry in an organized way."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll look. If the path is gone from paper, maybe it's still on the ground."
-        }
-      ],
-      "set": {
-        "metQuill": true
-      },
-      "next": "c2_reeds2"
-    },
-    "c2_reeds2": {
-      "chapter": 2,
-      "area": "Reed village",
-      "lines": [
-        {
-          "speaker": "Quill",
-          "cast": "tentomon",
-          "text": "Walk the third platform and call Orris's name. If you can still see Orris, you're ahead of half my neighbors. They bring soup to an empty door and swear they delivered it."
-        },
-        {
-          "text": "Quill copies a blank rectangle onto a scrap and hands it to you. The scrap is for Orris, if Orris is still taking notes."
-        }
-      ],
-      "next": "c2_hub"
-    },
-    "c2_orris": {
-      "chapter": 2,
-      "area": "Reed path",
-      "lines": [
-        {
-          "text": "The third platform ends in reeds that should be a path. You call Orris's name. A Tentomon answers from a hut the map no longer admits."
-        },
-        {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "I'm Orris. Yes, same kind as Quill. No, I'm not Quill. People keep making that mistake even when they can see me."
-        },
-        {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "Yesterday I stood on the platform and said my name to three neighbors. Two walked past. One heard me and then forgot by the soup post. I'm not asking you to pity that. I'm asking you to get the notebook so Quill can put the path back in ink."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We heard you. We'll keep saying Orris on the way to the wreck."
-        },
-        {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "Do that. And if Dace asks for a fight, don't pretend it's a misunderstanding. Dace is following a stamp. Stamps don't get embarrassed. People do."
-        },
-        {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "I mapped the doors the census blanked. Then my route lifted off Quill's map. Neighbors walk to the platform and turn around like they forgot an errand."
-        },
-        {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "My notebook's on the wreck. Dace won't let just anyone board. Dace is an Ikkakumon, and Dace is employed by a paper that says the wreck is unsafe memory."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll get the notebook. Do you want it back, or do you want the path written again?"
-        },
-        {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "Both. I'm tired of being a rumor on my own platform."
-        }
-      ],
-      "set": {
-        "metOrris": true
-      },
-      "bond": 1,
-      "next": "c2_hub"
-    },
-    "c2_reflect": {
-      "chapter": 2,
-      "area": "Glasswater",
-      "lines": [
-        {
-          "text": "The lake shows Nim's seat with a Gabumon in it, laughing at a joke the real ferry can't hear."
-        },
-        {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "Don't apologize to a reflection. It isn't lonely. It's stuck."
-        },
-        {
-          "text": "Brin poles once, hard, and the picture breaks."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I looked away first. I don't want the lake practicing Nim's laugh on me."
-        }
-      ],
-      "next": "c2_hub"
-    },
-    "c2_wreck": {
-      "chapter": 2,
-      "area": "Wreck",
-      "lines": [
-        {
-          "text": "The wreck leans in shallow water. An Ikkakumon stands on the tilted deck, horn low, not posing."
-        },
-        {
-          "speaker": "Dace",
-          "cast": "ikkakumon",
-          "text": "I'm Dace. Registry said the wreck is unsafe memory. I keep people off. I also keep a notebook on the deck. Nobody explained that second part."
-        },
-        {
-          "speaker": "Dace",
-          "cast": "ikkakumon",
-          "text": "You can ask. You can challenge. If your partner's still small, I'll send you back without a fight. I don't hit hatchlings to prove a clerk's point."
-        }
-      ],
-      "choices": [
-        {
-          "label": "Ask to see the notebook",
-          "next": "c2_ask_notebook"
-        },
-        {
-          "label": "Challenge Dace for the deck",
-          "next": "c2_boss"
-        }
-      ]
-    },
-    "c2_ask_notebook": {
-      "chapter": 2,
-      "area": "Wreck",
-      "lines": [
-        {
-          "speaker": "Dace",
-          "cast": "ikkakumon",
-          "text": "Asking isn't taking. You can read. If you pocket it, I stop being polite."
-        },
-        {
-          "text": "The notebook's last page is a route to a lantern road, drawn in a hurry. Orris's name is at the top, still inked."
-        }
-      ],
-      "choices": [
-        {
-          "label": "Return the notebook to Quill and Orris",
-          "next": "c2_return",
-          "set": {
-            "returnedNotebook": true
-          },
+          "label": "Talk with {partner}.",
+          "next": "c2_talk",
           "bond": 1
         },
         {
-          "label": "Keep it and follow the route yourself",
-          "next": "c2_keep",
-          "set": {
-            "keptNotebook": true
-          }
+          "label": "Check on Nico and Rook.",
+          "next": "side_nico_rook"
+        },
+        {
+          "label": "Read the journal.",
+          "next": "journal"
+        },
+        {
+          "label": "Leave and care for {partner}.",
+          "next": "leave_story"
+        },
+        {
+          "label": "Go to the hospital quarter.",
+          "next": "c3_open"
         }
       ]
     },
-    "c2_return": {
+    "c2_talk": {
       "chapter": 2,
-      "area": "Reed village",
+      "area": "Handler quarters",
+      "scene": "quarters",
       "lines": [
-        {
-          "text": "Quill reads the last page twice. Orris stands at Quill's shoulder, visible to you, and points at a door the map still refuses."
-        },
-        {
-          "speaker": "Quill",
-          "cast": "tentomon",
-          "text": "You brought it back. I'll copy the route for you. I'll also be less organized in my anger, and more useful on the road."
-        },
-        {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "If the lantern road asks your name, make it ask twice. And tell Vesper the reed path is still here, even if the paper quit."
-        },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "We'll carry the copy. You keep the notebook."
+          "text": "Nico wants a witness. Sera wants a way out. Your father wants numbers. I want you to eat and sleep before the heat arrives. If you start talking like the noise should just stop, tell me, and we'll go to Ruth. We don't do clever endings."
+        },
+        {
+          "text": "You sit on the bunk and let the day finish arriving in your body. The stitches pull. The locked door clicks in your memory even though it is not yet 21:00. {partner} eats, then puts their head near your knee, not asking for a speech."
+        },
+        {
+          "text": "Down the hall, Nico is on the phone with someone who does not answer. He leaves a message anyway, short and ugly, and hangs up like the phone insulted him. Sera's door stays shut. The hedge is working. You are safer. You are also more alone."
+        },
+        {
+          "text": "Before sleep you write three true sentences in the journal the game keeps for you: the hedge is a lock, the bond can open a body, and your father is hiding a chair. Writing them does not make them safer. It makes them harder to steal."
         }
       ],
-      "set": {
-        "wreckDone": true,
-        "quillGuide": true
-      },
-      "reward": {
-        "happiness": 1
-      },
-      "next": "c2_hub"
-    },
-    "c2_keep": {
-      "chapter": 2,
-      "area": "Wreck",
-      "lines": [
-        {
-          "text": "You keep the notebook. Dace watches your hands and decides reading has become taking."
-        },
-        {
-          "speaker": "Dace",
-          "cast": "ikkakumon",
-          "text": "Then it's yours, and so is Quill's anger. I won't chase you across the lake. I'm employed, not petty."
-        },
-        {
-          "speaker": "Quill",
-          "cast": "tentomon",
-          "text": "Then walk it. If the route is wrong, the lake will correct you. I won't."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We can still follow the road. I just wish we'd left Orris the book."
-        }
-      ],
-      "set": {
-        "wreckDone": true
-      },
-      "next": "c2_hub"
-    },
-    "c2_boss": {
-      "chapter": 2,
-      "area": "Wreck",
-      "lines": [
-        {
-          "speaker": "Dace",
-          "cast": "ikkakumon",
-          "text": "Then we do this the wet way. I'm not angry. I'm employed."
-        },
-        {
-          "text": "Dace steps off the deck into water that comes up to the horn. The fight will be close and cold."
-        }
-      ],
-      "needCare": true,
-      "battle": {
-        "foeId": "ikkakumon",
-        "name": "Dace",
-        "hp": 30,
-        "power": 26,
-        "strength": 4,
-        "win": "c2_boss_win",
-        "lose": "c2_boss_lose",
-        "underleveled": "c2_too_small"
-      }
-    },
-    "c2_too_small": {
-      "chapter": 2,
-      "area": "Wreck",
-      "lines": [
-        {
-          "speaker": "Dace",
-          "cast": "ikkakumon",
-          "text": "Come back when your partner's shadow is longer. The notebook isn't going anywhere. That's the problem."
-        }
-      ],
-      "next": "c2_hub"
-    },
-    "c2_boss_win": {
-      "chapter": 2,
-      "area": "Wreck",
-      "lines": [
-        {
-          "text": "Dace sits in the shallow water, breathing hard. The horn dips once."
-        },
-        {
-          "speaker": "Dace",
-          "cast": "ikkakumon",
-          "text": "Fine. Look. If the notebook bites you, that isn't my shift."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We won the deck. We still have to decide what to do with the book."
-        }
-      ],
-      "next": "c2_ask_notebook"
-    },
-    "c2_boss_lose": {
-      "chapter": 2,
-      "area": "Ferry",
-      "lines": [
-        {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "I fished you out with the pole. Employed people hit hard. Heal. The wreck isn't going anywhere."
-        }
-      ],
-      "next": "c2_hub"
-    },
-    "c2_night": {
-      "chapter": 2,
-      "area": "Ferry",
-      "lines": [
-        {
-          "text": "At night Glasswater stops reflecting the sky and starts reflecting the ferry as it was. Brin doesn't light a lamp."
-        },
-        {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "A lamp makes two boats. I only have patience for one. If you hear Nim call from the water, answer as yourself. Don't answer as the person the lake wants."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I hear water. I don't hear Nim. I'm not calling back just in case."
-        },
-        {
-          "text": "You keep watch in turns. The seat stays empty. In the morning the buoy rope is where you left it, if you brought the buoy home."
-        }
-      ],
-      "bond": 1,
-      "next": "c2_hub"
-    },
-    "c2_leave": {
-      "chapter": 2,
-      "area": "Lantern road",
-      "lines": [
-        {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "The ferry noses into a channel that wasn't on yesterday's water. Lantern road is ahead. If a light asks your name, make it ask twice."
-        },
-        {
-          "speaker": "Quill",
-          "cast": "tentomon",
-          "text": "If you returned the notebook, I'll send Orris's copy with you. If you kept it, you're carrying the only route. Don't lose it in the reeds."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I'm ready. I want a road where the ground agrees with the map."
-        },
-        {
-          "text": "Brin doesn't wave. The pole lifts once, which is close enough."
-        }
-      ],
-      "needCare": true,
-      "next": "road_lantern"
-    },
-    "side_buoy": {
-      "chapter": 2,
-      "area": "Glasswater",
-      "lines": [
-        {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "My buoy drifted into the reeds. Without it, the ferry guesses. Guessing isn't funny, even if Gomamon faces make it look that way."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We can wade, or we can ask the reed village where it caught."
-        }
-      ],
-      "choices": [
-        {
-          "label": "Wade in with {partner}",
-          "next": "side_buoy_get",
-          "require": {
-            "minStage": "rookie"
-          },
-          "locked": "{partner} is still too small for the reeds."
-        },
-        {
-          "label": "Ask the reed village",
-          "next": "side_buoy_ask"
-        }
-      ]
-    },
-    "side_buoy_ask": {
-      "chapter": 2,
-      "area": "Reed village",
-      "lines": [
-        {
-          "text": "A Gomamon cutting reeds points with a knife that is only for reeds."
-        },
-        {
-          "speaker": "Reed cutter",
-          "cast": "gomamon",
-          "text": "Buoy's caught on Nim's old lake peg. Nobody wanted to touch the peg. Touching it feels like agreeing with the blank line."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll touch the rope, not the blank. The buoy still belongs to Brin."
-        }
-      ],
-      "next": "side_buoy_get"
-    },
-    "side_buoy_get": {
-      "chapter": 2,
-      "area": "Reeds",
-      "lines": [
-        {
-          "text": "{partner} comes back wet and proud, buoy rope in tow. The peg stays. The buoy doesn't."
-        },
-        {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "Knot's good."
-        },
-        {
-          "text": "Brin checks it twice and says thank you once, which for Brin is a speech."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I'm wet. I'm also glad the ferry can stop guessing."
-        }
-      ],
-      "set": {
-        "buoyDone": true
-      },
-      "bond": 1,
-      "reward": {
-        "energy": 1
-      },
-      "next": "c2_hub"
-    },
-    "side_gauge": {
-      "chapter": 2,
-      "area": "Dam",
-      "lines": [
-        {
-          "text": "The dam is stone and old repairs. A Zudomon taps a cracked gauge with one heavy knuckle."
-        },
-        {
-          "speaker": "Holt",
-          "cast": "zudomon",
-          "text": "I'm Holt. Water is honest. Gauges lie when they break. If this one lies high, I open the gate too soon. If it lies low, Lowtide floods polite and sudden."
-        },
-        {
-          "speaker": "Holt",
-          "cast": "zudomon",
-          "text": "A champion can brace the pipe while I reset the needle. Anyone can mark the true waterline on the stone. A mark isn't a repair. It's a promise to look again."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "If Lowtide floods, Hobb's stall goes under first. I want the needle honest."
-        }
-      ],
-      "choices": [
-        {
-          "label": "Brace the pipe while Holt resets the gauge",
-          "next": "side_gauge_fix",
-          "require": {
-            "minStage": "champion"
-          },
-          "locked": "This repair wants a champion's weight."
-        },
-        {
-          "label": "Mark the true waterline on the stone",
-          "next": "side_gauge_mark"
-        }
-      ]
-    },
-    "side_gauge_fix": {
-      "chapter": 2,
-      "area": "Dam",
-      "lines": [
-        {
-          "text": "{partner} braces the pipe. Holt resets the needle. The gauge settles on the true line and stays there."
-        },
-        {
-          "speaker": "Holt",
-          "cast": "zudomon",
-          "text": "Tell Len the dam won't invent a flood. If the sky opens later, this gate will still tell the truth."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "My shoulder hurts. The needle looks right. I'll take that trade."
-        }
-      ],
-      "set": {
-        "gaugeDone": true,
-        "gaugeFixed": true
-      },
-      "reward": {
-        "item": "sparkchip"
-      },
-      "next": "c2_hub"
-    },
-    "side_gauge_mark": {
-      "chapter": 2,
-      "area": "Dam",
-      "lines": [
-        {
-          "text": "You scratch the true line into the stone. Holt watches the scratch, then the cracked needle."
-        },
-        {
-          "speaker": "Holt",
-          "cast": "zudomon",
-          "text": "I'll look again. If I forget, the stone won't. Don't call this fixed. Call it watched."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Watched is better than ignored. I still want it fixed when we're big enough."
-        }
-      ],
-      "set": {
-        "gaugeDone": true,
-        "gaugeMarked": true
-      },
-      "next": "c2_hub"
-    },
-    "c2_map": {
-      "chapter": 2,
-      "area": "Reed village",
-      "lines": [
-        {
-          "text": "Quill lets you hold the map while the thread dries. The blank where Orris's route should be isn't torn. It's smooth, as if the paper never agreed to be written on."
-        },
-        {
-          "speaker": "Quill",
-          "cast": "tentomon",
-          "text": "I keep correcting my own labels. Today I wrote Glasswater, crossed it out, and wrote it again. The second time felt less like giving up."
-        },
-        {
-          "speaker": "Quill",
-          "cast": "tentomon",
-          "text": "A map is a promise that the world will stay put long enough to be useful. When ink lifts, somebody edited the promise. I want the editor's name, not a theory."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "If we write Orris back in, will the neighbors follow the ink, or do they need to see Orris first?"
-        },
-        {
-          "speaker": "Quill",
-          "cast": "tentomon",
-          "text": "Both. Ink without a witness is how we got a polite blank. A witness without ink is how Orris eats alone."
-        }
-      ],
-      "next": "c2_hub"
-    },
-    "c2_miss": {
-      "chapter": 2,
-      "area": "Reed path",
-      "lines": [
-        {
-          "text": "You stand with Orris while two neighbors carry soup along the platform. They stop at the place where the path should turn. One of them frowns, sets the bowl on a post, and walks back."
-        },
-        {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "That's my lunch. They meant it for me. They can't see the turn, so they decide I must have gone to Lowtide."
-        },
-        {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "I eat the soup after they leave. I'm not proud of that. I'm hungry."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll tell them the turn is still here. If they can't see you, they can still hear your name."
-        },
-        {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "Try it. If it works, I'll stop stealing my own lunch."
-        },
-        {
-          "text": "You call Orris's name as the neighbors come back for the bowl. One of them startles, looks straight at Orris, and says, 'There you are. I thought the path had washed out.'"
-        },
-        {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "It didn't wash out. It got filed. Thank you for the soup, and for looking twice."
-        }
-      ],
-      "set": {
-        "orrisSeen": true
-      },
-      "bond": 1,
-      "next": "c2_hub"
-    },
-    "c2_rail": {
-      "chapter": 2,
-      "area": "Ferry",
-      "lines": [
-        {
-          "text": "The ferry is tied up. {partner} sits on the rail side and watches the late reflection try to catch up."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "partner": {
-            "curious": "If the lake remembers Nim, does it remember me too? I don't want a spare copy.",
-            "gentle": "Brin keeps the seat empty. That's a kind of remembering I understand.",
-            "eager": "After this I want the wreck, the dam, and then food. In that order. Maybe food sooner.",
-            "bold": "If Dace wants a fight, I want to be rested first. I'm not pretending otherwise.",
-            "picky": "Lake water isn't for drinking. I'm saying it before anyone offers.",
-            "sleepy": "The boat rocks. I could sleep here. Wake me if the reflection says my name.",
-            "steady": "We've got a notebook to find and a gauge to check. I can do both.",
-            "stubborn": "I'm not sitting in Nim's seat. Empty is better than borrowed."
-          }
-        },
-        {
-          "text": "You stay until the reflection catches up. For one second the lake tells the truth."
-        }
-      ],
-      "bond": 1,
-      "next": "c2_hub"
-    },
-    "c2_slate": {
-      "chapter": 2,
-      "area": "Ferry",
-      "lines": [
-        {
-          "text": "Brin keeps a slate under the seat, the kind used for tides and fares. One line isn't a fare."
-        },
-        {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "Clerk wrote: who notices a missing ferry hand. I wrote back: everyone. He copied my answer and left. That's the whole conversation. It still makes me mad."
-        },
-        {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "He didn't ask if Nim was hurt. He asked if the noticing could stop. Those aren't the same question."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Then we keep noticing on purpose. Out loud."
-        }
-      ],
-      "set": {
-        "heardBrinClerk": true
-      },
       "next": "c2_hub"
     }
   }

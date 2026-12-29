@@ -2,650 +2,386 @@
   "nodes": {
     "c5_open": {
       "chapter": 5,
-      "chapterTitle": "Chapter 5: The Quiet Registry",
-      "area": "Registry steps",
+      "chapterTitle": "Chapter 5: The Accuser",
+      "area": "Open garden",
+      "scene": "garden",
+      "needCare": true,
       "lines": [
         {
-          "text": "The Registry is clean, cool, and almost kind. A MetalGreymon stands on the steps like a locked gate that learned to breathe."
+          "text": "The garden is open because the cameras are off. Your tray card is blank. Nico will not sit at your table. A clerk says your city leave was never revoked because you were never granted any. The hedge is gone. The day feels thinner. In the infirmary, a handler from the reserve line is screaming because the painkillers were logged and never arrived."
         },
         {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "I'm Rook. State your business. If it's grief, the reading room is open. If it's theft, I'm the rest of the sentence."
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "Someone told Voss I pushed Rook past a safe sync. My mother's pass was pulled. If it was you, say it. If it wasn't, find out who wants me small. I'm done being polite about it."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "They're stripping the comforts and watching who breaks. Don't give them a show. And don't start thinking the stripping is a reason to vanish. That's what they write down as 'handler fatigue' after the fact."
+        },
+        {
+          "text": "Over the garden stands the Accuser: a tall stillness, almost kind in outline, with a MetalGreymon herald crouched at its feet like a dog that has learned a worse master. The herald's metal is wet. Something under the plates moves that should not move. The loudspeakers click on."
+        },
+        {
+          "text": "A voice that is not quite a voice asks the garden, 'Doth Job fear God for nought?' Then, simpler, for the handlers: 'Would you still fight if no one praised you?'"
+        },
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "Dinner at 19:00. My office. We will speak as family, briefly. Do not be late. If you are bleeding, clean it first. I will not have blood on the plates."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
           "partner": {
-            "bold": "We're here about names that got filed while the people were still walking around.",
-            "steady": "We'll state it plainly. We want to see the slips.",
-            "curious": "Who decides which names go inside?",
-            "gentle": "We don't want a fight on the steps. We want an answer.",
-            "eager": "Lowtide's crate is coming. We got here first.",
-            "picky": "The building smells like cold paper. I don't like it.",
-            "sleepy": "I'm awake. Don't mistake quiet for agreement.",
-            "stubborn": "We're not leaving because a door told us to."
+            "curious": "Why take the hedge away right before a Glory asks that question?",
+            "gentle": "Nico looks hurt. Even if he's sharp, he's hurt.",
+            "eager": "If they want a fight without praise, I'll give them a fight.",
+            "bold": "I don't need praise. I need a straight answer.",
+            "picky": "Dinner with Ivo is a trap with plates.",
+            "sleepy": "Everything feels taken away. Stay where I can see you.",
+            "steady": "We answer the question by what we do, not by a speech.",
+            "stubborn": "If they want me to curse, they can wait. I'm fighting because I choose to."
           }
         },
         {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "Then go in. Aurel will talk. He always talks. I hold the steps."
+          "text": "The garden grass is wet and too green. Without cameras, the place feels less like a refuge and more like a stage with the audience sent home. A clerk walks past you and does not see you. Or sees you and has been told not to. You cannot tell which, and the not-knowing is the point."
+        },
+        {
+          "text": "Pell's shouting from the infirmary cuts off, then starts again. The Accuser does not need to touch anyone. It only needs the city to start withholding ordinary care."
+        },
+        {
+          "text": "You try your badge on the outer gate. It flashes red. A guard shrugs and says the system is updating. The guard is lying or repeating a lie. Either way, the hedge has been removed from the inside and locked from the outside. You are free to wander the grounds and unable to leave them. That is a more elegant prison than a chain."
         }
       ],
+      "choices": [
+        {
+          "label": "Tell Nico you did not report him.",
+          "next": "c5_nico_clear",
+          "require": {
+            "notFlag": "reported_nico"
+          },
+          "set": {
+            "cleared_nico": true
+          }
+        },
+        {
+          "label": "Report Nico's unsafe sync to Voss.",
+          "next": "c5_report",
+          "set": {
+            "reported_nico": true
+          }
+        },
+        {
+          "label": "Go to Ivo's dinner.",
+          "next": "c5_dinner"
+        }
+      ]
+    },
+    "c5_nico_clear": {
+      "chapter": 5,
+      "area": "Open garden",
+      "scene": "garden",
+      "lines": [
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "Then someone else wants me off the board. Fine. I can hate a ghost. Don't expect thanks. If I find out you're lying, I'll make the next drill hurt on purpose."
+        }
+      ],
+      "next": "c5_dinner"
+    },
+    "c5_report": {
+      "chapter": 5,
+      "area": "Operations",
+      "scene": "quarters",
+      "lines": [
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Noted. Ardent is restricted. If you reported him to buy favor, I will know by the next fight. I don't need saints. I need handlers who can live with what they signed."
+        },
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "So it was you. Good. Now I don't have to pretend. When this is over, you and I are going to have a conversation with our hands."
+        }
+      ],
+      "bond": -1,
+      "next": "c5_dinner"
+    },
+    "c5_dinner": {
+      "chapter": 5,
+      "area": "Ivo's office",
+      "scene": "gallery",
+      "lines": [
+        {
+          "text": "Two plates. Rice, fish, water. Ivo eats as if the meal is a task. For ten minutes he asks ordinary questions: sleep, appetite, whether the partner is healing, whether the burns are closing. It is the longest he has looked at you without a clipboard between you."
+        },
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "Your mother would have asked those better. I am asking them anyway. I am late by twelve years. I know that."
+        },
+        {
+          "text": "The phone on his desk lights. WARD. Ivo looks at it, then at you, then stands. The almost-kindness leaves the room with him."
+        },
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "Finish the fish. I have to take this. The dinner is over. Do not wait up. Waiting is another contaminant."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "He almost stayed. Then the work called. That's the hedge, even when the gate is open. Eat the fish. Don't throw it. You'll need the strength."
+        },
+        {
+          "text": "For a moment the office is almost a kitchen. Ivo asks whether the burns on your hands are closing. He does not touch them. He looks at them the way he looks at a gauge. Still, he asked. You hate how much that matters."
+        },
+        {
+          "text": "When the phone lights, his face closes like a door. You see the man who might have stayed, and then you see the man who built the chair. Both are your father. Neither is coming with you to the garden."
+        },
+        {
+          "text": "You finish the fish after he leaves because wasting food feels like another surrender. The office is quiet except for the building's generators. On the wall, a photograph of the gallery shows four chairs. The fourth is already covered, even in the photograph. The cover-up is older than your summons."
+        }
+      ],
+      "set": {
+        "dinner_cut": true
+      },
+      "next": "c5_fight_prep"
+    },
+    "c5_fight_prep": {
+      "chapter": 5,
+      "area": "Open garden",
+      "scene": "garden",
+      "needCare": true,
+      "lines": [
+        {
+          "text": "The Accuser waits. The herald rises, metal and heat, and asks with its body the same question the speakers asked. No cameras. No gallery applause. Voss is on the wall with a radio and no speech. When the herald moves, the wet under its plates strings and snaps."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Fight because the garden is full of staff who cannot. Praise is not coming. If you die, I'll write the true sentence. That's the best I can offer."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I'm here. That's the audience that matters. Stay open if you can. If you can't, say so before the hit."
+        },
+        {
+          "text": "The herald's plates tick as it rises, a sound like cooling metal and something wetter underneath. No one films this. The absence of cameras makes the garden feel honest and more dangerous. If you die here, the report will be a paragraph. You intend not to die here."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Look at me, not at the Accuser. The Accuser wants you alone. I'm right here."
+        }
+      ],
+      "battle": {
+        "foeId": "metalgreymon",
+        "name": "Accuser herald",
+        "power": 28,
+        "hp": 34,
+        "win": "c5_win",
+        "lose": "c5_lose",
+        "underleveled": "c5_lose"
+      }
+    },
+    "c5_win": {
+      "chapter": 5,
+      "area": "Open garden",
+      "scene": "garden",
+      "lines": [
+        {
+          "text": "The herald falls. The plates split. What was under them stops moving. The Accuser does not applaud. It inclines, almost politely, and withdraws. The speakers click off. Your hands shake with no one watching. {partner} is bleeding from the mouth and still standing."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "We fought anyway. Remember that when they try to buy you with a kind word. Help me rinse this blood out before it dries."
+        }
+      ],
+      "set": {
+        "won_accuser": true
+      },
+      "bond": 1,
+      "next": "c5_after"
+    },
+    "c5_lose": {
+      "chapter": 5,
+      "area": "Open garden",
+      "scene": "garden",
+      "lines": [
+        {
+          "text": "The herald puts {partner} down. You feel the garden tilt. A plate edge opens your forearm to the bone's neighborhood; the medic will later say it missed the artery by a mean little margin. Voss calls the reserve line. The Accuser leaves as if the question has been answered in the negative. You hate how much that hurts."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I got up. That's my answer. You can still choose yours. Don't you dare decide the hurt means you should disappear. I need you here, ugly and breathing."
+        }
+      ],
+      "set": {
+        "lost_accuser": true
+      },
+      "bond": -1,
+      "next": "c5_after"
+    },
+    "c5_after": {
+      "chapter": 5,
+      "area": "Open garden",
+      "scene": "garden",
+      "lines": [
+        {
+          "text": "{partner} will not speak at first. The silence is not punishment. It is exhaustion with a question still in it. A medic wraps your arm or theirs, depending on the fight. The garden smells like wet metal and torn grass."
+        },
+        {
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "The Accuser's old question is about whether loyalty is only comfort. They took your comforts and watched. What you do next is the answer, not what you shout. If the answer in your head is that nothing matters and you should stop, come to the chapel. That thought is a wound. Wounds get treated. They do not get obeyed."
+        },
+        {
+          "text": "The garden is full of small wreckage: a torn radio strap, a medic's glove, a splash of blood already going brown in the wet grass. No one claps. A staffer brings water and does not meet your eyes. Praise would have been easier to refuse than this plain aftermath."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "You stood. Or you fell and got up. Either way, write the report without poetry. Then eat. Handlers who skip meals after a Glory start hearing the Accuser in their own heads, and I don't have a pill for that."
+        },
+        {
+          "text": "Ruth finds you before you can decide to be alone. She looks at the bandage, at {partner}, at your face, and says, 'Good. You're still here.' The sentence is small. After the Accuser, small sentences are the ones that hold."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Curse the work. Say the chairs are a cruelty.",
+          "next": "c5_curse",
+          "set": {
+            "cursed_work": true
+          },
+          "bond": -1
+        },
+        {
+          "label": "Keep faith with {partner}. Sit until they speak.",
+          "next": "c5_faith",
+          "set": {
+            "kept_faith": true
+          },
+          "bond": 2
+        },
+        {
+          "label": "Ask Ruth what the hedge was for.",
+          "next": "c5_hedge",
+          "set": {
+            "asked_hedge": true
+          }
+        }
+      ]
+    },
+    "c5_curse": {
+      "chapter": 5,
+      "area": "Open garden",
+      "scene": "garden",
+      "lines": [
+        {
+          "text": "You say the work is a cruelty. You say it with the ugly words the day earned. The words feel clean and dangerous. {partner} looks at you as if measuring whether you still mean them, the partner, inside the curse."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Hate the chairs if you need to. Don't hate the bond with the same mouth. And don't turn the curse on yourself. That's just the chairs winning in a quieter way."
+        }
+      ],
+      "next": "c5_hub"
+    },
+    "c5_faith": {
+      "chapter": 5,
+      "area": "Open garden",
+      "scene": "garden",
+      "lines": [
+        {
+          "text": "You sit. After a while {partner} leans against you and speaks."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I was waiting to see if you'd leave when no one clapped. You didn't. That's enough for tonight. Tomorrow we watch the hour. I already know they're going to ask for something worse."
+        },
+        {
+          "text": "While you sit, the garden lights come back on one by one. Someone has decided the trial is over. The returning light does not feel like mercy. It feels like a test being scored. {partner} ignores the lights and stays with you until the shaking in both your bodies slows."
+        }
+      ],
+      "next": "c5_hub"
+    },
+    "c5_hedge": {
+      "chapter": 5,
+      "area": "Chapel",
+      "scene": "chapel",
+      "lines": [
+        {
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "The hedge kept harm out and kept you from seeing the Ark. Both. Voss believes the first half. Ward believes the second half is mercy. I believe a person who cannot leave cannot give a real yes. You are twenty-seven. You have the right to hear that before dawn."
+        },
+        {
+          "text": "On the way out of the chapel, you pass the nail with the dog tags. Ruth sees you look and says the partners of those handlers still live in the lower kennels. PENIEL kept the partners. It did not keep the people. That is another way of saying what the chairs are for."
+        }
+      ],
+      "set": {
+        "told_ruth": true
+      },
       "next": "c5_hub"
     },
     "c5_hub": {
-      "chapter": 5,
-      "chapterTitle": "Chapter 5: The Quiet Registry",
-      "area": "Registry",
       "hub": true,
+      "chapter": 5,
+      "chapterTitle": "Chapter 5: The Accuser",
+      "area": "Handler quarters",
+      "scene": "quarters",
       "lines": [
         {
-          "text": "The reading room is open. The stacks are not. Rook watches the door without pretending to be furniture."
+          "text": "Night comes early. Tomorrow's card is already on the tray: LAST OPERATION. REPORT 05:00. No one has told you what the operation is. The bandage on your arm, or on {partner}, ticks with the pulse."
         }
       ],
       "choices": [
         {
-          "label": "Reading room",
-          "next": "c5_read"
+          "label": "Talk with {partner}.",
+          "next": "c5_talk",
+          "bond": 1
         },
         {
-          "label": "Ask Rook about the flood winter",
-          "next": "i5_rook"
+          "label": "Check the infirmary.",
+          "next": "side_reserve"
         },
         {
-          "label": "Ask Aurel what the flood cost",
-          "next": "i5_aurel",
-          "require": {
-            "flag": "heardAurel"
-          },
-          "locked": "Aurel hasn't spoken with you yet."
-        },
-        {
-          "label": "Read the other unsent letters",
-          "next": "i5_letters",
-          "require": {
-            "flag": "readLetter"
-          },
-          "locked": "Start with Nim's letter."
-        },
-        {
-          "label": "Sit with {partner} on the bottom step",
-          "next": "i5_partner"
-        },
-        {
-          "label": "Copy the unsent letters",
-          "next": "side_copy",
-          "require": {
-            "flag": "readMoreLetters",
-            "notFlag": "copiedLetters"
-          },
-          "locked": "Read the other letters first."
-        },
-        {
-          "label": "Stay the night in the reading room",
-          "next": "i5_night",
-          "require": {
-            "flag": "heardAurel"
-          },
-          "locked": "Aurel hasn't spoken with you yet."
-        },
-        {
-          "label": "Speak with Rook",
-          "next": "c5_rook"
-        },
-        {
-          "label": "Ask for Aurel",
-          "next": "c5_aurel"
-        },
-        {
-          "label": "Aurel's three rules",
-          "next": "c5_rules",
-          "require": {
-            "flag": "heardAurel"
-          },
-          "locked": "Aurel hasn't spoken with you yet."
-        },
-        {
-          "label": "The drawer that is warm",
-          "next": "c5_warm",
-          "require": {
-            "flag": "heardAurel"
-          },
-          "locked": "The stacks stay shut until Aurel has spoken."
-        },
-        {
-          "label": "Tell {partner} about Aurel's offer",
-          "next": "c5_offer",
-          "require": {
-            "flag": "heardAurel"
-          },
-          "locked": "Aurel hasn't made the offer yet."
-        },
-        {
-          "label": "The stacks",
-          "next": "c5_stacks",
-          "require": {
-            "flag": "heardAurel"
-          },
-          "locked": "Rook won't open the stacks to a stranger."
-        },
-        {
-          "label": "Call for witnesses",
-          "next": "c5_witness",
-          "require": {
-            "flag": "rookDoubt",
-            "notFlag": "witnessed"
-          },
-          "locked": "Witnesses need Rook's doubt, and a town that still trusts you."
-        },
-        {
-          "label": "Read the journal",
+          "label": "Read the journal.",
           "next": "journal"
         },
         {
-          "label": "Climb toward the Cloud Shelf",
-          "next": "c5_leave",
-          "require": {
-            "flag": "registryChoice"
-          },
-          "locked": "You haven't decided what to do with the names."
-        },
-        {
-          "label": "Return to care",
+          "label": "Leave and care for {partner}.",
           "next": "leave_story"
+        },
+        {
+          "label": "Stay awake into the night watch.",
+          "next": "c6_open"
         }
       ]
     },
-    "c5_read": {
+    "c5_talk": {
       "chapter": 5,
-      "area": "Reading room",
+      "area": "Handler quarters",
+      "scene": "quarters",
       "lines": [
         {
-          "text": "The reading room holds unsent letters. One is addressed to Nim and never sealed."
-        },
-        {
-          "speaker": "Nim's letter",
-          "cast": "gabumon",
-          "text": "If they file me, tell Brin the ferry knot was the left one. Brin always ties the right and swears otherwise."
-        },
-        {
-          "text": "The letter is in Nim's hand. Nim wrote it before the blank line, as if Nim already knew the argument would cost something."
-        },
-        {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Nim planned for this. We should take the sentence back to Brin if we haven't already."
-        }
-      ],
-      "set": {
-        "readLetter": true
-      },
-      "next": "c5_hub"
-    },
-    "c5_rook": {
-      "chapter": 5,
-      "area": "Registry steps",
-      "lines": [
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "I guarded the tide road. People got hurt remembering floods. Aurel offered a quiet shelf. Quiet isn't the same as kind. It was quieter than a flood. That was enough for me, for a while."
-        },
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "If you've got a better quiet, say it. If you've only got a speech, save it. I don't move for speeches."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We're not here to decorate it. Lowtide is walking past people who are still alive."
-        }
-      ],
-      "set": {
-        "heardRook": true
-      },
-      "choices": [
-        {
-          "label": "Tell Rook the quiet is costing the living",
-          "next": "c5_rook_listen",
-          "require": {
-            "minBond": 4
-          },
-          "locked": "Rook only listens if {partner} clearly trusts you."
-        },
-        {
-          "label": "Say you'll settle it by strength",
-          "next": "c5_boss"
-        }
-      ]
-    },
-    "c5_rook_listen": {
-      "chapter": 5,
-      "area": "Registry steps",
-      "lines": [
-        {
-          "text": "Rook looks at {partner}, then at you."
-        },
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "Then bring witnesses, or bring a better quiet. I might be moved by a town. I won't be moved by a raised voice."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll bring people who still say the names. That's the town part."
-        }
-      ],
-      "set": {
-        "rookDoubt": true
-      },
-      "bond": 1,
-      "next": "c5_hub"
-    },
-    "c5_aurel": {
-      "chapter": 5,
-      "area": "Reading room",
-      "lines": [
-        {
-          "text": "A MagnaAngemon waits by the reading table. The wings are folded. The stamp is on the table, not in a drawer."
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "I'm Aurel. I keep the Quiet Registry. After the flood winter, people repeated the dead until the living stopped eating. I started filing painful names so the town could work again."
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "I don't destroy names. I keep them where repetition can't sharpen them. Tell me that's cruel. Then tell me what you do with a grief that won't sit down."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Nim isn't dead. Orris isn't dead. You're filing people who are still here."
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "I'm filing disturbance. Nim kept saying names I had already quieted. Orris mapped doors I had closed. The living can be a disturbance too."
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "You want a plain example. After the flood, a family on the tide road said three names at every meal for a month. They stopped cooking. I filed the names. They ate again. I kept that result and started using the stamp on people who were only inconveniently loyal."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Eating again doesn't make the stamp right. Nim is still working. Orris is still mapping. You're not saving them from a flood. You're hiding them from their neighbors."
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "That's the argument I expected. Stay and see the stacks before you decide I'm only hiding people. The names are still here. I didn't burn them."
-        }
-      ],
-      "set": {
-        "heardAurel": true
-      },
-      "next": "c5_aurel2"
-    },
-    "c5_aurel2": {
-      "chapter": 5,
-      "area": "Reading room",
-      "lines": [
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "Your partner's name was spoken by the tide because the filing is spreading. I can file that echo too. You'd sleep better. {partner} wouldn't have to carry a missing person's fear."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "partner": {
-            "gentle": "No. I'd rather be scared with you than calm in a drawer.",
-            "bold": "No. Say it back to him if you want. I'm saying it first.",
-            "sleepy": "Sleep is good. Being put away isn't sleep. I know the difference.",
-            "stubborn": "Tell him I said my name on purpose. He can file the echo. I'll make another.",
-            "curious": "If he files the echo, do I get quieter, or do I get smaller?",
-            "eager": "No. Next question. Can we open the warm drawer?",
-            "picky": "I don't want a safer name. I want this one, even if it's inconvenient.",
-            "steady": "My answer is no. Ask the town before you ask me to trade it."
-          }
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "The offer stays open. I won't pretend your partner's no is unclear."
+          "text": "If they want you at 05:00, I want you here at midnight. We can decide the rest with our eyes open. If the dark starts talking like an exit, we wake Ruth. That's the plan. Keep the plan."
         }
       ],
       "next": "c5_hub"
-    },
-    "c5_rules": {
-      "chapter": 5,
-      "area": "Reading room",
-      "lines": [
-        {
-          "text": "Aurel writes three rules on a card and doesn't hand it over."
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "One: a name may be quiet. Two: quiet must be chosen by the one who carries it. Three: I have been breaking the second rule and calling it the first."
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "Saying that doesn't change the stacks. I still hold the stamp. If you want a bargain, bring me a rule the town can keep."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "He admitted it. He's still holding the stamp. Both things are true."
-        }
-      ],
-      "set": {
-        "heardRules": true
-      },
-      "next": "c5_hub"
-    },
-    "c5_warm": {
-      "chapter": 5,
-      "area": "Stacks",
-      "lines": [
-        {
-          "text": "One drawer is warm, like a held hand. Aurel doesn't open it."
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "Warm means the name is still being spoken somewhere. I haven't decided whether that's a leak or a mercy. I dislike not deciding."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "If it's warm, someone in Lowtide is still saying it. That's not a leak. That's Hobb."
-        }
-      ],
-      "next": "c5_hub"
-    },
-    "c5_offer": {
-      "chapter": 5,
-      "area": "Registry steps",
-      "lines": [
-        {
-          "text": "You tell {partner} that Aurel offered to file the echo of their name, so the tide would stop practicing it."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "partner": {
-            "curious": "If he files the echo, do I get quieter, or do I get smaller?",
-            "gentle": "I'd rather be scared with you than calm in a drawer.",
-            "eager": "No. Next question. Can we open the warm drawer?",
-            "bold": "He can keep his quiet. I'm not lending him my name.",
-            "picky": "I don't want a safer name. I want this one.",
-            "sleepy": "Being put away isn't sleep. Don't let him mix those up.",
-            "steady": "Ask me again after we've heard the town. I already know my answer.",
-            "stubborn": "Tell him I said my name on purpose."
-          }
-        },
-        {
-          "text": "Rook hears the refusal and doesn't comment. The steps stay held."
-        }
-      ],
-      "bond": 1,
-      "set": {
-        "partnerRefused": true
-      },
-      "next": "c5_hub"
-    },
-    "c5_stacks": {
-      "chapter": 5,
-      "area": "Stacks",
-      "lines": [
-        {
-          "text": "The stacks are drawers of slips. Some drawers are warm. Aurel waits to see what you'll do."
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "You can steal one name and call it rescue. You can bargain for a slower opening. You can leave and come back with witnesses. Or you can try Rook. Choose awake."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Whatever we pick, I'm staying in the room."
-        }
-      ],
-      "choices": [
-        {
-          "label": "Steal Nim's slip",
-          "next": "c5_steal",
-          "set": {
-            "registryChoice": "steal"
-          }
-        },
-        {
-          "label": "Bargain to open the slips slowly, with the town",
-          "next": "c5_bargain",
-          "set": {
-            "registryChoice": "bargain"
-          },
-          "require": {
-            "minDiscipline": 2
-          },
-          "locked": "Aurel only bargains with someone who can keep a promise."
-        },
-        {
-          "label": "Leave and return with witnesses",
-          "next": "c5_witness_need",
-          "require": {
-            "flag": "rookDoubt"
-          },
-          "locked": "Witnesses need Rook's doubt first."
-        },
-        {
-          "label": "Settle it with Rook",
-          "next": "c5_boss"
-        }
-      ]
-    },
-    "c5_steal": {
-      "chapter": 5,
-      "area": "Stacks",
-      "lines": [
-        {
-          "text": "Nim's slip is in your hand for one breath. Rook is in the doorway for the rest of them."
-        },
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "Put it down or go through me. I won't debate a theft."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We took it. Now we have to live with the fight."
-        }
-      ],
-      "next": "c5_boss"
-    },
-    "c5_bargain": {
-      "chapter": 5,
-      "area": "Stacks",
-      "lines": [
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "Slow is a word people use when they mean never. If you mean it, the Cloud Shelf holds the weather of these names. Go there and decide with your eyes open. I'll listen once when you come back down."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll go look. We won't call looking a promise we haven't kept yet."
-        }
-      ],
-      "next": "c5_hub"
-    },
-    "c5_witness_need": {
-      "chapter": 5,
-      "area": "Registry steps",
-      "lines": [
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "Then go get them. I won't open the stair to the sky for a crowd that doesn't exist yet."
-        }
-      ],
-      "next": "c5_witness"
-    },
-    "c5_witness": {
-      "chapter": 5,
-      "area": "Registry steps",
-      "lines": [
-        {
-          "text": "You go back down the road and return with whoever still trusts you."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "I brought the ledger. If a name is alive, it goes back in ink."
-        },
-        {
-          "speaker": "Hobb",
-          "cast": "gabumon",
-          "text": "I brought Nim. If you can't see Nim, that's your problem, not Nim's."
-        },
-        {
-          "text": "If you calmed Pip, Pip stands at the back and says Sera's name once. If you returned Orris's notebook, Quill and Orris stand with the map. If you tracked with Sable, Sable waits at the edge of the steps. If Mira still trusts you, she holds an ordinary pear and doesn't offer the other kind."
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "A crowd is a kind of weather. Very well. The Cloud Shelf holds these names as sky. If you want them back, go where they're kept."
-        },
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "I'll hold the steps. I won't hold the sky. That's higher than my job."
-        }
-      ],
-      "set": {
-        "witnessed": true,
-        "registryChoice": "witness"
-      },
-      "next": "c5_hub"
-    },
-    "c5_boss": {
-      "chapter": 5,
-      "area": "Registry steps",
-      "lines": [
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "Then we do this. No speech. Heal first if you need to. I won't chase the injured."
-        },
-        {
-          "text": "Rook steps down one stair. The fight is heavy and close."
-        }
-      ],
-      "needCare": true,
-      "battle": {
-        "foeId": "metalgreymon",
-        "name": "Rook",
-        "hp": 42,
-        "power": 36,
-        "strength": 6,
-        "win": "c5_boss_win",
-        "lose": "c5_boss_lose",
-        "underleveled": "c5_too_small"
-      }
-    },
-    "c5_too_small": {
-      "chapter": 5,
-      "area": "Registry steps",
-      "lines": [
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "Come back when your partner can stand the weight. I'll still be the door."
-        }
-      ],
-      "next": "c5_hub"
-    },
-    "c5_boss_win": {
-      "chapter": 5,
-      "area": "Registry steps",
-      "lines": [
-        {
-          "text": "Rook stays standing, barely. The stair is open."
-        },
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "Strength is an argument. It isn't a plan. The names are still upstairs, in the weather. Go, if you mean to finish this."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We won the stair. We didn't win the town. Don't mix those up."
-        },
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "Go up if you're going. When you come down, the town will still want a plan. Strength bought you a stair. It didn't buy you Nim's plate."
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "The shelf will show you what I stored. Look before you open it. A flood of names is still a flood."
-        }
-      ],
-      "set": {
-        "registryChoice": "force",
-        "beatRook": true
-      },
-      "next": "c5_hub"
-    },
-    "c5_boss_lose": {
-      "chapter": 5,
-      "area": "Registry steps",
-      "lines": [
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "Heal. I won't chase the injured. That isn't order. That's appetite."
-        }
-      ],
-      "next": "c5_hub"
-    },
-    "c5_leave": {
-      "chapter": 5,
-      "area": "Cloud road",
-      "lines": [
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "Whatever you choose, choose it awake. The shelf doesn't forgive a sleepy mercy."
-        },
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "If you forced the stair, don't pretend I agreed. If you brought the town, don't pretend I didn't see them."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I'm coming up. I want to see where the names went."
-        }
-      ],
-      "needCare": true,
-      "next": "road_shelf"
     }
   }
 }

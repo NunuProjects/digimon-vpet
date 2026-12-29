@@ -2,683 +2,347 @@
   "nodes": {
     "c4_open": {
       "chapter": 4,
-      "chapterTitle": "Chapter 4: Orchard of Afternoons",
-      "area": "Orchard",
+      "chapterTitle": "Chapter 4: The Confusion",
+      "area": "Lower wards",
+      "scene": "wards",
+      "needCare": true,
       "lines": [
         {
-          "text": "The orchard is quiet the way a workroom is quiet. Rows of ordinary fruit. Rows of fruit that shine a little wrong. A cart waits by the packing shed with empty crates."
+          "text": "In the lower wards, the signs no longer match the rooms. A door marked WATER opens on a closet of sheets stiff with old blood. A nurse asks for a pulse and says 'bread.' An adult patient answers a question no one asked and then bites his own lip until it splits, trying to force the right word out."
         },
         {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "I'm Mira. Some fruit is lunch. Some fruit is a day someone lost. You may look at both. You may eat only one kind without asking."
+          "text": "Above the central stair hangs the Confusion: not a body, a pressure, as if the air itself is trying to speak in too many mouths. Words arrive late. Your own name feels borrowed. For a moment your tongue sits in your mouth like someone else's."
         },
         {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "The cart is for Lowtide. If the wrong crates go on it, a child bites an afternoon that isn't theirs and grieves a person they never met."
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Don't trust speech in here. Use hands. Get the patients who can walk to the upper hall. If a herald forms, kill it before the staff start giving each other the wrong drugs. Last time a medic injected saline because the label said morphine. The patient lived. The medic hasn't slept since."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I can still hear you. Hold on to that. If I say something that isn't mine, stop me. If my mouth starts looking wrong, tell me."
+        },
+        {
+          "text": "You take {partner}'s shoulder. For one sentence, the voice that answers is older, tired, and careful with consonants. It says, 'If the chair asks for a yes, make them wait.' {partner}'s lips move. The teeth behind them look, for a heartbeat, like a stranger's. Then they are {partner}'s again. You taste metal."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
           "partner": {
-            "picky": "I can smell the difference. I don't like that memories have a taste.",
-            "eager": "Lunch first. Then the wrong fruit. I can wait if you say wait.",
-            "gentle": "We won't eat anything you haven't named as lunch.",
-            "curious": "Why does the lost fruit shine?",
-            "bold": "If someone's shipping grief to Lowtide, I want the name of the shipper.",
-            "sleepy": "The orchard is warm. I'm still listening.",
-            "steady": "Show us which rows are safe.",
-            "stubborn": "I won't eat a day that isn't mine. You don't have to warn me twice."
+            "curious": "That wasn't me. Who was that? Why did my mouth feel borrowed?",
+            "gentle": "I'm sorry. I didn't invite her in. Are you hurt?",
+            "eager": "We can figure out the voice after we get people upstairs.",
+            "bold": "If something used my mouth, I want it named.",
+            "picky": "I don't like being worn. Get the people out, then explain.",
+            "sleepy": "I heard it too. I wasn't dreaming.",
+            "steady": "We finish the evacuation. Then we tell the truth to someone safe.",
+            "stubborn": "Nobody uses my mouth. Not even a ghost with good advice."
           }
         },
         {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Good. Walk the rows with me when you're ready. The cellar stays shut until I trust your hands."
+          "text": "A medic tries to read a chart and finds the words sliding. She writes the pulse in numbers instead, then checks the numbers twice because she no longer trusts her own mouth. An adult patient in the corner keeps saying his wife's name and then apologizing, because the name comes out as a different woman's."
+        },
+        {
+          "text": "The Confusion does not shout. It edits. That is worse. You keep one hand on {partner} so you can tell which fear is yours."
+        },
+        {
+          "text": "You write WATER on your own palm in pen so you will not trust the doors. The ink smears. Even your handwriting looks briefly unfamiliar. {partner} reads the word aloud and the sound of it steadies you both. A small word. A real one."
         }
       ],
+      "set": {
+        "heard_lenore": true
+      },
+      "choices": [
+        {
+          "label": "Get the patients upstairs first.",
+          "next": "c4_evac",
+          "set": {
+            "evac_wards": true
+          },
+          "bond": 1
+        },
+        {
+          "label": "Ask {partner} to say the sentence again.",
+          "next": "c4_repeat",
+          "set": {
+            "asked_repeat": true
+          }
+        }
+      ]
+    },
+    "c4_repeat": {
+      "chapter": 4,
+      "area": "Lower wards",
+      "scene": "wards",
+      "lines": [
+        {
+          "text": "{partner} tries. The second time, the sentence is only {partner}'s: 'I don't know her. I only know she was afraid of a chair.' A thin line of blood runs from {partner}'s gum, as if the borrowed teeth left a mark."
+        },
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "Stop. Do not repeat anomalous speech. Move the patients."
+        },
+        {
+          "text": "Ivo is in the doorway. He heard it. His face has gone still in a way that is not calm. For the first time since you arrived, he looks like a man who has seen a body he recognizes."
+        }
+      ],
+      "next": "c4_evac"
+    },
+    "c4_evac": {
+      "chapter": 4,
+      "area": "Lower wards",
+      "scene": "wards",
+      "needCare": true,
+      "lines": [
+        {
+          "text": "You move people by the elbow. A herald forms at the stair: a Garurumon outline of static and wet fur, speaking in three voices at once. One voice is a nurse. One is the patient who bit his lip. One is yours, saying a sentence you have not said yet. It blocks the upper hall. Where the fur parts, the skin underneath is written over with other people's mouths."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Clear the stair. Now. Don't listen to the voices. Listening is how it gets a hand in."
+        },
+        {
+          "text": "The patients move badly. One man keeps turning back toward a room that is no longer labeled correctly. You take his elbow and steer. He thanks a person who is not there. The herald's three voices laugh with your laugh, half a second late. {partner} snarls at the sound and the snarl is blessedly their own."
+        }
+      ],
+      "battle": {
+        "foeId": "garurumon",
+        "name": "Confusion herald",
+        "power": 24,
+        "hp": 30,
+        "win": "c4_win",
+        "lose": "c4_lose",
+        "underleveled": "c4_lose"
+      }
+    },
+    "c4_win": {
+      "chapter": 4,
+      "area": "Lower wards",
+      "scene": "wards",
+      "lines": [
+        {
+          "text": "The herald breaks. The extra mouths close. Words come back into the rooms like water finding a level. A nurse says 'pulse' and means pulse. {partner} sits down hard on the stair. You spit blood. Some of it is yours. Some of it arrived with the borrowed voice."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I'm me. Check. Ask me something only I would answer. If I get it wrong, don't leave. Just ask again."
+        },
+        {
+          "text": "You ask {partner} what they ate this morning. They answer correctly, then add a detail only they would know: that the coffee was burnt and they drank it anyway because you were watching. You believe them. Belief, after the Confusion, is a physical relief."
+        }
+      ],
+      "set": {
+        "won_confusion": true
+      },
+      "bond": 1,
+      "next": "c4_after"
+    },
+    "c4_lose": {
+      "chapter": 4,
+      "area": "Lower wards",
+      "scene": "wards",
+      "lines": [
+        {
+          "text": "The herald drives you off the stair. One of its voices uses your mother's cadence and you freeze for half a second you cannot afford. Sera and Moth take the upper landing and break it. Speech returns in patches. You taste blood from biting your tongue on a word that would not come. Sera has a cut over one eye and does not wipe it."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "You're welcome. Next time don't freeze when your partner's mouth does something strange. Freezing is how adults die in here."
+        }
+      ],
+      "set": {
+        "lost_confusion": true
+      },
+      "next": "c4_after"
+    },
+    "c4_after": {
+      "chapter": 4,
+      "area": "Upper hall",
+      "scene": "wards",
+      "lines": [
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "The recording of that sentence is sealed. You will not discuss it with Quinn or Ardent. You will not discuss it with the chaplain. You will discuss it with me, or not at all. You are my handler. You are also my responsibility. Those are not the same kindness."
+        },
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "They're tuning you. That's what this is. Your partner said something in a dead woman's rhythm and Ivo went white. Don't look at me like I didn't hear it. I'm twenty-nine. I know a cover-up when it bleeds."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "L-04. I told you, or I meant to. If you want the underside of the sheet, the gallery is empty at shift change. Bring a light. The hinge is worse up close."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I want to know whose fear that was. I don't want Ivo to be the only one holding it. My mouth still feels used."
+        },
+        {
+          "text": "In the upper hall the lights are too bright. A nurse cries without sound, then swears, then goes back to work. Ivo's order to seal the recording arrives on a tablet before he does. Someone has already wiped the first copy. Sera saw them do it."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "They erased it while your partner was still sitting on the stair. That's not medicine. That's a cover. If you confront Ivo, do it knowing he will call you unstable in the file. Files are how this place buries adults."
+        },
+        {
+          "text": "Nico offers you a cigarette you do not take. He smokes it himself, hands unsteady, and says the dead woman's voice was the most honest thing this building has produced all week. Then he looks angry at himself for saying something true where a camera might still be listening."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Confront Ivo about the voice.",
+          "next": "c4_confront",
+          "set": {
+            "confronted_ivo": true
+          }
+        },
+        {
+          "label": "Take the file number to Ruth.",
+          "next": "c4_ruth",
+          "set": {
+            "told_ruth": true
+          }
+        },
+        {
+          "label": "Tell only {partner} what you think it means.",
+          "next": "c4_partner_only",
+          "set": {
+            "told_partner_only": true
+          },
+          "bond": 1
+        }
+      ]
+    },
+    "c4_confront": {
+      "chapter": 4,
+      "area": "Ivo's office",
+      "scene": "gallery",
+      "lines": [
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "Lenore worked on L-04. She died in the lost hour. The chair took a yes she had not finished giving. Her heart stopped in the rig. That is the fact. Grief borrows voices. That is the other fact. You are cleared for both, and for nothing else."
+        },
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "If you pursue this, you will compromise the only work that can keep Kiriath from locking. I will not lose the city to an adult's curiosity. I already lost her to the work. I will not lose the work as well."
+        },
+        {
+          "text": "He says Lenore once, and then he does not say the name again. His hands are steady. His mouth is not. On the desk, a photograph lies face down. You do not turn it over. He sees you notice and turns it farther away."
+        },
+        {
+          "text": "You ask him, plainly, whether Lenore chose to die. He says the chair failed. You ask whether the chair took a yes. He says the protocol was incomplete. You ask whether he will put you in the same chair. He says the city requires a signature. None of those answers is a no."
+        },
+        {
+          "text": "When you leave, your hands are shaking. {partner} meets you in the corridor and does not ask you to be fine. That is the first kindness of the afternoon."
+        }
+      ],
+      "set": {
+        "heard_lenore_name": true
+      },
+      "next": "c4_hub"
+    },
+    "c4_ruth": {
+      "chapter": 4,
+      "area": "Chapel",
+      "scene": "chapel",
+      "lines": [
+        {
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "L-04 was Lenore Soren's rig. She believed the chairs could listen without taking. The Veil believed listening was a waste if you could have a signature. I blessed her last sit. The chair took the yes. She died in the straps. I should not have blessed it. I will not bless yours."
+        },
+        {
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "If the voice told you to make them wait for a yes, that was her unfinished work talking. Hold on to the yes. It may be the only door they cannot forge. And hear me: her death was theft. It was not a door out. Don't let anyone, including grief, tell you otherwise."
+        },
+        {
+          "text": "Ruth walks you to the chapel door and stops. 'If Ivo calls you unstable, come here before you start believing him. Unstable is a word this place uses when an adult notices the theft.'"
+        }
+      ],
+      "set": {
+        "heard_lenore_name": true,
+        "ruth_yes": true
+      },
+      "next": "c4_hub"
+    },
+    "c4_partner_only": {
+      "chapter": 4,
+      "area": "Handler quarters",
+      "scene": "quarters",
+      "lines": [
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Then we keep it between us until we know who is safe. If Ivo asks, I heard nothing. I'm a bad liar. Stay close so I don't have to try. If the voice comes back, I'll tell you before I tell anyone else."
+        }
+      ],
+      "bond": 1,
       "next": "c4_hub"
     },
     "c4_hub": {
-      "chapter": 4,
-      "chapterTitle": "Chapter 4: Orchard of Afternoons",
-      "area": "Orchard",
       "hub": true,
+      "chapter": 4,
+      "chapterTitle": "Chapter 4: The Confusion",
+      "area": "Handler quarters",
+      "scene": "quarters",
       "lines": [
         {
-          "text": "The cellar door is shut. The cart is still empty. {partner} keeps to the ordinary rows unless you say otherwise."
+          "text": "The wards speak plainly again. Your privileges do not. In the morning, the garden gate is open, and that is worse than a lock."
         }
       ],
       "choices": [
         {
-          "label": "Walk the memory rows with Mira",
-          "next": "c4_rows"
+          "label": "Talk with {partner}.",
+          "next": "c4_talk",
+          "bond": 1
         },
         {
-          "label": "Pack the Lowtide crates",
-          "next": "side_pack",
-          "require": {
-            "notFlag": "packDone"
-          }
+          "label": "Look under the sheet on L-04.",
+          "next": "side_l04"
         },
         {
-          "label": "Root cellar",
-          "next": "c4_cellar"
-        },
-        {
-          "label": "Taste an ordinary pear",
-          "next": "c4_pear"
-        },
-        {
-          "label": "Ask Mira what she lost",
-          "next": "c4_mira_loss"
-        },
-        {
-          "label": "Cover the fruit at dusk",
-          "next": "c4_nightrows"
-        },
-        {
-          "label": "Watch the shipping clerk's mark",
-          "next": "c4_mark",
-          "require": {
-            "flag": "cellarDone"
-          },
-          "locked": "The cellar is still closed to you."
-        },
-        {
-          "label": "Sit with {partner} under an ordinary tree",
-          "next": "c4_sit"
-        },
-        {
-          "label": "Ask Mira her friend's name",
-          "next": "i4_friend",
-          "require": {
-            "flag": "miraLoss"
-          },
-          "locked": "Mira hasn't told you about her friend yet."
-        },
-        {
-          "label": "Sit with Bramble off the door",
-          "next": "i4_bramble",
-          "require": {
-            "flag": "cellarDone"
-          },
-          "locked": "Bramble is still holding the door."
-        },
-        {
-          "label": "Help Mira hold the cart",
-          "next": "i4_cart",
-          "require": {
-            "flag": "sawCrate"
-          },
-          "locked": "You haven't read the crate note yet."
-        },
-        {
-          "label": "Read Tavi's catalogue with Mira",
-          "next": "i4_catalogue",
-          "require": {
-            "flag": "knowsTavi"
-          },
-          "locked": "Mira hasn't told you Tavi's name yet."
-        },
-        {
-          "label": "Sort lunch fruit for the reed kids",
-          "next": "side_lunch",
-          "require": {
-            "notFlag": "lunchDone"
-          }
-        },
-        {
-          "label": "Walk the rows with Mira at night",
-          "next": "i4_night"
-        },
-        {
-          "label": "Read the journal",
+          "label": "Read the journal.",
           "next": "journal"
         },
         {
-          "label": "Ask the way to the Registry",
-          "next": "c4_leave",
-          "require": {
-            "flag": "cellarDone",
-            "flag2": "packDone"
-          },
-          "locked": "Finish the cellar and the crates before you leave."
-        },
-        {
-          "label": "Return to care",
+          "label": "Leave and care for {partner}.",
           "next": "leave_story"
+        },
+        {
+          "label": "Go to the open garden.",
+          "next": "c5_open"
         }
       ]
     },
-    "c4_rows": {
+    "c4_talk": {
       "chapter": 4,
-      "area": "Memory rows",
+      "area": "Handler quarters",
+      "scene": "quarters",
       "lines": [
-        {
-          "text": "Mira stops at a fruit the color of late sun. She doesn't pick it."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "This one is Nim's afternoon on the ferry. If you eat it, you'll know a true thing. You'll also spend a day that wasn't yours."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "I can tell you what I know without the fruit. It'll be slower. It'll still be true."
-        },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "I'd rather hear Mira. If you eat it, I'll wait here. I won't pretend I like it."
+          "text": "If the voice comes back, I'll tell you before I tell anyone else. You do the same. If your own mouth starts feeling borrowed, we go to Ruth. We don't wait to see if it gets worse alone."
+        },
+        {
+          "text": "You check {partner}'s mouth in the dim bunk light. The gums are theirs. The teeth are theirs. The memory of the borrowed sentence is not. You say Lenore's warning out loud once, quietly, so it belongs to the room and not only to the recording Ivo sealed."
+        },
+        {
+          "text": "Sleep comes late. When it comes, you dream of a chair with a sheet, and you wake with your hand on {partner}'s shoulder, checking that the breathing is theirs."
         }
       ],
-      "choices": [
-        {
-          "label": "Leave the fruit and ask Mira",
-          "next": "c4_ask",
-          "set": {
-            "askedMira": true
-          },
-          "bond": 1
-        },
-        {
-          "label": "Eat Nim's afternoon",
-          "next": "c4_eat",
-          "set": {
-            "ateMemoryFruit": true
-          }
-        }
-      ]
-    },
-    "c4_ask": {
-      "chapter": 4,
-      "area": "Memory rows",
-      "lines": [
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Nim argued with the clerk. Not loudly. Nim said a name isn't safer for being unspoken. The clerk said grief spreads by being repeated."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "They were both afraid. Only one of them had a stamp. Nim is still in Lowtide. The stamp is why half the street walks past."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "You asked instead of eating. Bramble will hear that from me. Bramble is the Togemon at the cellar door, and Bramble takes my word seriously."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Thank you for telling us without making us steal a day."
-        }
-      ],
-      "set": {
-        "knowsNim": true
-      },
-      "next": "c4_hub"
-    },
-    "c4_eat": {
-      "chapter": 4,
-      "area": "Memory rows",
-      "lines": [
-        {
-          "text": "For a minute you're on the ferry. Nim laughs at Brin's bad joke, then stops laughing because a white-winged clerk is counting seats."
-        },
-        {
-          "speaker": "Nim",
-          "cast": "gabumon",
-          "text": "If they file me, tell Brin the ferry knot was the left one."
-        },
-        {
-          "text": "The fruit is gone. Your mouth tastes like someone else's courage. {partner} watches you come back from a day you didn't live."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "You went somewhere I couldn't follow. Next time, tell me before you leave."
-        }
-      ],
-      "set": {
-        "knowsNim": true,
-        "miraWary": true
-      },
-      "next": "c4_after_eat"
-    },
-    "c4_after_eat": {
-      "chapter": 4,
-      "area": "Memory rows",
-      "lines": [
-        {
-          "text": "Mira takes the stem from your hand. She doesn't raise her voice."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Now you know. You also spent Nim's afternoon without asking Nim. The cellar will remember that. So will I."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "I won't throw you out. I also won't call that trust."
-        }
-      ],
-      "bond": -1,
-      "next": "c4_hub"
-    },
-    "c4_cellar": {
-      "chapter": 4,
-      "area": "Root cellar",
-      "lines": [
-        {
-          "text": "A Togemon fills the cellar door. The spines are lowered, not friendly, not theatrical."
-        },
-        {
-          "speaker": "Bramble",
-          "cast": "togemon",
-          "text": "I'm Bramble. Mira said no one without her word. I am the word, standing up."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We can ask, or we can try to pass. Passing looks like a bad idea from here."
-        }
-      ],
-      "choices": [
-        {
-          "label": "Show Mira's trust",
-          "next": "c4_cellar_open",
-          "require": {
-            "flag": "askedMira",
-            "notFlag": "miraWary"
-          },
-          "locked": "Bramble wants Mira's trust, not a story about it."
-        },
-        {
-          "label": "Try to pass anyway",
-          "next": "c4_boss"
-        }
-      ]
-    },
-    "c4_cellar_open": {
-      "chapter": 4,
-      "area": "Root cellar",
-      "lines": [
-        {
-          "speaker": "Bramble",
-          "cast": "togemon",
-          "text": "Mira said you asked instead of eating. Door's open. Don't touch crates that aren't yours."
-        },
-        {
-          "text": "Inside, crates of blank slips wait like fruit that never ripened. One crate is stamped QUIET REGISTRY. A second crate is addressed to Lowtide, care of the ledger house."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "They're shipping blanks to Len. That's this week, not a someday problem."
-        }
-      ],
-      "set": {
-        "cellarDone": true
-      },
-      "next": "c4_slips"
-    },
-    "c4_slips": {
-      "chapter": 4,
-      "area": "Root cellar",
-      "lines": [
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "They store the slips here because cold slows the forgetting. Or speeds it. The clerk was vague, which is how I know he was certain."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "If that Lowtide crate leaves, Len gets a stack of blanks and a polite note. I can hold the cart one day. I can't hold it forever."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Then we go to the Registry before the cart does."
-        }
-      ],
-      "next": "c4_hub"
-    },
-    "c4_boss": {
-      "chapter": 4,
-      "area": "Root cellar",
-      "lines": [
-        {
-          "speaker": "Bramble",
-          "cast": "togemon",
-          "text": "Then you go through me. I don't chase. I become the doorway."
-        },
-        {
-          "text": "The cellar stairs are behind Bramble. The fight will be close and heavy."
-        }
-      ],
-      "needCare": true,
-      "battle": {
-        "foeId": "togemon",
-        "name": "Bramble",
-        "hp": 32,
-        "power": 28,
-        "strength": 5,
-        "win": "c4_boss_win",
-        "lose": "c4_boss_lose",
-        "underleveled": "c4_too_small"
-      }
-    },
-    "c4_too_small": {
-      "chapter": 4,
-      "area": "Root cellar",
-      "lines": [
-        {
-          "speaker": "Bramble",
-          "cast": "togemon",
-          "text": "Small partner. Big door. Come back grown, or come back trusted."
-        }
-      ],
-      "next": "c4_hub"
-    },
-    "c4_boss_win": {
-      "chapter": 4,
-      "area": "Root cellar",
-      "lines": [
-        {
-          "text": "Bramble sits down, spines drooping. The door is open."
-        },
-        {
-          "speaker": "Bramble",
-          "cast": "togemon",
-          "text": "Door's open. I still think asking was cheaper. Don't make me say that twice."
-        },
-        {
-          "text": "Inside, crates of blank slips wait. One is stamped QUIET REGISTRY. One is addressed to Lowtide."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We got in. Mira's going to know we forced it."
-        }
-      ],
-      "set": {
-        "cellarDone": true,
-        "forcedCellar": true,
-        "miraWary": true
-      },
-      "next": "c4_slips"
-    },
-    "c4_boss_lose": {
-      "chapter": 4,
-      "area": "Orchard",
-      "lines": [
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Drink this. Bramble didn't chase you. The door is still shut. Heal, then decide if you want trust or a bruise."
-        }
-      ],
-      "next": "c4_hub"
-    },
-    "c4_pear": {
-      "chapter": 4,
-      "area": "Orchard",
-      "lines": [
-        {
-          "text": "The pear is only a pear. Juice, grit, a little sun."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Good. If you can still taste lunch, the orchard hasn't taken the day from you."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "This one's mine. I'm not sharing the last bite. I am sharing the fact that it's ordinary."
-        }
-      ],
-      "reward": {
-        "energy": 1
-      },
-      "next": "c4_hub"
-    },
-    "c4_mira_loss": {
-      "chapter": 4,
-      "area": "Orchard",
-      "lines": [
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "I had a friend who catalogued blossoms. A Lillymon, like me. The clerk asked whether the catalogue caused her pain."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "She said no. He filed her anyway, because the catalogue mentioned a winter she survived and wouldn't stop mentioning. He called that prevention."
-        },
-        {
-          "text": "Mira sets the basket down."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "I grow the afternoons he missed. It isn't justice. It's refusal. If you want to help, don't eat them. Help me keep the cart honest."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "The cart is the stake. Not a feeling. If the stamped crate reaches Len, Lowtide gets a stack of blanks and a note that says the filing is routine. I can hold the wheel for a day. After that, the driver flies."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Then we don't spend the day tasting fruit. We see the cellar, pack the lunch crates, and go."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Eat lunch first. I meant that. Then go."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll help with the cart. I'm sorry about your friend. I can still say that even if the census can't."
-        }
-      ],
-      "set": {
-        "miraLoss": true
-      },
-      "next": "c4_hub"
-    },
-    "c4_nightrows": {
-      "chapter": 4,
-      "area": "Orchard",
-      "lines": [
-        {
-          "text": "At dusk the memory fruit gives off a faint sound, like a room after someone has left it. Mira covers the ripest ones with cloth."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "They're louder when the town is lonely. I don't blame the fruit. I blame the habit of putting pain where no one can answer it."
-        },
-        {
-          "text": "She offers {partner} a cloth corner to hold. It's a small job."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I've got it. Tell me when the row is covered."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "That's the whole job. Small jobs are how trust practices."
-        }
-      ],
-      "bond": 1,
-      "next": "c4_hub"
-    },
-    "c4_mark": {
-      "chapter": 4,
-      "area": "Packing shed",
-      "lines": [
-        {
-          "text": "On the Lowtide crate, under the stamp, someone has written a delivery note in a neat hand: blank slips for the ledger, to be filed on arrival."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "That's Aurel's hand. He doesn't come himself anymore. He sends paper and expects the town to cooperate."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "If you reach the Registry before the cart, you can still argue with a person. If the cart arrives first, you'll be arguing with a stack."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Then we don't linger. I still want one ordinary pear before the road."
-        }
-      ],
-      "set": {
-        "sawCrate": true
-      },
-      "next": "c4_hub"
-    },
-    "c4_sit": {
-      "chapter": 4,
-      "area": "Orchard",
-      "lines": [
-        {
-          "text": "You sit under an ordinary tree. The memory rows shine a little and stay where they are."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "partner": {
-            "curious": "If I ate a fruit of my own afternoon, would I learn something I already know?",
-            "gentle": "Mira's tired. We should leave the shining fruit alone.",
-            "eager": "Cellar, crates, then the Registry. I can keep the order if you can.",
-            "bold": "If Bramble wants a fight, I want to be fed first.",
-            "picky": "Pear was good. I don't want the shining ones. I'm repeating myself on purpose.",
-            "sleepy": "Shade is good. Wake me before the cart moves.",
-            "steady": "We've seen the stamp. That's enough to choose the next road.",
-            "stubborn": "Nobody puts my afternoon in a crate. I'll say that at the Registry too."
-          }
-        }
-      ],
-      "bond": 1,
-      "next": "c4_hub"
-    },
-    "c4_leave": {
-      "chapter": 4,
-      "area": "Registry road",
-      "lines": [
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "The Registry likes visitors who arrive already convinced. Arrive hungry for a fact instead. And feed {partner}. Conviction isn't a meal."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "If you kept my trust, I'll come if you call for witnesses. If you didn't, I'll stay with the cart and keep it from leaving early. That's the help I can still give."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I'm fed. I'm not convinced of Aurel. Let's go ask him a plain question."
-        }
-      ],
-      "needCare": true,
-      "next": "road_registry"
-    },
-    "side_pack": {
-      "chapter": 4,
-      "area": "Packing shed",
-      "lines": [
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Ordinary fruit in the Lowtide crates. Memory fruit stays on the branch. If a child bites an afternoon that isn't theirs, they'll grieve a person they never met."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We can pack only lunch. Or we can slip a memory fruit in and see what happens. I don't like the second one."
-        }
-      ],
-      "choices": [
-        {
-          "label": "Pack only the ordinary fruit",
-          "next": "side_pack_ok",
-          "bond": 1
-        },
-        {
-          "label": "Slip one memory fruit into the crate",
-          "next": "side_pack_bad",
-          "set": {
-            "packedMemory": true
-          }
-        }
-      ]
-    },
-    "side_pack_ok": {
-      "chapter": 4,
-      "area": "Packing shed",
-      "lines": [
-        {
-          "text": "The crates smell like plain sweetness. Mira ties the last knot and checks it twice."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "You can be trusted with a small thing. I notice that."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Lunch stays lunch. Good."
-        }
-      ],
-      "set": {
-        "packDone": true
-      },
-      "next": "c4_hub"
-    },
-    "side_pack_bad": {
-      "chapter": 4,
-      "area": "Packing shed",
-      "lines": [
-        {
-          "text": "Mira finds the fruit before the cart leaves. She doesn't shout. She puts it back on the branch as if returning a borrowed coat."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Curiosity isn't permission. The crate can still go. My trust can't."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I told you I didn't like that. Next time, listen before the knot is tied."
-        }
-      ],
-      "set": {
-        "packDone": true,
-        "miraWary": true
-      },
-      "bond": -1,
       "next": "c4_hub"
     }
   }

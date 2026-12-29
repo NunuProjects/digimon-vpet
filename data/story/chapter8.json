@@ -1,0 +1,443 @@
+{
+  "nodes": {
+    "c8_open": {
+      "chapter": 8,
+      "chapterTitle": "Chapter 8: The Cup",
+      "area": "Kiriath sky",
+      "scene": "ark",
+      "needCare": true,
+      "lines": [
+        {
+          "text": "The Cup stands over the city like a brightness the eye wants to trust. Rain stops. Adult faces on the streets lift. Some of them weep without knowing why. The locked yard does not weep. The people in it cannot."
+        },
+        {
+          "speaker": "Ward",
+          "cast": "ward",
+          "text": "It offers an end to the measures if the opened will drink. I am asking you to drink. Not for me. For the porter in the yard. For every adult who froze mid-breath because we failed the audit."
+        },
+        {
+          "text": "A herald descends in a MagnaAngemon outline of light. The staff call it the Herald. {partner} calls it the bright one. It lands on the chapel roof and waits. Where the light thins, the body underneath is wrong: too many joints, a mouth that opens on a second mouth. Beauty is the glove. The wet is the hand."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "If we fight, we fight to keep a no in the world. Stay with me. If I tear, stay anyway."
+        },
+        {
+          "text": "The brightness makes the wet roofs shine like coins. People in the street lift their faces and some of them kneel without being told. Kneeling has become a habit since the Furnace. You hate how quickly a city learns to bow to a light."
+        },
+        {
+          "text": "Voss is on the chapel steps with a radio and a rifle she will not need against a Glory. She looks at you like a commander and, for half a second, like a person. Then the commander wins."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Fight the herald. Then choose. If you drink, don't come to me for absolution. If you break the machine, be ready to fight again next month. If you do something else, make it something I can still defend to the city."
+        }
+      ],
+      "battle": {
+        "foeId": "magnaangemon",
+        "name": "Cup herald",
+        "power": 32,
+        "hp": 38,
+        "win": "c8_after_fight",
+        "lose": "c8_after_fight_lose",
+        "underleveled": "c8_after_fight_lose"
+      }
+    },
+    "c8_after_fight_lose": {
+      "chapter": 8,
+      "area": "Chapel roof",
+      "scene": "chapel",
+      "lines": [
+        {
+          "text": "The herald drives you to your knees. Light burns through cloth. {partner} goes down hard and gets up bleeding from the mouth. Nico, or Sera, or Voss's reserve line — whoever is still standing — buys the last minute. The bright one withdraws. The Cup remains. Your loss does not cancel the choice. It only makes the choice heavier. A medic slaps a pad on the worst burn and tells you to keep your eyes open."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "We're still here. Choose while we are. Don't choose the quiet that ends us."
+        }
+      ],
+      "set": {
+        "lost_cup": true
+      },
+      "next": "c8_choice"
+    },
+    "c8_after_fight": {
+      "chapter": 8,
+      "area": "Chapel roof",
+      "scene": "chapel",
+      "lines": [
+        {
+          "text": "The herald breaks. The light goes out of the second mouth. What remains on the roof is a wet shape that steams and then stills. The Cup does not leave. It waits, patient as a held door. Below, the Ark is open. Your hands are shaking. {partner} leans on you and does not pretend otherwise."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "We won the fight. The harder thing is still in front of us. Stay awake for it."
+        },
+        {
+          "text": "Medics move across the roof. Someone wraps your burns. Someone else checks {partner}'s mouth for blood and finds it. The Cup watches all of this with patient light. Victory over the herald has not moved the real choice an inch. You wipe your hands and go down the stair toward the open floor."
+        }
+      ],
+      "set": {
+        "won_cup": true
+      },
+      "bond": 1,
+      "next": "c8_choice"
+    },
+    "c8_choice": {
+      "chapter": 8,
+      "area": "Ark chamber",
+      "scene": "ark",
+      "lines": [
+        {
+          "text": "The chamber is full of adults who want different futures. Ward holds out a cup of ordinary water that is not ordinary. Ivo stands by L-04. Ruth stands by the stair. Sera is at the door. Nico is somewhere in the room, or not, depending on the night you chose. The straps on the chair are open."
+        },
+        {
+          "speaker": "Ward",
+          "cast": "ward",
+          "text": "Drink, and the measures end. No more locked yards. No more adults frozen mid-breath."
+        },
+        {
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "Or break the Ark, and keep the right to refuse, and live with the Glories still in the sky. That is a hard life. It is still a life."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Or we hold the hour open and make them wait for a yes. I'm with you for that, if you watched, and if you still know my voice."
+        },
+        {
+          "text": "The water in Ward's cup does not steam. It looks like rain caught in a clean glass. That ordinariness is the trap. Ivo's hand rests on the chair back. Ruth's hand rests on the stair rail. {partner} stands close enough that you can feel the heat of the last fight still in their body."
+        },
+        {
+          "text": "You think of Hale on the landing, of the porter in the yard, of Lenore's writing under the seat, of the hour you did or did not watch. The choice is not a puzzle. It is a bill. Someone will pay it. The only question left is who, and whether a no will still be possible afterward."
+        },
+        {
+          "text": "You look at {partner} and ask, without speaking, whether they are still with you. The answer is in the way they stand. Whatever you choose next, you choose it as an adult who has seen the bill. There is no clean door left. There is only the door you can live with after the choosing is done."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Hold the hour. Force a covenant that still needs a yes.",
+          "next": "end_watch",
+          "require": {
+            "flag": "watched_hour",
+            "minBond": 6,
+            "anyFlag": [
+              "told_ruth",
+              "told_partner_only",
+              "kept_faith"
+            ]
+          },
+          "locked": "This door needs the night watch, a strong bond, and at least one truth you kept with Ruth, your partner, or the fight itself.",
+          "showLocked": true
+        },
+        {
+          "label": "Let Nico take the chair.",
+          "next": "end_nico",
+          "require": {
+            "flag": "nico_truce",
+            "notFlag": "watched_hour"
+          },
+          "locked": "Nico only takes the chair if you gave him the truce and did not watch the hour.",
+          "showLocked": true
+        },
+        {
+          "label": "Drink. End the measures.",
+          "next": "end_cup",
+          "require": {
+            "anyFlag": [
+              "pretended",
+              "went_early"
+            ]
+          },
+          "locked": "The cup is easiest to take if you already leaned toward Ward or went early to Ivo.",
+          "showLocked": true
+        },
+        {
+          "label": "Drink, because the yard is worse than any no.",
+          "next": "end_cup",
+          "require": {
+            "maxBond": 4
+          },
+          "locked": "A stronger bond makes this surrender harder to choose.",
+          "showLocked": true
+        },
+        {
+          "label": "Break the Ark. Keep the right to refuse.",
+          "next": "end_break"
+        },
+        {
+          "label": "Win the room and lose the bond.",
+          "next": "end_hedge",
+          "require": {
+            "maxBond": 3
+          },
+          "locked": "This bitter road opens when the bond is already thin.",
+          "showLocked": true
+        }
+      ]
+    },
+    "end_watch": {
+      "chapter": 8,
+      "area": "Ark chamber",
+      "scene": "ark",
+      "ending": "Watch With Me",
+      "lines": [
+        {
+          "text": "You do not drink. You do not smash the ring in a rage. You and {partner} sit the hour inside the Ark and refuse to finish a yes that was never asked cleanly. The Cup waits. The audit waits. For the first time, the machine has to hear a no spoken by two separate voices."
+        },
+        {
+          "text": "The covenant that returns is smaller and harder: many wills, still able to refuse, still able to stay. The measures do not vanish. They slow. The locked yard does not spring open. A nurse at the edge says one frozen hand has begun to tremble. Trembling is not rescue. It is a start."
+        },
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "If you hold it open, the Ark will take the nearest unmatched signature. That is me. I built the theft. I can pay it. This is not a noble speech. It is a bill."
+        },
+        {
+          "text": "He steps into the ring before you can decide whether to stop him. The light takes the equation and the man who hid inside it. He does not say your name. He looks at you once, as if trying. Then the chair is empty, and the straps hang open, and the hinge is only metal again."
+        },
+        {
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "He chose a payment. You chose a watch. Those are not the same gift. Don't mix them up later when grief wants a simpler story. And don't follow him into the ring. Payment is not a door you are required to take."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "We're still two. I'm hungry. Stay for breakfast. The city can learn to live with a slower sky."
+        },
+        {
+          "text": "After Ivo steps into the ring, the chamber is very quiet. Ruth does not pray. Voss swears once, softly, and then starts calling for medics who cannot help the man already gone. {partner} stays against your side. The two of you breathe on different counts. That difference is the whole point of what you just refused to give up."
+        }
+      ],
+      "nextIf": [
+        {
+          "require": {
+            "anyFlag": [
+              "stood",
+              "pulled_sera",
+              "sera_trust"
+            ]
+          },
+          "next": "end_watch_sera"
+        }
+      ],
+      "next": "end_watch_yard"
+    },
+    "end_watch_sera": {
+      "chapter": 8,
+      "area": "Chapel steps",
+      "scene": "chapel",
+      "ending": "Watch With Me",
+      "lines": [
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Moth and I are still here. I'm still leaving the program. I'm not leaving the city. If you want a friend who isn't a handler, you know where the mess is. Bring food. I'm tired of speeches."
+        },
+        {
+          "text": "You and {partner} eat in the ordinary morning. The Cup is gone. The work is not. You watched. That remains true. Your burns will scar. The scars will stay."
+        }
+      ],
+      "next": "ending_hub"
+    },
+    "end_watch_yard": {
+      "chapter": 8,
+      "area": "Rail yard edge",
+      "scene": "yard",
+      "ending": "Watch With Me",
+      "lines": [
+        {
+          "text": "Sera is at the yard when the edge locks another meter. She is not frozen. She is close enough that the sight will not leave her. You did not stand for her when it counted, and the ending does not pretend otherwise. She does not look at you. Moth does."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "We saved a no. We did not save everyone. Eat anyway. Then we go help at the edge. Help is not the same as forgetting."
+        }
+      ],
+      "next": "ending_hub"
+    },
+    "end_break": {
+      "chapter": 8,
+      "area": "Ark chamber",
+      "scene": "ark",
+      "ending": "Break the Ark",
+      "lines": [
+        {
+          "text": "You break the ring. Metal screams. The Cup recoils, not defeated, only delayed. The measures remain possible. The Drawing Near does not. People in the street keep their own faces. Some of them are crying. Some of them are swearing. Both sounds are separate. That is the point."
+        },
+        {
+          "speaker": "Ward",
+          "cast": "ward",
+          "text": "You have chosen a longer grief. I hope you can bear the next locked yard. I will still walk it. I will still hate what I see."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "We can refuse. That's the point. Help me up. The chamber is falling in. Don't go back for souvenirs."
+        },
+        {
+          "text": "Outside, the rain starts again. It is only rain. People flinch anyway. A woman in a rail coat laughs because she can still decide to laugh. The sound is ugly and alive. You hold on to it while the chamber smoke thins."
+        }
+      ],
+      "nextIf": [
+        {
+          "require": {
+            "flag": "confronted_ivo"
+          },
+          "next": "end_break_ivo_gone"
+        }
+      ],
+      "next": "end_break_ivo_lives"
+    },
+    "end_break_ivo_gone": {
+      "chapter": 8,
+      "area": "Ark stair",
+      "scene": "ark",
+      "ending": "Break the Ark",
+      "lines": [
+        {
+          "text": "Ivo goes back for the notes. The stair folds. You call. He does not answer. Later there is no body to bury, only a coat on a rail and a pencil under the sheet that is no longer covering anything. The coat still smells like antiseptic and rain."
+        },
+        {
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "He could not look at you and could not leave the work. Both were true. Mourn the man. Do not rebuild his machine. And do not follow him into the dark. Grief is not a summons."
+        }
+      ],
+      "next": "ending_hub"
+    },
+    "end_break_ivo_lives": {
+      "chapter": 8,
+      "area": "Chapel steps",
+      "scene": "chapel",
+      "ending": "Break the Ark",
+      "lines": [
+        {
+          "text": "Ivo lives. He stands in the rain and cannot look at you. The city is still separate, still frightened, still able to say no. {partner} leans on your leg and asks for food like a creature who intends to keep living."
+        },
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "You broke the only instrument I trusted. I will not thank you. I will also not rebuild it while you are in the room. That is the most honesty I have left."
+        }
+      ],
+      "next": "ending_hub"
+    },
+    "end_cup": {
+      "chapter": 8,
+      "area": "Ark chamber",
+      "scene": "ark",
+      "ending": "Drink the Cup",
+      "lines": [
+        {
+          "text": "You drink. The water tastes like rain and copper. The measures stop. The yard unlocks. Adult workers blink and fall, suddenly able to finish the motions they started twelve days ago. People smile with one timing. On the chapel steps, a hundred mouths say {partner}'s comfort at once."
+        },
+        {
+          "text": "You reach for your partner and find a warmth that belongs to everyone. The no you might have spoken arrives already agreed to. Peace holds. Refusal does not. The porter from the yard is alive and cannot remember how to want anything that the city does not want with him."
+        },
+        {
+          "speaker": "Ward",
+          "cast": "ward",
+          "text": "You see? No one is alone now. No one can fail the audit. No one can leave."
+        },
+        {
+          "text": "You try to answer as yourself. The sentence comes out in the city's shared voice. It is kind. It is not yours. {partner}'s voice is in it, and so is Ward's, and so is a hundred strangers. You cannot find the seam where you used to end."
+        },
+        {
+          "text": "In the street, the unlocked workers sit where they fell and smile when Ward speaks. The smiles arrive together. A man who was laughing in the yard finishes the laugh, and the laugh has no surprise in it. You try to feel relief. What you feel is a door closing somewhere behind your own eyes."
+        }
+      ],
+      "next": "ending_hub"
+    },
+    "end_hedge": {
+      "chapter": 8,
+      "area": "Chapel roof",
+      "scene": "chapel",
+      "ending": "The Hedge Removed",
+      "lines": [
+        {
+          "text": "You win the last fight. The Ark is broken or abandoned; the city stands. {partner} looks at you and does not open the bond. The door stays shut. You can still feed them. You can still sit nearby. The sync will not come. The seam in the hide heals crooked."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I stayed as long as I could. You kept a margin until there was nothing left to share. I'm alive. Don't ask me to pretend that's the same as us. And don't you dare turn this grief into an exit. I still want you fed. I just won't open the door."
+        },
+        {
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "Grief is not a reason to disappear. Eat. Sleep. Come to the chapel if the quiet gets too loud. The next hour is still an hour you can keep. A closed bond is a wound. Wounds get treated. They do not get obeyed."
+        },
+        {
+          "text": "You walk back to the quarters with {partner} beside you and the bond shut like a healed door that will not open. The city noise comes through the window in separate voices. You feed them. You sit. The grief stays. So do you. That is the only ending this road will allow."
+        }
+      ],
+      "next": "ending_hub"
+    },
+    "end_nico": {
+      "chapter": 8,
+      "area": "Ark chamber",
+      "scene": "ark",
+      "ending": "Nico's Hour",
+      "lines": [
+        {
+          "text": "Nico takes the chair to prove he was the chosen one. The Ark does not care about proof. It takes the nearest willing signature. Nico's grin holds for a second, then becomes the city's shared calm. Rook screams once, a raw adult sound, and then goes quiet in a way that is worse."
+        },
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "Tell my mother I won."
+        },
+        {
+          "text": "His mother arrives too late, pass in hand, and finds a son who answers kindly and does not know her favorite joke. You live. The truce has a bill. {partner} stays beside you and does not say I told you so. Rook will not look at the chair."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "We keep watch now. Not for a machine. For the people who still have their own voices. Eat. Then we sit with Rook. Grief is work. We do the work."
+        },
+        {
+          "text": "Later, in the mess, Nico's empty chair stays empty. You do not sit in it. {partner} eats. Rook does not. The bill for the truce is a man who won nothing and a partner who still has his own silence. You keep watch anyway."
+        }
+      ],
+      "next": "ending_hub"
+    },
+    "ending_hub": {
+      "hub": true,
+      "chapter": 8,
+      "chapterTitle": "After",
+      "area": "Kiriath",
+      "scene": "station",
+      "lines": [
+        {
+          "text": "The story has reached an ending. You can read the journal, care for your partner, or begin again from the warning."
+        },
+        {
+          "text": "Whatever ending you reached, the city is still outside, and your partner still needs care. The story does not ask you to vanish into it. It asks you to carry what you chose back into the ordinary hours."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Read the journal.",
+          "next": "journal"
+        },
+        {
+          "label": "Leave and care for {partner}.",
+          "next": "leave_story"
+        },
+        {
+          "label": "Begin again.",
+          "next": "content_warning"
+        }
+      ]
+    }
+  }
+}

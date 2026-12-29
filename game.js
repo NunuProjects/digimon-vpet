@@ -68,6 +68,7 @@
     storySpeaker: document.getElementById("story-speaker"),
     storyCast: document.getElementById("story-cast"),
     storySprite: document.getElementById("story-sprite"),
+    storyEmblem: document.getElementById("story-emblem"),
     storyText: document.getElementById("story-text"),
     storyPartner: document.getElementById("story-partner"),
     storyContinue: document.getElementById("story-continue"),
@@ -1300,6 +1301,11 @@
       return;
     }
     const story = window.VPET_STORY.progressOf(collection);
+    if (story.flags.restartNotice && window.VPET_STORY.nodes().restart_notice) {
+      story.node = "restart_notice";
+      story.line = 0;
+      story.flags.restartNotice = false;
+    }
     if (!story.node) story.node = window.VPET_STORY.startNode();
     if (story.node && window.VPET_STORY.isReady() && !window.VPET_STORY.nodes()[story.node]) {
       story.node = window.VPET_STORY.startNode();
@@ -1318,14 +1324,18 @@
     render();
   }
 
-  function storyScene(area) {
-    const name = String(area || "").toLowerCase();
-    if (/cloud|shelf|memory/.test(name)) return "cloud";
-    if (/registry|ledger|reading|stacks|journal/.test(name)) return "registry";
-    if (/orchard|cellar|packing/.test(name)) return "orchard";
-    if (/lantern|market|shrine|ditch|roost/.test(name)) return "lantern";
-    if (/glass|ferry|reed|wreck|dam/.test(name)) return "glasswater";
-    return "lowtide";
+  function storyScene(node) {
+    if (node && node.scene) return node.scene;
+    const name = String((node && node.area) || "").toLowerCase();
+    if (/ark|cup|measure floor/.test(name)) return "ark";
+    if (/chapel|veil|watch/.test(name)) return "chapel";
+    if (/yard|rail|locked/.test(name)) return "yard";
+    if (/garden|hedge/.test(name)) return "garden";
+    if (/ward|confusion|hospital/.test(name)) return "wards";
+    if (/quarter|furnace|triage/.test(name)) return "hospital";
+    if (/quarter|mess|room|bunk|sync/.test(name)) return "quarters";
+    if (/gallery|chair|peniel|office/.test(name)) return "gallery";
+    return "station";
   }
 
   function renderStory() {
@@ -1350,7 +1360,7 @@
     const chapterNumber = node.chapter || story.chapter;
     els.storyChapter.textContent = node.chapterTitle || (chapterTitles[chapterNumber - 1] ? `Chapter ${chapterNumber}: ${chapterTitles[chapterNumber - 1]}` : `Chapter ${chapterNumber}`);
     els.storyArea.textContent = node.area || "";
-    if (els.storyView) els.storyView.dataset.scene = storyScene(node.area);
+    if (els.storyView) els.storyView.dataset.scene = storyScene(node);
     const speaker = api.fill(line.speaker || "", ctx);
     els.storySpeaker.hidden = !speaker;
     els.storySpeaker.textContent = speaker;
@@ -1364,14 +1374,20 @@
     els.storyPartner.hidden = !aside;
     els.storyPartner.textContent = aside;
     const cast = api.castId(line, ctx);
-    const castCreature = cast ? creatureById(cast) : null;
+    const human = api.isHumanCast && api.isHumanCast(line.cast);
+    const castCreature = !human && cast ? creatureById(cast) : null;
     const sameSpecies = Boolean(castCreature && ctx.speciesId && cast === ctx.speciesId && line.cast && line.cast !== "partner");
     if (els.storyCast) {
       els.storyCast.hidden = !sameSpecies;
       els.storyCast.textContent = sameSpecies ? `${speaker || castCreature.name} is a ${castCreature.name}, the same species as ${ctx.partnerName}.` : "";
     }
+    if (els.storyEmblem) {
+      els.storyEmblem.hidden = !human;
+      els.storyEmblem.dataset.who = human ? line.cast : "";
+      els.storyEmblem.setAttribute("aria-label", human ? speaker || line.cast : "");
+    }
     if (els.storySprite) {
-      const showId = cast || (state.hatched && !state.dead ? state.creatureId : "");
+      const showId = human ? "" : (cast || (state.hatched && !state.dead ? state.creatureId : ""));
       els.storySprite.hidden = !showId;
       if (showId) ensureSprite("story", els.storySprite, showId, { loop: "idle", facing: line.cast === "partner" || !line.cast ? "right" : "left" });
     }

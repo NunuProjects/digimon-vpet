@@ -2,699 +2,407 @@
   "nodes": {
     "c3_open": {
       "chapter": 3,
-      "chapterTitle": "Chapter 3: Lantern Road",
-      "area": "Lantern road",
+      "chapterTitle": "Chapter 3: The Furnace",
+      "area": "Hospital quarter",
+      "scene": "hospital",
+      "needCare": true,
       "lines": [
         {
-          "text": "The lantern road runs between posts. Three flames are lit and giving no light. The glass is warm. The road under it stays dark."
+          "text": "The hospital quarter is bright with a heat that does not come from the sun. Paint blisters on a pharmacy sign and runs like wax. Nurses wheel beds into the street and keep their eyes down. An adult patient on the nearest bed has a sheet over his face. The sheet is smoking at one corner. Nobody lifts it."
         },
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "I'm Vesper. I keep this road by counting flames. If you came to be comforted, the night market sells soup. If you came because names are going dim, stand where I can see you."
+          "text": "Above the ward roof walks a Furnace: a tall brightness with the shape of a person and none of a person's mercy. Where it looks, the air bends. A medic's glove melts to a rail and she tears her hand free with a sound she will hear later in her sleep. Staff on the loudspeaker keep saying the same instruction. Bow, and the heat passes. Stand, and it notices."
         },
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Don't touch the dark glass. It's filed. Filed things look finished and aren't."
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Kneel. All handlers. The wards are still emptying. If the Furnace decides you are a refusal, it will burn a path through the beds to reach you. I will not trade an adult trauma ward for your pride. Kneel, or tell me you won't, and I'll put you where the heat can't use you as a door."
+        },
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "You heard her. Kneel. My mother is watching the feed. I'm not dying for a gesture. I've seen what this thing does to a standing man. His coat went first. Then the rest."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "If we all kneel, it learns that this city kneels. Moth can't kneel well with that side. I'm standing until the last bed is out. If I burn, I burn looking at it."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
           "partner": {
-            "gentle": "I'll stay where you can see me. We didn't come to steal a lantern.",
-            "stubborn": "I can stand still. I don't like being treated like a thief before I've done anything.",
-            "curious": "Why is the glass warm if the road is dark?",
-            "bold": "If something on this road wants a fight, I'd rather know now.",
-            "eager": "Tell us which posts are wrong. We can walk them with you.",
-            "picky": "The oil smells old. The dark ones don't smell like oil at all.",
-            "sleepy": "It's late. I'm awake. Point at the first bad lantern.",
-            "steady": "We'll follow your count."
+            "curious": "Is kneeling a trick, or a surrender?",
+            "gentle": "The patients can't kneel or stand. We have to get them out.",
+            "eager": "If we kneel we live to fight the herald. If we stand we buy time. Which is faster?",
+            "bold": "I'm not bowing to a fire.",
+            "picky": "I hate both choices. Pick the one that saves the beds.",
+            "sleepy": "The heat makes me slow. Tell me where to put my feet.",
+            "steady": "Voss wants the ward empty. Sera wants a witness. We can do the first without worshipping the second.",
+            "stubborn": "If I kneel, it's because I chose the patients, not because a Glory asked."
           }
         },
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Good. Walk with me after you've looked around. I don't relight a road for strangers who haven't seen what the dark is doing."
-        }
-      ],
-      "next": "c3_hub"
-    },
-    "c3_hub": {
-      "chapter": 3,
-      "chapterTitle": "Chapter 3: Lantern Road",
-      "area": "Lantern road",
-      "hub": true,
-      "lines": [
+          "text": "The street is full of adult voices trying not to panic. A nurse shouts bed numbers. A medic shouts for saline. Someone shouts a name and then shouts it again when the first shout gets no answer. The heat makes the air shimmer so hard that faces look briefly like other faces."
+        },
         {
-          "text": "Some flames remember how to burn. Some are only warm glass. The night market is loud on purpose."
+          "text": "You taste smoke before you see the Furnace clearly. {partner} presses close, not for comfort, for timing. If the bond is open, you will feel the burn twice. If it is closed, {partner} will feel it alone. The choice is already in your body from training, whether you want it there or not."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Eyes down when it looks at you. If you have to stand, stand for the beds, not for a speech. Speeches don't pull patients out of smoke."
         }
       ],
       "choices": [
         {
-          "label": "Walk the posts with Vesper",
-          "next": "c3_posts"
-        },
-        {
-          "label": "Night market",
-          "next": "c3_market"
-        },
-        {
-          "label": "Pell's last letter",
-          "next": "c3_letter",
-          "require": {
-            "flag": "metWick"
-          },
-          "locked": "Wick hasn't shown you the letter yet."
-        },
-        {
-          "label": "The closed shrine",
-          "next": "c3_shrine"
-        },
-        {
-          "label": "Carry the small lantern with {partner}",
-          "next": "c3_carry"
-        },
-        {
-          "label": "Walk the road in the rain",
-          "next": "c3_rain"
-        },
-        {
-          "label": "Find Wick's route card",
-          "next": "side_card",
-          "require": {
-            "flag": "metWick",
-            "notFlag": "cardDone"
-          },
-          "locked": "Wick hasn't asked about the card yet."
-        },
-        {
-          "label": "Lumen's roost",
-          "next": "side_slate",
-          "require": {
-            "notFlag": "slateSeen"
-          }
-        },
-        {
-          "label": "The scent in the ditch",
-          "next": "c3_hunt",
-          "require": {
-            "notFlag": "huntDone"
-          }
-        },
-        {
-          "label": "Sit with {partner} under a live lantern",
-          "next": "c3_sit"
-        },
-        {
-          "label": "Count the road with Vesper",
-          "next": "i3_count"
-        },
-        {
-          "label": "Fly a short route with Wick",
-          "next": "i3_wick",
-          "require": {
-            "flag": "cardDone"
-          },
-          "locked": "Wick needs the route card before flying with you."
-        },
-        {
-          "label": "Ask Sable what filed smells like",
-          "next": "i3_sable",
-          "require": {
-            "flag": "sableAlly"
-          },
-          "locked": "Sable will only talk if you tracked instead of fighting."
-        },
-        {
-          "label": "Walk the road with Lumen",
-          "next": "i3_lumen",
-          "require": {
-            "flag": "slateSeen"
-          },
-          "locked": "Lumen hasn't shown you the slate yet."
-        },
-        {
-          "label": "Wait by the shrine shoes",
-          "next": "i3_shoes",
-          "require": {
-            "flag": "sawShrine"
-          },
-          "locked": "You haven't seen the shrine yet."
-        },
-        {
-          "label": "Refill the live lanterns",
-          "next": "side_oil",
-          "require": {
-            "flag": "metWick",
-            "notFlag": "oilDone"
-          },
-          "locked": "Wick hasn't agreed to help with the oil yet."
-        },
-        {
-          "label": "Stay for the night market",
-          "next": "i3_nightmarket",
-          "require": {
-            "flag": "metWick"
-          },
-          "locked": "Meet Wick first."
-        },
-        {
-          "label": "Read the journal",
-          "next": "journal"
-        },
-        {
-          "label": "Take the orchard path",
-          "next": "c3_leave",
-          "require": {
-            "flag": "lanternsDone"
-          },
-          "locked": "The lanterns aren't settled."
-        },
-        {
-          "label": "Return to care",
-          "next": "leave_story"
-        }
-      ]
-    },
-    "c3_posts": {
-      "chapter": 3,
-      "area": "Lantern posts",
-      "lines": [
-        {
-          "text": "Vesper opens the first dark lantern. Inside is a slip, blank as Len's census line. Vesper holds it to a live flame. The blank doesn't burn."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Paper that refuses fire has been filed. These three posts used to mark stops: a well, a shrine, a courier's turn. The people at those stops can still stand there. The road just stopped admitting them."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Last week a courier stood at the dark post and waited for a hook that nobody hung. I hung the hook. The road still wouldn't light. That's when I stopped calling this a maintenance problem."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "So the people are still here. The road is the thing that forgot. Same as Lowtide."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Yes. Don't make it prettier than that. Pretty is how people avoid the work."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "I can relight them in the old count: road, well, shrine, market. Or you can listen to the voices in the glass and light them in the order the missing ask. I won't pretend those are the same choice."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "If we listen to the voices, we might hear someone real. If we follow Vesper, the road stays a road. I want both. I know we can't."
-        }
-      ],
-      "choices": [
-        {
-          "label": "Relight them in Vesper's order",
-          "next": "c3_order_vesper",
+          "label": "Kneel. Get the beds out. Live to fight.",
+          "next": "c3_kneel",
           "set": {
-            "lanternOrder": "vesper"
+            "knelt": true
+          }
+        },
+        {
+          "label": "Stand with Sera until the ward is clear.",
+          "next": "c3_stand",
+          "set": {
+            "stood": true
           },
           "bond": 1
         },
         {
-          "label": "Relight them in the order the voices ask",
-          "next": "c3_order_voices",
+          "label": "Pull Sera down. She can hate you later.",
+          "next": "c3_pull",
           "set": {
-            "lanternOrder": "voices"
+            "pulled_sera": true
           }
         }
       ]
     },
-    "c3_order_vesper": {
+    "c3_kneel": {
       "chapter": 3,
-      "area": "Lantern posts",
+      "area": "Hospital quarter",
+      "scene": "hospital",
       "lines": [
         {
-          "text": "You follow the old count: road, well, shrine, market. The flames come back small and ordinary. Vesper counts them twice."
+          "text": "You kneel. The heat passes over your back like a hand that does not quite touch. The hair on your neck crisps. Sera stays standing. The Furnace turns its face toward her. Moth screams. The hide along Moth's bad side blisters and splits. A nurse drops a rail and runs. Sera's coat catches at the hem. She stamps it out without kneeling."
         },
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Ordinary light is enough to walk by. Remember that when someone offers you a brighter trick."
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Get the last bed. Don't look at me like you can fix this from the ground. I can smell my own hair. I'm still standing."
         },
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "The slips are still blank. Light doesn't put a name back. It keeps the living from walking into the ditch while we figure out who filed them."
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Soren. Stay down and cover the evac. Quinn made her choice. If she dies, that's on the Glory and on her. Don't make it on you by standing up late and stupid."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I can see the road again. That's enough for tonight."
+          "text": "From the ground you can see the heat move across Sera's face. She does not kneel. Moth's scream goes through you even without a full bond. You keep your forehead near the wet pavement because Voss's order is the only thing standing between the remaining beds and a worse fire. The shame of kneeling sits beside the usefulness of it. Both stay."
+        }
+      ],
+      "bond": -1,
+      "next": "c3_fight_prep"
+    },
+    "c3_stand": {
+      "chapter": 3,
+      "area": "Hospital quarter",
+      "scene": "hospital",
+      "lines": [
+        {
+          "text": "You stand. The heat finds you at once. Skin prickles, then burns. {partner} moves in front of you and takes the worst of the look. The smell of scorched hide fills your mouth through the bond. Sera nods without smiling. Together you drag the last bed through a door that is already warm to the touch. The patient is an adult man, conscious, swearing, alive. Your palms blister on the rail."
+        },
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "You're going to get us all cooked for a story you can tell later. Look at your hands, hero."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Ward is clear. If you can still see, fight. If you can't, say so before you fall. I don't need another body in the street."
+        },
+        {
+          "text": "The burn on your palms will blister by night. You know that while you are still dragging the bed. The patient grips your sleeve and says thank you in a voice wrecked by smoke. You do not feel heroic. You feel the heat and the weight and Sera still standing beside you, coat smoking, eyes wet with pain she refuses to call tears."
         }
       ],
       "set": {
-        "lanternsDone": true
+        "sera_trust": true
       },
-      "next": "c3_hub"
-    },
-    "c3_order_voices": {
-      "chapter": 3,
-      "area": "Lantern posts",
-      "lines": [
-        {
-          "text": "The voices want the shrine first. You light it. The flame comes back too bright."
-        },
-        {
-          "text": "For a moment you hear Nim laugh on a ferry that isn't here. Then the laugh cuts off, like a door shut from the other side."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "You listened to the missing. That isn't nothing. It also isn't safe. The road is lit, and I don't trust the order."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I heard Nim. I'm glad. I'm also shaking a little. Don't tell Vesper I said the second part."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "I heard you. If you want me at the Registry later, tell me the truth about what that light did."
-        }
-      ],
-      "set": {
-        "lanternsDone": true,
-        "heardNim": true
-      },
-      "next": "c3_hub"
-    },
-    "c3_market": {
-      "chapter": 3,
-      "area": "Night market",
-      "lines": [
-        {
-          "text": "The night market is soup, oil, and people talking louder than they need to. A Patamon lands badly on a stall and apologizes to the soup."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "I'm Wick. I carry letters. I carried one for Pell. Pell's a Patamon too, before you mix us up. The letter arrived. Pell's name didn't."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "I keep flying the route anyway. If I stop, the blank wins by default. Also I lost my route card, which is embarrassing and practical."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll help find the card. Can we see Pell's letter?"
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "Yes. After soup. I think better when I'm not apologizing to furniture."
-        }
-      ],
-      "set": {
-        "metWick": true
-      },
-      "next": "c3_hub"
-    },
-    "c3_letter": {
-      "chapter": 3,
-      "area": "Night market",
-      "lines": [
-        {
-          "text": "Wick shows you Pell's last delivered letter. The handwriting is ordinary. The signature is a blank the width of a name."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "I still know who wrote it. Knowing isn't the same as the road knowing. The person who received it read the letter and then asked me who Pell was."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "Pell kept delivering to people the census had blanked. The clerk asked Pell to stop repeating names. Pell said a letter that arrives is a kind of repeating. Then Pell's stop went dark."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "So Pell isn't gone. Pell's stop is. That's the same trick as Nim."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "Yes. I hate that it's a trick I can describe. Describing it hasn't brought the light back."
-        }
-      ],
-      "set": {
-        "sawPellLetter": true
-      },
-      "next": "c3_hub"
-    },
-    "c3_shrine": {
-      "chapter": 3,
-      "area": "Closed shrine",
-      "lines": [
-        {
-          "text": "The shrine door is shut with a blank slip instead of a lock. Vesper doesn't tear it."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "A lock can be honest. This is a name pretending to be a rule."
-        },
-        {
-          "text": "Inside, shoes sit in a neat row. None of them are dusty. None of them have owners the road will admit."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Someone still comes here. The dust would say so if they didn't."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "They come. I leave the shoes alone. If I throw them out, I'm helping the slip."
-        }
-      ],
-      "set": {
-        "sawShrine": true
-      },
-      "next": "c3_hub"
-    },
-    "c3_carry": {
-      "chapter": 3,
-      "area": "Lantern road",
-      "lines": [
-        {
-          "text": "You let {partner} carry the smallest live lantern. The flame leans toward {partner} and steadies."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "partner": {
-            "curious": "If I walk faster, does the light keep my name, or only my shadow?",
-            "gentle": "I won't swing it. Light gets nervous when you swing it.",
-            "eager": "Next post. Then the next. I can count if you count with me.",
-            "bold": "If the dark asks for my name, it can ask the flame first.",
-            "picky": "This lantern smells like oil and rain. I prefer oil.",
-            "sleepy": "Warm. I could carry it with my eyes closed. I won't. Probably.",
-            "steady": "I've got it. Tell me when to stop.",
-            "stubborn": "I'm carrying it. That isn't the same as agreeing the road is safe."
-          }
-        },
-        {
-          "text": "At the next post the flame stays ordinary. {partner} looks relieved and tries not to show it."
-        }
-      ],
       "bond": 1,
-      "next": "c3_hub"
+      "next": "c3_fight_prep"
     },
-    "c3_rain": {
+    "c3_pull": {
       "chapter": 3,
-      "area": "Lantern road",
+      "area": "Hospital quarter",
+      "scene": "hospital",
       "lines": [
         {
-          "text": "Rain comes in sideways. The live lanterns hiss. The filed ones stay dry."
+          "text": "You catch Sera's sleeve and pull. She hits the pavement hard. Moth stumbles with her. The Furnace's look passes over the empty place where she stood and burns a black oval into the wall. The oval is the height of a standing adult. If she had stayed, that oval would have been her."
         },
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Weather used to be weather. Now I have to ask whether a wet road is a storm or a name being put away. I hate questions that make the sky untrustworthy."
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "I didn't ask you to save me. The last bed is still inside. You want to be useful, go get it. Don't expect thanks for taking my choice."
+        },
+        {
+          "text": "You go back for the bed. The heat takes a strip of skin off your wrist. The patient is alive and furious. Sera does not thank you. Moth licks the burn on Sera's coat and watches you like a debt."
+        }
+      ],
+      "set": {
+        "sera_angry": true
+      },
+      "next": "c3_fight_prep"
+    },
+    "c3_fight_prep": {
+      "chapter": 3,
+      "area": "Hospital quarter",
+      "scene": "hospital",
+      "needCare": true,
+      "lines": [
+        {
+          "text": "A herald drops from the Furnace's brightness: a Greymon outline made of heat and scale, mouth open on a light that hurts to name. Where the outline thins, you can see ribs that are not bone, glowing, flexing. It plants itself between you and the ward doors. The doors are already smoking."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Break the herald. If it holds the doors, the smoke finishes what the Furnace started. There are still adults in the east corridor. Move."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "I'm wet. The dark lanterns aren't. That's the part I don't like."
+          "text": "I'm with you. Don't kneel to this one. If I catch, put me out and keep fighting. Don't stop to mourn a coat."
         },
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Then you're paying attention. Keep doing that."
+          "text": "The herald's heat dries the rain off the street in a widening circle. Your blistered hands stick to the coat lining when you flex them. {partner} plants their feet. Somewhere behind you a nurse is still counting beds. The count is the only prayer this street has left."
         }
       ],
-      "next": "c3_hub"
+      "battle": {
+        "foeId": "greymon",
+        "name": "Furnace herald",
+        "power": 22,
+        "hp": 28,
+        "win": "c3_win",
+        "lose": "c3_lose",
+        "underleveled": "c3_lose"
+      }
     },
-    "c3_sit": {
+    "c3_win": {
       "chapter": 3,
-      "area": "Lantern road",
+      "area": "Hospital quarter",
+      "scene": "hospital",
       "lines": [
         {
-          "text": "You sit under a live lantern. The market noise drops to a workable level. {partner} watches the flame instead of the dark posts."
+          "text": "The herald collapses. The glowing ribs go dark and then soft, slumping into a heap that steams on the wet street. The Furnace stands still for a long moment, as if considering whether the city has passed a test. Then it walks away over the roofs, leaving blistered paint, a melted rail, and a silence full of coughing."
+        },
+        {
+          "text": "A medic bags the sheet-covered patient without lifting the sheet. You are glad and ashamed of being glad."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "partner": {
-            "curious": "If my name got filed, would you still see me? I need you to say yes.",
-            "gentle": "I'd still sit with you. Even if the road forgot. Especially then.",
-            "eager": "After we fix the lanterns I want soup. Wick said the market has soup.",
-            "bold": "If the clerk comes down this road, I want the light at our backs, not in our eyes.",
-            "picky": "Soup first. Then philosophy. I'm not negotiating that.",
-            "sleepy": "The flame is warm. Stay until I finish being tired.",
-            "steady": "We'll finish the road. Then we'll eat.",
-            "stubborn": "Say my name once. I want it in the air while the lantern is honest."
-          }
-        },
-        {
-          "text": "You say {partner}'s name. The flame doesn't change. That's the point."
+          "text": "We held. My legs are shaking. Don't tell Voss that. And put something cold on your hands before the blisters fill."
         }
       ],
+      "set": {
+        "won_furnace": true
+      },
       "bond": 1,
-      "next": "c3_hub"
+      "next": "c3_after"
     },
-    "c3_hunt": {
+    "c3_lose": {
       "chapter": 3,
-      "area": "Ditch",
+      "area": "Hospital quarter",
+      "scene": "hospital",
       "lines": [
         {
-          "text": "A Garurumon blocks the ditch, nose full of a scent that stops in midair."
+          "text": "The herald drives you back into a doorway. Heat slaps the frame. {partner} takes a burn across the flank and goes down on one knee. Nico and Rook hit the herald from the side until it breaks. The ward holds. Your pride does not. The east corridor loses two patients to smoke before the doors open. Voss does not soften that number."
         },
         {
-          "speaker": "Sable",
-          "cast": "garurumon",
-          "text": "I'm Sable. The trail belongs to someone the road no longer admits. I hunt what is real. This is real and absent. Move, or help."
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "Kneeling would have been cheaper. Remember that when you write your report. Also remember their names if you can stand to ask."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "We can help track it. Or we can fight for the ditch. I'd rather not fight if Sable will let us stand still."
+          "text": "We're alive. Some of them aren't. Nico can keep the speech. Help me up."
+        }
+      ],
+      "set": {
+        "lost_furnace": true
+      },
+      "next": "c3_after"
+    },
+    "c3_after": {
+      "chapter": 3,
+      "area": "Hospital stair",
+      "scene": "hospital",
+      "lines": [
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Moth's side opened in the heat. Not healed. Just less stuck. If you stood, I saw it. If you knelt, I saw that too. If you pulled me down, I'm still angry, and I'm still breathing, and I hate that both are true."
+        },
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "Report to the gallery. I need the pain-share numbers while they are fresh. The Furnace is a useful stressor. Burns heal or they don't. Data does not wait for grief."
+        },
+        {
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "He called it a stressor. The nurses are still counting burns and bags. Go to him if you must. Come to the chapel after, if you can still tell the difference between a test and a wound. If the bags are sitting in your head, say that too. Don't carry them into a locked room alone."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I don't want to be a stressor. I want water. Then I want someone to tell me the truth about the two who didn't come out."
+        },
+        {
+          "text": "On the stair, a nurse sits with her melted glove in her lap and laughs once, a broken sound, then stops. She asks if the ward held. You tell her the truth you have: some of it did. She nods like a person filing a wound for later."
+        },
+        {
+          "text": "Your hands shake when the adrenaline drops. {partner}'s breathing is too fast. You count breaths with them until the count is ordinary again. Ordinary is a kind of victory. It is also temporary, and you both know it."
         }
       ],
       "choices": [
         {
-          "label": "Help track the broken scent",
-          "next": "c3_track",
-          "require": {
-            "minDiscipline": 1
-          },
-          "locked": "{partner} needs a little more discipline to hold a trail."
+          "label": "Take {partner} for water before Ivo's numbers.",
+          "next": "c3_water",
+          "bond": 1
         },
         {
-          "label": "Fight for the road",
-          "next": "c3_fight"
+          "label": "Report to Ivo while the numbers are fresh.",
+          "next": "c3_ivo",
+          "set": {
+            "reported_numbers": true
+          }
+        },
+        {
+          "label": "Sit with Sera on the stair.",
+          "next": "c3_sera_stair",
+          "set": {
+            "sat_sera_stair": true
+          }
         }
       ]
     },
-    "c3_track": {
+    "c3_water": {
       "chapter": 3,
-      "area": "Ditch",
+      "area": "Hospital stair",
+      "scene": "hospital",
       "lines": [
         {
-          "text": "{partner} holds still while Sable works the air. The scent ends at a lantern slip."
-        },
-        {
-          "speaker": "Sable",
-          "cast": "garurumon",
-          "text": "Filed. Not dead. I can work with filed. Tell Vesper the ditch is clear. If you need a witness later, I can follow a scent to a door. I won't follow a speech."
+          "text": "You find a working tap. {partner} drinks like the fight is still happening. When the cup is empty, the shaking eases. A nurse tapes your palms. The tape pulls. You let it."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Holding still was harder than it sounds. I'm glad we did it."
+          "text": "Thank you for the ordinary thing. The ordinary thing is how I know I'm still me. The herald didn't have ordinary things. That's how I knew it wasn't a person."
+        },
+        {
+          "text": "A nurse tapes your hands and tells you to keep them clean. You nod. Clean is a temporary condition in this quarter. You take the tape anyway. {partner} watches the nurse's face and then watches yours, checking that you are still in the room with them and not still on the burning street."
+        }
+      ],
+      "next": "c3_hub"
+    },
+    "c3_ivo": {
+      "chapter": 3,
+      "area": "Sync gallery",
+      "scene": "gallery",
+      "lines": [
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "Good. Pain-share is higher than calibration. Shared burn confirmed if you stood. The covered chair will need that range. Forget I said covered. Go sleep. If the burns keep you awake, take the pills the medic gives you. Don't invent your own solution."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "He said covered. He said chair. I'm not forgetting. I'm also not forgetting the bags."
         }
       ],
       "set": {
-        "huntDone": true,
-        "sableAlly": true
+        "heard_covered": true
       },
-      "bond": 1,
       "next": "c3_hub"
     },
-    "c3_fight": {
+    "c3_sera_stair": {
       "chapter": 3,
-      "area": "Ditch",
+      "area": "Hospital stair",
+      "scene": "hospital",
       "lines": [
         {
-          "speaker": "Sable",
-          "cast": "garurumon",
-          "text": "Then the road decides. I don't posture."
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "If you pulled me down, I'm still angry. If you stood, I owe you a true sentence: the empty chair has a file number under the sheet. L-04. I saw it when they changed the cables. There was dried blood in the hinge. Not coolant."
         },
         {
-          "text": "The ditch is narrow. Sable's first strike is already chosen."
-        }
-      ],
-      "needCare": true,
-      "battle": {
-        "foeId": "garurumon",
-        "name": "Sable",
-        "hp": 28,
-        "power": 28,
-        "strength": 4,
-        "win": "c3_fight_win",
-        "lose": "c3_fight_lose",
-        "underleveled": "c3_too_small"
-      }
-    },
-    "c3_too_small": {
-      "chapter": 3,
-      "area": "Ditch",
-      "lines": [
-        {
-          "speaker": "Sable",
-          "cast": "garurumon",
-          "text": "Grow first. I don't hunt the unfinished. Come back when you can hold a trail or a fight."
-        }
-      ],
-      "next": "c3_hub"
-    },
-    "c3_fight_win": {
-      "chapter": 3,
-      "area": "Ditch",
-      "lines": [
-        {
-          "text": "Sable yields the ditch and shakes rain out of the fur."
-        },
-        {
-          "speaker": "Sable",
-          "cast": "garurumon",
-          "text": "Strong enough. The scent still ends at a blank slip. Winning didn't put the name back. Don't ask me to stand witness for you. You chose the fight."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We cleared the road. We lost the witness. I'll remember both."
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Don't say I told you. I want out of this program more than I want to be right. I'm twenty-six. I would like to see twenty-seven without a chair in the room."
         }
       ],
       "set": {
-        "huntDone": true,
-        "foughtSable": true
+        "heard_l04": true
       },
       "next": "c3_hub"
     },
-    "c3_fight_lose": {
+    "c3_hub": {
+      "hub": true,
       "chapter": 3,
-      "area": "Lantern road",
+      "chapterTitle": "Chapter 3: The Furnace",
+      "area": "Handler quarters",
+      "scene": "quarters",
       "lines": [
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "You're back early and limping. Heal. Then decide if you're hunting or being hunted. Sable's still in the ditch."
+          "text": "Night. The hospital quarter smells like wet ash even from here. In the morning, the lower wards stop agreeing on words. Your burned hands stick to the sheet when you try to sleep."
         }
       ],
-      "next": "c3_hub"
+      "choices": [
+        {
+          "label": "Talk with {partner}.",
+          "next": "c3_talk",
+          "bond": 1
+        },
+        {
+          "label": "Sit with Sera outside her door.",
+          "next": "side_sera_night"
+        },
+        {
+          "label": "Read the journal.",
+          "next": "journal"
+        },
+        {
+          "label": "Leave and care for {partner}.",
+          "next": "leave_story"
+        },
+        {
+          "label": "Go to the lower wards.",
+          "next": "c4_open"
+        }
+      ]
     },
-    "c3_leave": {
+    "c3_talk": {
       "chapter": 3,
-      "area": "Orchard path",
+      "area": "Handler quarters",
+      "scene": "quarters",
       "lines": [
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Orchard next. Mira grows fruit that remembers. Don't eat a memory to be polite. Mira's a Lillymon, and Mira will know if you lie about it."
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I keep smelling the heat. If I wake up mean, it's the smell, not you. Stay anyway. If you can't sleep, we sit. We don't do anything stupid with the dark."
         },
         {
-          "text": "Vesper gives you a live lantern, small enough for {partner} to carry."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "If you see a letter with a blank signature, don't throw it away. Pell might still be walking the route."
+          "text": "You change the dressing on your hands or on {partner}'s burn, depending on who took the heat. The old dressing sticks. The new one is clean and already not enough. You talk about the patients who came out and the ones who did not, because not talking would be another kind of lock."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "I've got the lantern. Let's go before the rain decides to be a filing."
+          "text": "If I dream the heat, wake me. If you dream the bags, I'll wake you. That's the deal. We don't do the dark alone."
         }
       ],
-      "needCare": true,
-      "next": "road_orchard"
-    },
-    "side_card": {
-      "chapter": 3,
-      "area": "Night market",
-      "lines": [
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "The route card says which lanterns are lit for the living. Without it, I keep aiming messages at stops that no longer answer."
-        },
-        {
-          "text": "You search the stall, the oil tray, and the bench. The card is under a tray of lantern oil."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "I put it down to hold the tray. The tray didn't need holding. Thank you for not making a joke. Or make one. I deserve it."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "No joke. Just fly the living stops first."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "I will. And I'll keep one line on the card for Pell, even if the road argues."
-        }
-      ],
-      "set": {
-        "cardDone": true
-      },
-      "reward": {
-        "happiness": 1
-      },
-      "next": "c3_hub"
-    },
-    "side_slate": {
-      "chapter": 3,
-      "area": "High roost",
-      "lines": [
-        {
-          "text": "A Piyomon on a high roost taps a weather slate with one foot."
-        },
-        {
-          "speaker": "Lumen",
-          "cast": "piyomon",
-          "text": "I'm Lumen. The slate shows rain over the Registry and sun over Lowtide. That isn't weather. Rain means a name was put away wet. Sun means the town hasn't noticed yet."
-        },
-        {
-          "speaker": "Lumen",
-          "cast": "piyomon",
-          "text": "I used to forecast storms. Now I forecast filings. I want my old job back."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll tell Len the slate is lying about the sky. Maybe not lying. Reporting the wrong thing."
-        },
-        {
-          "speaker": "Lumen",
-          "cast": "piyomon",
-          "text": "Yes. Tell her that. And if the slate ever shows ordinary rain, come tell me. I'll want a witness."
-        }
-      ],
-      "set": {
-        "slateSeen": true
-      },
       "next": "c3_hub"
     }
   }

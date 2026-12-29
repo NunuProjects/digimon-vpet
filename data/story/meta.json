@@ -1,12 +1,15 @@
 {
-  "title": "The Quiet Registry",
-  "start": "c1_open",
+  "id": "watch-with-me",
+  "title": "Watch With Me",
+  "start": "content_warning",
   "chapters": [
-    "Lowtide Census",
-    "Glasswater",
-    "Lantern Road",
-    "Orchard of Afternoons",
-    "The Quiet Registry",
-    "Cloud Shelf"
+    "The Summons",
+    "The Hedge",
+    "The Furnace",
+    "The Confusion",
+    "The Accuser",
+    "Watch With Me",
+    "The Veil",
+    "The Cup"
   ]
 }

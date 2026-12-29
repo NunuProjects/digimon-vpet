@@ -2,232 +2,252 @@
   "nodes": {
     "c6_open": {
       "chapter": 6,
-      "chapterTitle": "Chapter 6: Cloud Shelf",
-      "area": "Cloud Shelf",
-      "lines": [
-        { "text": "Above the weather, the filed names move as cloud. A low grey bank sits over Glasswater. A thin wind keeps circling a road that no longer has Pell's stop." },
-        { "speaker": "Senn", "cast": "garudamon", "text": "I'm Senn. I deliver mail. I don't deliver endings. That's higher up, and older, and tired." },
-        { "speaker": "Senn", "cast": "garudamon", "text": "That low grey is Nim, still trying to be a laugh. That thin wind is Pell, looking for a letter that already arrived. Weather is a bad filing cabinet. It leaks. That's why Lowtide got beads." },
-        { "speaker": "{partner}", "cast": "partner", "text": "So the beads were leaks. Not the sea being mysterious. Good. I can be angry at a leak." }
-      ],
-      "next": "c6_clouds"
-    },
-    "c6_clouds": {
-      "chapter": 6,
-      "area": "Cloud Shelf",
-      "lines": [
-        { "speaker": "Senn", "cast": "garudamon", "text": "Walk the shelf. Don't grab a cloud. Grabbing a name out of weather is how you get a flood instead of a person." },
-        { "text": "You pass a small bright knot of cloud that says {partner}'s name once, faintly, then loses it. {partner} stops." },
-        { "speaker": "{partner}", "cast": "partner", "text": "That was the echo. It's up here too. I want it back in my mouth, not in the sky." },
-        { "speaker": "Senn", "cast": "garudamon", "text": "Then don't let anyone file it to be kind. Kindness with a stamp is still a stamp." }
-      ],
-      "next": "i6_senn"
-    },
-    "c6_vale": {
-      "chapter": 6,
-      "area": "High shelf",
-      "lines": [
-        { "text": "A Magnadramon lies along the shelf like a coastline. The eyes are open. The voice is plain." },
-        { "speaker": "Vale", "cast": "magnadramon", "text": "I'm Vale. Don't ask me to choose for you. I've been an ending for other people's stories. It's a dull job." },
-        { "speaker": "Vale", "cast": "magnadramon", "text": "Look at the weather. Then decide what the town can survive. Speed, patience, or a clerk with a door. None of those is clean." },
-        { "speaker": "{partner}", "cast": "partner", "partner": {
-          "curious": "If we open everything at once, do the people come back knowing the day?",
-          "gentle": "I want the choice that lets people eat afterward.",
-          "bold": "I want a fight the sky can't dodge. I know that isn't the choice.",
-          "steady": "I'll stand where you stand. Look first.",
-          "eager": "We've come this far. I want the choice said out loud.",
-          "picky": "I want the ending that still has lunch in it.",
-          "sleepy": "Wake me for the choice. I want to be awake.",
-          "stubborn": "Don't pick the quiet one just because it's easier to explain."
-        } }
-      ],
-      "next": "c6_bondgate"
-    },
-    "c6_bondgate": {
-      "chapter": 6,
-      "area": "High shelf",
-      "hub": true,
-      "lines": [
-        { "speaker": "{partner}", "cast": "partner", "text": "The last choice is close enough to touch. I want to be sure we've actually been walking together." }
-      ],
-      "choices": [
-        { "label": "Ask {partner} to stay for the choice", "next": "c6_lastcare", "require": { "minBond": 3 }, "locked": "{partner} isn't sure you've been walking together." },
-        { "label": "Go home and care, then return", "next": "c6_walkback" },
-        { "label": "Wait out the night on the shelf", "next": "i6_night" },
-        { "label": "Read the journal", "next": "journal" },
-        { "label": "Return to care", "next": "leave_story" }
-      ]
-    },
-    "c6_walkback": {
-      "chapter": 6,
-      "area": "Lowtide",
-      "lines": [
-        { "speaker": "{partner}", "cast": "partner", "text": "I want food, sleep, and a day that isn't made of other people's names. The shelf will wait." },
-        { "speaker": "Len", "cast": "palmon", "text": "Good. Come back when you've both eaten. A choice made on an empty stomach is just a mood." },
-        { "text": "You care for {partner}. The road stays where you left it." }
-      ],
-      "bond": 1,
-      "next": "c6_bondgate"
-    },
-    "c6_lastcare": {
-      "chapter": 6,
-      "area": "High shelf",
-      "lines": [
-        { "text": "Before the last choice, {partner} asks for nothing heroic. A drink. A minute. Proof that tomorrow is still part of the plan." },
-        { "speaker": "{partner}", "cast": "partner", "partner": {
-          "curious": "After this, can we go somewhere the sky is only sky?",
-          "gentle": "Whatever you choose, choose it where I can see your face.",
-          "eager": "I'm ready. I'm also hungry. Both can be true.",
-          "bold": "If the sky argues, I'm still here.",
-          "picky": "I want the ending that lets us eat afterward.",
-          "sleepy": "I'm awake. Keep me that way until it's done.",
-          "steady": "I'll stand where you stand.",
-          "stubborn": "Don't pick quiet just because it's easier to explain."
-        } }
-      ],
+      "chapterTitle": "Chapter 6: Watch With Me",
+      "area": "Chapel roof",
+      "scene": "chapel",
       "needCare": true,
-      "next": "c6_choice"
-    },
-    "c6_choice": {
-      "chapter": 6,
-      "area": "High shelf",
       "lines": [
-        { "speaker": "Vale", "cast": "magnadramon", "text": "Three weathers. Return every name at once. Return them slowly, with the town. Or keep the Registry and let a name be borrowed for a day." },
-        { "speaker": "Vale", "cast": "magnadramon", "text": "If you forced the stair, the sky will listen to force. If you kept Len and Mira, the town can take a slower road. If you heard Aurel's own rules, you can bargain with the clerk instead of pretending he isn't there." }
+        {
+          "text": "Rain on the chapel roof. The city is a field of wet lights. {partner} sits with you on the steps because the quarters feel like a waiting room for a sentence. Your burns pull when you flex your hands. Somewhere in the hospital quarter a generator coughs and catches."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "My soul is exceeding sorrowful, even unto—"
+        },
+        {
+          "text": "{partner} stops, startled by the old words, then finishes in a plain voice."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Stay awake with me. One hour. If you sleep, I'll understand. I'll also know. We're adults. We can tell the truth about that."
+        },
+        {
+          "text": "Your phone lights. IVO: Chair at 05:00. Do not be late. This is the work your mother could not finish. The message does not say her name. It does not need to."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "I have a badge that opens the service stair. Moth and I can be gone before dawn. Come if you want out. If you stay, don't pretend you weren't asked. I'm twenty-six and I am done being useful to a machine that eats yeses."
+        },
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "Truce. You stand down. I take the first chair. My mother sees a win. You keep your partner out of whatever Ivo built. Everybody gets a smaller hurt. If you say no, say it to my face. I'm tired of people deciding for me in rooms I can't enter."
+        },
+        {
+          "text": "The chapel steps are cold through your coat. Rain finds the burn on your wrist and makes it ache. Below, Kiriath keeps its lights on like a dare. The locked yard is a dark bite in the east, and even from here you can feel the unfinished motions waiting inside it."
+        },
+        {
+          "text": "You are twenty-seven. You have fought three Glories and buried nothing, because PENIEL does not let handlers attend the funerals of the people they failed to clear. The absence of funerals is its own kind of haunting. {partner} knows that without being told."
+        },
+        {
+          "text": "Ruth leaves a cup of water on the chapel step and does not stay to watch you drink it. The water is ordinary. You drink it anyway. Ordinary things are how you stay inside your own life when the morning wants to turn you into a signature."
+        },
+        {
+          "text": "You check the time. 23:41. Dawn is a number, not a feeling. Ivo's message sits unopened or opened, depending on whether you can stand his voice tonight. {partner} does not ask you to be brave. They ask you to stay. The difference matters."
+        }
       ],
       "choices": [
-        { "label": "Return every name at once", "next": "end_highwater", "require": { "flag": "beatRook" }, "locked": "Forcing the sky open wants the Registry stair broken first." },
-        { "label": "Return the names slowly, with the town", "next": "end_ledger", "require": { "flag": "toldVoice", "notFlag": "miraWary", "notFlag2": "beatRook" }, "locked": "The slow return needs Len's trust, Mira's trust, and a stair you didn't break." },
-        { "label": "Keep the Registry, but let names be borrowed", "next": "end_weather", "require": { "flag": "heardRules" }, "locked": "This bargain needs Aurel's own rules, said out loud." },
-        { "label": "Go back down and earn a clearer choice", "next": "c6_bondgate" }
+        {
+          "label": "Watch with {partner}. One hour.",
+          "next": "c6_watch",
+          "set": {
+            "watched_hour": true
+          },
+          "bond": 2
+        },
+        {
+          "label": "Go to Ivo early. End the waiting.",
+          "next": "c6_early",
+          "set": {
+            "went_early": true
+          },
+          "bond": -1
+        },
+        {
+          "label": "Help Sera run.",
+          "next": "c6_run",
+          "set": {
+            "ran_with_sera": true
+          }
+        },
+        {
+          "label": "Take Nico's truce.",
+          "next": "c6_truce",
+          "set": {
+            "nico_truce": true
+          }
+        }
       ]
     },
-    "end_highwater": {
+    "c6_watch": {
       "chapter": 6,
-      "chapterTitle": "Ending: High Water",
-      "area": "Cloud Shelf",
+      "area": "Chapel steps",
+      "scene": "chapel",
       "lines": [
-        { "text": "You open the shelf. The names come back like a tide that forgot the stairs." },
-        { "speaker": "Senn", "cast": "garudamon", "text": "Hold on to something that isn't weather. I'm not joking." },
-        { "speaker": "{partner}", "cast": "partner", "text": "I've got you. Don't let go of the choice just because it's loud." }
+        {
+          "text": "You stay. The hour is ordinary and hard. Rain, breath, the city's generators. {partner} talks about food, then about fear, then about the porter still on the stair, then about nothing. You answer. Once the dark offers the old lie: that stopping would be quieter. You say that out loud. {partner} puts a shoulder against you and says, 'No. We sit. We eat in the morning. We don't obey that thought.'"
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "You watched. Whatever they ask at dawn, they don't get to say you slept through me."
+        },
+        {
+          "speaker": "Ruth",
+          "cast": "ruth",
+          "text": "Could ye not watch with me one hour? You could. Come inside when you're ready. The floor under this chapel is not only stone. And thank you for saying the dark thought out loud. That's how adults keep it from becoming a plan."
+        },
+        {
+          "text": "Near the end of the hour, Sera passes the chapel and does not stop. She sees you awake and nods once. Nico does not come. Ivo's second message arrives and you do not open it. The rain thickens. {partner}'s breathing stays beside yours. The hour does not save the morning. It only means the morning will not find you having abandoned the one person who asked you to stay."
+        },
+        {
+          "text": "You talk about Hale, about the two patients lost to smoke, about Lenore's unfinished yes. {partner} listens and adds the things they noticed: Ivo's hands, Ward's gentleness, Voss's tags in the drawer. The hour becomes a ledger of truths instead of a vigil of dread. When it ends, you are tired and still yourselves."
+        }
       ],
-      "next": "end_highwater2"
+      "set": {
+        "told_ruth": true
+      },
+      "next": "c6_hub"
     },
-    "end_highwater2": {
+    "c6_early": {
       "chapter": 6,
-      "area": "Lowtide",
+      "area": "Sync gallery",
+      "scene": "gallery",
       "lines": [
-        { "text": "Nim stands on the ferry and doesn't know what day it is. Brin says the day out loud, twice. Nim laughs, then sits down hard." },
-        { "speaker": "Nim", "cast": "gabumon", "text": "I remember the knot. I don't remember breakfast. Give me a minute." },
-        { "speaker": "Hobb", "cast": "gabumon", "text": "Soup's on. Complain about it. That'll help." },
-        { "text": "Some neighbors leave before evening. Remembering arrived as a flood, and not everyone wanted to stand in it." },
-        { "speaker": "Len", "cast": "palmon", "text": "You chose speed. We'll live in the splash. I'm writing names as fast as I can." }
+        {
+          "text": "The gallery is lit like an operating room. The sheet is off L-04. The cables are warm. The hinge is brown. Ivo is already gloved. A tray of instruments sits beside the chair, clean and bright and obscene."
+        },
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "You came early. Good. Fear wastes time. Sit. Your partner on the mark. We begin when Ward arrives. If you feel the urge to run, say so, and I will have Voss walk you back. Running is not a treatment."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "You left me on the steps. I waited. I'm still here. Don't make me wait through the chair too. And don't sit in that thing like it's a kindness."
+        },
+        {
+          "text": "The instruments on the tray are labeled in Ivo's small handwriting. SEDATIVE. STABILIZER. SIGNATURE LEAD. The last one is not a medical word. It is a confession dressed as inventory. You look at it until Ivo turns the tray away."
+        },
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "You came early because waiting is intolerable. I understand that. Understanding is not the same as letting you leave. Sit when I tell you. The city is already counting down."
+        }
       ],
-      "nextIf": [
-        { "require": { "flag": "gaugeFixed" }, "next": "end_highwater_held" },
-        { "require": { "flag": "gaugeMarked" }, "next": "end_highwater_flood" }
-      ],
-      "next": "end_highwater_flood"
+      "next": "c6_hub"
     },
-    "end_highwater_held": {
+    "c6_run": {
       "chapter": 6,
-      "area": "Dam",
+      "area": "Service stair",
+      "scene": "yard",
       "lines": [
-        { "speaker": "Holt", "cast": "zudomon", "text": "The gauge told the truth. The gate opened when it should. Lowtide is wet from the names, not from my dam." },
-        { "speaker": "{partner}", "cast": "partner", "text": "We fixed that needle. I'm glad it still works when the sky doesn't." },
-        { "speaker": "Nim", "cast": "gabumon", "text": "Give me the day in pieces. Name, breakfast, knot. I'll catch up. Don't make me do it all in the street." },
-        { "speaker": "Len", "cast": "palmon", "text": "We'll do it in pieces. Speed got them back. Care is how they stay." },
-        { "speaker": "{partner}", "cast": "partner", "text": "I'm staying. Tell me who needs a bucket and who needs a name said twice." }
+        {
+          "text": "The service stair smells like wet concrete and old smoke. Sera moves fast. Moth keeps up, limping. At the rail yard fence, floodlights snap on. Beyond the fence, adult workers stand in the rain with their tools still in their hands. One of them is mid-laugh. The laugh has no sound. Voss is already there."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "Quinn. Soren. Back inside. You can hate me after the city is still standing. If you climb that fence, the lock may take your hands the way it took theirs. I'm not fishing two more adults out of a frozen yard."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "You asked me to run and then the lights came. Fine. We go back. We don't go back quiet. And we don't go back pretending this is care."
+        },
+        {
+          "text": "At the fence, the frozen crane tech's eyes follow nothing. Rain runs into them and out again. Sera looks once and then looks at the service road, jaw tight. You understand the urge to climb the fence and also the fact that climbing it would not free anyone. It would only add two more names to the board."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "If we get out of this morning, I'm still leaving. Not because I'm brave. Because I'm done being a spare signature. If you stay, stay awake. Don't stay because you're numb."
+        }
       ],
-      "ending": "high-water",
-      "reward": { "item": "sparkchip", "happiness": 1 },
-      "next": "end_stay"
+      "next": "c6_hub"
     },
-    "end_highwater_flood": {
+    "c6_truce": {
       "chapter": 6,
-      "area": "Lowtide",
+      "area": "Corridor",
+      "scene": "quarters",
       "lines": [
-        { "speaker": "Holt", "cast": "zudomon", "text": "The gauge lied low. I opened late, then the street took water. We bail until morning. A mark on the stone wasn't a repair." },
-        { "speaker": "Hobb", "cast": "gabumon", "text": "Stall's wet. Soup survived. That's the report." },
-        { "speaker": "{partner}", "cast": "partner", "text": "Next time we brace the pipe. Tonight we carry buckets." },
-        { "speaker": "Nim", "cast": "gabumon", "text": "I'm back, and the stall is wet, and I still don't know the day. Hobb says it's a day for soup. I'll start there." },
-        { "speaker": "Len", "cast": "palmon", "text": "We chose speed and we skipped a repair. Both bills came due. We'll pay them. I'm still writing." },
-        { "text": "You carry buckets with {partner} until the street is walkable. The names keep arriving while you work." }
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "Smart. Sleep. I'll take the morning. If Ivo argues, I'll tell him you were unfit. That's a gift. Try to see it. If this goes wrong, you can hate me later. At least you'll be alive to do it."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "You gave him the chair. I hope you know what you bought. I'm still here. I wish you'd watched the hour instead."
+        },
+        {
+          "text": "Nico's truce sounds like mercy and feels like a locked door with a nicer handle. He wants the chair because he wants his mother to see him chosen. You want your partner out of Ivo's work. Those wants can share a hallway for one night. They cannot share a future."
+        },
+        {
+          "text": "After he leaves, {partner} does not speak for a long time. When they do, the sentence is simple: 'If he sits in that chair, someone is still being spent. It just won't be you.'"
+        }
       ],
-      "ending": "high-water",
-      "reward": { "item": "sparkchip", "happiness": 1 },
-      "next": "end_stay"
+      "bond": -1,
+      "next": "c6_hub"
     },
-    "end_ledger": {
-      "chapter": 6,
-      "chapterTitle": "Ending: Open Ledger",
-      "area": "Cloud Shelf",
-      "lines": [
-        { "speaker": "Vale", "cast": "magnadramon", "text": "Slow, then. Take one name down. Let the town say it. Come back tomorrow for the next." },
-        { "speaker": "{partner}", "cast": "partner", "text": "Nim first. The ferry seat has been empty long enough." }
-      ],
-      "next": "end_ledger2"
-    },
-    "end_ledger2": {
-      "chapter": 6,
-      "area": "Ledger house",
-      "lines": [
-        { "text": "Len writes Nim back into the census in ink. Hobb sets the second plate down and leaves it there. Brin saves the seat without arguing with a book." },
-        { "speaker": "Nim", "cast": "gabumon", "text": "I can see the plate. That's a stupid thing to cry about. I'm doing it anyway." },
-        { "speaker": "Len", "cast": "palmon", "text": "One name a day. Lowtide will complain about the pace and keep showing up. That's the job." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "I'll send ordinary fruit. The memory fruit stays on the branch until the person who lived the day asks for it." },
-        { "speaker": "Len", "cast": "palmon", "text": "I'm adding {partner} to the margin again. Still here. That's the whole trick." },
-        { "speaker": "{partner}", "cast": "partner", "text": "Ink, not pencil. I asked for that back in Lowtide. I'm glad someone remembered." },
-        { "speaker": "Nim", "cast": "gabumon", "text": "Tomorrow it's Pell, if Wick agrees. Then Tavi, if Mira agrees. I'll wait my turn in the mornings and complain about the pace like everyone else." },
-        { "speaker": "Wick", "cast": "patamon", "text": "I agree. I want Pell's stop lit before I fly it." },
-        { "speaker": "Hobb", "cast": "gabumon", "text": "One name a day is slow. Slow is still a plate on the stall. I'll keep setting it." },
-        { "text": "Lowtide complains, and then shows up for the next name. {partner} walks you back to the care screen when the ink dries." }
-      ],
-      "ending": "open-ledger",
-      "reward": { "item": "glowseed", "happiness": 1 },
-      "next": "end_stay"
-    },
-    "end_weather": {
-      "chapter": 6,
-      "chapterTitle": "Ending: Kept Weather",
-      "area": "Registry",
-      "lines": [
-        { "speaker": "Aurel", "cast": "magnaangemon", "text": "Then the Registry stays. A name may be borrowed for a day, and returned if the borrower asks. I remain the clerk. I won't pretend that's freedom." },
-        { "speaker": "Aurel", "cast": "magnaangemon", "text": "I also won't file a living name without asking again. You made me say the second rule out loud. I'll keep saying it where Rook can hear." },
-        { "speaker": "Rook", "cast": "metalgreymon", "text": "I'll hold him to it. That's a door I understand." }
-      ],
-      "next": "end_weather2"
-    },
-    "end_weather2": {
-      "chapter": 6,
-      "area": "Lowtide",
-      "lines": [
-        { "text": "Nim borrows a day and spends it on the ferry, visible to the whole street. At dusk Nim gives the day back, angry and practical." },
-        { "speaker": "Nim", "cast": "gabumon", "text": "It's a door with a clerk beside it. I'll take the day. I won't thank the clerk." },
-        { "speaker": "{partner}", "cast": "partner", "text": "I dislike the clerk. I can still sleep. Both facts stay true." },
-        { "speaker": "Len", "cast": "palmon", "text": "I'll write the borrowed days in the margin. If Aurel breaks the asking, I want a record." },
-        { "speaker": "Aurel", "cast": "magnaangemon", "text": "Ask me again tomorrow. I'll answer in the reading room, not from a stamp in the street." },
-        { "speaker": "Nim", "cast": "gabumon", "text": "I'll ask. I'll also keep a scrap in Hobb's apron, in case the clerk gets tired of asking." },
-        { "speaker": "{partner}", "cast": "partner", "text": "I still dislike the clerk. I'm still going to sleep. Wake me if the asking stops." },
-        { "text": "The Registry stays open. The town keeps a second list. Neither side gets to pretend the other isn't there." }
-      ],
-      "ending": "kept-weather",
-      "reward": { "item": "calmribbon" },
-      "next": "end_stay"
-    },
-    "end_stay": {
-      "chapter": 6,
-      "chapterTitle": "After the weather",
-      "area": "Lowtide",
+    "c6_hub": {
       "hub": true,
+      "chapter": 6,
+      "chapterTitle": "Chapter 6: Watch With Me",
+      "area": "Chapel",
+      "scene": "chapel",
       "lines": [
-        { "text": "The road is still there. Care for {partner}. The journal keeps what you chose." }
+        {
+          "text": "Dawn is close. The last operation will not wait for a better feeling."
+        }
       ],
       "choices": [
-        { "label": "Read the journal", "next": "journal" },
-        { "label": "Walk Lowtide again", "next": "c1_hub" },
-        { "label": "Return to care", "next": "leave_story" }
+        {
+          "label": "Talk with {partner}.",
+          "next": "c6_talk",
+          "bond": 1
+        },
+        {
+          "label": "Talk with Ruth before dawn.",
+          "next": "side_ruth_watch"
+        },
+        {
+          "label": "Read the journal.",
+          "next": "journal"
+        },
+        {
+          "label": "Leave and care for {partner}.",
+          "next": "leave_story"
+        },
+        {
+          "label": "Go to the last operation.",
+          "next": "c7_open"
+        }
       ]
+    },
+    "c6_talk": {
+      "chapter": 6,
+      "area": "Chapel",
+      "scene": "chapel",
+      "lines": [
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Whatever door opens under this floor, we go through it together or we don't go. I'm not a spare part. If you're scared, say scared. Don't say gone."
+        },
+        {
+          "text": "You tell {partner} the truth about the fear: that the chair scares you more than the heralds, because the heralds at least look like enemies. {partner} says the chair scares them too, because a herald can be hit and a chair asks you to sit still while someone else decides what your yes is worth."
+        },
+        {
+          "text": "You agree to eat before dawn even if neither of you is hungry. Hunger makes handlers stupid. You have both seen what stupid looks like on a training mat."
+        }
+      ],
+      "next": "c6_hub"
     }
   }
 }

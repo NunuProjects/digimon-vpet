@@ -1,6 +1,7 @@
 (function () {
   "use strict";
 
+  const STORY_ID = "watch-with-me";
   const STORY_FILES = [
     "data/story/meta.json",
     "data/story/chapter1.json",
@@ -9,9 +10,20 @@
     "data/story/chapter4.json",
     "data/story/chapter5.json",
     "data/story/chapter6.json",
+    "data/story/chapter7.json",
+    "data/story/chapter8.json",
     "data/story/sides.json",
     "data/story/interludes.json",
   ];
+
+  const HUMAN_CAST = {
+    ivo: true,
+    voss: true,
+    ward: true,
+    ruth: true,
+    nico: true,
+    sera: true,
+  };
 
   const state = {
     ready: false,
@@ -31,12 +43,33 @@
       partnerKey: "",
       seenBridge: "",
       chapter: 1,
+      storyId: STORY_ID,
+      restarted: false,
     };
+  }
+
+  function hadOldProgress(story) {
+    if (!story || typeof story !== "object") return false;
+    if (story.storyId === STORY_ID) return false;
+    return Boolean(
+      story.node ||
+      story.ending ||
+      story.chapter > 1 ||
+      (Array.isArray(story.journal) && story.journal.length) ||
+      (story.flags && Object.keys(story.flags).length)
+    );
   }
 
   function progressOf(collection) {
     if (!collection.story || typeof collection.story !== "object") collection.story = freshProgress();
-    const story = collection.story;
+    let story = collection.story;
+    if (story.storyId !== STORY_ID) {
+      const restarted = hadOldProgress(story);
+      story = freshProgress();
+      story.restarted = restarted;
+      if (restarted) story.flags.restartNotice = true;
+      collection.story = story;
+    }
     story.flags = story.flags && typeof story.flags === "object" ? story.flags : {};
     story.journal = Array.isArray(story.journal) ? story.journal.slice(-80) : [];
     story.bond = Math.max(0, Math.min(10, Number(story.bond) || 0));
@@ -46,6 +79,8 @@
     story.partnerKey = typeof story.partnerKey === "string" ? story.partnerKey : "";
     story.seenBridge = typeof story.seenBridge === "string" ? story.seenBridge : "";
     story.chapter = Math.max(1, Number(story.chapter) || 1);
+    story.storyId = STORY_ID;
+    story.restarted = Boolean(story.restarted);
     return story;
   }
 
@@ -87,6 +122,7 @@
     if (require.notFlag && story.flags[require.notFlag]) return false;
     if (require.notFlag2 && story.flags[require.notFlag2]) return false;
     if (require.minBond != null && story.bond < require.minBond) return false;
+    if (require.maxBond != null && story.bond > require.maxBond) return false;
     if (require.minHappiness != null && (ctx.happiness || 0) < require.minHappiness) return false;
     if (require.minDiscipline != null && (ctx.discipline || 0) < require.minDiscipline) return false;
     if (require.minStage && stageOrder(ctx.stage) < stageOrder(require.minStage)) return false;
@@ -176,6 +212,10 @@
     return "";
   }
 
+  function isHumanCast(cast) {
+    return Boolean(cast && HUMAN_CAST[cast]);
+  }
+
   window.VPET_STORY = {
     load,
     freshProgress,
@@ -184,6 +224,7 @@
     meta: () => state.meta,
     nodes: () => state.nodes,
     nodeCount: () => Object.keys(state.nodes).length,
+    storyId: () => STORY_ID,
     fill,
     partnerLine,
     meets,
@@ -194,6 +235,7 @@
     linesOf,
     visibleChoices,
     castId,
+    isHumanCast,
     remember,
     applyEffects,
     startNode() {

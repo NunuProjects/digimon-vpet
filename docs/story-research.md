@@ -2,7 +2,7 @@
 
 Working notes for the rewrite of the V-pet story mode. Sources were read on 29 December 2026. This file is not loaded by the game.
 
-The brief asked for a story in the *kind* of *Neon Genesis Evangelion*: near-future dread, a secretive institution, young people and partner creatures, biblical pressure, intimacy as danger. It also asked that the biblical material be structurally meaningful, which is the opposite of using scripture as costume. The previous rewrite, *The Mercy Index*, failed by keeping a cozy fable: a tide town, a glass bead, a registry of names, lanterns, memory fruit, and abstract prose. None of that is reused here.
+The brief asked for a story in the *kind* of *Neon Genesis Evangelion*: near-future dread, a secretive institution, handlers and partner creatures, biblical pressure, intimacy as danger. A later owner note replaced the earlier “young people” and “not gratuitously graphic” guidance: the cast is adult, and the story is written for adults. Biblical material still has to be structurally meaningful. The previous rewrite, *The Mercy Index*, failed by keeping a cozy fable: a tide town, a glass bead, a registry of names, lanterns, memory fruit, and abstract prose. None of that is reused here.
 
 ## What people love about Evangelion
 
@@ -87,7 +87,7 @@ This rewrite keeps the qualities people love — private damage, costly battles,
 - Evangelion’s TV ending is defended as psychology and attacked as an unfinished conspiracy plot. Both reactions can be true. This story has to finish both the inner question and the outer plot. [r/evangelion](https://www.reddit.com/r/evangelion/comments/1dylix5/why_do_people_hate_25_and_26/)
 - A reveal delivered as a lecture. If a character explains the theme and nothing in the room changes, the reveal has not happened yet.
 
-**Rule for this story:** three reveals, each changing what the player can do. (1) The Glories are measuring, not invading. (2) The player’s father designed the sync chairs to use opened adolescents as signatures. (3) The Drawing Near would end loneliness by ending the right to refuse. Each reveal has at least two earlier plants.
+**Rule for this story:** three reveals, each changing what the player can do. (1) The Glories are measuring, not invading. (2) The player’s father designed the sync chairs to use opened adult handlers as signatures. (3) The Drawing Near would end loneliness by ending the right to refuse. Each reveal has at least two earlier plants.
 
 ## Foreshadowing
 
@@ -234,6 +234,36 @@ This rewrite keeps the qualities people love — private damage, costly battles,
 
 **Rule for this story:** choices set flags that later scenes read. The partner’s personality changes what they ask for. Bond, care, and earlier loyalty open or close the last doors. A locked choice says why.
 
+## Dark adult fiction
+
+The owner asked for an 18+ story: bleak, morally compromised, with war, body horror, betrayal, trauma, and consequences that stick. These books are models for adult darkness that still has a plot and a moral argument. They are not models for empty shock.
+
+- Cormac McCarthy, *Blood Meridian*: readers and critics treat the violence as exhausting and purposeful. Harold Bloom, quoted in reader discussion, calls Judge Holden a theoretician of war and argues the carnage belongs to the world the book depicts. Other readers call the same pages torture without a narrative. The lesson is not to copy the body count. The lesson is that violence has to change what a person can still believe. [r/books discussion](https://www.reddit.com/r/books/comments/1b86dbz/why_is_blood_meridian_so_well_regarded/), [Cambridge poetics of violence](https://doi.org/10.1017/cco9781139087438.015), [CBS essay on the novel’s abyss](https://rauli.cbs.dk/index.php/assc/article/download/1105/1108/3714)
+- Toni Morrison, *Beloved*: adult horror in which trauma lives in the body and does not politely leave when the danger ends. Readers call it devastating and necessary; others find it too punishing to finish. Darkness without a human stake becomes a dare. [Goodreads reader responses](https://www.goodreads.com/book/show/6149/reviews), [BookBrowse reader reviews](https://www.bookbrowse.com/reader_reviews/index.cfm/book_number/1908/beloved), [Laura Di Prete on traumatic latency](https://www.taylorfrancis.com/chapters/mono/10.4324/9780203959169-8/foreign-bodies-traumatic-latency-corporeality-beloved-laura-di-prete)
+- Cormac McCarthy, *The Road*: spare adult apocalypse. The bleakness works because two people keep a promise. Critics who bounce off it often say the misery repeats. Repetition without a changed choice is the failure mode. [EJAS](https://doi.org/10.4000/ejas.12277)
+- Octavia E. Butler, *Parable of the Sower*: collapse made personal through one adult body’s stake. The dark future matters because Lauren cannot walk away from what she feels. [Literary Hub apocalypse list](https://lithub.com/the-50-greatest-apocalypse-novels)
+- Jeff VanderMeer, *Annihilation*: body horror as a loss of a bounded self. The Guardian placed it in “real horror.” The Telegraph noted a fascination with the reshaped body. A Christ and Pop Culture essay argues the terror is the erosion of a self that can still tell its own story. That is the right horror for a bond that can be opened too far. [Guardian](https://www.theguardian.com/books/2014/mar/05/annihilation-review-jeff-vandermeer-afraid-turn-page), [Telegraph](https://www.telegraph.co.uk/culture/books/bookreviews/10663088/Annihilation-by-Jeff-VanderMeer-review.html), [Christ and Pop Culture](https://christandpopculture.com/all-things-change-nothing-perishes-body-annihilation/)
+- Peter Watts, *Blindsight*: bleak adult science fiction in which the universe is indifferent and consciousness itself is under suspicion. Elizabeth Bear praises the unsentimental rigor and the wounded crew. The risk, which she names, is nihilism that excuses not trying. [Reactor](https://reactormag.com/best-sff-novels-of-the-decade-an-appreciation-of-blindsight/)
+- Kazuo Ishiguro, *Never Let Me Go*: adult institutional horror delivered through euphemism. The darkness is the system’s manners. [DOI](https://doi.org/10.2478/amph-2022-0031)
+- Dostoevsky, *The Brothers Karamazov*: Ivan’s indictment of a world that buys order with suffering remains the adult moral problem under Ward’s mercy. [Encyclopedia.com](https://www.encyclopedia.com/education/news-wires-white-papers-and-books/grand-inquisitor)
+
+**What works in dark adult fiction**
+
+- Consequences stick. A wound, a betrayal, or a dead colleague changes later scenes.
+- Body horror serves the theme: the bond can rewrite a body; a finished measure can freeze one.
+- Adults swear, bargain, and fail like adults. Profanity marks pressure. It is not a costume.
+- Moral compromise is specific. Voss spends handlers to keep a district. Ward spends refusal to stop a locking. Ivo spends his own adult child because the equation is clean.
+
+**What fails**
+
+- Shock with no aftermath. *Blood Meridian* readers who quit often say the misery has no narrative job. [trustmebro summary of reader complaints](https://www.trustmebro.reviews/p/blood-meridian-2ea8b70b)
+- Bleakness that repeats without a changed choice. [EJAS on *The Road*](https://doi.org/10.4000/ejas.12277)
+- Nihilism that makes trying pointless. [Reactor on *Blindsight*](https://reactormag.com/best-sff-novels-of-the-decade-an-appreciation-of-blindsight/)
+- Using a minor’s suffering as the emotional shortcut. This rewrite keeps every recruit, handler, and named victim in the cast an adult.
+- Framing disappearance or self-destruction as peace. Despair can be shown. It is never the solution.
+
+**Rule for this story:** write for adults. War, visceral injury, body horror, betrayal, trauma, and profanity are available when they serve a scene. No explicit sexual content. No self-harm methods. A content warning stands before the first scene.
+
 ## Scripture consulted
 
 Public-domain King James Version. Quotations in the story come from this translation.
@@ -262,7 +292,9 @@ Public-domain King James Version. Quotations in the story come from this transla
 10. Choices set flags that later scenes read. A choice that never returns was a fake choice.
 11. The partner’s personality, care, and bond change lines and open or close the last choice. Low bond changes the ending. It does not trap the player in a dead hub.
 12. Endings are dramatized afterward. Each ending costs something. None is a clean victory speech.
-13. Despair is shown through missed meals, unanswered calls, and tired voices. No graphic harm, and no ending that treats disappearance as peace. Self-harm is never a solution.
+13. Despair is shown through injury, missed meals, unanswered calls, and tired voices. Violence and body horror may be visceral when they serve the story. No ending treats disappearance as peace. Self-harm is never a solution, and suicide is never framed as one.
+17. The protagonist, every recruit, and every partner’s handler is an adult, mid-twenties or older. The story bible and the story itself say so. There are no child soldiers and no minors in the cast.
+18. A content warning appears before the story starts.
 14. Prose stays present tense, concrete, and short enough for a phone. No stacked abstractions, no throat-clearing, no whimsy.
 15. Human characters appear as names with simple emblems. Digimon use only the supplied sprites.
 16. Old saves that point at the previous story restart this story cleanly and say so once.
