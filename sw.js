@@ -1,4 +1,4 @@
-const CACHE = "vpet-shell-v9";
+const CACHE = "vpet-shell-v10";
 const SHELL = [
   "./",
   "./index.html",
@@ -21,6 +21,7 @@ const SHELL = [
   "./data/story/chapter4.json",
   "./data/story/chapter5.json",
   "./data/story/chapter6.json",
+  "./data/story/chapter7.json",
   "./data/story/sides.json",
   "./data/story/interludes.json",
   "./assets/icons/icon-192.png",

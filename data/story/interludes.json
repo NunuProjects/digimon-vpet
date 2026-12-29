@@ -1,1286 +1,445 @@
 {
   "nodes": {
-    "i1_argue": {
+    "migrate_quiet": {
       "chapter": 1,
-      "area": "Ledger house",
+      "chapterTitle": "A new road",
+      "area": "Saltmere harbor",
       "lines": [
         {
-          "text": "Hobb comes up from the stall with flour on one arm. Len doesn't offer the chair."
+          "text": "The old road through Lowtide is closed. Its pages no longer match the town in front of you."
         },
         {
-          "speaker": "Hobb",
-          "cast": "gabumon",
-          "text": "You waved at Nim yesterday and then asked me who left the rope. Don't do that again."
+          "text": "A new road begins at the tide stairs in Saltmere. Your partner, your care, and your collection stay as they are. The old story flags are set aside so they cannot open a door that is no longer there."
         },
         {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "I waved because I saw Nim. Then I opened the book and the line was gone. My eyes and the census disagreed. I checked the book. That was the mistake."
-        },
-        {
-          "speaker": "Hobb",
-          "cast": "gabumon",
-          "text": "Then check your eyes first. Nim eats. Nim ties knots. Nim complains about my soup. A blank line doesn't get to outvote that."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "I know. I'm keeping the margin for people the book drops. It isn't enough. It's what I can do before the clerk comes back."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Can you both say Nim's name now? I want the room to hear it from the people who already know."
-        },
-        {
-          "speaker": "Hobb",
-          "cast": "gabumon",
-          "text": "Nim."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "Nim. There. I'll write it in the margin until the census earns it back."
-        },
-        {
-          "text": "Hobb nods once and goes back to the stall. The argument isn't finished. It's at least pointed at the right person."
+          "text": "Your collection is unchanged. The partner beside you is the same partner. Only the road has been replaced, because the old pages and the new town cannot share a save without lying."
         }
       ],
-      "set": {
-        "heardArgue": true
-      },
-      "bond": 1,
-      "next": "c1_hub"
+      "next": "c1_open"
     },
-    "i1_nim": {
+    "bridge_changed": {
       "chapter": 1,
-      "area": "Ferry wall",
+      "chapterTitle": "The road remembers",
+      "area": "Saltmere harbor",
       "lines": [
         {
-          "speaker": "Nim",
-          "cast": "gabumon",
-          "text": "You want the clerk story without Len editing it. Fine."
+          "text": "Ada looks up from the ledger when you come back. The partner beside you is not the one who left."
         },
         {
-          "speaker": "Nim",
-          "cast": "gabumon",
-          "text": "He found me on the ferry after I'd said three names the census had blanked. He asked if I'd rather be safe than spoken about. I said a name isn't safer for being unspoken."
-        },
-        {
-          "speaker": "Nim",
-          "cast": "gabumon",
-          "text": "He didn't shout. He thanked me. Next morning my line was blank and two neighbors asked Hobb who kept leaving rope on the wall."
-        },
-        {
-          "speaker": "Nim",
-          "cast": "gabumon",
-          "text": "I'm still working. Brin still pays me in fish and silence. The pay is fine. The silence from everyone else is not."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll keep saying your name. If the book won't, we will."
-        },
-        {
-          "speaker": "Nim",
-          "cast": "gabumon",
-          "text": "Do that. And if you find my slip, don't treat it like a souvenir."
-        }
-      ],
-      "set": {
-        "nimToldClerk": true
-      },
-      "next": "c1_hub"
-    },
-    "i1_pip": {
-      "chapter": 1,
-      "area": "Net shed",
-      "lines": [
-        {
-          "text": "Pip is sitting in the open now, the blank slip gone to Len. The Agumon still checks the shed door before speaking."
-        },
-        {
-          "speaker": "Pip",
-          "cast": "agumon",
-          "text": "Sera used to meet me here after the nets dried. I can still say Sera. The stall can't. Hobb asked me who I was waiting for."
-        },
-        {
-          "speaker": "Pip",
-          "cast": "agumon",
-          "text": "I told him. He wrote Sera on a scrap and put it in his apron. He said scraps aren't a census, but they're better than pretending."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "If we get to the Registry, will you come and say Sera where the clerk can hear it?"
-        },
-        {
-          "speaker": "Pip",
-          "cast": "agumon",
-          "text": "Yes. I won't swing this time. I'll just stand there and say it until somebody writes it down."
-        }
-      ],
-      "set": {
-        "pipReady": true
-      },
-      "bond": 1,
-      "next": "c1_hub"
-    },
-    "i2_dace": {
-      "chapter": 2,
-      "area": "Wreck",
-      "lines": [
-        {
-          "text": "Dace is off the deck, sitting in the shallows with the horn resting on one knee."
-        },
-        {
-          "speaker": "Dace",
-          "cast": "ikkakumon",
-          "text": "The order came on a blank slip with a stamp. Keep people off the wreck. Keep the notebook on the deck. I asked why. The slip didn't answer. Stamps don't."
-        },
-        {
-          "speaker": "Dace",
-          "cast": "ikkakumon",
-          "text": "I took the job because the lake was scaring reed kids. Then I realized I was guarding a book from the people who needed it. That's a bad shift."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Are you still employed?"
-        },
-        {
-          "speaker": "Dace",
-          "cast": "ikkakumon",
-          "text": "Until someone tells me the job is over. If you bring the town to the Registry, I'll come and say the order was a stamp, not a reason."
-        }
-      ],
-      "set": {
-        "daceReady": true
-      },
-      "next": "c2_hub"
-    },
-    "i2_orris": {
-      "chapter": 2,
-      "area": "Reed path",
-      "lines": [
-        {
-          "text": "Orris kneels by the missing turn with a scrap of map and a stub of ink."
-        },
-        {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "One door. If we draw one door and a neighbor uses it, the paper has to argue with a fact."
-        },
-        {
-          "text": "You hold the scrap. Orris draws the turn, the hut, and the soup post. The ink stays."
-        },
-        {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "Now we wait for someone who isn't you."
-        },
-        {
-          "text": "A neighbor comes for the bowl, looks at the scrap, and takes the turn. The neighbor startles, then laughs, embarrassed."
-        },
-        {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "One door. I'll take one door. Tomorrow I'll ask for two."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "The ink stayed. I watched it the whole time."
-        }
-      ],
-      "set": {
-        "orrisDoor": true
-      },
-      "bond": 1,
-      "reward": {
-        "happiness": 1
-      },
-      "next": "c2_hub"
-    },
-    "i2_holt": {
-      "chapter": 2,
-      "area": "Dam",
-      "lines": [
-        {
-          "speaker": "Holt",
-          "cast": "zudomon",
-          "text": "You want the flood winter. I'll tell it plain."
-        },
-        {
-          "speaker": "Holt",
-          "cast": "zudomon",
-          "text": "The tide road went under for three days. People died. Afterward the town kept saying the names at every meal until nobody cooked. Aurel came with a stamp and offered quiet. Some of us took it because we were tired."
-        },
-        {
-          "speaker": "Holt",
-          "cast": "zudomon",
-          "text": "Quiet helped for a season. Then he started filing people who were only remembering out loud. That's not flood work. That's fear with stationery."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Did you take the quiet?"
-        },
-        {
-          "speaker": "Holt",
-          "cast": "zudomon",
-          "text": "I took a week of it. Then I came back to the dam. Water doesn't care if a name is comfortable. It cares if the gauge is honest."
-        }
-      ],
-      "set": {
-        "heardFlood": true
-      },
-      "next": "c2_hub"
-    },
-    "i3_count": {
-      "chapter": 3,
-      "area": "Lantern posts",
-      "lines": [
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Count with me. Road. Well. Shrine. Market. If you skip one, I start over. I'm not being precious. I'm keeping the road honest."
-        },
-        {
-          "text": "You walk the posts. {partner} counts under their breath and misses the shrine once. Vesper starts over without a speech."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Again. Road. Well. Shrine. Market."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Better. If the Registry asks who kept the road, you can say you counted it. That's a witness statement I trust."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "If you lit the voices' order, tell me now. I'd rather hear it from you than from a flame that comes back wrong."
-        }
-      ],
-      "choices": [
-        {
-          "label": "Tell Vesper the truth about the lantern order",
-          "next": "i3_truth",
-          "require": {
-            "flag": "heardNim"
-          },
-          "locked": "You followed Vesper's count, so there's nothing to confess."
-        },
-        {
-          "label": "Finish the count and go back",
-          "next": "c3_hub",
-          "bond": 1
-        }
-      ]
-    },
-    "i3_truth": {
-      "chapter": 3,
-      "area": "Lantern posts",
-      "lines": [
-        {
-          "text": "You tell Vesper the shrine came back too bright, and that you heard Nim laugh."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Thank you for saying it before I had to guess. I'll still come to the Registry if you call. I won't pretend the bright flame was safe."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I heard it too. I'm not sorry we heard Nim. I'm sorry the light lied about being ordinary."
-        }
-      ],
-      "set": {
-        "vesperTold": true
-      },
-      "bond": 1,
-      "next": "c3_hub"
-    },
-    "i3_wick": {
-      "chapter": 3,
-      "area": "Lantern road",
-      "lines": [
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "Short route. Living stops only. If I start aiming at Pell's old turn, tap the card and I'll correct."
-        },
-        {
-          "text": "Wick flies the first two stops cleanly. At the third, Wick banks toward a dark post and then corrects, embarrassed."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "Habit. Pell's stop. I still feel the turn in my wings."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "The card says the living stop is left. You corrected. That counts."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "It counts. If Pell comes back, I'll fly the old turn again and be glad to be wrong about the dark."
-        }
-      ],
-      "set": {
-        "flewWithWick": true
-      },
-      "bond": 1,
-      "next": "c3_hub"
-    },
-    "i3_sable": {
-      "chapter": 3,
-      "area": "Ditch",
-      "lines": [
-        {
-          "speaker": "Sable",
-          "cast": "garurumon",
-          "text": "Filed smells like a trail that stops in clean air. Not like death. Death has a direction. This just ends."
-        },
-        {
-          "speaker": "Sable",
-          "cast": "garurumon",
-          "text": "I can follow it to the slip. I can't follow it to the person. That's why I asked for help instead of biting first."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "If we call witnesses, can you follow the scent to the Registry door?"
-        },
-        {
-          "speaker": "Sable",
-          "cast": "garurumon",
-          "text": "Yes. I won't make a speech there. I'll stand where the scent ends and let the clerk explain the ending."
-        }
-      ],
-      "next": "c3_hub"
-    },
-    "i4_friend": {
-      "chapter": 4,
-      "area": "Orchard",
-      "lines": [
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Her name is Tavi. I can still say it. The orchard path can't. People ask me who I mean when I say the catalogue."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Tavi survived the flood winter and wrote the blossoms that came back after. Aurel decided the writing kept the winter alive. He filed Tavi and left the catalogue on my table, blank where her name had been."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "I keep the catalogue anyway. If you reach the shelf, look for a small green weather. That'll be Tavi, still trying to name a flower."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Tavi. I'll remember it. If the path forgets, we can say it again."
-        }
-      ],
-      "set": {
-        "knowsTavi": true
-      },
-      "next": "c4_hub"
-    },
-    "i4_bramble": {
-      "chapter": 4,
-      "area": "Root cellar",
-      "lines": [
-        {
-          "text": "Bramble sits beside the open door, spines finally down."
-        },
-        {
-          "speaker": "Bramble",
-          "cast": "togemon",
-          "text": "I held the door because Mira asked. I didn't read the crates. Today I read one. Lowtide. Blank slips. I don't like guarding a delivery I wouldn't want at my own door."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Will you tell Mira that?"
-        },
-        {
-          "speaker": "Bramble",
-          "cast": "togemon",
-          "text": "I already did. She said hold the cart, not the door. I can do that. Holding is what I'm for."
-        }
-      ],
-      "set": {
-        "brambleRead": true
-      },
-      "next": "c4_hub"
-    },
-    "i4_cart": {
-      "chapter": 4,
-      "area": "Packing shed",
-      "lines": [
-        {
-          "text": "The cart driver is a Birdramon with a delivery slate. Mira stands in front of the wheel."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Ordinary fruit can go. The stamped crate stays until I hear from Len."
-        },
-        {
-          "speaker": "Driver",
-          "cast": "birdramon",
-          "text": "The Registry paid for the crate. I don't get paid to argue with orchards."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Then argue with us. We're slower than a cart, and we're going to the Registry anyway."
-        },
-        {
-          "speaker": "Driver",
-          "cast": "birdramon",
-          "text": "One day. After that I fly. Don't make me the villain of a stamp."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "One day is enough if you use it. Go."
-        }
-      ],
-      "set": {
-        "heldCart": true
-      },
-      "next": "c4_hub"
-    },
-    "i5_rook": {
-      "chapter": 5,
-      "area": "Registry steps",
-      "lines": [
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "Flood winter. I carried people off the tide road. Some of them lived. Afterward they said the dead names until they couldn't stand a shift. I asked for something quieter than that."
-        },
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "Aurel gave me a door. I held it. I told myself holding was the same as helping. Then Lowtide started walking past living people, and the door started looking like a lid."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "You can still open it."
-        },
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "I can. I want a reason that isn't a stranger's anger. Bring me the town, or bring me a better quiet. Don't bring me a slogan."
-        }
-      ],
-      "set": {
-        "heardRookFlood": true
-      },
-      "next": "c5_hub"
-    },
-    "i5_aurel": {
-      "chapter": 5,
-      "area": "Reading room",
-      "lines": [
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "The flood cost names, meals, and a road. I counted all three. I decided the names were the part I could store."
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "I was right that repetition can keep a wound open. I was wrong that I get to decide whose wound it is. I've known that for a while. Knowing hasn't made me put the stamp down."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Then put it down."
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "Not because you asked. If the town asks, and if I believe they can survive the answer, I'll listen. That's as far as I've gotten."
-        }
-      ],
-      "set": {
-        "heardAurelFlood": true
-      },
-      "next": "c5_hub"
-    },
-    "i5_letters": {
-      "chapter": 5,
-      "area": "Reading room",
-      "lines": [
-        {
-          "text": "Beside Nim's letter are two more, unsealed."
-        },
-        {
-          "speaker": "Pell's letter",
-          "cast": "patamon",
-          "text": "Wick, if my stop goes dark, keep flying the living ones. Don't wait for the road to remember me. I'll find you if I can."
-        },
-        {
-          "speaker": "Tavi's letter",
-          "cast": "lillymon",
-          "text": "Mira, the blossoms came back. I'm writing them down. If someone calls that dangerous, tell them the winter already happened."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "They wrote like people who expected to be interrupted. We should take the letters back to the people who can still answer."
-        },
-        {
-          "text": "You copy the lines into the journal. The originals stay in the reading room, where Aurel can see that the names still have handwriting."
-        }
-      ],
-      "set": {
-        "readMoreLetters": true
-      },
-      "next": "c5_hub"
-    },
-    "i1_margin": {
-      "chapter": 1,
-      "area": "Ledger house",
-      "lines": [
-        {
-          "speaker": "Len",
+          "speaker": "Ada",
           "cast": "palmon",
-          "text": "The margin is where I put names the census drops. It isn't official. It's the list I trust when the book lies."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "Nim is in the margin. Sera is in the margin, because Pip asked. Your partner goes in the margin before you leave, if you stay long enough to earn the ink."
+          "text": "Different shape. Same job, if you're still doing it. Saltmere doesn't care what you evolved into. It cares whether you came back fed, and whether you still answer to the name."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Put me in ink. I don't want a pencil line that rubs off when the clerk visits."
+          "text": "I'm here. Tell me what I missed. I'll catch up."
         },
         {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "Ink, then. If the book ever catches up, I'll move you properly. Until then, the margin is the honest page."
-        },
-        {
-          "text": "Len writes the name and turns the book so {partner} can see it. The letters are small and dark."
-        }
-      ],
-      "set": {
-        "sawMargin": true
-      },
-      "bond": 1,
-      "next": "c1_hub"
-    },
-    "i1_clack": {
-      "chapter": 1,
-      "area": "Rock shelf",
-      "lines": [
-        {
-          "text": "Clack is still on the rock shelf, now holding the smooth stone instead of the pan."
-        },
-        {
-          "speaker": "Clack",
-          "cast": "kabuterimon",
-          "text": "The stone works. I still don't like the clerk. He said the town would be safer if nobody argued. Then Hobb argued about soup, and the town was fine."
-        },
-        {
-          "speaker": "Clack",
-          "cast": "kabuterimon",
-          "text": "If you go to the Registry, tell them a shield isn't a reason. A reason has to survive a question."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll tell them. Keep the stone. Hobb has the pan."
-        },
-        {
-          "speaker": "Clack",
-          "cast": "kabuterimon",
-          "text": "Good. Dent and all, I assume. I won't ask."
+          "text": "The new shape takes a moment to recognize, and then the voice is familiar. Ada does not pretend otherwise. Evolution changes a body. It does not cancel the road, or the need to come back fed."
         }
       ],
       "next": "c1_hub"
     },
-    "i2_seat": {
-      "chapter": 2,
-      "area": "Ferry",
+    "bridge_gone": {
+      "chapter": 1,
+      "chapterTitle": "The road remembers",
+      "area": "Saltmere harbor",
       "lines": [
         {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "Sit anywhere but Nim's seat. I'm not being sentimental. The boat balances wrong if a stranger takes a working seat."
+          "text": "The ledger is still open on Ada's table. Nobody is walking beside you."
         },
         {
-          "text": "You sit on the rail side. {partner} watches the empty seat as the ferry crosses."
+          "speaker": "Ada",
+          "cast": "palmon",
+          "text": "Come back when you have a partner again. The tide can hold a bead. It can't hold a conversation for you."
         },
         {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "When Nim comes back to the book, the seat goes back to Nim. Until then it stays empty. Empty is a kind of keeping."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll tell Nim the seat is still waiting. Not as a speech. As a fact."
-        },
-        {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "Facts are what I can carry. Do that."
+          "text": "The harbor keeps moving. A bead on the stair would mean nothing without someone beside you to hear it. Ada does not offer comfort. Ada offers a clear condition for coming back."
         }
       ],
-      "set": {
-        "sawSeat": true
-      },
-      "next": "c2_hub"
+      "next": "c1_hub"
     },
-    "i2_quill": {
-      "chapter": 2,
-      "area": "Reed village",
+    "journal": {
+      "area": "Journal",
       "lines": [
         {
-          "speaker": "Quill",
-          "cast": "tentomon",
-          "text": "Orris drew one door and a neighbor used it. I'm updating the big map. My thread is crooked. I'm leaving it crooked so I remember this wasn't easy."
+          "text": "You read back the last things the road put in front of you."
         },
         {
-          "speaker": "Quill",
-          "cast": "tentomon",
-          "text": "If you returned the notebook, I can come to the Registry with the map. If you kept it, I'll still correct my labels. I won't walk beside you."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Either way, the door is on the paper now."
-        },
-        {
-          "speaker": "Quill",
-          "cast": "tentomon",
-          "text": "Yes. Paper can be honest again. It just needs someone stubborn enough to redraw it."
+          "text": "The journal keeps only what the road already showed you. It does not invent a kinder version."
         }
       ],
-      "next": "c2_hub"
+      "next": "journal_back"
     },
-    "i3_lumen": {
-      "chapter": 3,
-      "area": "Lantern road",
+    "c1_night": {
+      "chapter": 1,
+      "chapterTitle": "Chapter 1: The Blank Line",
+      "area": "Saltmere harbor",
       "lines": [
         {
-          "speaker": "Lumen",
-          "cast": "piyomon",
-          "text": "Walk with me. I want to see if the slate matches the road. If the slate says rain and the road is dry, I'll know the filing is louder than the weather."
+          "text": "Night in Saltmere is not silent. It is careful. Doors shut early. Someone laughs once on the quay and then stops, as if the laugh had used a name."
         },
         {
-          "text": "The road is dry. Lumen's slate shows a thin rain over the Registry."
+          "text": "You and {partner} sit behind Bren's bakery, where the oven still ticks as it cools. The sill plate has been washed and turned upside down. Bren left a heel of bread under a cup, not on the sill. Inside the shop, with the door shut, Bren says Rill's name once, quietly, and then says it again as if checking that the word still works."
         },
         {
-          "speaker": "Lumen",
-          "cast": "piyomon",
-          "text": "There. Not weather. I'm going to write that on the slate in ordinary words so I stop sounding like a proverb."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Ordinary words are better. Rain that isn't rain is a filing."
-        },
-        {
-          "speaker": "Lumen",
-          "cast": "piyomon",
-          "text": "Yes. I'll tell Len that if I can get the courage to leave the roost."
-        }
-      ],
-      "set": {
-        "lumenWalk": true
-      },
-      "next": "c3_hub"
-    },
-    "i3_shoes": {
-      "chapter": 3,
-      "area": "Closed shrine",
-      "lines": [
-        {
-          "text": "You wait by the shrine until someone comes for the shoes. A Patamon lands, looks through you for a second, then sees you and startles."
-        },
-        {
-          "speaker": "Pell",
-          "cast": "patamon",
-          "text": "You can see me. Good. I'm Pell. Wick's been flying my route. Tell Wick the letter arrived. I watched the reader open it and then ask who I was."
-        },
-        {
-          "speaker": "Pell",
-          "cast": "patamon",
-          "text": "I'm still delivering. People just don't save me a hook for the bag. I leave the shoes here so I know I came back."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll tell Wick. And we'll say your name on the road."
-        },
-        {
-          "speaker": "Pell",
-          "cast": "patamon",
-          "text": "Do that. Then fly on. I've got one more letter, and the reader might see me if you say the name first."
-        }
-      ],
-      "set": {
-        "metPell": true
-      },
-      "bond": 1,
-      "next": "c3_hub"
-    },
-    "i4_catalogue": {
-      "chapter": 4,
-      "area": "Orchard",
-      "lines": [
-        {
-          "text": "Mira opens a catalogue with a blank where a name should be. The blossom notes are still there, neat and ordinary."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Tavi wrote these after the flood. White flowers first, then the ones that only open in rain. Aurel left the notes and took the name."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "I'm writing Tavi back in the margin of every page. It takes longer. I don't care."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Can I read one page out loud? I want the orchard to hear Tavi's notes with Tavi's name attached."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Yes. Start with the rain flowers. Those were Tavi's favorite, and I'm tired of saying favorite without a person."
-        }
-      ],
-      "set": {
-        "readCatalogue": true
-      },
-      "next": "c4_hub"
-    },
-    "i5_partner": {
-      "chapter": 5,
-      "area": "Registry steps",
-      "lines": [
-        {
-          "text": "You and {partner} sit on the bottom step, out of Rook's shadow."
+          "speaker": "Bren",
+          "cast": "gabumon",
+          "text": "You can hear that. Fine. I say it where the office can't make a note of the saying. That's cowardice with a practical edge. I know the difference. I still do it."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
           "partner": {
-            "curious": "If Aurel files my echo, do I still know my name, or do I only lose the town's copy?",
-            "gentle": "I don't want you to trade my name for a quieter night.",
-            "eager": "We've heard him. Now I want a decision that isn't just listening.",
-            "bold": "He offered to put me away. I want that remembered when we choose.",
-            "picky": "I don't want a safer name. I want dinner and my own name.",
-            "sleepy": "I'm tired. I'm still saying no.",
-            "steady": "Whatever we choose, say my name before we climb.",
-            "stubborn": "Say my name. Then we'll go up."
+            "curious": "If saying a name in private still works, the blank is a public rule, not a magic one.",
+            "gentle": "Bren is scared and still feeding Rill. Both things are true.",
+            "eager": "Then we say names where people can hear. Private saying isn't enough.",
+            "bold": "I'll say Rill on the quay tomorrow. Let the office make its note.",
+            "picky": "Bread under a cup is still bread. I'd rather the plate stayed out.",
+            "sleepy": "I heard the name. I'll remember it in the morning. Don't let me forget.",
+            "steady": "We eat, we sleep, we take the ferry. Rill's name comes with us.",
+            "stubborn": "I'm saying Rill out here. The alley can practice answering."
           }
         },
         {
-          "text": "You say {partner}'s name. Rook hears it and doesn't stop you."
-        }
-      ],
-      "bond": 1,
-      "next": "c5_hub"
-    },
-    "i6_senn": {
-      "chapter": 6,
-      "area": "Cloud Shelf",
-      "lines": [
-        {
-          "speaker": "Senn",
-          "cast": "garudamon",
-          "text": "I've got a bag of letters the Registry marked undeliverable. The addresses are blank. The handwriting isn't. I keep flying them anyway."
+          "text": "Rill comes around the corner, stops when the name is said, and looks at {partner} as if the looking itself were a risk."
         },
         {
-          "speaker": "Senn",
-          "cast": "garudamon",
-          "text": "If you open the names slowly, I can deliver one letter a day with the name attached. If you open them all at once, I'll be in the air until my wings quit. If you keep the clerk, I'll need a borrowed day for every address."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Then our choice is also Senn's route. I want that said out loud."
-        },
-        {
-          "speaker": "Senn",
-          "cast": "garudamon",
-          "text": "Said. Now go look at Vale. I deliver. I don't decide."
-        }
-      ],
-      "set": {
-        "heardSenn": true
-      },
-      "next": "c6_vale"
-    },
-    "i1_night": {
-      "chapter": 1,
-      "area": "Lowtide",
-      "lines": [
-        {
-          "text": "Night in Lowtide is smaller than the day. The stall shutters are down. The ferry wall holds the peg and the knot. {partner} wants one more walk before sleep."
-        },
-        {
-          "speaker": "Hobb",
+          "speaker": "Rill",
           "cast": "gabumon",
-          "text": "If you're walking, take the long way past the nets. Nim used to check the knots there. I still check them. Somebody should."
+          "text": "Keep doing that. Not for me only. For the next blank. They start with the people who argue, and then they move to the people who are loved out loud. I argued. Your partner is loved out loud. That's the order."
         },
         {
-          "text": "At the nets, Nim is already there, retying a line that didn't need retying. Nim sees you and doesn't pretend otherwise."
-        },
-        {
-          "speaker": "Nim",
+          "speaker": "Rill",
           "cast": "gabumon",
-          "text": "Can't sleep. The book forgot me, and my body didn't get the message. So I work. Work is a way to stay in a place that stopped saving me a hook."
+          "text": "Twelve years ago the town talked itself sick after the flood. I was small. I remember adults saying the dead names at supper until nobody could lift a spoon. Then the ferry hit the pilings. After that, quiet looked like safety. I understand the fear. I don't accept the cure."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll check the knots with you. Then you should eat. Hobb left the pot on the back step."
+          "text": "Rill eats the bread under the cup and leaves the cup where Bren will find it. The tide turns. Somewhere in the harbor office a lamp burns late."
         },
         {
-          "speaker": "Nim",
-          "cast": "gabumon",
-          "text": "Hobb always does that. Don't tell the book. The book would call it a habit of a missing person."
-        },
-        {
-          "text": "You eat on the back step. The soup tastes like rope, exactly as advertised. Nim complains and finishes the bowl."
-        },
-        {
-          "speaker": "Len",
+          "speaker": "Ada",
           "cast": "palmon",
-          "text": "I saw the lamp. I'm not here to scold. I'm here to say the margin has room for tonight too. Go sleep. The road will still be wrong in the morning, and you'll be more use fed."
+          "text": "If you ride the ferry tomorrow, watch the reflection. Habits remember longer than paper. And if you hid the bead, the hiding is still yours to end. I can work with a late truth. I can't work with a pretty one."
+        },
+        {
+          "text": "{partner} leans against your knee, warm and tired. The unfinished name sits between you like a third person who has not been invited to speak."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "partner": {
-            "curious": "If I sleep, will the bead say my name again? I want to be awake if it does.",
-            "gentle": "Nim ate. That's enough good news for one night.",
-            "eager": "Tomorrow we can do Glasswater if Pip is settled. I want the next road.",
-            "bold": "I'll sleep. I'll also wake up ready if the clerk comes back.",
-            "picky": "The soup was better than it sounded. I'm still not calling it good.",
-            "sleepy": "Finally. Wake me for breakfast, not for a mystery.",
-            "steady": "We did the knots. We ate. That's a finished night.",
-            "stubborn": "I'm sleeping because I chose to. Not because Len scheduled it."
-          }
-        }
-      ],
-      "bond": 1,
-      "set": {
-        "lowtideNight": true
-      },
-      "next": "c1_hub"
-    },
-    "i2_nightwalk": {
-      "chapter": 2,
-      "area": "Glasswater",
-      "lines": [
-        {
-          "text": "After the ferry ties up, the lake keeps one late reflection: Nim's seat, empty in the boat and occupied in the water."
+          "text": "Tomorrow I want breakfast, and I want my name said all the way to the end. If the ferry asks who is aboard, answer."
         },
         {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "Walk the shore if you want. Don't answer the water. If it says a name, let it say the name. You don't have to help it."
-        },
-        {
-          "text": "Halfway along the reeds, Orris is redrawing the same door by lamplight, checking that the ink still stays."
-        },
-        {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "It stayed all afternoon. I'm drawing it again because I don't trust a single success. Quill says that's unhealthy. Quill also checked the map twice."
+          "text": "Before sleep you walk the quay once more. The harbor office lamp is still lit. Through the window Sera is not writing. Sera is holding a card and not filing it. From this distance you cannot read the name. You can read the hesitation. Hesitation is not mercy. It is, at least, a crack."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "We'll watch the ink with you. If it lifts, we'll say so before you have to discover it alone."
+          "text": "If that's my card, I want to know. If it's someone else's, I still want to know. Secrets in a lit window are how this town got quiet."
         },
         {
-          "speaker": "Orris",
-          "cast": "tentomon",
-          "text": "Deal. If you hear the lake say my name, don't answer for me. I'll answer. I'm tired of other people deciding whether I'm here."
+          "text": "You do not break in. Breaking in would make a clean story and a poor morning. You note the lamp, the held card, and the fact that the clerk is awake. Then you take {partner} back to warmth, food, and a name said at the door before sleep."
         },
         {
-          "text": "The lake says nothing useful. The door stays drawn. On the way back, Brin has left the lamp unlit and the spare rope coiled where you can see the knot."
-        },
-        {
-          "speaker": "Brin",
-          "cast": "gomamon",
-          "text": "Shore walk done? Good. Sleep on the ferry if the reeds feel too quiet. I don't charge for a floor."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "A floor is fine. I want the boat under me, not the reflection."
-        }
-      ],
-      "bond": 1,
-      "next": "c2_hub"
-    },
-    "i3_nightmarket": {
-      "chapter": 3,
-      "area": "Night market",
-      "lines": [
-        {
-          "text": "The market stays open because the road is dark in places. People buy soup and pretend the dark posts are only weather."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "Sit. If Pell is really walking the shrine, I want to hear it from you before I fly there and scare us both."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "If you met Pell, tell Wick. If you didn't, say that too."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "And if you lit the voices first, don't dress it up. I can count a lie as easily as a lantern."
-        },
-        {
-          "text": "You tell them what you actually saw. Wick listens with both feet on the bench, which for Wick is a serious posture."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "If Pell's shoes are a way of coming back, I'll leave a letter on the shrine step. Not a speech. A letter. Pell knows what to do with those."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "I'll keep the shrine post counted. If the slip is still on the door, I won't tear it. I'll keep the living flame beside it so nobody walks into the ditch."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Soup first. Then the letter. I'm not delivering anything on an empty stomach."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "Agreed. The soup seller already apologized to me for the ladle. We're all having a night."
-        }
-      ],
-      "reward": {
-        "happiness": 1
-      },
-      "next": "c3_hub"
-    },
-    "i4_night": {
-      "chapter": 4,
-      "area": "Orchard",
-      "lines": [
-        {
-          "text": "At night the memory fruit is louder. Mira walks the rows with a cloth and a short temper for anyone who calls the sound pretty."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "It isn't pretty. It's a day asking to be answered. I cover what I can. I don't eat it to make it stop."
-        },
-        {
-          "speaker": "Bramble",
-          "cast": "togemon",
-          "text": "I'll hold the cart rope. The driver said one day. I'm making sure one day means one day."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We can hold a cloth corner again. Or we can sit with the ordinary trees and keep you company."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Company is useful. If you ate a fruit earlier, say so again now. I don't want a quiet lie sitting in my orchard overnight."
-        },
-        {
-          "text": "If you ate Nim's afternoon, Mira waits until you admit it. If you didn't, she nods and hands {partner} the cloth."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Tavi used to walk this row with me. I still leave a gap. Gaps are honest. Pretending the gap is a tree is how the clerk wins."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll leave the gap. We'll also say Tavi if you want the name in the air."
-        },
-        {
-          "speaker": "Mira",
-          "cast": "lillymon",
-          "text": "Say it. Then sleep in the packing shed. The cart can wait until morning, and so can the Registry."
-        }
-      ],
-      "bond": 1,
-      "next": "c4_hub"
-    },
-    "i5_night": {
-      "chapter": 5,
-      "area": "Registry",
-      "lines": [
-        {
-          "text": "The Registry doesn't close. The lamps stay low. Aurel reads. Rook stands. The building is quiet in a way that feels practiced."
-        },
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "If you're staying the night, stay in the reading room. Don't wander the stacks. I won't chase you. I'll still stop you."
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "You can read. Reading isn't theft. If a letter changes your mind, tell me in the morning. I don't bargain after midnight. People get sentimental and call it principle."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll read. We won't take the originals. And I'm saying my name before I sleep, so the room has to hear it."
-        },
-        {
-          "text": "You say {partner}'s name. Aurel writes nothing. Rook looks at the door and then back at you."
-        },
-        {
-          "speaker": "Rook",
-          "cast": "metalgreymon",
-          "text": "Heard. Sleep. If you wake up and still want the town, go get them. If you wake up and want a fight, I'll be on the steps."
-        },
-        {
-          "speaker": "Aurel",
-          "cast": "magnaangemon",
-          "text": "And if you wake up and want the echo filed, the offer is still there. I won't dress it up as kindness twice."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "The answer is still no. Good night."
-        }
-      ],
-      "bond": 1,
-      "next": "c5_hub"
-    },
-    "i6_night": {
-      "chapter": 6,
-      "area": "Cloud Shelf",
-      "lines": [
-        {
-          "text": "Night on the shelf is wind and thin light. The filed names move even when nobody speaks them."
-        },
-        {
-          "speaker": "Senn",
-          "cast": "garudamon",
-          "text": "If you're waiting for morning to choose, wait. Don't grab a cloud because the dark makes you impatient."
-        },
-        {
-          "speaker": "Vale",
-          "cast": "magnadramon",
-          "text": "I can tell you what each choice costs. I won't tell you which cost is noble. Noble is a word people use when they don't want to count."
-        },
-        {
-          "speaker": "Vale",
-          "cast": "magnadramon",
-          "text": "Speed returns people who may not know the day. Patience returns them one at a time and asks the town to keep showing up. A clerk's door returns a day at a time and keeps the stamp."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I want the cost said before we choose. Then I want to choose with you, not after you."
-        },
-        {
-          "speaker": "Senn",
-          "cast": "garudamon",
-          "text": "I'll fly whichever route the choice makes. I won't pretend the route is free."
-        },
-        {
-          "text": "You sit with {partner} until the wind drops. The echo of {partner}'s name passes once and doesn't stay."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Morning, then. I'm not choosing half asleep."
-        }
-      ],
-      "next": "c6_bondgate"
-    },
-    "road_glass": {
-      "chapter": 2,
-      "area": "Ferry road",
-      "lines": [
-        {
-          "text": "The road to Glasswater runs along the tide wall and then turns inland where the reeds start. {partner} keeps the tideglass bead where it can be seen, not hidden."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "If it learns a name on the walk, I want to hear it before we reach Brin."
-        },
-        {
-          "text": "The bead stays quiet. A Lowtide neighbor passes, nods at you, and looks through the space where Nim is walking the same road with a coil of rope."
-        },
-        {
-          "speaker": "Nim",
+          "speaker": "Bren",
           "cast": "gabumon",
-          "text": "I'm going as far as the ferry post. Brin still pays me. Tell Brin I said the knot thing if you haven't. Then come back with a true sentence, not a souvenir."
+          "text": "If you need a place to sit that isn't the office, the bakery floor is free after closing. I lock the front. I don't lock out people who still say names."
+        },
+        {
+          "text": "Saltmere settles. The tide keeps its own counsel. In the morning the ferry will ask who is crossing, and the answer will matter."
+        },
+        {
+          "text": "Bren lets you sit by the cooling oven until {partner} stops shivering from the harbor wind. The warmth is ordinary. Ordinary warmth is doing a lot of work tonight."
+        },
+        {
+          "speaker": "Bren",
+          "cast": "gabumon",
+          "text": "People ask me why I still bake for a town that blanks its own. Because hungry is hungry. Because Rill still likes the heel. Because if I stop, the quiet wins a kitchen. I can lose a ledger. I won't lose the kitchen without a fight."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "We'll tell Brin. And we'll look at the lake before we believe it."
+          "text": "I want a kitchen like that. Not famous. Just a place where my name gets the heel if I want the heel."
         },
         {
-          "speaker": "Nim",
-          "cast": "gabumon",
-          "text": "Good. The lake likes an audience. Don't give it one for free."
+          "text": "You promise nothing grand. You promise breakfast. In Saltmere, that promise has started to mean something dangerous and necessary."
         },
         {
-          "text": "Nim turns back toward Lowtide. The road ahead smells like wet reed and cold water."
+          "text": "When you finally sleep, the bead sits on the sill, cool glass, no voice. {partner} wakes once, says their own name, hears you answer, and sleeps again. The answering is small. It holds."
+        },
+        {
+          "text": "In the bakery doorway Bren says Rill once more after you leave, then locks up. The lock is for bread. The name is for the person. Bren is trying to keep those categories from collapsing."
+        },
+        {
+          "text": "Rill returns the cup to Bren's sill and waits until Bren nods. The nod is an answer. Saltmere still has answers. They have been driven indoors."
+        },
+        {
+          "text": "Sleep comes late. The partner's breathing evens out. You say the name once more, quietly, and get a sleepy answer. The answer is the last good thing the day manages."
         }
       ],
+      "needCare": true,
       "next": "c2_open"
     },
-    "road_lantern": {
-      "chapter": 3,
-      "area": "Lantern road",
+    "c2_pell": {
+      "chapter": 2,
+      "chapterTitle": "Chapter 2: The Ferry Knot",
+      "area": "Glasswater ferry",
       "lines": [
         {
-          "text": "The channel Brin pointed out ends at a dirt road with posts on both sides. The first lantern is lit. The second is warm and dark."
+          "text": "On the return crossing Pell lets the bell stay silent. The wind is ordinary. Rill works the stern line. A passenger thanks the air for a steady ride."
+        },
+        {
+          "speaker": "Pell Ames",
+          "cast": "emblem-knot",
+          "text": "You want the accident. People always want the accident once they see a blank. All right. Eleven years ago, in the mourning months, my deckhand was listening to his mother say his brother's name. The brother had drowned in the flood. The deckhand missed a knot. The ferry kissed the pilings hard enough to break a rail and a leg. Nobody died that day. The town decided that was luck, not a warning."
+        },
+        {
+          "speaker": "Pell Ames",
+          "cast": "emblem-knot",
+          "text": "I voted for the Index. One year. I said so in the hall. I thought quiet would give us back our hands. For a season it did. Then the year ended and the blanks kept coming, and I told myself the clerk knew the water better than I did. That was easier than standing up in the hall again."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "I'm not touching the dark glass. Vesper can explain it before I decide it's broken."
+          "text": "You voted for a year. Did you vote for Rill?"
         },
         {
-          "text": "A Patamon passes overhead, banks toward the dark post, and corrects with an embarrassed flap."
+          "speaker": "Pell Ames",
+          "cast": "emblem-knot",
+          "text": "No. I also didn't stop it. Don't make me cleaner than I am. If you mean to change the road, change it with the tally in your hand, not with a story about a brave ferry master."
         },
         {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "Sorry. Habit. If you're going to the market, the soup is real. The dark lanterns aren't weather. I'll say that as many times as people need."
+          "text": "Pell reties the stern knot, checks Rill's work without saying the name, and then, very quietly, says it anyway, facing the water."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll need it said once. Then we'll find Vesper."
+          "speaker": "Pell Ames",
+          "cast": "emblem-knot",
+          "text": "Rill. There. The water can keep that. The hall can argue later."
         },
         {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "Vesper counts everything. Stand where you can be seen. That's the whole greeting."
+          "speaker": "Rill",
+          "cast": "gabumon",
+          "text": "I heard you. Do it where the passenger can hear, next time. I'm tired of being a secret kindness."
         },
         {
-          "text": "Wick flies on. The road ahead keeps its mix of live flame and warm dark glass."
+          "text": "The far shore falls behind. Ahead, the lantern road waits with its honest flames and its refusing ones. {partner} watches the wake until the ferry knocks the home landing."
+        },
+        {
+          "speaker": "Dace",
+          "cast": "ikkakumon",
+          "text": "If you fixed Holt's gauge, the town may get a warning before the next high water. If you only marked the stone, don't be surprised when the warning arrives as wet shoes. I guard a wreck. I prefer warnings that come early."
+        },
+        {
+          "text": "Pell tells the rest without drama. After the pilings, the hall smelled of wet wool and fear. People wanted a rule that would let them work. Sera offered the Index as a temporary quiet. The vote was close because some people already knew that temporary is a word clerks love."
+        },
+        {
+          "speaker": "Pell Ames",
+          "cast": "emblem-knot",
+          "text": "I remember the hands that went up. Mine went up. I remember telling myself I could vote for a year and stay kind. Kindness that needs a blank line was already in trouble. I just didn't want to be the one who said so."
+        },
+        {
+          "speaker": "Rill",
+          "cast": "gabumon",
+          "text": "Say that in the hall if we get a hall. Don't save the confession for a boat where only we can hear it."
+        },
+        {
+          "speaker": "Pell Ames",
+          "cast": "emblem-knot",
+          "text": "If there's a hall, I'll say it. If there isn't, I'll say it on the quay at noon, when people are buying bread and can't pretend they didn't hear."
+        },
+        {
+          "text": "The ferry knocks home. {partner} repeats Pell's promise under their breath, not to mock it, to keep it from evaporating."
+        },
+        {
+          "text": "Rill hears Pell say the name to the water and answers, so the saying does not fall into the wake unanswered. The exchange is brief. It is also a rehearsal for a louder quay."
+        },
+        {
+          "text": "Pell writes the accident date on the tally scrap and gives the scrap to you. A date is harder to romanticize than a mood. Take the date to the hall if a hall happens."
+        },
+        {
+          "text": "As the ferry ties up, Pell says Rill's name once more, louder, facing the quay. One passenger turns. Turning is not yet answering. It is the start of being unable to pretend."
         }
       ],
       "next": "c3_open"
     },
-    "road_orchard": {
-      "chapter": 4,
-      "area": "Orchard path",
+    "c3_letter": {
+      "chapter": 3,
+      "chapterTitle": "Chapter 3: The Unlit Stops",
+      "area": "Lantern road",
       "lines": [
         {
-          "text": "The orchard path leaves the lantern road at the last live post. The air smells like pears and wet leaves. {partner} carries the small lantern until the trees take over the light."
+          "text": "Wick asks you to carry one blank letter as far as the orchard road. Not to deliver it. To keep it from the culvert. The paper is good paper. The missing name makes it feel lighter than it is."
+        },
+        {
+          "speaker": "Wick",
+          "cast": "patamon",
+          "text": "Pell wrote to a sister. I know because Pell told me the sister likes the left margin crowded. The margin is still crowded. Only the name is gone. If I keep flying the route, someone has to keep the letters from becoming weather."
+        },
+        {
+          "speaker": "Lumen",
+          "cast": "piyomon",
+          "text": "The slate did the false rain again at noon. I wiped it. It came back. I am done calling that weather. If Mira asks, tell her the orchard is on the office list. I saw the stamp. I wish I hadn't."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Mira said don't eat a memory to be polite. I'm saying it again so I remember too."
+          "partner": {
+            "curious": "A crowded margin without a name is a person still trying to be specific.",
+            "gentle": "We'll carry it carefully. A letter is someone's afternoon.",
+            "eager": "If the orchard is on the list, we should get there before the cart.",
+            "bold": "Let them stamp. We're still walking the road they want blank.",
+            "picky": "I don't like paper that pretends nobody wrote it.",
+            "sleepy": "I'll stay awake for the letter. Sleep after the orchard.",
+            "steady": "We carry it, we don't open it, we give it to Mira if she wants it.",
+            "stubborn": "I'm writing Pell on the back. The front can be blank. The back won't be."
+          }
         },
         {
-          "text": "A cart track runs beside the path, empty now, marked with the same neat stamp you saw on blank slips."
+          "text": "You do not open the letter. At a lit stop you rest, and {partner} watches the flame as if light were a promise the road might break."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "If that cart is going to Lowtide, we're walking toward the place that sends the blanks, not away from it."
+          "speaker": "Liora",
+          "cast": "piyomon",
+          "text": "Count with me before you leave my road. Lit stops first. Then the ones you had to argue into shining. I keep both numbers. A keeper who only counts the easy lamps is decorating, not keeping."
         },
         {
-          "text": "The trees open on rows of ordinary fruit and rows that shine a little wrong. Someone is already watching the path."
+          "text": "The orchard shows above the last rise, ordinary and green. The ordinariness feels temporary, like a lamp that has not yet been told to refuse."
+        },
+        {
+          "text": "The letter stays sealed. {partner} checks the seal twice, not from suspicion of Wick, from respect for the sister who may be the next person to touch it."
+        },
+        {
+          "text": "On the orchard rise you can see the harbor office roof. Distance makes the building look small. The stamps in Mira's cellar will not care about the view."
         }
       ],
+      "needCare": true,
       "next": "c4_open"
     },
-    "road_registry": {
-      "chapter": 5,
-      "area": "Registry road",
+    "c4_cart": {
+      "chapter": 4,
+      "chapterTitle": "Chapter 4: The Kept Afternoon",
+      "area": "Orchard gate",
       "lines": [
         {
-          "text": "The Registry road climbs out of the orchard. The building shows before the town noise does. Clean stone. Closed stacks. A shape on the steps that doesn't move until you get close."
+          "text": "Before dawn the cart comes early. Bramble stands in the lane with the cellar key still on its cord. Two porters wait with empty crates. They have the look of people doing a job they have decided not to understand."
+        },
+        {
+          "speaker": "Bramble",
+          "cast": "togemon",
+          "text": "Mira said the cart comes tomorrow. Tomorrow arrived before breakfast. I can hold the lane for a while. I cannot hold it by myself and also keep the key honest."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "If you stand with Bramble, stand in the lane and say what the slips are. Don't shout a speech. Say the plain thing: these are names. The porters can still choose to hear."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "If that's the guard, I want food in me before we argue. We ate. I'm still saying it."
+          "text": "I'll stand. I'm small or large depending on the week. I'm still a person in a lane."
         },
         {
-          "text": "A Birdramon passes overhead with an empty slate and no crate. The cart hasn't flown yet. You still have the day Mira bought, if you held the cart."
+          "text": "You stand in the lane. {partner} stands with you. Mira says, clearly, that the crates hold rest orders for living people. One porter sets the empty crate down. The other looks at the harbor road and waits to see which way the morning will go."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "They'll come back with a clerk, or with Rook. Either way the slips are no longer a secret. Go to the Index while the secret is still warm. Take food. Take the truth you actually have, not the truth you wish you had earned."
+        },
+        {
+          "text": "Bramble locks the cellar again and gives the key back to Mira. The early cart leaves half loaded. Half is not safety. Half is time."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Then we use the day. Ask plain questions. Don't arrive already convinced."
+          "partner": {
+            "curious": "Half a cart means someone in the office will ask who stood in the lane.",
+            "gentle": "The porter who set the crate down looked relieved. Relief can become courage if someone stays kind.",
+            "eager": "We bought a morning. Spend it at the Index.",
+            "bold": "Let them come back. We'll still be able to say what the slips are.",
+            "picky": "I want breakfast before we argue with a clerk. An empty stomach makes bad sentences.",
+            "sleepy": "I stood. I can stand again after food.",
+            "steady": "We eat, then we go. The lane held. That's enough for this hour.",
+            "stubborn": "I'm not leaving the lane until Mira says the key is hers again. She did. Now we go."
+          }
         },
         {
-          "text": "The steps are close enough now to see the guard's breath in the cool air."
+          "text": "After the cart leaves, Mira walks the rows and touches each tree as if checking that the orchard is still a place and not a rumor. The lunch crate is lighter. The memory crate is untouched. That separation, kept under pressure, is the most hopeful thing you have seen since the bead."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "People think resistance looks like a fight on a stair. Sometimes it looks like refusing to mix two crates. Go on. I'll keep the key. If they rest my name, Bramble knows where the lunch fruit is. Tell Bramble I said the word anyway."
+        },
+        {
+          "speaker": "Bramble",
+          "cast": "togemon",
+          "text": "I know the word. I'll keep the door. Come back with a town, if you can. A lane held by four people is a start. It isn't a policy."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "We'll come back. I want Mira answered if the worst happens. Write that down somewhere that isn't a clerk's drawer."
+        },
+        {
+          "text": "The porter who set the crate down looks back once from the road. The look is not a conversion. It is a crack. Cracks are where mornings get in."
+        },
+        {
+          "text": "Bramble sets the empty crate upright after the cart leaves. The small order is defiance of a sloppy harm. The lane smells of fruit and dust and held breath."
+        },
+        {
+          "text": "Mira sends you off with lunch fruit and no speech. The fruit is the blessing the orchard knows how to give."
         }
       ],
+      "needCare": true,
       "next": "c5_open"
     },
-    "road_shelf": {
-      "chapter": 6,
-      "area": "Cloud road",
+    "c5_rook": {
+      "chapter": 5,
+      "chapterTitle": "Chapter 5: The Mercy Index",
+      "area": "Registry stair",
       "lines": [
         {
-          "text": "The stair above the Registry leaves the stone and becomes weather. {partner} stays close. The wind pulls at names the way Lowtide pulls at nets."
+          "text": "Before you climb, Rook steps down to the bottom of the stair and sits, which makes the stair look briefly like an ordinary place."
+        },
+        {
+          "speaker": "Rook",
+          "cast": "metalgreymon",
+          "text": "I worked the flood road. I pulled people out of water that had no interest in names. Afterward I watched the town tear itself open by saying those names at every meal. Quiet was quieter. I chose quieter. I still think the flood was worse than a blank. I no longer think that makes the blank kind."
+        },
+        {
+          "speaker": "Rook",
+          "cast": "metalgreymon",
+          "text": "Sera believes the rule. Belief is not the same as a clean hand. If you found something in the inner room that belongs to your partner, don't leave it in pencil. Pencil is how a clerk pretends a decision hasn't happened."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "If my name is up here, I want to see it before anyone offers to file it again."
+          "text": "Did you ever say the names of the people you pulled out?"
         },
         {
-          "text": "A Garudamon crosses the stair with a mail bag and doesn't stop until you both have your footing."
+          "speaker": "Rook",
+          "cast": "metalgreymon",
+          "text": "At first. Then I stopped, because saying them made my hands shake, and shaking hands drop people. I don't offer that as a lesson. I offer it as the reason I understand Sera and still stand aside when the town finally comes up the stair."
         },
         {
-          "speaker": "Senn",
-          "cast": "garudamon",
-          "text": "You're the ones from the Registry. Fine. Don't grab the clouds. I'll explain when you're not about to fall off the stair."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We're not grabbing. We're looking."
+          "text": "Rook stands again. The climb to the weather room is short. The shortness is a mercy of architecture, not of policy."
         },
         {
           "speaker": "Senn",
           "cast": "garudamon",
-          "text": "Looking is the job. Come on."
+          "text": "If you're going up, go up with your eyes open. Weather copies leak. So do clerks. So do towns that vote once and then look away."
+        },
+        {
+          "text": "Rook's account of the flood is short and physical: water, weight, hands. The shortness is mercy. You do not need the horror described. You need the reason a guard chose quiet, and the reason that choice has gone stale."
+        },
+        {
+          "text": "Rook shows a scar on one forearm and does not explain it beyond the flood road. The scar is enough. The guard's body remembers what the policy tried to quiet."
+        },
+        {
+          "text": "At the top of the stair the weather room door is open. Cold air moves down. The climb is short. The decision waiting above it is not."
         }
       ],
       "next": "c6_open"

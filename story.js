@@ -9,6 +9,7 @@
     "data/story/chapter4.json",
     "data/story/chapter5.json",
     "data/story/chapter6.json",
+    "data/story/chapter7.json",
     "data/story/sides.json",
     "data/story/interludes.json",
   ];
@@ -31,6 +32,7 @@
       partnerKey: "",
       seenBridge: "",
       chapter: 1,
+      storyId: "",
     };
   }
 
@@ -46,6 +48,7 @@
     story.partnerKey = typeof story.partnerKey === "string" ? story.partnerKey : "";
     story.seenBridge = typeof story.seenBridge === "string" ? story.seenBridge : "";
     story.chapter = Math.max(1, Number(story.chapter) || 1);
+    story.storyId = typeof story.storyId === "string" ? story.storyId : "";
     return story;
   }
 

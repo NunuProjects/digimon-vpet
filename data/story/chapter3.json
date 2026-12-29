@@ -2,553 +2,277 @@
   "nodes": {
     "c3_open": {
       "chapter": 3,
-      "chapterTitle": "Chapter 3: Lantern Road",
+      "chapterTitle": "Chapter 3: The Unlit Stops",
       "area": "Lantern road",
       "lines": [
         {
-          "text": "The lantern road runs between posts. Three flames are lit and giving no light. The glass is warm. The road under it stays dark."
+          "text": "The inland road is a line of posts, each with a lamp. At dusk the lamps should take the road from the dark. Tonight several posts hold a flame that gives no light. The wick burns. The road around it stays night."
         },
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "I'm Vesper. I keep this road by counting flames. If you came to be comforted, the night market sells soup. If you came because names are going dim, stand where I can see you."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Don't touch the dark glass. It's filed. Filed things look finished and aren't."
+          "speaker": "Liora",
+          "cast": "piyomon",
+          "text": "I'm Liora. I keep the stops. Count with me. One lit. Two lit. Three burning and dark. Four burning and dark. Five lit. I counted twice. The dark ones are not out. They are refusing."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "partner": {
-            "gentle": "I'll stay where you can see me. We didn't come to steal a lantern.",
-            "stubborn": "I can stand still. I don't like being treated like a thief before I've done anything.",
-            "curious": "Why is the glass warm if the road is dark?",
-            "bold": "If something on this road wants a fight, I'd rather know now.",
-            "eager": "Tell us which posts are wrong. We can walk them with you.",
-            "picky": "The oil smells old. The dark ones don't smell like oil at all.",
-            "sleepy": "It's late. I'm awake. Point at the first bad lantern.",
-            "steady": "We'll follow your count."
-          }
+          "text": "A flame that doesn't light the road is like a name that doesn't get answered."
         },
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Good. Walk with me after you've looked around. I don't relight a road for strangers who haven't seen what the dark is doing."
-        }
-      ],
-      "next": "c3_hub"
-    },
-    "c3_hub": {
-      "chapter": 3,
-      "chapterTitle": "Chapter 3: Lantern Road",
-      "area": "Lantern road",
-      "hub": true,
-      "lines": [
+          "speaker": "Liora",
+          "cast": "piyomon",
+          "text": "Yes. I don't enjoy the likeness. Wick still flies this road. Patamon. Courier. Wick lands at a dark stop and waits for a door that used to open. If you relight in my count, the road stays safe for anyone coming behind you. If you follow the voices, you may hear who the dark belongs to. Hearing is not the same as keeping the road."
+        },
         {
-          "text": "Some flames remember how to burn. Some are only warm glass. The night market is loud on purpose."
+          "text": "By the third dark lamp you understand the trick. The wick is doing its work. The refusal is in the air around it, as if the road has been told that this stop no longer deserves a circle of light. Travelers hurry through the dark patches and do not look at the houses."
+        },
+        {
+          "speaker": "Liora",
+          "cast": "piyomon",
+          "text": "I left a lamp dark once, years ago, because I was tired. A cart went into the ditch. Nobody died. I still count twice. The Index likes my guilt. Guilt makes a good assistant. I am trying not to be one."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Then we light what we can, and we don't let guilt do the clerk's work."
+        },
+        {
+          "text": "Liora relights nothing yet. First the count. A keeper who lights in a panic leaves the far stops dark. The discipline is irritating and correct."
+        },
+        {
+          "text": "One dark lamp stands outside a house with a child's shoe on the step. The shoe has been there long enough to dry. Someone still lives there. The dark is a decision about the living."
+        },
+        {
+          "text": "A traveler asks Liora why some lamps refuse. Liora says the wicks are fine and the stops are not. The traveler looks unsatisfied and walks faster through the dark."
         }
       ],
       "choices": [
         {
-          "label": "Walk the posts with Vesper",
-          "next": "c3_posts"
-        },
-        {
-          "label": "Night market",
-          "next": "c3_market"
-        },
-        {
-          "label": "Pell's last letter",
-          "next": "c3_letter",
-          "require": {
-            "flag": "metWick"
-          },
-          "locked": "Wick hasn't shown you the letter yet."
-        },
-        {
-          "label": "The closed shrine",
-          "next": "c3_shrine"
-        },
-        {
-          "label": "Carry the small lantern with {partner}",
-          "next": "c3_carry"
-        },
-        {
-          "label": "Walk the road in the rain",
-          "next": "c3_rain"
-        },
-        {
-          "label": "Find Wick's route card",
-          "next": "side_card",
-          "require": {
-            "flag": "metWick",
-            "notFlag": "cardDone"
-          },
-          "locked": "Wick hasn't asked about the card yet."
-        },
-        {
-          "label": "Lumen's roost",
-          "next": "side_slate",
-          "require": {
-            "notFlag": "slateSeen"
+          "label": "Relight the stops in Liora's count.",
+          "next": "c3_liora_order",
+          "set": {
+            "lioraOrder": true
           }
         },
         {
-          "label": "The scent in the ditch",
-          "next": "c3_hunt",
-          "require": {
-            "notFlag": "huntDone"
+          "label": "Follow the voices at the dark stops.",
+          "next": "c3_voice_order",
+          "set": {
+            "voiceOrder": true
           }
-        },
-        {
-          "label": "Sit with {partner} under a live lantern",
-          "next": "c3_sit"
-        },
-        {
-          "label": "Count the road with Vesper",
-          "next": "i3_count"
-        },
-        {
-          "label": "Fly a short route with Wick",
-          "next": "i3_wick",
-          "require": {
-            "flag": "cardDone"
-          },
-          "locked": "Wick needs the route card before flying with you."
-        },
-        {
-          "label": "Ask Sable what filed smells like",
-          "next": "i3_sable",
-          "require": {
-            "flag": "sableAlly"
-          },
-          "locked": "Sable will only talk if you tracked instead of fighting."
-        },
-        {
-          "label": "Walk the road with Lumen",
-          "next": "i3_lumen",
-          "require": {
-            "flag": "slateSeen"
-          },
-          "locked": "Lumen hasn't shown you the slate yet."
-        },
-        {
-          "label": "Wait by the shrine shoes",
-          "next": "i3_shoes",
-          "require": {
-            "flag": "sawShrine"
-          },
-          "locked": "You haven't seen the shrine yet."
-        },
-        {
-          "label": "Refill the live lanterns",
-          "next": "side_oil",
-          "require": {
-            "flag": "metWick",
-            "notFlag": "oilDone"
-          },
-          "locked": "Wick hasn't agreed to help with the oil yet."
-        },
-        {
-          "label": "Stay for the night market",
-          "next": "i3_nightmarket",
-          "require": {
-            "flag": "metWick"
-          },
-          "locked": "Meet Wick first."
-        },
-        {
-          "label": "Read the journal",
-          "next": "journal"
-        },
-        {
-          "label": "Take the orchard path",
-          "next": "c3_leave",
-          "require": {
-            "flag": "lanternsDone"
-          },
-          "locked": "The lanterns aren't settled."
-        },
-        {
-          "label": "Return to care",
-          "next": "leave_story"
         }
       ]
     },
-    "c3_posts": {
+    "c3_liora_order": {
       "chapter": 3,
-      "area": "Lantern posts",
+      "area": "Lantern road",
       "lines": [
         {
-          "text": "Vesper opens the first dark lantern. Inside is a slip, blank as Len's census line. Vesper holds it to a live flame. The blank doesn't burn."
+          "text": "Liora calls the numbers. You cup each dark flame until it remembers how to throw light. At the fourth stop the light comes back thin, then steady. Liora counts the lit posts again and only then lets her wings drop."
         },
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Paper that refuses fire has been filed. These three posts used to mark stops: a well, a shrine, a courier's turn. The people at those stops can still stand there. The road just stopped admitting them."
+          "speaker": "Liora",
+          "cast": "piyomon",
+          "text": "Five lit. Six lit. The road will hold a cart. I can walk it without counting under my breath. That is as close as I come to thanks."
         },
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Last week a courier stood at the dark post and waited for a hook that nobody hung. I hung the hook. The road still wouldn't light. That's when I stopped calling this a maintenance problem."
+          "speaker": "Wick",
+          "cast": "patamon",
+          "text": "You lit them in order. Good. I can finish the route. I still have a letter for a door that didn't answer yesterday. I'll try again. Trying is the route."
+        },
+        {
+          "text": "At each restored lamp {partner} waits until the circle of light reaches the house door. Only then do you move on. Liora notices the waiting and adjusts the count to include it."
+        },
+        {
+          "speaker": "Liora",
+          "cast": "piyomon",
+          "text": "Light that stops at the post is decoration. Light that reaches the door is a stop. I'm changing my count. Tell anyone who asks that the keeper changed it on purpose."
+        },
+        {
+          "speaker": "Wick",
+          "cast": "patamon",
+          "text": "A door in the light is easier to knock on. Thank you for the order. I can work with order."
+        },
+        {
+          "text": "The road behind you is usable. Usable is not healed. It is the condition for the next honest thing."
+        },
+        {
+          "text": "Liora writes the new count on the keeper's board: light must reach the door. The board is public. A public count is harder to quietly revise."
+        }
+      ],
+      "next": "c3_wick"
+    },
+    "c3_voice_order": {
+      "chapter": 3,
+      "area": "Lantern road",
+      "lines": [
+        {
+          "text": "At the first dark stop a voice asks for the lamp by the old household name, not by Liora's number. You light that one first. The road between posts stays uncertain. At the third stop the voice is Rill's, low and close."
+        },
+        {
+          "speaker": "Rill",
+          "cast": "gabumon",
+          "text": "They rested the stop because my sister used to wait here with the bread. The lamp went dark so nobody would have to remember the waiting. I come here anyway. Light it if you want. Say her name if you can stand to. Her name was Silla. She died in the flood. I am not asking you to fix the dead. I am asking you not to practice on the living."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "So the people are still here. The road is the thing that forgot. Same as Lowtide."
+          "text": "Silla. I'll keep it. Someone should."
         },
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Yes. Don't make it prettier than that. Pretty is how people avoid the work."
+          "speaker": "Liora",
+          "cast": "piyomon",
+          "text": "You lit out of order. The road is patchy. I will walk it with you, and I will not pretend the count was kept. If you need me later, tell me the risk you took. Don't dress it up as obedience."
         },
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "I can relight them in the old count: road, well, shrine, market. Or you can listen to the voices in the glass and light them in the order the missing ask. I won't pretend those are the same choice."
+          "text": "The out-of-order lamps leave patches of dark that travelers will curse. Liora walks those patches with you and does not pretend they are fine."
+        },
+        {
+          "speaker": "Liora",
+          "cast": "piyomon",
+          "text": "You heard Silla. I won't punish you for hearing a dead name. I will make you walk the dark you left, so the hearing doesn't become an excuse."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "If we listen to the voices, we might hear someone real. If we follow Vesper, the road stays a road. I want both. I know we can't."
+          "text": "We'll walk it. Silla's name and the dark both stay true."
+        },
+        {
+          "text": "By the last post your legs know the cost of the choice. The cost is local and real. That is better than a choice with no weight."
+        },
+        {
+          "text": "Silla's name, once spoken, makes Rill stand differently. Grief that is allowed to be specific is heavier and kinder than grief turned into policy."
+        }
+      ],
+      "set": {
+        "heardSilla": true
+      },
+      "next": "c3_wick"
+    },
+    "c3_wick": {
+      "chapter": 3,
+      "area": "Lantern road",
+      "lines": [
+        {
+          "text": "Wick lands on a post and holds out a letter with a blank where the name should be. The address line still shows the house number. The house is visible from the road. No lamp is lit in its window."
+        },
+        {
+          "speaker": "Wick",
+          "cast": "patamon",
+          "text": "Pell wrote this. Not the ferry master. The other Pell. Patamon. My route partner. The slate says Pell is not a courier. The letter is in Pell's hand. I delivered to the door. The door stayed shut. I could hear someone inside being careful not to answer."
+        },
+        {
+          "speaker": "Wick",
+          "cast": "patamon",
+          "text": "Sable tracks what is present. Garurumon. Sable says the scent of the letter stops in the air in front of the door, as if the house agreed to forget the hand that wrote it. Sable wants to follow the stop, not fight the door. There is also a shape in the ditch that startles travelers. Fighting the shape would clear the road and teach Sable nothing."
+        },
+        {
+          "speaker": "Wick",
+          "cast": "patamon",
+          "text": "Pell and I split the route when the blanks started. I took the doors that still answered. Pell took the doors that didn't, because Pell said someone had to keep knocking. Then Pell's own name went. I heard the knock continue for a day. Then the house learned not to hear it."
+        },
+        {
+          "text": "Wick's voice shakes and then steadies. The letter in Wick's wing is held like a living thing that might still arrive if the road behaves."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Knocking is a kind of name. If they stop the knock, they stop the person twice."
+        },
+        {
+          "text": "Wick practices the knock in the air, not on the door. The practice is for courage. The real knock will still be frightening. Wick intends to do it anyway."
+        },
+        {
+          "text": "Wick shows a route card with Pell's stops still marked in the old hand. The card was never updated because updating it would mean agreeing Pell was gone."
+        },
+        {
+          "text": "Wick lands, drinks, and checks the letter seal. The check is ritual and practical. A courier who stops checking has already half given the route away."
         }
       ],
       "choices": [
         {
-          "label": "Relight them in Vesper's order",
-          "next": "c3_order_vesper",
+          "label": "Track the stopped scent with Sable.",
+          "next": "c3_track",
           "set": {
-            "lanternOrder": "vesper"
+            "trackedScent": true
           },
           "bond": 1
         },
         {
-          "label": "Relight them in the order the voices ask",
-          "next": "c3_order_voices",
-          "set": {
-            "lanternOrder": "voices"
-          }
-        }
-      ]
-    },
-    "c3_order_vesper": {
-      "chapter": 3,
-      "area": "Lantern posts",
-      "lines": [
-        {
-          "text": "You follow the old count: road, well, shrine, market. The flames come back small and ordinary. Vesper counts them twice."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Ordinary light is enough to walk by. Remember that when someone offers you a brighter trick."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "The slips are still blank. Light doesn't put a name back. It keeps the living from walking into the ditch while we figure out who filed them."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I can see the road again. That's enough for tonight."
-        }
-      ],
-      "set": {
-        "lanternsDone": true
-      },
-      "next": "c3_hub"
-    },
-    "c3_order_voices": {
-      "chapter": 3,
-      "area": "Lantern posts",
-      "lines": [
-        {
-          "text": "The voices want the shrine first. You light it. The flame comes back too bright."
-        },
-        {
-          "text": "For a moment you hear Nim laugh on a ferry that isn't here. Then the laugh cuts off, like a door shut from the other side."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "You listened to the missing. That isn't nothing. It also isn't safe. The road is lit, and I don't trust the order."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I heard Nim. I'm glad. I'm also shaking a little. Don't tell Vesper I said the second part."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "I heard you. If you want me at the Registry later, tell me the truth about what that light did."
-        }
-      ],
-      "set": {
-        "lanternsDone": true,
-        "heardNim": true
-      },
-      "next": "c3_hub"
-    },
-    "c3_market": {
-      "chapter": 3,
-      "area": "Night market",
-      "lines": [
-        {
-          "text": "The night market is soup, oil, and people talking louder than they need to. A Patamon lands badly on a stall and apologizes to the soup."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "I'm Wick. I carry letters. I carried one for Pell. Pell's a Patamon too, before you mix us up. The letter arrived. Pell's name didn't."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "I keep flying the route anyway. If I stop, the blank wins by default. Also I lost my route card, which is embarrassing and practical."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll help find the card. Can we see Pell's letter?"
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "Yes. After soup. I think better when I'm not apologizing to furniture."
-        }
-      ],
-      "set": {
-        "metWick": true
-      },
-      "next": "c3_hub"
-    },
-    "c3_letter": {
-      "chapter": 3,
-      "area": "Night market",
-      "lines": [
-        {
-          "text": "Wick shows you Pell's last delivered letter. The handwriting is ordinary. The signature is a blank the width of a name."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "I still know who wrote it. Knowing isn't the same as the road knowing. The person who received it read the letter and then asked me who Pell was."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "Pell kept delivering to people the census had blanked. The clerk asked Pell to stop repeating names. Pell said a letter that arrives is a kind of repeating. Then Pell's stop went dark."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "So Pell isn't gone. Pell's stop is. That's the same trick as Nim."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "Yes. I hate that it's a trick I can describe. Describing it hasn't brought the light back."
-        }
-      ],
-      "set": {
-        "sawPellLetter": true
-      },
-      "next": "c3_hub"
-    },
-    "c3_shrine": {
-      "chapter": 3,
-      "area": "Closed shrine",
-      "lines": [
-        {
-          "text": "The shrine door is shut with a blank slip instead of a lock. Vesper doesn't tear it."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "A lock can be honest. This is a name pretending to be a rule."
-        },
-        {
-          "text": "Inside, shoes sit in a neat row. None of them are dusty. None of them have owners the road will admit."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Someone still comes here. The dust would say so if they didn't."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "They come. I leave the shoes alone. If I throw them out, I'm helping the slip."
-        }
-      ],
-      "set": {
-        "sawShrine": true
-      },
-      "next": "c3_hub"
-    },
-    "c3_carry": {
-      "chapter": 3,
-      "area": "Lantern road",
-      "lines": [
-        {
-          "text": "You let {partner} carry the smallest live lantern. The flame leans toward {partner} and steadies."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "partner": {
-            "curious": "If I walk faster, does the light keep my name, or only my shadow?",
-            "gentle": "I won't swing it. Light gets nervous when you swing it.",
-            "eager": "Next post. Then the next. I can count if you count with me.",
-            "bold": "If the dark asks for my name, it can ask the flame first.",
-            "picky": "This lantern smells like oil and rain. I prefer oil.",
-            "sleepy": "Warm. I could carry it with my eyes closed. I won't. Probably.",
-            "steady": "I've got it. Tell me when to stop.",
-            "stubborn": "I'm carrying it. That isn't the same as agreeing the road is safe."
-          }
-        },
-        {
-          "text": "At the next post the flame stays ordinary. {partner} looks relieved and tries not to show it."
-        }
-      ],
-      "bond": 1,
-      "next": "c3_hub"
-    },
-    "c3_rain": {
-      "chapter": 3,
-      "area": "Lantern road",
-      "lines": [
-        {
-          "text": "Rain comes in sideways. The live lanterns hiss. The filed ones stay dry."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Weather used to be weather. Now I have to ask whether a wet road is a storm or a name being put away. I hate questions that make the sky untrustworthy."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I'm wet. The dark lanterns aren't. That's the part I don't like."
-        },
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Then you're paying attention. Keep doing that."
-        }
-      ],
-      "next": "c3_hub"
-    },
-    "c3_sit": {
-      "chapter": 3,
-      "area": "Lantern road",
-      "lines": [
-        {
-          "text": "You sit under a live lantern. The market noise drops to a workable level. {partner} watches the flame instead of the dark posts."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "partner": {
-            "curious": "If my name got filed, would you still see me? I need you to say yes.",
-            "gentle": "I'd still sit with you. Even if the road forgot. Especially then.",
-            "eager": "After we fix the lanterns I want soup. Wick said the market has soup.",
-            "bold": "If the clerk comes down this road, I want the light at our backs, not in our eyes.",
-            "picky": "Soup first. Then philosophy. I'm not negotiating that.",
-            "sleepy": "The flame is warm. Stay until I finish being tired.",
-            "steady": "We'll finish the road. Then we'll eat.",
-            "stubborn": "Say my name once. I want it in the air while the lantern is honest."
-          }
-        },
-        {
-          "text": "You say {partner}'s name. The flame doesn't change. That's the point."
-        }
-      ],
-      "bond": 1,
-      "next": "c3_hub"
-    },
-    "c3_hunt": {
-      "chapter": 3,
-      "area": "Ditch",
-      "lines": [
-        {
-          "text": "A Garurumon blocks the ditch, nose full of a scent that stops in midair."
-        },
-        {
-          "speaker": "Sable",
-          "cast": "garurumon",
-          "text": "I'm Sable. The trail belongs to someone the road no longer admits. I hunt what is real. This is real and absent. Move, or help."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We can help track it. Or we can fight for the ditch. I'd rather not fight if Sable will let us stand still."
-        }
-      ],
-      "choices": [
-        {
-          "label": "Help track the broken scent",
-          "next": "c3_track",
-          "require": {
-            "minDiscipline": 1
-          },
-          "locked": "{partner} needs a little more discipline to hold a trail."
-        },
-        {
-          "label": "Fight for the road",
+          "label": "Clear the ditch by force.",
           "next": "c3_fight"
         }
       ]
     },
     "c3_track": {
       "chapter": 3,
-      "area": "Ditch",
+      "area": "Lantern ditch",
       "lines": [
         {
-          "text": "{partner} holds still while Sable works the air. The scent ends at a lantern slip."
+          "speaker": "Sable",
+          "cast": "garurumon",
+          "text": "I'm Sable. The scent is Pell's. It ends at the door and does not enter. That is not a locked door. That is a house that has been told not to know the courier."
+        },
+        {
+          "text": "Sable leads you along the ditch to a dry culvert. Inside, a stack of undelivered letters waits under a stone. Every name line is blank. Every house number is intact."
         },
         {
           "speaker": "Sable",
           "cast": "garurumon",
-          "text": "Filed. Not dead. I can work with filed. Tell Vesper the ditch is clear. If you need a witness later, I can follow a scent to a door. I won't follow a speech."
+          "text": "Someone is collecting the unanswered mail so the road looks tidy. Tidy is not the same as delivered. I'll keep one letter. You keep the fact."
+        },
+        {
+          "speaker": "Wick",
+          "cast": "patamon",
+          "text": "Then Pell is still writing. Rested isn't gone. Thank you for following the scent instead of the noise."
+        },
+        {
+          "text": "The culvert is dry and smells of paper. Sable moves the stone with care, the way someone moves a lid over sleeping animals. The letters are stacked by house number. The missing names make the stack look official and empty at once."
+        },
+        {
+          "speaker": "Sable",
+          "cast": "garurumon",
+          "text": "I found these because I followed scent, not rumor. Rumor said the ditch was haunted. The ditch was full of mail. People prefer a haunting to a clerk. A haunting doesn't ask them to knock."
+        },
+        {
+          "speaker": "Wick",
+          "cast": "patamon",
+          "text": "I'll take three letters. I can't carry the stack and still fly the route. Hide the rest where rain won't reach. If the office wants them blank, they can come and say so in daylight."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Holding still was harder than it sounds. I'm glad we did it."
+          "text": "Daylight is becoming our best tool. Funny, for a town that likes lamps."
+        },
+        {
+          "text": "One letter in the culvert is addressed in a child's hand to a rested parent. The house number is careful. The name line is blank. Sable looks away while you read the number."
         }
       ],
-      "set": {
-        "huntDone": true,
-        "sableAlly": true
-      },
-      "bond": 1,
-      "next": "c3_hub"
+      "next": "c3_lumen"
     },
     "c3_fight": {
       "chapter": 3,
-      "area": "Ditch",
+      "area": "Lantern ditch",
       "lines": [
+        {
+          "text": "The shape in the ditch is a frightened Garurumon, mud to the shoulder, guarding the culvert because someone told Sable the letters were dangerous. Sable does not want this fight. The road behind you is full of people who want the ditch quiet."
+        },
         {
           "speaker": "Sable",
           "cast": "garurumon",
-          "text": "Then the road decides. I don't posture."
+          "text": "If you strike, I strike back. I would rather show you the culvert."
         },
         {
-          "text": "The ditch is narrow. Sable's first strike is already chosen."
+          "text": "Sable's ears are flat. The culvert letters are visible behind one muddy leg. This fight would be easier to start than to justify afterward."
         }
       ],
       "needCare": true,
       "battle": {
         "foeId": "garurumon",
         "name": "Sable",
-        "hp": 28,
-        "power": 28,
-        "strength": 4,
+        "hp": 24,
+        "power": 18,
+        "strength": 3,
         "win": "c3_fight_win",
         "lose": "c3_fight_lose",
         "underleveled": "c3_too_small"
@@ -556,146 +280,202 @@
     },
     "c3_too_small": {
       "chapter": 3,
-      "area": "Ditch",
+      "area": "Lantern ditch",
       "lines": [
         {
-          "speaker": "Sable",
-          "cast": "garurumon",
-          "text": "Grow first. I don't hunt the unfinished. Come back when you can hold a trail or a fight."
+          "speaker": "Liora",
+          "cast": "piyomon",
+          "text": "Your partner is too small for that ditch. Grow first. The letters will still be hidden, which is bad, and Sable will still be there, which is better than a fight you cannot finish."
+        },
+        {
+          "text": "Liora counts the lit stops while you turn back. The count is a kindness. It gives your partner a road to return to when growth has done its work."
         }
       ],
       "next": "c3_hub"
     },
     "c3_fight_win": {
       "chapter": 3,
-      "area": "Ditch",
+      "area": "Lantern ditch",
       "lines": [
         {
-          "text": "Sable yields the ditch and shakes rain out of the fur."
+          "text": "Sable yields and steps out of the culvert. The letters are there. Sable does not offer one."
         },
         {
           "speaker": "Sable",
           "cast": "garurumon",
-          "text": "Strong enough. The scent still ends at a blank slip. Winning didn't put the name back. Don't ask me to stand witness for you. You chose the fight."
+          "text": "You cleared the ditch. You did not listen. I won't stand with you at the office. Find someone who likes a victory more than a fact."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "We cleared the road. We lost the witness. I'll remember both."
+          "text": "We made the road safer and the truth lonelier. I felt both."
+        },
+        {
+          "text": "The ditch is quiet. The letters remain. Victory has cleared a path and closed a mouth. {partner} looks at the culvert and then at Sable, measuring what the win cost."
         }
       ],
       "set": {
-        "huntDone": true,
         "foughtSable": true
       },
-      "next": "c3_hub"
+      "next": "c3_lumen"
     },
     "c3_fight_lose": {
       "chapter": 3,
+      "area": "Lantern ditch",
+      "lines": [
+        {
+          "speaker": "Sable",
+          "cast": "garurumon",
+          "text": "Enough. I didn't want the win. Come back and track, or come back stronger and still choose to listen. The letters aren't going anywhere. That's the problem."
+        },
+        {
+          "text": "Sable steps back into the culvert mouth, guarding the letters with a body instead of a speech. Mud drips from Sable's shoulder. The road waits."
+        }
+      ],
+      "next": "c3_hub"
+    },
+    "c3_lumen": {
+      "chapter": 3,
+      "area": "Lantern shrine",
+      "lines": [
+        {
+          "text": "At the end of the road a small weather slate hangs under a roof. Piyomon is chalking it and wiping the chalk off again."
+        },
+        {
+          "speaker": "Lumen",
+          "cast": "piyomon",
+          "text": "I'm Lumen. I write the weather. This afternoon the slate showed rain over the harbor. The sky was clear. I wrote rain because the slate already said rain when I arrived. Then three names on the harbor board went blank, and the false rain smeared."
+        },
+        {
+          "speaker": "Lumen",
+          "cast": "piyomon",
+          "text": "I don't think the sky is filing people. I think the office is using weather talk so nobody has to say the word rested. If you go on to the orchard, ask Mira what she keeps in the cellar. Fruit remembers. Clerks prefer fruit that doesn't."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "partner": {
+            "curious": "False rain after a blanking. That's a signal, not a forecast.",
+            "gentle": "Lumen looks scared of the slate. We should believe the fear and check the fact.",
+            "eager": "Orchard next. If fruit remembers, I want to hear what it kept.",
+            "bold": "If the office hides behind weather, we say the real word. Rested.",
+            "picky": "I don't like rain that arrives without wet. It's a clerk's trick.",
+            "sleepy": "Clear sky. Slate says rain. I trust the sky more than the chalk.",
+            "steady": "We note the false rain and we go on fed.",
+            "stubborn": "I'm not calling it weather. I'm calling it a cover."
+          }
+        },
+        {
+          "text": "Lumen chalks the true sky beside the false rain, two lines, so the lie has a neighbor. The true line says clear. The false line says rain. Anyone who can read can see the office's weather for what it is."
+        },
+        {
+          "text": "Lumen dates both chalk lines. If the false rain returns, the date will show it is not a season. It is a signal timed to the blanks."
+        },
+        {
+          "text": "Lumen asks you to remember the false rain when the office calls the blanks a season. Seasons end. Signals are sent. The difference matters on a road like this."
+        }
+      ],
+      "set": {
+        "heardRain": true
+      },
+      "next": "c3_hub"
+    },
+    "c3_hub": {
+      "chapter": 3,
+      "chapterTitle": "Chapter 3: The Unlit Stops",
+      "area": "Lantern road",
+      "hub": true,
+      "lines": [
+        {
+          "text": "The road holds what light you gave it. Wick checks the blank letters. Liora counts, because counting is how Liora stays kind."
+        },
+        {
+          "text": "Liora adds a second column to the keeper's board: doors reached by light. The column is shorter than the lamp count. The gap is the work left."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Track with Sable.",
+          "next": "c3_track",
+          "require": {
+            "notFlag": "trackedScent",
+            "notFlag2": "foughtSable"
+          }
+        },
+        {
+          "label": "Hear Lumen's slate.",
+          "next": "c3_lumen",
+          "require": {
+            "anyFlag": [
+              "trackedScent",
+              "foughtSable"
+            ],
+            "notFlag": "heardRain"
+          }
+        },
+        {
+          "label": "Read the journal.",
+          "next": "journal"
+        },
+        {
+          "label": "Leave the road for now.",
+          "next": "leave_story"
+        },
+        {
+          "label": "Walk on to the orchard.",
+          "next": "c3_house",
+          "require": {
+            "flag": "heardRain"
+          }
+        }
+      ]
+    },
+    "c3_house": {
+      "chapter": 3,
+      "chapterTitle": "Chapter 3: The Unlit Stops",
       "area": "Lantern road",
       "lines": [
         {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "You're back early and limping. Heal. Then decide if you're hunting or being hunted. Sable's still in the ditch."
-        }
-      ],
-      "next": "c3_hub"
-    },
-    "c3_leave": {
-      "chapter": 3,
-      "area": "Orchard path",
-      "lines": [
-        {
-          "speaker": "Vesper",
-          "cast": "tailmon",
-          "text": "Orchard next. Mira grows fruit that remembers. Don't eat a memory to be polite. Mira's a Lillymon, and Mira will know if you lie about it."
-        },
-        {
-          "text": "Vesper gives you a live lantern, small enough for {partner} to carry."
+          "text": "Wick leads you to the house with the crowded margin. The window is dark. The door is ordinary wood. You knock. Inside, a chair moves. No one opens."
         },
         {
           "speaker": "Wick",
           "cast": "patamon",
-          "text": "If you see a letter with a blank signature, don't throw it away. Pell might still be walking the route."
+          "text": "That's Pell's sister. She remembers. She has been told that answering will make the resting worse. I don't know if that's true. I know she is afraid, and fear is doing the Index's work for free."
+        },
+        {
+          "text": "You slide the letter under the door. After a moment the paper moves, drawn inward. A voice, very low, says Pell's name once, then stops as if the saying itself were a lamp that might be seen from the road."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "I've got the lantern. Let's go before the rain decides to be a filing."
+          "text": "She answered. Quietly. Quiet answering is still answering. We don't get to despise her for surviving."
+        },
+        {
+          "speaker": "Wick",
+          "cast": "patamon",
+          "text": "I'll knock again tomorrow. If she says the name again, I'll count it as a lit stop, whatever Liora's numbers say."
+        },
+        {
+          "text": "On the walk back, Lumen's slate shows rain again under a clear night. You wipe it. The chalk comes away. For a moment the slate is only slate. Then a single drop falls from a dry eave, as if the false weather were trying to become real by persistence."
+        },
+        {
+          "speaker": "Lumen",
+          "cast": "piyomon",
+          "text": "Go to Mira. If the orchard goes blank, Saltmere loses the one place that still separates lunch from forgetting."
+        },
+        {
+          "text": "The letter under the door is gone. The house remains shut. Wick marks the stop in a private notebook, not as delivered, as answered in a whisper. Whispered answers still count."
+        },
+        {
+          "text": "Before you leave, the low voice inside asks Wick to knock tomorrow at the same hour. The request is a risk. Wick accepts it as route work."
+        },
+        {
+          "text": "Wick leaves a second letter under a stone by the step, not under the door. If the sister cannot open today, the letter will still be there tomorrow. Patience is part of the route."
         }
       ],
       "needCare": true,
-      "next": "road_orchard"
-    },
-    "side_card": {
-      "chapter": 3,
-      "area": "Night market",
-      "lines": [
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "The route card says which lanterns are lit for the living. Without it, I keep aiming messages at stops that no longer answer."
-        },
-        {
-          "text": "You search the stall, the oil tray, and the bench. The card is under a tray of lantern oil."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "I put it down to hold the tray. The tray didn't need holding. Thank you for not making a joke. Or make one. I deserve it."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "No joke. Just fly the living stops first."
-        },
-        {
-          "speaker": "Wick",
-          "cast": "patamon",
-          "text": "I will. And I'll keep one line on the card for Pell, even if the road argues."
-        }
-      ],
-      "set": {
-        "cardDone": true
-      },
-      "reward": {
-        "happiness": 1
-      },
-      "next": "c3_hub"
-    },
-    "side_slate": {
-      "chapter": 3,
-      "area": "High roost",
-      "lines": [
-        {
-          "text": "A Piyomon on a high roost taps a weather slate with one foot."
-        },
-        {
-          "speaker": "Lumen",
-          "cast": "piyomon",
-          "text": "I'm Lumen. The slate shows rain over the Registry and sun over Lowtide. That isn't weather. Rain means a name was put away wet. Sun means the town hasn't noticed yet."
-        },
-        {
-          "speaker": "Lumen",
-          "cast": "piyomon",
-          "text": "I used to forecast storms. Now I forecast filings. I want my old job back."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll tell Len the slate is lying about the sky. Maybe not lying. Reporting the wrong thing."
-        },
-        {
-          "speaker": "Lumen",
-          "cast": "piyomon",
-          "text": "Yes. Tell her that. And if the slate ever shows ordinary rain, come tell me. I'll want a witness."
-        }
-      ],
-      "set": {
-        "slateSeen": true
-      },
-      "next": "c3_hub"
+      "next": "c3_letter"
     }
   }
 }

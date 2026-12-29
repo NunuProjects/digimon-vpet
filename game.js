@@ -1300,7 +1300,21 @@
       return;
     }
     const story = window.VPET_STORY.progressOf(collection);
+    const storyId = (window.VPET_STORY.meta() && window.VPET_STORY.meta().id) || "";
+    const hadOldRoad = story.storyId !== storyId && Boolean(story.node || story.ending || (story.journal && story.journal.length) || story.chapter > 1);
+    if (storyId && hadOldRoad) {
+      story.flags = {};
+      story.journal = [];
+      story.ending = "";
+      story.bond = 2;
+      story.chapter = 1;
+      story.line = 0;
+      story.node = "migrate_quiet";
+      story.seenBridge = "";
+      story.storyId = storyId;
+    }
     if (!story.node) story.node = window.VPET_STORY.startNode();
+    if (storyId) story.storyId = storyId;
     if (story.node && window.VPET_STORY.isReady() && !window.VPET_STORY.nodes()[story.node]) {
       story.node = window.VPET_STORY.startNode();
       story.line = 0;
@@ -1320,11 +1334,11 @@
 
   function storyScene(area) {
     const name = String(area || "").toLowerCase();
-    if (/cloud|shelf|memory/.test(name)) return "cloud";
-    if (/registry|ledger|reading|stacks|journal/.test(name)) return "registry";
+    if (/cloud|shelf|memory|high shelf/.test(name)) return "cloud";
+    if (/registry|ledger|reading|stacks|journal|index/.test(name)) return "registry";
     if (/orchard|cellar|packing/.test(name)) return "orchard";
     if (/lantern|market|shrine|ditch|roost/.test(name)) return "lantern";
-    if (/glass|ferry|reed|wreck|dam/.test(name)) return "glasswater";
+    if (/glass|ferry|reed|wreck|dam|gauge/.test(name)) return "glasswater";
     return "lowtide";
   }
 
@@ -1371,9 +1385,20 @@
       els.storyCast.textContent = sameSpecies ? `${speaker || castCreature.name} is a ${castCreature.name}, the same species as ${ctx.partnerName}.` : "";
     }
     if (els.storySprite) {
-      const showId = cast || (state.hatched && !state.dead ? state.creatureId : "");
-      els.storySprite.hidden = !showId;
-      if (showId) ensureSprite("story", els.storySprite, showId, { loop: "idle", facing: line.cast === "partner" || !line.cast ? "right" : "left" });
+      const emblem = cast && cast.indexOf("emblem-") === 0 ? cast : "";
+      const showId = emblem ? "" : (cast || (state.hatched && !state.dead ? state.creatureId : ""));
+      els.storySprite.hidden = !showId && !emblem;
+      els.storySprite.classList.toggle("story-emblem", Boolean(emblem));
+      if (emblem) {
+        destroySprite("story");
+        els.storySprite.classList.remove("anim-ready", "anim-pending");
+        els.storySprite.innerHTML = emblem === "emblem-knot"
+          ? `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="#efe0a0"/><path d="M38 62c0-16 12-26 22-26s22 10 22 26-12 26-22 26-22-10-22-26z" fill="none" stroke="#8d4e28" stroke-width="8"/><path d="M60 36v48M42 60h36" stroke="#6a3418" stroke-width="6" stroke-linecap="round"/></svg>`
+          : `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="28" y="22" width="64" height="78" rx="6" fill="#efe0a0" stroke="#8a7030" stroke-width="4"/><path d="M42 44h36M42 58h36M42 72h24" stroke="#8a7030" stroke-width="4" stroke-linecap="round"/></svg>`;
+      } else {
+        if (els.storySprite.querySelector("svg")) els.storySprite.innerHTML = "";
+        if (showId) ensureSprite("story", els.storySprite, showId, { loop: "idle", facing: line.cast === "partner" || !line.cast ? "right" : "left" });
+      }
     }
     const canContinue = !choices.length;
     if (els.storyContinue) {
@@ -1425,7 +1450,7 @@
     api.applyEffects(node, ctx, story);
     let dest = nextId || (node && api.nextOf(node, ctx, story)) || story.node;
     if (dest === "journal" && node && node.hub) story.flags.journalReturn = story.node;
-    if (dest === "journal_back") dest = story.flags.journalReturn || "c1_hub";
+    if (dest === "journal_back") dest = story.flags.journalReturn || (story.ending ? "ending_hub" : "c1_hub");
     if (dest === "leave_story") {
       story.node = story.node;
       uiScreen = "home";

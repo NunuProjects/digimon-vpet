@@ -1,12 +1,14 @@
 {
-  "title": "The Quiet Registry",
+  "id": "mercy-index",
+  "title": "The Mercy Index",
   "start": "c1_open",
   "chapters": [
-    "Lowtide Census",
-    "Glasswater",
-    "Lantern Road",
-    "Orchard of Afternoons",
-    "The Quiet Registry",
-    "Cloud Shelf"
+    "The Blank Line",
+    "The Ferry Knot",
+    "The Unlit Stops",
+    "The Kept Afternoon",
+    "The Mercy Index",
+    "The Book of Names",
+    "The Seventh Day"
   ]
 }

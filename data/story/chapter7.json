@@ -1,0 +1,468 @@
+{
+  "nodes": {
+    "c7_gate": {
+      "chapter": 7,
+      "chapterTitle": "Chapter 7: The Seventh Day",
+      "area": "High shelf",
+      "lines": [
+        {
+          "text": "Morning comes up ordinary. Bread, rope, a gull on the rail. The ordinariness is the point. Whatever you choose will have to survive a morning like this one."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Before you choose, look at me. If I'm hungry, or sick, or half asleep, I'm not ready to have my name decided. Care first. Then the choice."
+        },
+        {
+          "text": "You check the ordinary things because the story has taught you that ordinary things are the real gate. Hunger. Sleep. A name said and answered. {partner} accepts the check without embarrassment."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Good. If I were only a symbol, you wouldn't need to feed me. I'm not a symbol. I'm hungry, and I'm here, and I want the choice to know that."
+        },
+        {
+          "text": "Vale watches this practical care and seems, for the first time, slightly less tired."
+        },
+        {
+          "speaker": "Vale",
+          "cast": "magnadramon",
+          "text": "A town that forgets breakfast will forget a name. Begin with the bowl. Then the book."
+        },
+        {
+          "text": "The shelf wind is cold. {partner} stays close, not for drama, for warmth. The last choice can wait the length of a meal. It cannot wait on a partner who has been neglected."
+        },
+        {
+          "text": "You eat on the shelf because the choice can wait for food and cannot wait on an empty partner. Vale approves by looking away, which is Vale's form of courtesy."
+        },
+        {
+          "text": "Below the shelf, Saltmere is setting out the morning. You can see Bren's oven smoke. The sight keeps the choice from becoming abstract."
+        }
+      ],
+      "needCare": true,
+      "nextIf": [
+        {
+          "require": {
+            "minBond": 6,
+            "minHappiness": 3
+          },
+          "next": "c7_ask_partner"
+        },
+        {
+          "require": {
+            "minBond": 4
+          },
+          "next": "c7_choice"
+        }
+      ],
+      "next": "c7_need_bond"
+    },
+    "c7_need_bond": {
+      "chapter": 7,
+      "area": "High shelf",
+      "lines": [
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I don't trust the road enough yet. Walk with me. Feed me. Let me sleep. Come back when I can stand beside the choice without guessing whether you see me."
+        },
+        {
+          "speaker": "Vale",
+          "cast": "magnadramon",
+          "text": "The shelf will keep. A name decided by a stranger to their own partner is just another filing."
+        },
+        {
+          "text": "You leave the shelf without choosing. The cards stay where they are. A delayed choice is not a failed one, as long as you come back with a partner who has been cared for rather than spent."
+        }
+      ],
+      "next": "c6_hub"
+    },
+    "c7_ask_partner": {
+      "chapter": 7,
+      "area": "High shelf",
+      "lines": [
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "You asked by waiting, and by coming back. I'll say what I want. I want my name finished in public. I want Rill answered. I don't want a flood of memory that knocks people off the quay. If we write a book, I want my hand on it, not only yours."
+        },
+        {
+          "speaker": "Vale",
+          "cast": "magnadramon",
+          "text": "That is a partner speaking. Now choose as two, or choose as one and hear the difference later."
+        },
+        {
+          "text": "{partner} takes a moment before speaking, not for drama, for accuracy. The want is plain: a finished name, Rill answered, no flood of memory that knocks people down. You are asked to choose with that want in the room."
+        },
+        {
+          "text": "Your partner names one fear plainly: being kept safe by being made quiet. The fear belongs in the choice. You do not talk them out of it."
+        },
+        {
+          "text": "Vale nods once at the partner's terms and returns to watching the roofs. The nod is not a blessing. It is recognition that the right voice has entered the choice."
+        }
+      ],
+      "set": {
+        "askedPartner": true
+      },
+      "next": "c7_choice"
+    },
+    "c7_choice": {
+      "chapter": 7,
+      "area": "High shelf",
+      "lines": [
+        {
+          "text": "The cards, the tally, and Hanne's unfiled name are on the table. Sera stands back. Rook stands at the stair. The town is below, close enough to hear a shout and far enough to miss a whisper."
+        },
+        {
+          "text": "Sera does not argue while you stand over the cards. Rook does not offer a speech. Vale watches the town, not you. The choice is yours and, if you asked, your partner's. No one on the shelf will make it cleaner by taking it away."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Whatever you choose, say it where I can hear. I am done with decisions made in a quiet room about a name that belongs in the street."
+        },
+        {
+          "text": "The four roads are not equal, and none is free. Slow return needs trust you may not have earned. Sudden return needs a town that can survive noise. Keeping the Index needs you to hear your partner dislike it. A shared book needs a partner who was asked."
+        },
+        {
+          "text": "You look at your partner before you look at the cards. The order is deliberate. A name decided while looking away would already be halfway filed."
+        },
+        {
+          "text": "Sera folds both hands on the closed ledger and waits. Waiting is the last courtesy available to a clerk who has run out of softer offers."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Write a public answering book with your partner.",
+          "next": "c7_partner_book",
+          "require": {
+            "flag": "askedPartner",
+            "flag2": "toldAda"
+          },
+          "locked": "This needs Ada's trust and a partner who was asked."
+        },
+        {
+          "label": "Restore the names one a day, Rill first.",
+          "next": "c7_called",
+          "require": {
+            "flag": "toldAda",
+            "flag2": "askedMira",
+            "notFlag": "forcedStair"
+          },
+          "locked": "This needs Ada, Mira's trust, and a stair that was not forced."
+        },
+        {
+          "label": "Open every rested card at once.",
+          "next": "c7_open_water"
+        },
+        {
+          "label": "Keep the Index and its borrowed day.",
+          "next": "c7_long_rest",
+          "require": {
+            "flag": "heardRules"
+          },
+          "locked": "Hear Sera's rules before you keep them."
+        }
+      ]
+    },
+    "c7_partner_book": {
+      "chapter": 7,
+      "area": "Saltmere harbor",
+      "ending": "partner-book",
+      "lines": [
+        {
+          "text": "You and {partner} write the first page together. The rule is short enough to keep: a name is answered when its bearer is present, and no clerk may rest a living name. Ada copies the page into the harbor ledger. Bren says Rill, and Rill answers from the quay."
+        },
+        {
+          "speaker": "Rill",
+          "cast": "gabumon",
+          "text": "That's my name. Say it again tomorrow, when the novelty is gone. Tomorrow is the real test."
+        },
+        {
+          "speaker": "Sera Voss",
+          "cast": "emblem-ledger",
+          "text": "I will not pretend I wanted this. I will file Hanne's card with the dead, where it belongs, and I will stop renewing a year the town did not renew. If the town wants a clerk, it can ask in daylight."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "My name is finished. Say it when you're hungry, and when you're glad, and when you're only passing. I want the ordinary use."
+        },
+        {
+          "text": "The seventh day in Saltmere is not a rest from names. It is a rest that ends, so work and grief can both be spoken. You go home to feed your partner. The book stays on the harbor desk, where anyone can see the ink."
+        },
+        {
+          "text": "The writing takes the rest of the morning. {partner} insists on the first line being a name, not a rule. You write Rill. Rill answers. Then you write the partner's name, finished. The partner answers. The harbor hears both and does not fall into the sea."
+        },
+        {
+          "speaker": "Bren",
+          "cast": "gabumon",
+          "text": "I'll set the plate on the sill again. If the office wants a note, they can note a plate."
+        },
+        {
+          "speaker": "Pell Ames",
+          "cast": "emblem-knot",
+          "text": "I'll count by names out loud. If I miss one, someone can correct me. Correction is cheaper than a blank."
+        },
+        {
+          "text": "The morning after does not care that a choice felt final. Bread still has to be cut. A partner still has to be answered. Saltmere begins again at the size of a kitchen, which is the only size a town can actually keep."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Stay for the second day. First days are speeches. Second days are the truth."
+        },
+        {
+          "text": "A child asks to write a name and is lifted to the desk. The letters are crooked. Ada leaves them crooked. A public book that demands perfect hands would become another gate."
+        },
+        {
+          "text": "Sera signs the harbor book last, and only after Hanne's name is written by Sera's own hand. The signature is not redemption. It is a clerk agreeing to be readable."
+        },
+        {
+          "text": "That night the harbor desk is watched in turns by Ada and Bren. A public book needs keepers who are not clerks. The first night passes without a theft."
+        },
+        {
+          "text": "Rill signs the second page with a ferry hand's blunt letters. The signature is witnessed by a child who can now say the name without being hushed."
+        }
+      ],
+      "next": "ending_hub"
+    },
+    "c7_called": {
+      "chapter": 7,
+      "area": "Saltmere harbor",
+      "ending": "called-by-name",
+      "lines": [
+        {
+          "text": "Rill's card is the first to have its answering mark restored. The quay is awkward for an hour. Then Bren says the name, and Rill says Bren's, and the ferry takes a passenger who has to step around a person instead of a blank."
+        },
+        {
+          "speaker": "Ada",
+          "cast": "palmon",
+          "text": "One a day. I'll copy them. People will complain. People will also come to hear the next name. I'll take the complaint. I won't take another blank without a fight."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "Slow is not the same as timid. Slow is how a town eats after a shock. I'll keep lunch separate from memory. You kept your word."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "My card is still pencil. Rub it out today. I don't want to be the last unfinished name because I belong to you."
+        },
+        {
+          "text": "You rub the pencil out on the harbor desk, in front of whoever stayed to watch. {partner} says their own name once, finished, and then asks for supper."
+        },
+        {
+          "text": "The first day is Rill. The second day is the other Pell. Wick cries without apology and then flies the route with a letter that has its name restored. The town is slower than joy and faster than despair. That is enough for a beginning."
+        },
+        {
+          "speaker": "Liora",
+          "cast": "piyomon",
+          "text": "I'll light the stops in order. If a name comes back, the lamp can come back with it. Counting still helps. It just isn't a substitute for answering."
+        },
+        {
+          "text": "The morning after does not care that a choice felt final. Bread still has to be cut. A partner still has to be answered. Saltmere begins again at the size of a kitchen, which is the only size a town can actually keep."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Stay for the second day. First days are speeches. Second days are the truth."
+        },
+        {
+          "text": "Rill works the ferry the next morning and is answered by a passenger who practiced the name overnight. The practice shows. Rill accepts the clumsy saying. Clumsy is still a welcome."
+        },
+        {
+          "text": "On the seventh day of slow returns, the town holds an ordinary market. Names are used to buy bread. The market is the proof that survives the first morning's ceremony."
+        },
+        {
+          "text": "Ada posts the next day's name at dawn. People gather early, some eager, some afraid. Fear is allowed. The name is read anyway."
+        }
+      ],
+      "next": "ending_hub"
+    },
+    "c7_open_water": {
+      "chapter": 7,
+      "area": "Saltmere harbor",
+      "ending": "open-water",
+      "lines": [
+        {
+          "text": "Every rested card is opened before noon. Names come back faster than the town can set plates. Rill stands on the ferry and knows the work, and does not know what day it is. Two neighbors pack a cart and leave before evening, angry at the sudden noise of remembering."
+        },
+        {
+          "speaker": "Pell Ames",
+          "cast": "emblem-knot",
+          "text": "I can ferry people who leave. I can't make the leaving kind. You chose speed. Speed has a wake."
+        },
+        {
+          "speaker": "Holt",
+          "cast": "zudomon",
+          "text": "If the gauge was repaired, the high water stays in the channel. If it was only marked, the streets will learn the difference tonight."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I'm answered. I'm also watching people flinch at names they asked to forget. Stay with me. I don't want this victory to become another quiet."
+        },
+        {
+          "text": "By night some doors are open that were shut. Some doors are open because the people inside have gone. The partner's name is finished. The town will be years learning how to say the rest."
+        },
+        {
+          "text": "By afternoon the quay is full of people saying names as if the names might be taken back. Some reunions are clumsy and glad. Some are only noise. A child asks why the adults are crying over ordinary words. No one has a short answer."
+        },
+        {
+          "speaker": "Ada",
+          "cast": "palmon",
+          "text": "You opened every card. I will spend the next year copying what returns. Don't ask me to call it gentle. Call it complete. Complete has a cost. Pay it by staying."
+        },
+        {
+          "text": "The morning after does not care that a choice felt final. Bread still has to be cut. A partner still has to be answered. Saltmere begins again at the size of a kitchen, which is the only size a town can actually keep."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Stay for the second day. First days are speeches. Second days are the truth."
+        },
+        {
+          "text": "Pell ferries one leaving family and returns with an empty boat. The empty boat is not a moral. It is a consequence. Pell ties up and says the names of the people who stayed."
+        },
+        {
+          "text": "Rill asks what day it is, and you answer, and Rill asks again an hour later. The repetition is recovery, not failure. You answer each time."
+        },
+        {
+          "text": "By the second night some restored people sleep in the bakery because their houses forgot them faster than their neighbors did. Bren makes room. The kitchen holds."
+        }
+      ],
+      "next": "ending_hub"
+    },
+    "c7_long_rest": {
+      "chapter": 7,
+      "area": "Saltmere harbor",
+      "ending": "long-rest",
+      "lines": [
+        {
+          "text": "The Index remains. Sera adds one public hour at dusk when a rested person may ask to be answered, and must be answered if they ask. Rill asks. For one hour the quay uses the name. At the end of the hour the slate goes blank again, because that is the rule you kept."
+        },
+        {
+          "speaker": "Sera Voss",
+          "cast": "emblem-ledger",
+          "text": "You heard the rules and chose them. I will keep the borrowed day. I will also file Hanne, because you saw the exemption and I will not keep it. That is as much honesty as I have left."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I dislike this. I'll say so at supper, and at breakfast. I won't pretend a borrowed hour is the same as a finished name. If you keep this ending, keep hearing me."
+        },
+        {
+          "speaker": "Rill",
+          "cast": "gabumon",
+          "text": "An hour is not nothing. An hour is also not a life. Come to the quay at dusk if you want to hear me answered. Come in the morning if you want to see what the blank still does."
+        },
+        {
+          "text": "Saltmere sleeps earlier than it used to. The quiet holds. It is a chosen quiet, still short of a healed one. You still have a partner to feed. That work does not rest."
+        },
+        {
+          "text": "At dusk the borrowed hour begins. Rill stands on the quay and is answered by Bren, by Pell, by a child who has been practicing the name in secret. Then the hour ends. The slate goes blank. The child looks at the slate and then at Rill, confused by a town that can love on a schedule."
+        },
+        {
+          "speaker": "Ada",
+          "cast": "palmon",
+          "text": "I will keep copying the hour, and I will keep writing the names in the margin where the slate can't see. Margins are where honest clerks go when the page is owned by someone else."
+        },
+        {
+          "text": "The morning after does not care that a choice felt final. Bread still has to be cut. A partner still has to be answered. Saltmere begins again at the size of a kitchen, which is the only size a town can actually keep."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Stay for the second day. First days are speeches. Second days are the truth."
+        },
+        {
+          "text": "After the hour, Bren puts the plate back inside. The motion is careful and bitter. A scheduled kindness still requires someone to end it. Bren hates being that someone."
+        },
+        {
+          "text": "Your partner writes the disliked rule on a scrap and keeps it. If the Index stays, the objection stays visible. A kept quiet that cannot bear an objection is already lying."
+        },
+        {
+          "text": "On the third dusk your partner stands with Rill for the whole hour and leaves when the hour ends, angry and faithful. Faithfulness is not the same as approval."
+        }
+      ],
+      "next": "ending_hub"
+    },
+    "ending_hub": {
+      "chapter": 7,
+      "chapterTitle": "Chapter 7: The Seventh Day",
+      "area": "Saltmere harbor",
+      "hub": true,
+      "lines": [
+        {
+          "text": "The road stays open. Saltmere keeps whatever morning your choice made. Your partner is still here to be cared for, and still wants the ordinary things."
+        },
+        {
+          "text": "Saltmere will keep testing the ending in small ways: a missed greeting, a plate, a child asking why a name is or isn't said. The road stays open for those tests."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Walk the harbor again.",
+          "next": "ending_walk"
+        },
+        {
+          "label": "Read the journal.",
+          "next": "journal"
+        },
+        {
+          "label": "Leave the road for now.",
+          "next": "leave_story"
+        }
+      ]
+    },
+    "ending_walk": {
+      "chapter": 7,
+      "area": "Saltmere harbor",
+      "lines": [
+        {
+          "text": "You walk the quay with {partner}. The bead is only glass now. Whether the town answers a name depends on the ending you chose, and on whether anyone keeps saying it after the choice is no longer new."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "partner": {
+            "curious": "I still want to know what people do on the second day. The first day is easy.",
+            "gentle": "Stay close. Ordinary care is how I know the ending didn't take you away.",
+            "eager": "Tomorrow we check the ledger. I want to see the ink in daylight.",
+            "bold": "If anyone blanks a name again, I'll be loud on purpose.",
+            "picky": "Supper first. Then the town. I can face a town after supper.",
+            "sleepy": "Walk a little. Then sleep. Names keep better when I'm rested.",
+            "steady": "We did the hard part. Now we keep it by showing up.",
+            "stubborn": "I'm still saying my name. Let the town practice answering."
+          }
+        },
+        {
+          "text": "On the quay Bren is either setting a plate or washing one, depending on the morning your choice made. Ada is either copying a restored name or writing one in a margin. The work continues past the ending, which is how you know the ending was real."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Check on me after the town. Endings make people forget supper. I don't want to be the forgotten part of a brave day."
+        },
+        {
+          "text": "Whatever ending you chose, the quay still asks for ordinary care. {partner} wants the walk, and then food, and then the name said without ceremony. Ceremony was never the point. Answering was."
+        },
+        {
+          "text": "At the end of the walk your partner asks for the name to be said once more, finished. You say it. The quay continues. The story's last duty is ordinary."
+        },
+        {
+          "text": "You buy bread with an ordinary coin. The baker says the partner's name while wrapping it. Or does not, depending on the ending. Either way, the partner hears what the town is willing to do on a second day."
+        },
+        {
+          "text": "On the way back, {partner} counts three ordinary kindnesses: a held door, a shared heel of bread, a name answered. The count is private. It is also a way of staying in the town without pretending the town is finished."
+        },
+        {
+          "text": "The walk ends where it began, at the tide stairs, with the partner fed and the name available to anyone willing to say it."
+        }
+      ],
+      "next": "ending_hub"
+    }
+  }
+}

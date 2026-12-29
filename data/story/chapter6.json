@@ -2,231 +2,244 @@
   "nodes": {
     "c6_open": {
       "chapter": 6,
-      "chapterTitle": "Chapter 6: Cloud Shelf",
+      "chapterTitle": "Chapter 6: The Book of Names",
       "area": "Cloud Shelf",
       "lines": [
-        { "text": "Above the weather, the filed names move as cloud. A low grey bank sits over Glasswater. A thin wind keeps circling a road that no longer has Pell's stop." },
-        { "speaker": "Senn", "cast": "garudamon", "text": "I'm Senn. I deliver mail. I don't deliver endings. That's higher up, and older, and tired." },
-        { "speaker": "Senn", "cast": "garudamon", "text": "That low grey is Nim, still trying to be a laugh. That thin wind is Pell, looking for a letter that already arrived. Weather is a bad filing cabinet. It leaks. That's why Lowtide got beads." },
-        { "speaker": "{partner}", "cast": "partner", "text": "So the beads were leaks. Not the sea being mysterious. Good. I can be angry at a leak." }
+        {
+          "text": "Above the office the weather copies are kept in a long room open to the sky. Names move there as cloud when the paper below is blanked. A Garudamon stands at the rail with a mailbag that has no letters left to pretend about."
+        },
+        {
+          "speaker": "Senn",
+          "cast": "garudamon",
+          "text": "I'm Senn. I carry mail. I don't carry endings. The low grey bank over the ferry is Rill, still trying to be answered. The thin wind at the lantern stop is the other Pell, looking for a door. Weather is a bad filing cabinet. It leaks. That's why you got a bead."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "So the bead was a leak. Not the sea being mysterious. I can be angry at a leak."
+        },
+        {
+          "speaker": "Senn",
+          "cast": "garudamon",
+          "text": "Be angry accurately. Vale is higher up. Magnadramon. Vale will not choose for you. Look first. The vote tally is on the table under the rail, held down with a stone."
+        },
+        {
+          "text": "Senn walks you along the rail and names the weather copies without poetry. Grey bank, thin wind, a small bright knot that says your partner's name and loses the end. Each leak is a person the paper tried to finish erasing."
+        },
+        {
+          "speaker": "Senn",
+          "cast": "garudamon",
+          "text": "I used to think leaks were failures of storage. Now I think leaks are the names refusing the cabinet. Don't grab them. Listen. Then go read the tally like an adult."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "That bright knot is me. I don't want to be weather. I want to be at breakfast."
+        },
+        {
+          "text": "The tally stone holds the paper down. Someone expected wind. Someone did not expect readers."
+        },
+        {
+          "text": "Senn offers the mailbag as a seat for your partner. The gesture is practical. High places are cold, and cold partners make worse choices."
+        },
+        {
+          "text": "Your partner stands at the rail until the bright knot of weather says the unfinished name once more. Then the knot loosens. The partner's jaw sets. Breakfast, the partner says, and a finished name. Both."
+        }
       ],
-      "next": "c6_clouds"
+      "next": "c6_vote"
     },
-    "c6_clouds": {
+    "c6_vote": {
       "chapter": 6,
       "area": "Cloud Shelf",
       "lines": [
-        { "speaker": "Senn", "cast": "garudamon", "text": "Walk the shelf. Don't grab a cloud. Grabbing a name out of weather is how you get a flood instead of a person." },
-        { "text": "You pass a small bright knot of cloud that says {partner}'s name once, faintly, then loses it. {partner} stops." },
-        { "speaker": "{partner}", "cast": "partner", "text": "That was the echo. It's up here too. I want it back in my mouth, not in the sky." },
-        { "speaker": "Senn", "cast": "garudamon", "text": "Then don't let anyone file it to be kind. Kindness with a stamp is still a stamp." }
+        {
+          "text": "The tally is ordinary paper. Saltmere voted, eleven years ago, to rest names for one year. The count is narrow. Someone has renewed the year in the margin, again and again, in Sera's hand. The last renewal has no town mark beside it."
+        },
+        {
+          "text": "The town asked once. The clerk kept renewing the year in the margin, with no town mark beside the later lines. Those are different acts. The vote was real. The endlessness was chosen later."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "They voted for a year of quiet. They did not vote for my unfinished card."
+        },
+        {
+          "text": "You read the tally twice. The first year is signed by ordinary hands, some shaky, some proud. The renewals are a single hand growing more tired and more certain. Certainty without a new vote is how an emergency becomes a climate."
+        },
+        {
+          "speaker": "Senn",
+          "cast": "garudamon",
+          "text": "I carried the first tally to the hall. I carried none of the renewals. Nobody asked me to. That's how a clerk keeps a town from noticing its own signature."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Then the town has to notice now. Not as a mood. As a count."
+        },
+        {
+          "text": "Wind moves the weather copies. Rill's grey bank thins and gathers again, still trying to hold a shape. Below, Saltmere goes about its noon. The distance is the problem. From up here a blank looks like weather. From the quay it looks like a person waiting to be answered."
+        },
+        {
+          "text": "You count the renewals. There are ten. Ten years of a one-year vote. The number is the scandal, stated without adjectives."
+        },
+        {
+          "text": "Senn reads the first-year signatures aloud, slowly, including Pell's. Hearing the living signer named in the room makes the old vote harder to treat as weather."
+        }
       ],
-      "next": "i6_senn"
+      "set": {
+        "sawVote": true
+      },
+      "next": "c6_hanne"
+    },
+    "c6_hanne": {
+      "chapter": 6,
+      "area": "Cloud Shelf",
+      "lines": [
+        {
+          "text": "Under the tally, in a plain envelope, is a card that was never filed. The name on it is Hanne Voss. The answering mark is still open. No line has been drawn through it."
+        },
+        {
+          "speaker": "Sera Voss",
+          "cast": "emblem-ledger",
+          "text": "You found her. I wondered whether you would. Hanne was my sister. She died on the flood road. I could not work while the town said her name. I built a quiet for everyone else and kept her unfiled, because I could not bear to practice the rule on the one grief that was mine."
+        },
+        {
+          "speaker": "Sera Voss",
+          "cast": "emblem-ledger",
+          "text": "That is the third rule, broken by the clerk who wrote it. I will not ask you to pity me. I will ask you to see that the Index was never neutral. If you restore names, restore them knowing the town once wanted quiet. If you keep the Index, keep it knowing I exempted myself."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "You kept your sister's name and started a pencil card for mine. I can hold both facts. I still refuse the card."
+        },
+        {
+          "text": "Hanne's card is ordinary. The handwriting is younger than Sera's current hand. Someone once wrote the name carefully, as if care in the letters could keep a person near."
+        },
+        {
+          "speaker": "Sera Voss",
+          "cast": "emblem-ledger",
+          "text": "I told myself I kept her card because the dead should be spoken. That was a noble sentence. The truer sentence is that I could not survive my own rule. So I applied the rule outward. That is not mercy. That is a clerk protecting the one silence she cannot bear to lose."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Then stop. Not because we shouted. Because you can see the card."
+        },
+        {
+          "text": "Sera looks at Hanne's name for a long time. Looking is not yet a changed policy. It is the first hour in which the policy has been made to stand next to the grief that built it."
+        },
+        {
+          "text": "Sera does not take the card back. Leaving it on the table is the first time the private grief has been allowed to sit in public air. The allowance is small. It changes the room."
+        },
+        {
+          "text": "Hanne's card lists a trade: net mender. The detail makes the sister a person, not only Sera's wound. You read the trade aloud. Sera closes both eyes and does not stop you."
+        },
+        {
+          "text": "Outside, a gull cries. The ordinary sound returns the room to Saltmere. Grief does not get to float free of the town that housed it."
+        }
+      ],
+      "set": {
+        "sawHanne": true
+      },
+      "next": "c6_vale"
     },
     "c6_vale": {
       "chapter": 6,
       "area": "High shelf",
       "lines": [
-        { "text": "A Magnadramon lies along the shelf like a coastline. The eyes are open. The voice is plain." },
-        { "speaker": "Vale", "cast": "magnadramon", "text": "I'm Vale. Don't ask me to choose for you. I've been an ending for other people's stories. It's a dull job." },
-        { "speaker": "Vale", "cast": "magnadramon", "text": "Look at the weather. Then decide what the town can survive. Speed, patience, or a clerk with a door. None of those is clean." },
-        { "speaker": "{partner}", "cast": "partner", "partner": {
-          "curious": "If we open everything at once, do the people come back knowing the day?",
-          "gentle": "I want the choice that lets people eat afterward.",
-          "bold": "I want a fight the sky can't dodge. I know that isn't the choice.",
-          "steady": "I'll stand where you stand. Look first.",
-          "eager": "We've come this far. I want the choice said out loud.",
-          "picky": "I want the ending that still has lunch in it.",
-          "sleepy": "Wake me for the choice. I want to be awake.",
-          "stubborn": "Don't pick the quiet one just because it's easier to explain."
-        } }
+        {
+          "text": "Vale lies along the high shelf like a coastline. The eyes are open. The voice is plain."
+        },
+        {
+          "speaker": "Vale",
+          "cast": "magnadramon",
+          "text": "I'm Vale. Don't ask me to choose. I have been an ending for other people's stories. It is a dull job, and I am done lending it."
+        },
+        {
+          "speaker": "Vale",
+          "cast": "magnadramon",
+          "text": "You can return names one by one. You can open every card at once. You can keep the Index and its borrowed day. Or, if your partner trusts you enough to refuse a lonely choice, you can write a public book the town keeps without a clerk. None of those is clean. Look at who will have to live with the morning after."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "partner": {
+            "curious": "I want the choice said in facts. Who answers tomorrow?",
+            "gentle": "I want the choice that still lets people eat.",
+            "eager": "We've come this far. Ask me before you decide me.",
+            "bold": "I won't be filed, and I won't be spoken for.",
+            "picky": "I want the ending that still has lunch in it.",
+            "sleepy": "Wake me for the choice. I want to be awake for my own name.",
+            "steady": "Ask me. Then choose. I'll stand where we stand.",
+            "stubborn": "My name. My refusal. Don't spend either without me."
+          }
+        },
+        {
+          "speaker": "Vale",
+          "cast": "magnadramon",
+          "text": "People come up here wanting a clean ending. Clean endings are usually someone else's dirt, swept out of sight. Saltmere swept its grief into a ledger. If you sweep the ledger into the sea, the grief comes back wet. Choose a way that leaves the town able to tell the truth at breakfast."
+        },
+        {
+          "text": "Below, a lamp is lit on the lantern road. Someone is still keeping count. The sight is small and exact, and it makes the high shelf feel less like a throne."
+        },
+        {
+          "text": "Vale asks you to look down before you speak. From the shelf Saltmere is roofs, rope, and the thin bright of lamps. You can see Bren's bakery. You can see the ferry. You cannot see a blank from here. That is why decisions made only on high shelves go wrong."
+        },
+        {
+          "speaker": "Vale",
+          "cast": "magnadramon",
+          "text": "If your choice cannot be explained on the quay, it is not ready. Take it down with you. Let Rill hear it. Let your partner interrupt it. A choice that cannot survive interruption is a filing."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I'll interrupt. That's a promise."
+        },
+        {
+          "text": "The wind lifts a corner of the tally and the stone settles it again. Paper is easy to move. A town is not. You feel the difference in your legs, which want supper, and in your partner, who wants the same and also wants the name finished."
+        },
+        {
+          "text": "Vale's shadow covers the tally and then moves. Nothing on the shelf is trying to be mystical. The height only makes the town look simpler than it is. Vale distrusts that simplicity."
+        },
+        {
+          "text": "Vale asks your partner one question only: do you want to be chosen for, or asked? The answer will matter more than Vale's opinion, which Vale refuses to give."
+        },
+        {
+          "text": "You take the tally copy Vale allows, one page, signed by Senn as witness. A copy is not the town. It is something you can hold up on the quay."
+        }
       ],
-      "next": "c6_bondgate"
+      "next": "c6_hub"
     },
-    "c6_bondgate": {
+    "c6_hub": {
       "chapter": 6,
-      "area": "High shelf",
+      "chapterTitle": "Chapter 6: The Book of Names",
+      "area": "Cloud Shelf",
       "hub": true,
       "lines": [
-        { "speaker": "{partner}", "cast": "partner", "text": "The last choice is close enough to touch. I want to be sure we've actually been walking together." }
+        {
+          "text": "The weather copies move over Saltmere. Below, the town is setting plates, lighting lamps, and deciding what it is willing to answer."
+        },
+        {
+          "text": "Senn checks the mailbag out of habit and finds it empty. Empty is honest. The next letters will need names again, or they will need a town willing to carry blanks into daylight."
+        }
       ],
       "choices": [
-        { "label": "Ask {partner} to stay for the choice", "next": "c6_lastcare", "require": { "minBond": 3 }, "locked": "{partner} isn't sure you've been walking together." },
-        { "label": "Go home and care, then return", "next": "c6_walkback" },
-        { "label": "Wait out the night on the shelf", "next": "i6_night" },
-        { "label": "Read the journal", "next": "journal" },
-        { "label": "Return to care", "next": "leave_story" }
-      ]
-    },
-    "c6_walkback": {
-      "chapter": 6,
-      "area": "Lowtide",
-      "lines": [
-        { "speaker": "{partner}", "cast": "partner", "text": "I want food, sleep, and a day that isn't made of other people's names. The shelf will wait." },
-        { "speaker": "Len", "cast": "palmon", "text": "Good. Come back when you've both eaten. A choice made on an empty stomach is just a mood." },
-        { "text": "You care for {partner}. The road stays where you left it." }
-      ],
-      "bond": 1,
-      "next": "c6_bondgate"
-    },
-    "c6_lastcare": {
-      "chapter": 6,
-      "area": "High shelf",
-      "lines": [
-        { "text": "Before the last choice, {partner} asks for nothing heroic. A drink. A minute. Proof that tomorrow is still part of the plan." },
-        { "speaker": "{partner}", "cast": "partner", "partner": {
-          "curious": "After this, can we go somewhere the sky is only sky?",
-          "gentle": "Whatever you choose, choose it where I can see your face.",
-          "eager": "I'm ready. I'm also hungry. Both can be true.",
-          "bold": "If the sky argues, I'm still here.",
-          "picky": "I want the ending that lets us eat afterward.",
-          "sleepy": "I'm awake. Keep me that way until it's done.",
-          "steady": "I'll stand where you stand.",
-          "stubborn": "Don't pick quiet just because it's easier to explain."
-        } }
-      ],
-      "needCare": true,
-      "next": "c6_choice"
-    },
-    "c6_choice": {
-      "chapter": 6,
-      "area": "High shelf",
-      "lines": [
-        { "speaker": "Vale", "cast": "magnadramon", "text": "Three weathers. Return every name at once. Return them slowly, with the town. Or keep the Registry and let a name be borrowed for a day." },
-        { "speaker": "Vale", "cast": "magnadramon", "text": "If you forced the stair, the sky will listen to force. If you kept Len and Mira, the town can take a slower road. If you heard Aurel's own rules, you can bargain with the clerk instead of pretending he isn't there." }
-      ],
-      "choices": [
-        { "label": "Return every name at once", "next": "end_highwater", "require": { "flag": "beatRook" }, "locked": "Forcing the sky open wants the Registry stair broken first." },
-        { "label": "Return the names slowly, with the town", "next": "end_ledger", "require": { "flag": "toldVoice", "notFlag": "miraWary", "notFlag2": "beatRook" }, "locked": "The slow return needs Len's trust, Mira's trust, and a stair you didn't break." },
-        { "label": "Keep the Registry, but let names be borrowed", "next": "end_weather", "require": { "flag": "heardRules" }, "locked": "This bargain needs Aurel's own rules, said out loud." },
-        { "label": "Go back down and earn a clearer choice", "next": "c6_bondgate" }
-      ]
-    },
-    "end_highwater": {
-      "chapter": 6,
-      "chapterTitle": "Ending: High Water",
-      "area": "Cloud Shelf",
-      "lines": [
-        { "text": "You open the shelf. The names come back like a tide that forgot the stairs." },
-        { "speaker": "Senn", "cast": "garudamon", "text": "Hold on to something that isn't weather. I'm not joking." },
-        { "speaker": "{partner}", "cast": "partner", "text": "I've got you. Don't let go of the choice just because it's loud." }
-      ],
-      "next": "end_highwater2"
-    },
-    "end_highwater2": {
-      "chapter": 6,
-      "area": "Lowtide",
-      "lines": [
-        { "text": "Nim stands on the ferry and doesn't know what day it is. Brin says the day out loud, twice. Nim laughs, then sits down hard." },
-        { "speaker": "Nim", "cast": "gabumon", "text": "I remember the knot. I don't remember breakfast. Give me a minute." },
-        { "speaker": "Hobb", "cast": "gabumon", "text": "Soup's on. Complain about it. That'll help." },
-        { "text": "Some neighbors leave before evening. Remembering arrived as a flood, and not everyone wanted to stand in it." },
-        { "speaker": "Len", "cast": "palmon", "text": "You chose speed. We'll live in the splash. I'm writing names as fast as I can." }
-      ],
-      "nextIf": [
-        { "require": { "flag": "gaugeFixed" }, "next": "end_highwater_held" },
-        { "require": { "flag": "gaugeMarked" }, "next": "end_highwater_flood" }
-      ],
-      "next": "end_highwater_flood"
-    },
-    "end_highwater_held": {
-      "chapter": 6,
-      "area": "Dam",
-      "lines": [
-        { "speaker": "Holt", "cast": "zudomon", "text": "The gauge told the truth. The gate opened when it should. Lowtide is wet from the names, not from my dam." },
-        { "speaker": "{partner}", "cast": "partner", "text": "We fixed that needle. I'm glad it still works when the sky doesn't." },
-        { "speaker": "Nim", "cast": "gabumon", "text": "Give me the day in pieces. Name, breakfast, knot. I'll catch up. Don't make me do it all in the street." },
-        { "speaker": "Len", "cast": "palmon", "text": "We'll do it in pieces. Speed got them back. Care is how they stay." },
-        { "speaker": "{partner}", "cast": "partner", "text": "I'm staying. Tell me who needs a bucket and who needs a name said twice." }
-      ],
-      "ending": "high-water",
-      "reward": { "item": "sparkchip", "happiness": 1 },
-      "next": "end_stay"
-    },
-    "end_highwater_flood": {
-      "chapter": 6,
-      "area": "Lowtide",
-      "lines": [
-        { "speaker": "Holt", "cast": "zudomon", "text": "The gauge lied low. I opened late, then the street took water. We bail until morning. A mark on the stone wasn't a repair." },
-        { "speaker": "Hobb", "cast": "gabumon", "text": "Stall's wet. Soup survived. That's the report." },
-        { "speaker": "{partner}", "cast": "partner", "text": "Next time we brace the pipe. Tonight we carry buckets." },
-        { "speaker": "Nim", "cast": "gabumon", "text": "I'm back, and the stall is wet, and I still don't know the day. Hobb says it's a day for soup. I'll start there." },
-        { "speaker": "Len", "cast": "palmon", "text": "We chose speed and we skipped a repair. Both bills came due. We'll pay them. I'm still writing." },
-        { "text": "You carry buckets with {partner} until the street is walkable. The names keep arriving while you work." }
-      ],
-      "ending": "high-water",
-      "reward": { "item": "sparkchip", "happiness": 1 },
-      "next": "end_stay"
-    },
-    "end_ledger": {
-      "chapter": 6,
-      "chapterTitle": "Ending: Open Ledger",
-      "area": "Cloud Shelf",
-      "lines": [
-        { "speaker": "Vale", "cast": "magnadramon", "text": "Slow, then. Take one name down. Let the town say it. Come back tomorrow for the next." },
-        { "speaker": "{partner}", "cast": "partner", "text": "Nim first. The ferry seat has been empty long enough." }
-      ],
-      "next": "end_ledger2"
-    },
-    "end_ledger2": {
-      "chapter": 6,
-      "area": "Ledger house",
-      "lines": [
-        { "text": "Len writes Nim back into the census in ink. Hobb sets the second plate down and leaves it there. Brin saves the seat without arguing with a book." },
-        { "speaker": "Nim", "cast": "gabumon", "text": "I can see the plate. That's a stupid thing to cry about. I'm doing it anyway." },
-        { "speaker": "Len", "cast": "palmon", "text": "One name a day. Lowtide will complain about the pace and keep showing up. That's the job." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "I'll send ordinary fruit. The memory fruit stays on the branch until the person who lived the day asks for it." },
-        { "speaker": "Len", "cast": "palmon", "text": "I'm adding {partner} to the margin again. Still here. That's the whole trick." },
-        { "speaker": "{partner}", "cast": "partner", "text": "Ink, not pencil. I asked for that back in Lowtide. I'm glad someone remembered." },
-        { "speaker": "Nim", "cast": "gabumon", "text": "Tomorrow it's Pell, if Wick agrees. Then Tavi, if Mira agrees. I'll wait my turn in the mornings and complain about the pace like everyone else." },
-        { "speaker": "Wick", "cast": "patamon", "text": "I agree. I want Pell's stop lit before I fly it." },
-        { "speaker": "Hobb", "cast": "gabumon", "text": "One name a day is slow. Slow is still a plate on the stall. I'll keep setting it." },
-        { "text": "Lowtide complains, and then shows up for the next name. {partner} walks you back to the care screen when the ink dries." }
-      ],
-      "ending": "open-ledger",
-      "reward": { "item": "glowseed", "happiness": 1 },
-      "next": "end_stay"
-    },
-    "end_weather": {
-      "chapter": 6,
-      "chapterTitle": "Ending: Kept Weather",
-      "area": "Registry",
-      "lines": [
-        { "speaker": "Aurel", "cast": "magnaangemon", "text": "Then the Registry stays. A name may be borrowed for a day, and returned if the borrower asks. I remain the clerk. I won't pretend that's freedom." },
-        { "speaker": "Aurel", "cast": "magnaangemon", "text": "I also won't file a living name without asking again. You made me say the second rule out loud. I'll keep saying it where Rook can hear." },
-        { "speaker": "Rook", "cast": "metalgreymon", "text": "I'll hold him to it. That's a door I understand." }
-      ],
-      "next": "end_weather2"
-    },
-    "end_weather2": {
-      "chapter": 6,
-      "area": "Lowtide",
-      "lines": [
-        { "text": "Nim borrows a day and spends it on the ferry, visible to the whole street. At dusk Nim gives the day back, angry and practical." },
-        { "speaker": "Nim", "cast": "gabumon", "text": "It's a door with a clerk beside it. I'll take the day. I won't thank the clerk." },
-        { "speaker": "{partner}", "cast": "partner", "text": "I dislike the clerk. I can still sleep. Both facts stay true." },
-        { "speaker": "Len", "cast": "palmon", "text": "I'll write the borrowed days in the margin. If Aurel breaks the asking, I want a record." },
-        { "speaker": "Aurel", "cast": "magnaangemon", "text": "Ask me again tomorrow. I'll answer in the reading room, not from a stamp in the street." },
-        { "speaker": "Nim", "cast": "gabumon", "text": "I'll ask. I'll also keep a scrap in Hobb's apron, in case the clerk gets tired of asking." },
-        { "speaker": "{partner}", "cast": "partner", "text": "I still dislike the clerk. I'm still going to sleep. Wake me if the asking stops." },
-        { "text": "The Registry stays open. The town keeps a second list. Neither side gets to pretend the other isn't there." }
-      ],
-      "ending": "kept-weather",
-      "reward": { "item": "calmribbon" },
-      "next": "end_stay"
-    },
-    "end_stay": {
-      "chapter": 6,
-      "chapterTitle": "After the weather",
-      "area": "Lowtide",
-      "hub": true,
-      "lines": [
-        { "text": "The road is still there. Care for {partner}. The journal keeps what you chose." }
-      ],
-      "choices": [
-        { "label": "Read the journal", "next": "journal" },
-        { "label": "Walk Lowtide again", "next": "c1_hub" },
-        { "label": "Return to care", "next": "leave_story" }
+        {
+          "label": "Read the journal.",
+          "next": "journal"
+        },
+        {
+          "label": "Leave the road for now.",
+          "next": "leave_story"
+        },
+        {
+          "label": "Make the last choice.",
+          "next": "c7_gate",
+          "require": {
+            "flag": "sawHanne"
+          }
+        }
       ]
     }
   }

@@ -1,706 +1,382 @@
 {
   "nodes": {
-    "bridge_changed": {
-      "chapter": 1,
-      "chapterTitle": "The road remembers",
-      "area": "Lowtide",
-      "lines": [
-        {
-          "text": "Len looks up from the ledger when you come back. The partner beside you is not the one who left."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "Different shape. Same job, if you're still doing it. Lowtide doesn't care what you evolved into. It cares whether you came back fed."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I'm here. Tell me what I missed. I'll catch up."
-        }
-      ],
-      "next": "c1_hub"
-    },
-    "bridge_gone": {
-      "chapter": 1,
-      "chapterTitle": "The road remembers",
-      "area": "Lowtide",
-      "lines": [
-        {
-          "text": "The ledger is still open on Len's table. Nobody is walking beside you."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "Come back when you've got a partner again. The tide can hold a bead. It can't hold a conversation for you."
-        }
-      ],
-      "next": "c1_hub"
-    },
-    "journal": {
-      "area": "Journal",
-      "lines": [
-        {
-          "text": "You read back the last things the road put in front of you."
-        }
-      ],
-      "next": "journal_back"
-    },
     "c1_open": {
       "chapter": 1,
-      "chapterTitle": "Chapter 1: Lowtide Census",
+      "chapterTitle": "Chapter 1: The Blank Line",
       "area": "Tide stairs",
       "lines": [
         {
-          "text": "The tide comes in quiet. Lowtide usually argues with the water. This morning the waves set a glass bead on the bottom stair and pull back without a sound."
+          "text": "Saltmere argues with the water most mornings. This morning the tide comes in without the argument. A wave sets a glass bead on the bottom stair and draws back as if it has finished an errand."
         },
         {
-          "text": "The bead is warm. Inside it, a voice says a name, slowly, like someone checking a list."
+          "text": "The bead is warm. Inside it a voice says a name, slowly, the way a clerk checks a list. The voice reaches the last sound and stops, as if the rest of the name has been misplaced."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "That was my name."
+          "text": "That was my name. It didn't finish."
         },
         {
-          "text": "{partner} stays on the dry step. The bead clicks once against the stone and goes still."
+          "text": "{partner} stays on the dry step. The bead clicks once against the stone and goes still. Gulls work the harbor. Nobody on the quay looks down."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
           "partner": {
-            "curious": "Say it again. I want to know if it's the sea, or somebody using the sea.",
+            "curious": "Say it again. I want to know if the sea is talking, or if somebody is using the sea.",
             "gentle": "I don't like it. Can we take it to someone who keeps records?",
             "eager": "If it knows my name, it might know the next thing too. Let's find out.",
-            "bold": "If something wants my name, it can ask me while I'm looking at it.",
+            "bold": "If something wants my name, it can ask while I'm looking at it.",
             "picky": "It doesn't smell like food. I still don't want it saying me.",
             "sleepy": "I was awake. I heard it. Don't tell me I dreamed the stairs.",
             "steady": "We should show this to whoever keeps the town's names.",
             "stubborn": "That's my name. I'm not leaving it on a stair for the next tide."
           }
-        }
-      ],
-      "next": "c1_town"
-    },
-    "c1_town": {
-      "chapter": 1,
-      "area": "Lowtide",
-      "lines": [
-        {
-          "text": "Lowtide is a short street, a ferry wall, a fish stall, and a ledger house with the door propped open by a brick. People here eat on time. They also check a book before they save a seat."
         },
         {
-          "text": "A Gabumon at the stall sets out two plates, looks at the second one, and takes it back. The Gabumon frowns at the empty wood as if the wood did something rude."
+          "text": "You pick the bead up. It cools in your palm. Across the quay a Palmon is copying names from a wet slate onto a dry ledger, and frowning at a line that has no letters on it."
         },
         {
-          "speaker": "Hobb",
-          "cast": "gabumon",
-          "text": "Don't stand in the splash. If you're looking for the census, Len's up the steps. If you're looking for breakfast, I'm right here, and I'm not in the mood for riddles."
+          "text": "Saltmere is built on answering. The bakery sets a heel of bread on the sill if the baker knows who is hungry. The ferry keeps a seat if someone says the passenger's name before the rope is thrown. Children learn the rule before they learn the tide table: if you are called, you answer, and if you answer, you are still here."
+        },
+        {
+          "text": "That is why a blank line on a harbor slate is not a clerical error. It is a person the town has agreed not to finish."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Breakfast sounds better than the bead. Can we do both?"
-        }
-      ],
-      "next": "c1_len"
-    },
-    "c1_len": {
-      "chapter": 1,
-      "area": "Ledger house",
-      "lines": [
-        {
-          "text": "The ledger house smells like salt and pencil shavings. A Palmon sits at the table with a thick book and a cup that's gone cold."
+          "text": "I like this town's rule. Say the name. Get an answer. Don't make me guess whether I'm wanted."
         },
         {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "I'm Len. I'm a Palmon, and I keep the census. If you're here to tell me the tide is trying to be poetic, take a number. Hobb already used that one."
+          "text": "On the quay, two deckhands argue about a knot and then laugh. The laugh uses no names. Saltmere is still capable of ordinary noise. That is what makes the blank line feel like a decision rather than a mood."
         },
         {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "If a name is wrong, sit down. The book is how we know who gets a plate, a peg, and a knock on the door when the dam complains."
+          "text": "A clerk's runner crosses the quay with a slate under one arm and does not look at the stairs. The runner's hurry is ordinary. Ordinary hurry is how a blank arrives without a scene."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "A bead on the stairs said my name. We brought it."
-        }
-      ],
-      "next": "c1_blank"
-    },
-    "c1_blank": {
-      "chapter": 1,
-      "area": "Ledger house",
-      "lines": [
-        {
-          "text": "Len turns the book around. One line is blank where a name should be. The blank is neat. No scratch, no tear."
+          "text": "You look back at the bead once more before crossing the quay. It does not speak again. The silence after a half-finished name is its own kind of sentence."
         },
         {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "That line was Nim. Gabumon. Ferry hand. Worked with Brin. I wrote the name myself last month."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "Names don't erase themselves. Somebody filed this one. And before you ask: I saw Nim on the ferry wall yesterday. Nim waved. I waved back. Then I opened the book and the line was gone."
-        },
-        {
-          "text": "Through the open door, a Gabumon with a rope burn on one arm walks past the stall. Hobb says something short. The Gabumon laughs and keeps walking. Len does not look up."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "If you can still see Nim, good. Half the street can't. They walk around the space and don't know why their shoulder feels crowded."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "Here's what the blank costs, so you don't have to guess. Hobb stops saving the second plate. Brin stops saving the seat. If someone gets hurt on the ferry, I don't have a name to send help to. That's not poetry. That's a missing person with a pulse."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Then we find out who filed it. And we keep saying Nim until the book catches up."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "Yes. Start with the town. People talk when they're fed and annoyed. Hobb is both."
-        }
-      ],
-      "next": "c1_choice_voice"
-    },
-    "c1_choice_voice": {
-      "chapter": 1,
-      "area": "Ledger house",
-      "lines": [
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "You've still got the bead in your hand. I haven't asked. I will, if you make me guess."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "partner": {
-            "curious": "I'd tell her. If my name is next, I want the person with the book to know.",
-            "gentle": "She looks tired. The truth might help her more than a secret.",
-            "eager": "Tell her. Then we can go find Nim.",
-            "bold": "Hiding it makes us look like we're with whoever filed the line.",
-            "picky": "I don't like carrying a secret and a bead. Pick one.",
-            "sleepy": "If we tell her now, maybe I can nap after.",
-            "steady": "Your call. I'll back whichever one you can say out loud.",
-            "stubborn": "Don't hide my name to be polite. I didn't agree to that."
-          }
+          "text": "The tide stairs are slick. You take them slowly. {partner} takes them more slowly still, watching the bead as if it might finish the name if watched hard enough. It does not."
         }
       ],
       "choices": [
         {
-          "label": "Tell Len the bead said {partner}'s name",
-          "next": "c1_told",
+          "label": "Take the bead to the copyist.",
+          "next": "c1_ada",
           "set": {
-            "toldVoice": true
+            "toldAda": true
           },
           "bond": 1
         },
         {
-          "label": "Keep the bead quiet for now",
-          "next": "c1_kept",
+          "label": "Pocket the bead and ask only about the blank line.",
+          "next": "c1_ada_hide",
           "set": {
-            "keptVoice": true
+            "hidBead": true
           }
         }
       ]
     },
-    "c1_told": {
+    "c1_ada": {
       "chapter": 1,
-      "area": "Ledger house",
+      "area": "Harbor ledger",
       "lines": [
         {
-          "text": "Len writes nothing down. The pencil stays on the table."
+          "text": "The Palmon does not look up until the bead clicks on the wood. Then the pencil stops."
         },
         {
-          "speaker": "Len",
+          "speaker": "Ada",
           "cast": "palmon",
-          "text": "Good. A stolen name usually practices on somebody living. Keep {partner} where I can see them, and say the name out loud when you walk the street. Loud is useful here."
+          "text": "I'm Ada. I copy the harbor ledger. Don't thank me for noticing. Noticing is the job, and lately the job is going badly."
+        },
+        {
+          "text": "Ada turns the ledger so you can see. Most lines hold a name, a trade, and a mark for whether the person answered roll this morning. One line holds a trade and a mark, and no name."
+        },
+        {
+          "speaker": "Ada",
+          "cast": "palmon",
+          "text": "That line was Rill yesterday. Gabumon. Ferry hand. Rill answered roll. I watched Rill answer. This morning the slate came up blank where the name should be, and my pencil copied the blank because that is what copyists do."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "I can do loud. I don't like being looked at like a missing page, but I can do loud."
+          "text": "The bead said my name and then lost the end of it. Is that the same blank?"
         },
         {
-          "speaker": "Len",
+          "speaker": "Ada",
           "cast": "palmon",
-          "text": "Eat before you wander. Heroes who faint are just luggage, and I don't store luggage."
+          "text": "I don't know yet. I know Rill is still on the quay. I saw Rill an hour ago, coiling a line nobody handed back. If you want the truth, start there. And keep that bead where I can see it. Secrets make bad ink."
+        },
+        {
+          "text": "Ada shows you yesterday's copy, kept against the rule. Rill's name is there in yesterday's ink, ordinary and complete. The two pages side by side are the proof. A name did not fade. It was removed."
+        },
+        {
+          "speaker": "Ada",
+          "cast": "palmon",
+          "text": "I kept the old copy because I was afraid of my own pencil. Fear made me a better clerk than obedience did. Take that as a warning, not a compliment."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Yesterday my name was safe. Today a bead practiced it. I don't want a yesterday copy of myself. I want tomorrow."
+        },
+        {
+          "text": "Ada copies the next line with deliberate care, as if neatness could keep the rest of the ledger from catching the blank. The pencil does not shake. The jaw does."
+        },
+        {
+          "text": "You ask whether a blank can be reversed. Ada says the ledger has no column for return. That absence is policy, not an accident of the form."
+        },
+        {
+          "text": "Ada offers you the blotter copy for one minute, then takes it back. The ledger's danger is not only what it blanks. It is how quickly a true page can be made unofficial."
         }
       ],
-      "next": "c1_hub"
+      "next": "c1_rill"
     },
-    "c1_kept": {
+    "c1_ada_hide": {
       "chapter": 1,
-      "area": "Ledger house",
+      "area": "Harbor ledger",
       "lines": [
         {
-          "text": "You put the bead away. Len watches the shape of your hand and lets it pass."
+          "text": "You keep the bead in your pocket. Ada sees your hand stay there and does not ask. The pencil taps the blank line twice."
         },
         {
-          "speaker": "Len",
+          "speaker": "Ada",
           "cast": "palmon",
-          "text": "Fine. Secrets mildew in this town. If it starts smelling, come back and we'll open a window."
+          "text": "I'm Ada. I copy the harbor ledger. You came over because of the blank, or because of something else. I'll take the blank. The something else can wait until you decide I'm worth the trouble."
+        },
+        {
+          "speaker": "Ada",
+          "cast": "palmon",
+          "text": "That line was Rill yesterday. Gabumon. Ferry hand. Rill is still on the quay, coiling a line nobody takes. People walk past. I walked past once this morning and hated myself for it. Go and see. Then decide what you're carrying."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
           "partner": {
-            "curious": "We're telling later, right? I don't want my name sitting in a pocket.",
-            "gentle": "I'll keep quiet if you want. I still wish she knew.",
-            "eager": "Are we telling later? Whispering is hard for me.",
-            "bold": "Hiding a warning is a waste of a good warning.",
-            "picky": "Pockets are for snacks. This is not a snack.",
-            "sleepy": "I'll forget and then remember and be annoyed. Just so you know.",
-            "steady": "I'll watch the door. You can decide when to say it.",
-            "stubborn": "The bead said me. It wasn't yours to hide."
+            "curious": "We're hiding it. I can feel the hiding. It sits wrong.",
+            "gentle": "Ada looks tired. Maybe we tell later, when telling is safer.",
+            "eager": "I want to show it. Waiting feels like losing time.",
+            "bold": "Hiding a name is a poor way to keep it.",
+            "picky": "Fine. Pocket. But I'm not pretending I didn't hear it.",
+            "sleepy": "If we hide it, I still heard it. Hiding doesn't unsay a thing.",
+            "steady": "We can tell Ada later. We should still go to Rill.",
+            "stubborn": "I'm not showing my name to a ledger until I know who writes the blanks."
           }
+        },
+        {
+          "text": "The bead warms your pocket while Ada talks. Hiding it does not make the blank less blank. It only delays the moment Ada can help you read it. Delay has a cost, even when fear makes the delay feel wise."
+        },
+        {
+          "text": "Ada slides yesterday's copy under the blotter when the runner passes. The old name survives because someone hid a page. Hiding, here, is not only your habit."
         }
       ],
-      "next": "c1_hub"
+      "next": "c1_rill"
     },
-    "c1_hub": {
+    "c1_rill": {
       "chapter": 1,
-      "chapterTitle": "Chapter 1: Lowtide Census",
-      "area": "Lowtide",
-      "hub": true,
+      "area": "Ferry quay",
       "lines": [
         {
-          "text": "Lowtide is small enough to cross and easy enough to lose a person in. {partner} waits for you to pick a direction."
+          "text": "Rill is easy to find and hard to keep in view. A Gabumon stands at the bollard with a wet coil over one shoulder. Two deckhands pass close enough to brush the coil. Neither says Rill's name. One says, to the air, that the line ought to be stowed."
+        },
+        {
+          "speaker": "Rill",
+          "cast": "gabumon",
+          "text": "You can see me. Good. Most of them can see me too. Seeing isn't the trouble. Answering is."
+        },
+        {
+          "speaker": "Rill",
+          "cast": "gabumon",
+          "text": "Yesterday I told the harbor office that an unanswered name is not safer than a spoken one. This morning my line on the slate was blank. Pell still knows the weight of my work. Pell does not say my name where the office can hear. I don't blame Pell. I blame the quiet."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Does it hurt? Being looked through?"
+        },
+        {
+          "speaker": "Rill",
+          "cast": "gabumon",
+          "text": "It hurts like missing a step you have taken every day. Your foot still knows the stair. The stair has stopped agreeing."
+        },
+        {
+          "text": "Rill nods toward the bakery, where a Gabumon is setting a plate on the outer sill and turning the plate so the warm side faces the quay."
+        },
+        {
+          "speaker": "Rill",
+          "cast": "gabumon",
+          "text": "Bren still feeds me. Bren says my name inside the shop, with the door shut. If you want to understand Saltmere, watch who still sets a plate."
+        },
+        {
+          "text": "You say Rill's name. Rill answers at once, too quickly, like someone catching a cup before it falls."
+        },
+        {
+          "speaker": "Rill",
+          "cast": "gabumon",
+          "text": "Thank you. Don't make a ceremony of it. Ceremony is how people avoid doing it again tomorrow."
+        },
+        {
+          "text": "A woman with a basket hears the name, hesitates, and walks on. Her hesitation is the whole town in one motion: the old habit rising, the new rule pressing it down."
+        },
+        {
+          "speaker": "Rill",
+          "cast": "gabumon",
+          "text": "She almost answered. Almost is a cruel distance. If you stay in Saltmere, you'll see a lot of almost."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I don't want to become an almost."
+        },
+        {
+          "text": "Rill finishes the coil and sets it where a deckhand will find it without having to ask. The work continues. The unanswered work is the insult inside the labor."
+        },
+        {
+          "text": "Rill shows you the ferry roster from last week, copied by hand. The name is there. Rill keeps the copy in a boot, which is a sad library and a working one."
+        },
+        {
+          "text": "You ask what Rill needs today, not in the abstract. Rill says: a passenger who says the name before stepping around me. You can be that passenger. It is not enough. It is a start."
         }
       ],
-      "choices": [
+      "next": "c1_bren"
+    },
+    "c1_bren": {
+      "chapter": 1,
+      "area": "Bakery sill",
+      "lines": [
         {
-          "label": "Hobb's stall",
-          "next": "c1_hobb"
+          "speaker": "Bren",
+          "cast": "gabumon",
+          "text": "If you're here to tell me the ledger is right, buy bread somewhere else. If you're hungry, say so. I can still hear hungry."
         },
         {
-          "label": "Talk with Nim",
-          "next": "c1_nim",
-          "require": {
-            "flag": "metHobb"
-          },
-          "locked": "Hobb hasn't pointed Nim out yet."
+          "text": "Bren slides the sill plate a finger's width farther out, then wipes flour from the counter with more force than flour requires."
         },
         {
-          "label": "Tide stairs",
-          "next": "c1_stairs"
+          "speaker": "Bren",
+          "cast": "gabumon",
+          "text": "Rill ate here yesterday and argued with me about salt. This morning two customers asked who the plate was for. I said a friend. They nodded as if friend were a kind of weather. I am tired of weather."
         },
         {
-          "label": "Nim's peg on the ferry wall",
-          "next": "c1_peg"
-        },
-        {
-          "label": "Sit with {partner} by the nets",
-          "next": "c1_nets"
-        },
-        {
-          "label": "Hear Len and Hobb argue",
-          "next": "i1_argue",
-          "require": {
-            "flag": "metHobb"
-          },
-          "locked": "Hobb hasn't come up from the stall yet."
-        },
-        {
-          "label": "Ask Nim about the clerk",
-          "next": "i1_nim",
-          "require": {
-            "flag": "metNim"
-          },
-          "locked": "You haven't spoken with Nim yet."
-        },
-        {
-          "label": "Check on Pip",
-          "next": "i1_pip",
-          "require": {
-            "flag": "calmedAgumon"
-          },
-          "locked": "Pip will only talk if you calmed the shed."
-        },
-        {
-          "label": "Ask Len about the margin",
-          "next": "i1_margin"
-        },
-        {
-          "label": "Visit Clack again",
-          "next": "i1_clack",
-          "require": {
-            "flag": "panDone"
-          },
-          "locked": "Clack still has the pan."
-        },
-        {
-          "label": "Carry Hobb's name scraps to Len",
-          "next": "side_scrap",
-          "require": {
-            "flag": "calmedAgumon",
-            "notFlag": "scrapDone"
-          },
-          "locked": "Hobb only asks for this after Pip trusts you."
-        },
-        {
-          "label": "Night walk with Nim",
-          "next": "i1_night",
-          "require": {
-            "flag": "metNim"
-          },
-          "locked": "Nim hasn't talked with you yet."
-        },
-        {
-          "label": "Ask Len about the clerk",
-          "next": "c1_ask"
-        },
-        {
-          "label": "Tell Len about the bead",
-          "next": "c1_confess",
-          "require": {
-            "flag": "keptVoice",
-            "notFlag": "toldVoice"
-          },
-          "locked": "You already told Len, or you never kept the bead quiet."
-        },
-        {
-          "label": "Follow Pip, the scared Agumon",
-          "next": "c1_pip",
-          "require": {
-            "notFlag": "agumonDone"
+          "speaker": "{partner}",
+          "cast": "partner",
+          "partner": {
+            "curious": "Who told the office to blank the line?",
+            "gentle": "Can we sit where Rill can see the plate? So it isn't only a plate.",
+            "eager": "We'll help. Tell us who took the pan, or the name, or both.",
+            "bold": "Say Rill's name out here. I'll stand with you.",
+            "picky": "The bread smells right. The quiet doesn't.",
+            "sleepy": "I'll stay awake for this. Someone should.",
+            "steady": "We'll eat, and then we'll look for whoever writes the blanks.",
+            "stubborn": "I'm saying Rill. Rill. There. The sill can hear it."
           }
         },
         {
-          "label": "Look for Hobb's missing pan",
-          "next": "side_pan",
-          "require": {
-            "flag": "panAsked",
-            "notFlag": "panDone"
-          },
-          "locked": "Hobb hasn't asked about the pan yet."
+          "speaker": "Bren",
+          "cast": "gabumon",
+          "text": "Kest took my good pan at dawn. Kabuterimon. Meant to mend the handle and walked off proud of the shine. I need the pan. I also need someone to find Tov. Agumon. Tov ran toward the net shed with a slip of paper and a face like a slammed door."
         },
         {
-          "label": "Evening at the ledger house",
-          "next": "c1_evening",
-          "require": {
-            "flag": "metHobb"
-          },
-          "locked": "Walk the town a little before evening."
+          "text": "Bren sets two heels of bread on the counter, then adds a third and looks at the quay, where Rill is still coiling line."
         },
         {
-          "label": "Read the journal",
-          "next": "journal"
+          "speaker": "Bren",
+          "cast": "gabumon",
+          "text": "Eat. Then choose who you help first. I can wait for a pan. Tov might not wait for sense."
         },
         {
-          "label": "Take the Glasswater road",
-          "next": "c1_leave",
-          "require": {
-            "flag": "agumonDone",
-            "flag2": "sawEvening"
-          },
-          "locked": "Settle Pip, and stay through Len's evening, before you leave."
+          "text": "Inside the shop the oven throws a dry heat. Bren works dough with the concentration of someone keeping a thought from becoming a sentence. The sentence, when it comes, is about food, because food is safer than grief and just as necessary."
         },
         {
-          "label": "Return to care",
-          "next": "leave_story"
+          "speaker": "Bren",
+          "cast": "gabumon",
+          "text": "Rill likes the heel, not the soft middle. The office can blank a line. It can't blank a preference. I keep the preference. It's a small loyalty. Small loyalties are what I have left that don't require a vote."
+        },
+        {
+          "text": "Bren wraps the heels and does not ask you to be heroes. The asking is in the plate on the sill, and in the third heel set aside for a person the slate denies."
+        },
+        {
+          "text": "A customer buys bread and asks Bren who the sill plate is for. Bren says a friend. The customer accepts the word and does not ask for the name. The acceptance is polite and terrible."
+        },
+        {
+          "text": "Bren cuts the heel thicker than usual. The thickness is not generosity for its own sake. It is a way to make sure Rill can work the afternoon."
+        },
+        {
+          "text": "Before you go, Bren packs two heels for the road and refuses payment. Payment would make the gift smaller. The refusal is gruff and clear."
+        },
+        {
+          "text": "The oven ticks. Bren listens to it the way other people listen for a name. When the tick stays even, Bren nods, and the nod means the morning can continue."
+        }
+      ],
+      "needCare": true,
+      "choices": [
+        {
+          "label": "Go to the net shed and find Tov.",
+          "next": "c1_tov"
+        },
+        {
+          "label": "Find Kest and the missing pan.",
+          "next": "c1_kest"
         }
       ]
     },
-    "c1_hobb": {
-      "chapter": 1,
-      "area": "Market stall",
-      "lines": [
-        {
-          "text": "Hobb flips a fillet and doesn't smile. The second plate is back on the stall, then gone again, like Hobb can't decide what the book is allowed to cost."
-        },
-        {
-          "speaker": "Hobb",
-          "cast": "gabumon",
-          "text": "Nim worked the ferry with Brin. Then Nim's peg stayed tied and the ledger got polite about the empty line. You want food, or you want that?"
-        },
-        {
-          "speaker": "Hobb",
-          "cast": "gabumon",
-          "text": "Nim's right there, if your eyes still work. By the rope coil. Don't point. Pointing makes the ones who can't see him nervous."
-        },
-        {
-          "text": "Nim is coiling rope. The knot is neat. Two neighbors step around Nim without looking, the way people step around a puddle they refuse to admit."
-        },
-        {
-          "speaker": "Hobb",
-          "cast": "gabumon",
-          "text": "Also, a Kabuterimon walked off with my pan. Said it was a shield. Shields don't need seasoning. Bring it back and I'll tell you who asked about the blank line."
-        },
-        {
-          "text": "Hobb sets a smaller plate near {partner} without asking."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "partner": {
-            "picky": "I'll eat it. I'm still checking whether the salt is trying to be clever.",
-            "eager": "Food and a missing pan. We can do both before lunch.",
-            "sleepy": "I'll eat slowly. I'm still listening.",
-            "gentle": "Thank you. Nim looks lonely even with Hobb watching.",
-            "bold": "If people are walking through Nim, I want names.",
-            "curious": "Can Nim hear us? I'm going to ask.",
-            "steady": "We'll find the pan. Then we'll hear the rest.",
-            "stubborn": "I'm eating. I'm also not pretending Nim isn't there."
-          }
-        }
-      ],
-      "set": {
-        "panAsked": true,
-        "metHobb": true
-      },
-      "next": "c1_hub"
-    },
-    "c1_nim": {
-      "chapter": 1,
-      "area": "Ferry wall",
-      "lines": [
-        {
-          "text": "Nim looks up when you stop. Up close, the rope burn is real, and so is the laugh Nim was saving for Hobb."
-        },
-        {
-          "speaker": "Nim",
-          "cast": "gabumon",
-          "text": "You can see me. Good. Say my name once, so I know it isn't a trick of the light."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Nim."
-        },
-        {
-          "speaker": "Nim",
-          "cast": "gabumon",
-          "text": "Thanks. Yesterday Len waved at me and then asked Hobb who left the rope out. I'm still here. I still eat. I just don't land anywhere people keep lists."
-        },
-        {
-          "speaker": "Nim",
-          "cast": "gabumon",
-          "text": "A clerk with white wings asked me if I'd rather be safe than spoken about. I said a name isn't safer for being unspoken. He thanked me. I hate that."
-        },
-        {
-          "speaker": "Nim",
-          "cast": "gabumon",
-          "text": "If you find where they put the line, don't bring it back as a speech. Bring it back so Brin saves my seat without having to argue with a book."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We'll remember you on purpose. That's not the same as a speech."
-        }
-      ],
-      "set": {
-        "metNim": true
-      },
-      "bond": 1,
-      "next": "c1_hub"
-    },
-    "c1_stairs": {
-      "chapter": 1,
-      "area": "Tide stairs",
-      "lines": [
-        {
-          "text": "The stairs are wet in the shape of feet that aren't there now. A second bead has arrived. This one is empty. No voice. Just weight."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I'm not stepping on those prints. They stop in the middle of a stair, like the walker got edited."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "Empty beads started last week. Before that, the tide only brought back lost things. Now it brings back the space where a thing was."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "Don't smash it. I want to know if it stays empty, or if it learns a name by sitting near one."
-        }
-      ],
-      "set": {
-        "sawEmptyBead": true
-      },
-      "next": "c1_hub"
-    },
-    "c1_peg": {
-      "chapter": 1,
-      "area": "Ferry wall",
-      "lines": [
-        {
-          "text": "Nim's peg still has a knot. The rope is dry. Hobb is standing close enough to stop anyone helpful."
-        },
-        {
-          "speaker": "Hobb",
-          "cast": "gabumon",
-          "text": "If I untie it, the wall agrees Nim is gone. I'm not ready to help the wall."
-        },
-        {
-          "speaker": "Hobb",
-          "cast": "gabumon",
-          "text": "You keep your partner's name where people can hear it. Loud is fine. Loud is a kind of rope."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "partner": {
-            "curious": "If I say Nim's name at the peg, does the knot count as an answer?",
-            "gentle": "I won't touch it. Hobb's keeping it for a reason.",
-            "bold": "Nim. There. The wall heard a living mouth.",
-            "sleepy": "I'll lean here and listen to the water. The knot can stay.",
-            "eager": "We could retie it tighter. That feels like doing something.",
-            "picky": "The rope smells like old fish. I'm not judging. I'm noticing.",
-            "steady": "We'll leave the knot. We'll remember the peg.",
-            "stubborn": "Nobody unties it while I'm standing here."
-          }
-        }
-      ],
-      "set": {
-        "sawPeg": true
-      },
-      "next": "c1_hub"
-    },
-    "c1_nets": {
+    "c1_tov": {
       "chapter": 1,
       "area": "Net shed",
       "lines": [
         {
-          "text": "For a minute there's no clerk and no ledger. {partner} picks dried salt off a net and waits to see if you'll sit down too."
+          "text": "The net shed smells of tar and wet rope. Tov stands behind a stack of floats, holding a paper slip in both hands. The slip is blank. Tov keeps rubbing it with a thumb, as if letters might come back if the paper is warmed."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "partner": {
-            "curious": "If the bead said my name, does the sea know me, or did someone tell the sea?",
-            "gentle": "You don't have to fix the town before lunch. I checked. Lunch is allowed.",
-            "eager": "We can do the stairs again. I want to see if the bead says it twice.",
-            "bold": "If a clerk comes back, I want to be standing, not surprised.",
-            "picky": "Hobb's fish was fine. The salt on this net is not food. I'm only saying.",
-            "sleepy": "I can help after a nap. The nap is part of the help.",
-            "steady": "Tell me the next true thing. I'll keep up.",
-            "stubborn": "I'm not a missing page. If Len writes me in, I want ink, not pencil."
-          }
-        },
-        {
-          "text": "You sit. {partner} stays close until the tide turns over once."
-        }
-      ],
-      "bond": 1,
-      "next": "c1_hub"
-    },
-    "c1_ask": {
-      "chapter": 1,
-      "area": "Ledger house",
-      "lines": [
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "A clerk came through. Polite. White wings. MagnaAngemon, if you want the species and not the manners."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "He asked who would miss Nim if Nim were kept safe. I told him missing and safe aren't the same thing. He thanked me. I hate being thanked for a warning."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "He left a blank slip on my table, like a receipt. I burned the edge. The blank didn't catch. Paper that won't burn has been filed."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "So he's real. Good. Real people can be asked to stop."
-        }
-      ],
-      "set": {
-        "heardClerk": true
-      },
-      "next": "c1_hub"
-    },
-    "c1_confess": {
-      "chapter": 1,
-      "area": "Ledger house",
-      "lines": [
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "You're back with the face people make before they admit a pocket. Go on."
-        },
-        {
-          "text": "You tell Len the bead said {partner}'s name on the first morning."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "Late is better than never. Next time, say it while the bead is still warm. I'll still write {partner} in the margin. Margin means still here."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Thank you for saying it. I didn't like being a secret."
-        }
-      ],
-      "set": {
-        "toldVoice": true
-      },
-      "bond": 1,
-      "next": "c1_hub"
-    },
-    "c1_pip": {
-      "chapter": 1,
-      "area": "Net shed",
-      "lines": [
-        {
-          "text": "An Agumon is wedged behind the net shed, holding a census slip that isn't theirs. The slip is blank. Pip's shoulders are up around their ears."
-        },
-        {
-          "speaker": "Pip",
+          "speaker": "Tov",
           "cast": "agumon",
-          "text": "It had my friend's smell. Then the smell went out of it. I only wanted to keep the paper."
-        },
-        {
-          "speaker": "Pip",
-          "cast": "agumon",
-          "text": "If you take it, I won't have anything left that remembers them. If I keep it, Len will say I stole a blank. I don't know which is worse."
+          "text": "Don't come closer. I said don't. This was Pell's delivery slip. It had a name on it. I watched the name go. I didn't take it. I watched."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "partner": {
-            "bold": "Pip's scared. Scared can still swing. I'm watching the slip, not picking a fight yet.",
-            "gentle": "I'll sit down. The shed doesn't have to feel like a trap.",
-            "stubborn": "I want the slip handed over. I can wait. I won't pretend I don't want it.",
-            "curious": "Ask what the friend's name was. If Pip can still say it, that's a fact.",
-            "eager": "We can walk Pip to Len together. Nobody has to shout.",
-            "picky": "The slip smells like nothing. That's the problem, isn't it?",
-            "sleepy": "I'm awake enough for this. Don't rush Pip.",
-            "steady": "Let's hear Pip out before we decide."
-          }
+          "text": "We're not here to take the paper. We're here because you ran."
+        },
+        {
+          "speaker": "Tov",
+          "cast": "agumon",
+          "text": "A clerk asked me who would miss the name if it rested. I said I would. Then the slip went blank in my hands. If I give it back, they'll ask me again. If I keep it, I'm holding nothing and it still feels stolen."
+        },
+        {
+          "text": "Tov's shoulders are up. The shed is small. A wrong step will turn fear into a swing."
+        },
+        {
+          "text": "The floats knock softly when the harbor wind finds the shed door. Tov flinches at the sound and then hates the flinch. Fear has made the room smaller than it is."
+        },
+        {
+          "speaker": "Tov",
+          "cast": "agumon",
+          "text": "I used to run deliveries with Pell. Not the ferry master. The courier. We raced the lantern road and argued about whose wings were louder. Then Pell's name went, and I kept the slip because it was the last thing with Pell's route on it. Now even the route is a blank with a house number. A house number is a cruel way to remember a friend."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "You kept the slip because you miss Pell. That's allowed. Give us the clerk's name if you can. Then sit down before the fear swings for you."
+        },
+        {
+          "text": "Tov looks at the blank paper as if it might still defend itself. Outside, a gull complains. The ordinary sound makes the shed feel briefly less like a trap."
+        },
+        {
+          "text": "Tov admits the slip once had a second line: return if unanswered. The second line faded with the name. Even the instruction to keep trying was taken."
         }
       ],
       "choices": [
         {
-          "label": "Ask {partner} to speak gently",
+          "label": "Sit down and let Tov keep the blank slip.",
           "next": "c1_calm",
-          "require": {
-            "minHappiness": 2
+          "set": {
+            "calmedTov": true
           },
-          "locked": "{partner} is too unsettled to sound gentle. Care first."
+          "bond": 1
         },
         {
-          "label": "Stand ready. This may become a fight",
+          "label": "Step in and take the slip before Tov tears it.",
           "next": "c1_fight"
         }
       ]
@@ -710,51 +386,57 @@
       "area": "Net shed",
       "lines": [
         {
-          "text": "{partner} talks until Pip's shoulders drop. The slip stays blank. Pip cries without drama, which is worse."
+          "text": "You sit on a coil of rope. {partner} sits too, not touching Tov, close enough that the shed feels less like a trap."
         },
         {
-          "speaker": "Pip",
+          "speaker": "Tov",
           "cast": "agumon",
-          "text": "My friend's name is Sera. I can still say it. The paper can't. If paper can forget, what am I supposed to hold?"
+          "text": "You're not grabbing. All right. The clerk was Sera Voss. Human. Harbor office. Sera talks like a closed book and thanks you for answers you didn't mean to give."
+        },
+        {
+          "speaker": "Tov",
+          "cast": "agumon",
+          "text": "I told Sera I would miss the name. I shouldn't have said it so fast. Now I keep thinking the blank is my fault."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Hold the name. We'll take the paper to Len. You can come too, if you want a witness who isn't scared of you."
+          "text": "Missing someone is not a crime. If they punish that, the punishment is the wrong thing."
         },
         {
-          "speaker": "Pip",
+          "speaker": "Tov",
           "cast": "agumon",
-          "text": "I'll come. If the clerk asks who misses Sera, I want to be in the room."
+          "text": "If you go to the office, tell them I still have the slip. Tell them it's blank. I want that said where someone writes it down."
+        },
+        {
+          "text": "Sitting down changes the shed. Tov's shoulders drop a fraction. The blank slip stays in Tov's hands, which is the point. You did not win an object. You kept a frightened person from becoming only a fight."
+        },
+        {
+          "text": "Before you leave, Tov asks you to tell Wick that the slip is safe. The request is small. It reconnects two people the blanks tried to separate."
         }
       ],
-      "set": {
-        "agumonDone": true,
-        "calmedAgumon": true
-      },
-      "bond": 1,
-      "reward": {
-        "happiness": 1
-      },
-      "next": "c1_hub"
+      "next": "c1_after_tov"
     },
     "c1_fight": {
       "chapter": 1,
       "area": "Net shed",
       "lines": [
         {
-          "speaker": "Pip",
+          "speaker": "Tov",
           "cast": "agumon",
-          "text": "Don't come closer. I said don't."
+          "text": "I said don't."
         },
         {
-          "text": "Pip panics and swings. This isn't a duel. It's a scared Agumon in a small room. You can still get hurt."
+          "text": "Tov panics and swings. This is not a duel. It is a scared Agumon in a small room. You can still get hurt."
+        },
+        {
+          "text": "The floats scatter. Tov's swing is wild and frightened, aimed at the fear more than at you. {partner} moves to keep the blow from becoming worse. The shed door bangs once in the wind."
         }
       ],
       "needCare": true,
       "battle": {
         "foeId": "agumon",
-        "name": "Pip",
+        "name": "Tov",
         "hp": 18,
         "power": 14,
         "strength": 2,
@@ -768,9 +450,12 @@
       "area": "Net shed",
       "lines": [
         {
-          "speaker": "Len",
+          "speaker": "Ada",
           "cast": "palmon",
-          "text": "Not like this. Your partner is still learning their own weight. Walk them, feed them, let them grow. The shed will still be here."
+          "text": "Not like this. Your partner is still learning their own weight. Walk them, feed them, let them grow. The shed will still be here, and so will Tov, if you come back quieter."
+        },
+        {
+          "text": "Ada walks you away from the shed and does not scold. The advice is practical: food, rest, growth. Tov can wait. A partner who cannot stand a frightened swing cannot yet carry this road."
         }
       ],
       "next": "c1_hub"
@@ -780,231 +465,412 @@
       "area": "Net shed",
       "lines": [
         {
-          "text": "Pip sits down hard, more embarrassed than beaten. The blank slip slides across the boards."
+          "text": "Tov sits down hard among the floats. The blank slip is crumpled and still blank."
         },
         {
-          "speaker": "Pip",
+          "speaker": "Tov",
           "cast": "agumon",
-          "text": "I know. I know. Take it to Len. I don't want it anymore. And don't ask me to stand in a room with you later. I won't."
+          "text": "You won. I still don't have the name back. Winning didn't write it."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "We got the paper. We didn't get Pip. That's going to matter."
+          "text": "I didn't want to hit you. I wanted you to stop swinging."
+        },
+        {
+          "speaker": "Tov",
+          "cast": "agumon",
+          "text": "Then say that next time before the door shuts. Sera asked who would miss the name. I said I would. That's all I know, and I know it too well."
+        },
+        {
+          "text": "Tov rubs a bruised knuckle and looks at the floats as if they had betrayed the shed. You did not get the name back. You did get the clerk's name, and a frightened person still standing. Both facts travel with you."
         }
       ],
       "set": {
-        "agumonDone": true,
-        "foughtPip": true
+        "foughtTov": true
       },
-      "next": "c1_hub"
+      "next": "c1_after_tov"
     },
     "c1_fight_lose": {
       "chapter": 1,
       "area": "Net shed",
       "lines": [
         {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "I pulled you both out. Losing is information. Heal, then decide whether you're here to win or to listen. Pip's still behind the shed."
-        }
-      ],
-      "next": "c1_hub"
-    },
-    "c1_evening": {
-      "chapter": 1,
-      "area": "Ledger house",
-      "lines": [
-        {
-          "text": "Evening makes the ledger look kinder than it is. Len sharpens a pencil until the point is almost rude."
+          "text": "Tov stops swinging the moment you step back. The fear leaves Tov's face and is replaced by shame, which is not an improvement."
         },
         {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "People think a census is a list of who exists. It's a list of who we've agreed to notice. Agreement can be edited. That's why I keep the book where I sleep."
-        },
-        {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "If you stay the night in Lowtide, lock nothing. Locks make the clerk curious. And eat. I can hear {partner} thinking about the stall from here."
-        },
-        {
-          "speaker": "Hobb",
-          "cast": "gabumon",
-          "text": "Soup's on. Nim hated this soup. Said it tasted like the ferry rope. Nim ate two bowls anyway. That's how you know someone belongs. They complain and stay."
-        },
-        {
-          "text": "Hobb pushes the heel of the bread toward {partner}. Nim sits on the step outside, visible to you, eating from a bowl Hobb set down without looking at the book."
-        },
-        {
-          "speaker": "Nim",
-          "cast": "gabumon",
-          "text": "If you leave tomorrow, leave with the blank slip and a true sentence. The clerk likes visitors who arrive already convinced."
+          "speaker": "Tov",
+          "cast": "agumon",
+          "text": "I didn't mean to land it. Go and eat. Come back when you're not dizzy. I'll still be here. Nobody else is coming."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "I'm convinced of lunch. The rest I'm still checking."
+          "text": "We'll come back. Next time we sit down first."
+        },
+        {
+          "text": "You sit on the lane stones until the dizziness thins. Tov brings a float for you to lean on, ashamed and trying. The shame is not a lesson you asked for. It is still information: fear can be met without a win."
+        }
+      ],
+      "next": "c1_hub"
+    },
+    "c1_after_tov": {
+      "chapter": 1,
+      "area": "Net shed",
+      "lines": [
+        {
+          "text": "Outside, the harbor has gone on with its ropes and its gulls. Tov stays in the doorway, holding the blank slip against the light as if light were a kind of ink."
+        },
+        {
+          "text": "Tov stays in the shed doorway until you are halfway down the lane, then goes back to the blank slip. The paper is still blank. Tov's hands are steadier than they were."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Find Kest and Bren's pan.",
+          "next": "c1_kest",
+          "require": {
+            "notFlag": "sawKest"
+          }
+        },
+        {
+          "label": "Go back to Bren.",
+          "next": "c1_return_bren"
+        }
+      ]
+    },
+    "c1_kest": {
+      "chapter": 1,
+      "area": "Mending stall",
+      "lines": [
+        {
+          "text": "Kest has the pan on a bench and is polishing it past usefulness. The handle is mended. The shine is the point now."
+        },
+        {
+          "speaker": "Kest",
+          "cast": "kabuterimon",
+          "text": "I'm Kest. I mend things. Bren's pan was going to fail at the rivet. I fixed the rivet. I may have kept the pan longer than a mend requires."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Bren is baking without it. The sill plate is doing a pan's job."
+        },
+        {
+          "speaker": "Kest",
+          "cast": "kabuterimon",
+          "text": "Then I should return it. I know. Returning means walking into the shop and hearing Bren be right. I can do that if someone walks with me. Or you can take the pan and spare me the sentence."
+        },
+        {
+          "text": "The mended pan catches the light and throws it onto the stall wall. Kest has polished the rivet until it looks like jewelry. The work is good. The delay is the problem."
+        },
+        {
+          "speaker": "Kest",
+          "cast": "kabuterimon",
+          "text": "I fix things because broken things make sense. A rivet fails for a reason. A blank name fails for a reason too, and nobody will tell me the reason in words I can mend. So I stayed here and made the pan perfect. Perfect was easier than Bren's face."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Bren doesn't need perfect. Bren needs the pan, and maybe you in the doorway. Come if you can. If you can't, say so plainly."
+        },
+        {
+          "text": "Kest turns the pan once more, then stops polishing. Stopping is the first honest motion."
+        },
+        {
+          "text": "Kest shows the old rivet, saved in a tin. The failed piece is kept as proof the mend was needed. Kest understands evidence. Returning the pan is the harder evidence."
+        }
+      ],
+      "set": {
+        "sawKest": true
+      },
+      "choices": [
+        {
+          "label": "Walk Kest back to the bakery with the pan.",
+          "next": "c1_pan_return",
+          "set": {
+            "returnedPan": true
+          },
+          "bond": 1
+        },
+        {
+          "label": "Take the pan and let Kest avoid the shop.",
+          "next": "c1_pan_carry",
+          "set": {
+            "carriedPan": true
+          }
+        }
+      ]
+    },
+    "c1_pan_return": {
+      "chapter": 1,
+      "area": "Bakery sill",
+      "lines": [
+        {
+          "text": "Bren takes the pan, checks the rivet, and grunts. Kest studies the floor."
+        },
+        {
+          "speaker": "Bren",
+          "cast": "gabumon",
+          "text": "Good mend. Late return. I'll use it. That's the thanks you're getting."
+        },
+        {
+          "speaker": "Bren",
+          "cast": "gabumon",
+          "text": "Since you brought it yourselves, I'll tell you the rest. Sera came at dawn and asked who would miss Rill if the name rested. I said I would. Sera wrote that down. I should have lied. I didn't."
+        },
+        {
+          "speaker": "Kest",
+          "cast": "kabuterimon",
+          "text": "Sera asked me too. I said the pan would miss its owner. Sera did not write that down. Objects are safer to miss."
+        },
+        {
+          "text": "Kest stands in the bakery doorway as if the doorway might reject the visit. Bren's grunt is not warm. It is accepting. The pan goes back on its hook. The shop sounds like itself again."
+        }
+      ],
+      "next": "c1_return_bren"
+    },
+    "c1_pan_carry": {
+      "chapter": 1,
+      "area": "Bakery sill",
+      "lines": [
+        {
+          "text": "You carry the pan in. Kest does not follow. Bren takes it, checks the rivet, and looks past you at the empty doorway."
+        },
+        {
+          "speaker": "Bren",
+          "cast": "gabumon",
+          "text": "Kest hid. Fine. The pan is home. I had more to say if Kest had come to hear it. You'll get the short version: Sera asked questions at dawn. I answered one. I wish I hadn't."
+        },
+        {
+          "text": "The pan is heavier than it looks. Kest watches from the stall and does not follow. Bren's thanks is a nod. The missing conversation sits in the doorway like a third person."
+        }
+      ],
+      "next": "c1_return_bren"
+    },
+    "c1_return_bren": {
+      "chapter": 1,
+      "area": "Bakery sill",
+      "lines": [
+        {
+          "text": "The third heel of bread is gone from the counter. On the quay, Rill is eating with the plate held close, as if the plate might be argued away."
+        },
+        {
+          "text": "Bren checks the sill, the oven, and the quay in that order. The order is how Bren stays useful. Rill lifts the plate in a small salute that nobody else on the street acknowledges."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Find Tov in the net shed.",
+          "next": "c1_tov",
+          "require": {
+            "notFlag": "calmedTov",
+            "notFlag2": "foughtTov"
+          }
+        },
+        {
+          "label": "Stay until evening and watch the tide.",
+          "next": "c1_evening"
+        }
+      ]
+    },
+    "c1_evening": {
+      "chapter": 1,
+      "area": "Tide stairs",
+      "lines": [
+        {
+          "text": "Evening tide comes in louder than the morning did. A second bead arrives on the bottom stair. This one is empty. No voice. No unfinished name. It is only glass, and that is worse, because it means the first bead was not a trick of the water."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "The empty one is a warning. Or a practice. I don't know which. I know I want supper, and I know I want my name to stay finished."
+        },
+        {
+          "speaker": "Ada",
+          "cast": "palmon",
+          "text": "I saw the second bead from the ledger desk. I'm not asking you to be brave. I'm asking you to be exact. Tomorrow the ferry still runs. Rill still works it, whether the slate agrees or not. If you mean to follow this, follow it fed."
+        },
+        {
+          "text": "Ada looks at your pocket, or at the bead if you showed it, and writes nothing. For Ada, not writing is a kind of decision."
+        },
+        {
+          "text": "You sit on the dry stair until the harbor lamps come on. Ada closes the ledger with the blank line still blank. Closing a book does not close a fact."
+        },
+        {
+          "speaker": "Ada",
+          "cast": "palmon",
+          "text": "People will tell you the Index is mercy. Ask them who is spared. The rested person still has to eat. The spared person is the neighbor who no longer has to feel the inconvenience of care."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "If my name goes blank, will you still set a plate? Don't answer pretty. Answer true."
+        },
+        {
+          "text": "The question waits. The right answer is not a speech. It is breakfast, and the name said while the bread is cut."
+        },
+        {
+          "text": "The empty bead leaves a wet ring on the stair. By morning the ring will be gone. Ada marks the spot with chalk so the fact outlasts the tide."
+        },
+        {
+          "text": "You pocket the empty bead beside the first. Two pieces of glass, one that spoke and one that refused. Together they are harder to dismiss than either alone."
         }
       ],
       "set": {
         "sawEvening": true
       },
-      "reward": {
-        "happiness": 1
-      },
       "next": "c1_hub"
     },
-    "c1_leave": {
+    "c1_hub": {
       "chapter": 1,
-      "area": "Ferry road",
+      "chapterTitle": "Chapter 1: The Blank Line",
+      "area": "Saltmere harbor",
+      "hub": true,
       "lines": [
         {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "I'm writing {partner}'s name in the margin, not the census. Margin means still here."
+          "text": "The harbor keeps its ordinary noises. Rope, gulls, Bren's oven. Under those noises the blank line stays blank."
         },
         {
-          "speaker": "Len",
-          "cast": "palmon",
-          "text": "Go to Glasswater. Brin ferries what the tide won't explain. Brin's a Gomamon, and Brin will pretend not to care. Don't believe the pretending."
+          "text": "If you are still in the harbor, the work is unfinished. Tov, Kest, the evening bead, and the ferry are not side errands. They are how Saltmere shows you what a blank does to a day."
         },
         {
-          "speaker": "Nim",
-          "cast": "gabumon",
-          "text": "Tell Brin the ferry knot was the left one. Brin always ties the right and swears otherwise."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I'll remember the knot. And the soup. Mostly the soup."
-        },
-        {
-          "text": "Len puts a tide-smooth glass bead in your care, empty now, and tells you not to let it learn a new name by accident."
-        }
-      ],
-      "needCare": true,
-      "set": {
-        "leftLowtide": true
-      },
-      "reward": {
-        "item": "tideglass"
-      },
-      "next": "road_glass"
-    },
-    "side_pan": {
-      "chapter": 1,
-      "area": "Rock shelf",
-      "lines": [
-        {
-          "text": "On the rock shelf above the tide, a Kabuterimon has Hobb's pan strapped across one arm like a shield. The pan still smells like fish."
-        },
-        {
-          "speaker": "Clack",
-          "cast": "kabuterimon",
-          "text": "I'm Clack. A shield should be wide. This one is wide. I'll return it when the town is less pointy."
-        },
-        {
-          "speaker": "Clack",
-          "cast": "kabuterimon",
-          "text": "The clerk said the rocks would be safer if nobody argued. Then he walked off with a blank slip, and the rocks stayed pointy. I kept the pan."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Hobb wants the pan back. We can trade, or we can stand here until Clack gets bored."
+          "text": "The harbor board still shows Rill's trade beside a blank. Someone has chalked the name back in small letters under the blank. By afternoon the chalk is smudged. The smudge is a fight, not a victory."
         }
       ],
       "choices": [
         {
-          "label": "Offer a smooth stone for the pan",
-          "next": "side_pan_trade",
-          "bond": 1
-        },
-        {
-          "label": "Let {partner} wait Clack out",
-          "next": "side_pan_ask",
+          "label": "Look for Tov.",
+          "next": "c1_tov",
           "require": {
-            "personality": "stubborn"
-          },
-          "locked": "This works if {partner} is stubborn enough to outlast a beetle."
+            "notFlag": "calmedTov",
+            "notFlag2": "foughtTov"
+          }
         },
         {
-          "label": "Leave it for now",
-          "next": "c1_hub"
+          "label": "Look for Kest.",
+          "next": "c1_kest",
+          "require": {
+            "notFlag": "sawKest"
+          }
+        },
+        {
+          "label": "Tell Ada about the hidden bead.",
+          "next": "c1_confess",
+          "require": {
+            "flag": "hidBead",
+            "notFlag": "toldAda"
+          }
+        },
+        {
+          "label": "Wait for the evening tide.",
+          "next": "c1_evening",
+          "require": {
+            "anyFlag": [
+              "calmedTov",
+              "foughtTov"
+            ],
+            "flag2": "sawKest"
+          }
+        },
+        {
+          "label": "Read the journal.",
+          "next": "journal"
+        },
+        {
+          "label": "Leave the road for now.",
+          "next": "leave_story"
+        },
+        {
+          "label": "Take the ferry toward the reeds.",
+          "next": "c1_chapel",
+          "require": {
+            "flag": "sawEvening",
+            "flag2": "sawKest"
+          }
         }
       ]
     },
-    "side_pan_trade": {
+    "c1_confess": {
       "chapter": 1,
-      "area": "Rock shelf",
+      "area": "Harbor ledger",
       "lines": [
         {
-          "text": "Clack turns the stone over twice, checking the edges."
+          "speaker": "Ada",
+          "cast": "palmon",
+          "text": "You hid it. Then you brought it. I'll take the second act. Put it on the desk."
         },
         {
-          "speaker": "Clack",
-          "cast": "kabuterimon",
-          "text": "Round. Hard to stab with. Acceptable. Tell Hobb the dent was already thinking about happening."
+          "text": "Ada listens to the unfinished name and writes the fact of the bead, not the name, in the margin of the ledger."
         },
         {
-          "text": "The pan comes home smelling like tide."
+          "speaker": "Ada",
+          "cast": "palmon",
+          "text": "Late truth is still truth. Don't make me drag the next one out of you."
+        },
+        {
+          "text": "Ada writes the bead into the margin and underlines the hour. The underline is for Ada, not for you. A late truth still needs a record, or it becomes another story that can be blanked."
         }
       ],
       "set": {
-        "panDone": true
-      },
-      "reward": {
-        "happiness": 1
-      },
-      "next": "side_pan_hobb"
-    },
-    "side_pan_ask": {
-      "chapter": 1,
-      "area": "Rock shelf",
-      "lines": [
-        {
-          "text": "{partner} doesn't raise a voice. {partner} simply doesn't leave. Clack lasts four minutes, then sighs the pan back into the world."
-        },
-        {
-          "speaker": "Clack",
-          "cast": "kabuterimon",
-          "text": "Fine. Take it. Stubborn is also a shield. I respect the method. I don't enjoy it."
-        }
-      ],
-      "set": {
-        "panDone": true
+        "toldAda": true
       },
       "bond": 1,
-      "next": "side_pan_hobb"
+      "next": "c1_hub"
     },
-    "side_pan_hobb": {
+    "c1_chapel": {
       "chapter": 1,
-      "area": "Market stall",
+      "chapterTitle": "Chapter 1: The Blank Line",
+      "area": "Harbor chapel",
       "lines": [
         {
-          "text": "Hobb inspects the pan, finds one new dent, and decides not to mention it."
+          "text": "The harbor chapel is unlocked and almost unused. Salt on the sill. A book on the lectern, swollen with damp. No one is preaching. The room has the quiet of a place that used to hold funerals and now holds storage."
         },
         {
-          "speaker": "Hobb",
-          "cast": "gabumon",
-          "text": "The clerk asked Brin who would notice a missing ferry hand. Brin said everyone. The clerk wrote that down like a recipe."
+          "speaker": "Ada",
+          "cast": "palmon",
+          "text": "I come here when the ledger makes me angry. Not to pray at the blanks. To remember that Saltmere once had words for grief that were not procedures."
         },
         {
-          "speaker": "Hobb",
-          "cast": "gabumon",
-          "text": "You brought the pan back. So you get the rest. He asked me too. I said I'd notice. He smiled like I'd agreed to stop."
+          "text": "Ada opens the book to a page marked by a ferry ticket. The print is old. Ada reads without raising the voice, as if the room itself were tired of speeches."
         },
         {
-          "speaker": "Nim",
+          "speaker": "Ada",
+          "cast": "palmon",
+          "text": "And the Lord said unto Cain, Where is Abel thy brother? And he said, I know not: Am I my brother's keeper? And he said, What hast thou done? the voice of thy brother's blood crieth unto me from the ground."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Rill isn't in the ground. Rill is on the quay. The question still fits. Are we keepers, or are we people who say we don't know?"
+        },
+        {
+          "speaker": "Ada",
+          "cast": "palmon",
+          "text": "That's the whole argument. The Index answers Cain's question with a stamp. I want a town that answers with a plate, a seat, and a name. If you ride tomorrow, take that with you. Don't take a slogan."
+        },
+        {
+          "text": "You leave the chapel. The ferry ticket stays in the book. Outside, Rill is coiling line in the last light, visible, unanswered by the two deckhands who pass, answered when {partner} says the name and waits."
+        },
+        {
+          "speaker": "Rill",
           "cast": "gabumon",
-          "text": "I noticed you noticing. That's been the whole week."
+          "text": "I heard. Do it again in the morning. Repetition is how a town learns. The Index knows that. That's why it fears the saying."
+        },
+        {
+          "text": "Night follows. There is still bread to eat, and a partner to put to bed, and a road that will not get shorter because you understood a verse."
+        },
+        {
+          "text": "Outside the chapel the tide has turned. The book stays behind. The verse does not solve the blank. It refuses the excuse that not knowing is the same as innocence."
+        },
+        {
+          "text": "Ada closes the swollen book and leaves the ferry ticket where it was. The chapel does not become a headquarters. It remains a room where a question can be asked without a stamp."
+        },
+        {
+          "text": "You stand a moment longer in the salt air outside. The question from the book does not make you noble. It makes the next choice harder to dodge. That is enough for a chapel that no longer pretends to run the town."
         }
       ],
-      "set": {
-        "hobbTold": true
-      },
-      "next": "c1_hub"
+      "next": "c1_night"
     }
   }
 }
