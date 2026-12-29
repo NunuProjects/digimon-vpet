@@ -958,6 +958,7 @@
       { id: "pace", label: "Pace" },
       { id: "music", label: "Music" },
       { id: "sfx", label: "Effects" },
+      { id: "look", label: "Look" },
       { id: "export", label: "Export Save" },
       { id: "import", label: "Import Save" },
       { id: "reset", label: "New Egg" },
@@ -1072,6 +1073,12 @@
     else if (item.id === "music") toggleMusic();
     else if (item.id === "sfx") toggleSfx();
     else if (item.id === "reset") requestNewEgg();
+    else if (item.id === "look") {
+      const picker = document.querySelector(".theme-picker");
+      if (picker) picker.scrollIntoView({ behavior: "smooth", block: "center" });
+      uiScreen = "home";
+      render();
+    }
     else if (item.id === "export") exportSave();
     else if (item.id === "import") importSave();
   }
@@ -1093,7 +1100,14 @@
       if (item.id === "music") label = musicOn ? "Music: On" : "Music: Off";
       if (item.id === "sfx") label = sfxOn ? "Effects: On" : "Effects: Off";
       if (item.id === "lights") label = state.lightsOn ? "Lights Off" : "Lights On";
-      li.textContent = label;
+      const icon = document.createElement("span");
+      icon.className = "menu-icon";
+      icon.dataset.icon = item.id;
+      icon.setAttribute("aria-hidden", "true");
+      const text = document.createElement("span");
+      text.textContent = label;
+      li.appendChild(icon);
+      li.appendChild(text);
       if (index === menuIndex) li.classList.add("active");
       li.addEventListener("click", () => {
         menuIndex = index;

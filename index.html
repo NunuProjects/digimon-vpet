@@ -14,9 +14,16 @@
       <p class="sub">One partner, a small handheld, and a care loop that keeps going.</p>
     </header>
 
-    <section class="device" aria-live="polite">
+    <section class="theme-picker" aria-label="Device look">
+      <p class="theme-label">Device look</p>
+      <div id="theme-list" class="theme-list"></div>
+    </section>
+
+    <section class="device" id="device" aria-live="polite">
+      <div class="device-mark" aria-hidden="true"></div>
       <div class="bezel">
         <div class="screen" id="screen">
+          <div class="screen-scene" aria-hidden="true"></div>
           <div id="egg-view" class="view">
             <div class="egg" id="egg-shell" aria-hidden="true"></div>
             <p id="egg-name" class="pet-name">Plain Egg</p>
@@ -30,7 +37,7 @@
               <span id="call-badge" class="call-badge hidden" aria-label="Calling for attention">CALL</span>
               <span id="sleep-badge" class="sleep-badge hidden">Zzz</span>
             </div>
-            <div id="sprite" class="sprite" aria-hidden="true"></div>
+            <div class="sprite-frame"><div id="sprite" class="sprite" aria-hidden="true"></div></div>
             <div id="mess-row" class="mess-row" aria-hidden="true"></div>
             <p id="pet-name" class="pet-name">Botamon</p>
             <p id="pet-stage" class="pet-stage">Baby</p>
@@ -161,10 +168,10 @@
       </div>
 
       <div class="controls" id="main-controls">
-        <button id="left-btn" type="button" aria-label="Previous">◀</button>
-        <button id="ok-btn" type="button">OK</button>
-        <button id="right-btn" type="button" aria-label="Next">▶</button>
-        <button id="back-btn" type="button">Back</button>
+        <button id="left-btn" type="button" aria-label="Previous"><span>◀</span></button>
+        <button id="ok-btn" type="button"><span>OK</span></button>
+        <button id="right-btn" type="button" aria-label="Next"><span>▶</span></button>
+        <button id="back-btn" type="button"><span>Back</span></button>
       </div>
       <p class="pad-help">Arrows move, Enter confirms, Esc goes back.</p>
     </section>
@@ -182,6 +189,7 @@
 
     <p class="note">Sprites come from the animation set in this repo. <a href="assets/animations/gallery.html">View all animations</a> · <a href="docs/vpet-research.md">Care research</a></p>
   </main>
+  <script src="theme.js"></script>
   <script src="config.js"></script>
   <script>
     (function () {

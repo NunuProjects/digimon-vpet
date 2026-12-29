@@ -8,7 +8,7 @@ const out = join(root, "public");
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-for (const name of ["index.html", "styles.css", "game.js", "creatures.js", "online.js", "config.js", ".nojekyll"]) {
+for (const name of ["index.html", "styles.css", "game.js", "creatures.js", "online.js", "config.js", "theme.js", ".nojekyll"]) {
   cpSync(join(root, name), join(out, name));
 }
 cpSync(join(root, "data"), join(out, "data"), { recursive: true });
