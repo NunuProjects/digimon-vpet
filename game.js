@@ -77,6 +77,10 @@
     installStatus: document.getElementById("install-status"),
     installBtn: document.getElementById("install-btn"),
     bookSprite: document.getElementById("book-sprite"),
+    bookDetail: document.getElementById("book-detail"),
+    statusSprite: document.getElementById("status-sprite"),
+    statusName: document.getElementById("status-name"),
+    statusMeta: document.getElementById("status-meta"),
     bookProgress: document.getElementById("book-progress"),
     bookName: document.getElementById("book-name"),
     bookStage: document.getElementById("book-stage"),
@@ -185,6 +189,7 @@
     book: null,
     visit: null,
     story: null,
+    status: null,
   };
   const spriteLoads = {};
   const BATTLE_ANIMS = ["battle_idle", "attack", "special", "guard", "dodge", "hit", "ko", "victory", "defeat"];
@@ -970,6 +975,10 @@
       await ensureSprite("visit", els.visitSprite, visitCard.pet.creatureId, { loop: "greet" });
       return;
     }
+    if (uiScreen === "status") {
+      await ensureSprite("status", els.statusSprite, currentCreature().id, { loop: restingLoop() });
+      return;
+    }
     if (uiScreen === "book") {
       const id = rosterIds()[bookIndex];
       const known = Boolean(collection.raised[id] || collection.met[id]);
@@ -1171,6 +1180,8 @@
 
   function renderMenuList() {
     const items = currentMenu();
+    const hero = document.querySelector(".more-hero");
+    if (hero) hero.hidden = uiScreen !== "menu";
     els.menuTitle.textContent = uiScreen === "options" ? "Settings" : uiScreen === "online" ? "Online" : "More";
     const signature = [uiScreen, menuIndex, state.frozen, paceId, musicOn, sfxOn, state.lightsOn, items.map((item) => item.id).join(",")].join("|");
     if (signature === menuSignature && els.menuList.childElementCount === items.length) return;
@@ -1254,6 +1265,16 @@
     render();
   }
 
+  function storyScene(area) {
+    const name = String(area || "").toLowerCase();
+    if (/cloud|shelf|memory/.test(name)) return "cloud";
+    if (/registry|ledger|reading|stacks|journal/.test(name)) return "registry";
+    if (/orchard|cellar|packing/.test(name)) return "orchard";
+    if (/lantern|market|shrine|ditch|roost/.test(name)) return "lantern";
+    if (/glass|ferry|reed|wreck|dam/.test(name)) return "glasswater";
+    return "lowtide";
+  }
+
   function renderStory() {
     const api = window.VPET_STORY;
     if (!api || !api.isReady()) {
@@ -1276,6 +1297,7 @@
     const chapterNumber = node.chapter || story.chapter;
     els.storyChapter.textContent = node.chapterTitle || (chapterTitles[chapterNumber - 1] ? `Chapter ${chapterNumber}: ${chapterTitles[chapterNumber - 1]}` : `Chapter ${chapterNumber}`);
     els.storyArea.textContent = node.area || "";
+    if (els.storyView) els.storyView.dataset.scene = storyScene(node.area);
     const speaker = api.fill(line.speaker || "", ctx);
     els.storySpeaker.hidden = !speaker;
     els.storySpeaker.textContent = speaker;
@@ -1500,9 +1522,11 @@
     const known = raised || met;
     els.bookProgress.textContent = `${discoveredCount()} / ${ids.length} found`;
     els.bookSprite.classList.toggle("unknown", !known);
+    if (els.bookDetail) els.bookDetail.classList.toggle("unknown-entry", !known);
     if (!known) {
       els.bookSprite.classList.remove("anim-ready");
-      els.bookSprite.style.background = "#7a8a72";
+      els.bookSprite.style.background = "";
+      els.bookSprite.innerHTML = "";
       els.bookName.textContent = "???";
       els.bookStage.textContent = stageInfo(creature.stage).label;
       els.bookFlags.textContent = "Not raised or met yet.";
@@ -1545,7 +1569,14 @@
       }
       const label = document.createElement("span");
       label.textContent = known ? creature.name : "???";
-      btn.appendChild(sprite);
+      if (!known) {
+        const mark = document.createElement("span");
+        mark.className = "unknown-mark";
+        mark.textContent = "?";
+        btn.appendChild(mark);
+      } else {
+        btn.appendChild(sprite);
+      }
       btn.appendChild(label);
       btn.addEventListener("click", () => {
         bookIndex = index;
@@ -3088,7 +3119,7 @@
       state.battlesLost = Number(params.get("losses") || 0);
       recordRaised(state.creatureId);
       updatePersonality();
-      setFeedback(`Test jump: ${currentCreature().name}.`);
+      setFeedback("");
     }
     if (params.get("mistakes") && state.hatched) {
       state.careMistakes = Math.max(0, Number(params.get("mistakes")) || 0);
@@ -3139,6 +3170,10 @@
       els.evolveText.textContent = evolveLine + awayNote;
     } else if (uiScreen === "status") {
       showView("status");
+      const sheetPet = currentCreature();
+      paintSprite(els.statusSprite, sheetPet);
+      if (els.statusName) els.statusName.textContent = sheetPet.name;
+      if (els.statusMeta) els.statusMeta.textContent = `${stageInfo(sheetPet.stage).label} · ${personalityInfo().name}`;
       els.meterHunger.textContent = hearts(state.hunger);
       els.meterStrength.textContent = hearts(state.strengthHearts);
       els.meterHappy.textContent = hearts(state.happiness);

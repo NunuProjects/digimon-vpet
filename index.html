@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#142033" />
+  <meta name="theme-color" content="#1f7a62" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="V-Pet" />
@@ -14,41 +14,163 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <svg class="icon-sheet" aria-hidden="true">
+    <symbol id="i-feed" viewBox="0 0 24 24"><path d="M15.2 3.6c2.6.4 4.2 2.6 3.8 5-.4 2.6-2.6 4-5 4.4l-1.2 3.2-2.2-1.2 1.4-3.2C9.2 11.2 7.4 9.4 7.6 7c.2-2.4 2.4-4 4.8-3.6.9.1 1.8.2 2.8.2z"/><path d="M8.4 16.2c-1.8.2-3.4 1.4-3 2.8.4 1.2 2.2.8 3.4-.4l1.2-1.4z"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24"><rect x="2.6" y="9.2" width="3.2" height="5.6" rx="1"/><rect x="6.2" y="7.2" width="3.2" height="9.6" rx="1"/><rect x="14.6" y="7.2" width="3.2" height="9.6" rx="1"/><rect x="18.2" y="9.2" width="3.2" height="5.6" rx="1"/><rect x="9.2" y="10.6" width="5.6" height="2.8" rx="1"/></symbol>
+    <symbol id="i-clean" viewBox="0 0 24 24"><path d="M12 2.8 13.5 8 18.8 9.4 13.5 10.8 12 16 10.5 10.8 5.2 9.4 10.5 8z"/><path d="M18.2 14.2 19 16.6 21.4 17.4 19 18.2 18.2 20.6 17.4 18.2 15 17.4 17.4 16.6z"/></symbol>
+    <symbol id="i-sleep" viewBox="0 0 24 24"><path d="M14.6 3.8A8 8 0 1 0 20 16.2 6.6 6.6 0 0 1 14.6 3.8z"/><path d="M16.6 5.2h4.2l-4.2 4.2h4.2v1.6h-6.4V9.6z"/></symbol>
+    <symbol id="i-heal" viewBox="0 0 24 24"><path d="M9.2 3.4h5.6v5.8H20.6v5.6h-5.8v5.8H9.2v-5.8H3.4V9.2h5.8z"/></symbol>
+    <symbol id="i-praise" viewBox="0 0 24 24"><path d="M12 20.2S4.6 15.6 4.6 10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.4 2.8c0 5.4-7.4 10-7.4 10z"/></symbol>
+    <symbol id="i-lights" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><rect x="11.1" y="2.2" width="1.8" height="3.2" rx="0.9"/><rect x="11.1" y="18.6" width="1.8" height="3.2" rx="0.9"/><rect x="2.2" y="11.1" width="3.2" height="1.8" rx="0.9"/><rect x="18.6" y="11.1" width="3.2" height="1.8" rx="0.9"/><rect x="4.4" y="4.4" width="1.8" height="3.2" rx="0.9" transform="rotate(-45 5.3 6)"/><rect x="17.8" y="16.4" width="1.8" height="3.2" rx="0.9" transform="rotate(-45 18.7 18)"/><rect x="16.4" y="4.4" width="3.2" height="1.8" rx="0.9" transform="rotate(-45 18 5.3)"/><rect x="4.4" y="17.8" width="3.2" height="1.8" rx="0.9" transform="rotate(-45 6 18.7)"/></symbol>
+    <symbol id="i-battle" viewBox="0 0 24 24"><path d="M4.2 19.6 13.4 8.2l2.2 1.8L6.4 21.2z"/><path d="M14.2 3.6 20.4 9.8 17.6 11.2 12.8 6.4z"/><path d="M3.4 14.2 8.8 19.6 7.2 21.2 1.8 15.8z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.6 11.4 12 4.2l8.4 7.2h-2.2V20H5.8v-8.6H3.6z"/><path d="M10 20v-5.4h4V20z" fill="#1c2b24"/></symbol>
+    <symbol id="i-status" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.2 19.6c.7-3.8 3.2-5.8 6.8-5.8s6.1 2 6.8 5.8z"/></symbol>
+    <symbol id="i-story" viewBox="0 0 24 24"><path d="M5.2 4.2h10.2A3 3 0 0 1 18.4 7.2V20H8A2.8 2.8 0 0 0 5.2 22.4V4.2z"/><rect x="8.2" y="8" width="6.6" height="1.6" rx="0.8" fill="#1c2b24"/><rect x="8.2" y="11.4" width="4.8" height="1.6" rx="0.8" fill="#1c2b24"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3.8 4.8h7.2v14.4H3.8z"/><path d="M13 4.8h7.2v14.4H13z"/><rect x="11" y="4.8" width="2" height="14.4"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.8 4.8 7.6 12l7.2 7.2-1.8 1.8L4 12l8.9-9z"/></symbol>
+    <symbol id="i-guard" viewBox="0 0 24 24"><path d="M12 2.8 20 5.8v5.8c0 4.8-3.1 7.8-8 9.2-4.9-1.4-8-4.4-8-9.2V5.8z"/></symbol>
+    <symbol id="i-burst" viewBox="0 0 24 24"><path d="M12 2.4 14.1 9h6.7l-5.4 4 2.1 6.6L12 15.8 6.5 19.6 8.6 13 3.2 9h6.7z"/></symbol>
+    <symbol id="i-meat" viewBox="0 0 24 24"><path d="M15.2 3.6c2.6.4 4.2 2.6 3.8 5-.4 2.6-2.6 4-5 4.4l-1.2 3.2-2.2-1.2 1.4-3.2C9.2 11.2 7.4 9.4 7.6 7c.2-2.4 2.4-4 4.8-3.6.9.1 1.8.2 2.8.2z"/><path d="M8.4 16.2c-1.8.2-3.4 1.4-3 2.8.4 1.2 2.2.8 3.4-.4l1.2-1.4z"/></symbol>
+    <symbol id="i-protein" viewBox="0 0 24 24"><path d="M7.4 3.8h9.2l2.4 6.2-7 10.2-7-10.2z"/></symbol>
+  </svg>
+
   <div class="app" id="screen">
     <div id="egg-view" class="view egg-view">
-      <div class="habitat habitat-nest" aria-hidden="true">
-        <div class="sky"></div>
-        <div class="sun"></div>
-        <div class="hill hill-back"></div>
-        <div class="hill hill-front"></div>
+      <div class="scene scene-home" aria-hidden="true">
+        <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="eggSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4aa7e4"/>
+              <stop offset="0.62" stop-color="#9fd6f4"/>
+              <stop offset="1" stop-color="#ffe3a8"/>
+            </linearGradient>
+          </defs>
+          <rect width="390" height="844" fill="url(#eggSky)"/>
+          <circle cx="312" cy="86" r="36" fill="#ffd56a"/>
+          <circle cx="312" cy="86" r="52" fill="#ffe7a3" opacity="0.28"/>
+          <g class="cloud-drift" fill="#fff" opacity="0.88">
+            <ellipse cx="78" cy="118" rx="40" ry="15"/>
+            <ellipse cx="108" cy="110" rx="26" ry="13"/>
+            <ellipse cx="236" cy="156" rx="34" ry="12" opacity="0.75"/>
+          </g>
+          <ellipse cx="78" cy="392" rx="78" ry="26" fill="#6eafc4"/>
+          <ellipse cx="86" cy="378" rx="18" ry="22" fill="#2f7d4a"/>
+          <ellipse cx="318" cy="408" rx="92" ry="28" fill="#5ea0b8"/>
+          <ellipse cx="330" cy="392" rx="16" ry="20" fill="#276b40"/>
+          <path d="M0 448 C70 418 140 456 210 436 C280 416 330 450 390 430 L390 844 L0 844 Z" fill="#2f86a8"/>
+          <path d="M0 508 C80 478 150 528 230 504 C300 484 340 520 390 500 L390 844 L0 844 Z" fill="#3f9a52"/>
+          <path d="M0 568 C90 538 160 586 240 560 C310 538 350 574 390 552 L390 844 L0 844 Z" fill="#2f7d42"/>
+        </svg>
       </div>
       <div class="egg-stage">
         <p class="eyebrow">Choose an egg</p>
         <div class="egg-picker">
-          <button id="egg-prev" type="button" class="icon-btn" aria-label="Previous egg">‹</button>
-          <div class="egg" id="egg-shell" aria-hidden="true"></div>
-          <button id="egg-next" type="button" class="icon-btn" aria-label="Next egg">›</button>
+          <button id="egg-prev" type="button" class="icon-btn" aria-label="Previous egg"><svg class="icon"><use href="#i-back"/></svg></button>
+          <div class="egg-nest">
+            <div class="egg" id="egg-shell" aria-hidden="true"></div>
+          </div>
+          <button id="egg-next" type="button" class="icon-btn icon-next" aria-label="Next egg"><svg class="icon"><use href="#i-back"/></svg></button>
         </div>
-        <p id="egg-name" class="pet-name">Plain Egg</p>
+        <p id="egg-name" class="display-name">Plain Egg</p>
         <p id="egg-hint" class="status">A Digi-Egg is waiting.</p>
         <button id="hatch-btn" type="button" class="primary-btn">Hatch</button>
       </div>
     </div>
 
     <div id="pet-view" class="view home-view hidden">
-      <div class="habitat" aria-hidden="true">
-        <div class="sky"></div>
-        <div class="sun"></div>
-        <div class="cloud cloud-a"></div>
-        <div class="cloud cloud-b"></div>
-        <div class="hill hill-back"></div>
-        <div class="hill hill-front"></div>
-        <div class="reeds"></div>
+      <div class="scene scene-home" aria-hidden="true">
+        <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3f9ad8"/>
+              <stop offset="0.42" stop-color="#7ec4ef"/>
+              <stop offset="0.72" stop-color="#c8ebff"/>
+              <stop offset="1" stop-color="#ffe7b0"/>
+            </linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3aa7cc"/>
+              <stop offset="1" stop-color="#1d6d94"/>
+            </linearGradient>
+            <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4eae58"/>
+              <stop offset="1" stop-color="#2a7a3c"/>
+            </linearGradient>
+          </defs>
+          <rect width="390" height="844" fill="url(#sky)"/>
+          <circle class="sun-disc" cx="318" cy="78" r="32" fill="#ffd56a"/>
+          <circle cx="318" cy="78" r="48" fill="#ffe7a3" opacity="0.3"/>
+          <g class="cloud-drift" fill="#fff">
+            <ellipse cx="64" cy="96" rx="38" ry="14" opacity="0.9"/>
+            <ellipse cx="94" cy="88" rx="24" ry="12" opacity="0.9"/>
+            <ellipse cx="214" cy="128" rx="32" ry="12" opacity="0.72"/>
+            <ellipse cx="238" cy="122" rx="20" ry="10" opacity="0.72"/>
+          </g>
+          <g class="bird-drift" fill="none" stroke="#2d5870" stroke-width="1.6" stroke-linecap="round">
+            <path d="M148 78 q6 -6 12 0"/>
+            <path d="M160 78 q6 -6 12 0"/>
+            <path d="M176 92 q5 -5 10 0"/>
+            <path d="M186 92 q5 -5 10 0"/>
+          </g>
+          <g>
+            <ellipse cx="62" cy="318" rx="70" ry="24" fill="#6aa8be"/>
+            <path d="M18 318 C28 286 52 278 70 292 C78 270 104 274 108 300 C96 318 40 326 18 318 Z" fill="#3d8a52"/>
+            <rect x="58" y="292" width="5" height="22" rx="2" fill="#6b4424"/>
+            <ellipse cx="60" cy="286" rx="14" ry="16" fill="#2f7a42"/>
+            <ellipse cx="312" cy="336" rx="86" ry="26" fill="#5b9bb4"/>
+            <path d="M250 338 C262 300 292 292 314 308 C328 286 360 294 366 322 C348 342 278 348 250 338 Z" fill="#347848"/>
+            <rect x="318" y="306" width="5" height="24" rx="2" fill="#6b4424"/>
+            <ellipse cx="320" cy="298" rx="16" ry="18" fill="#2a7040"/>
+          </g>
+          <path d="M0 352 C70 328 130 360 196 344 C262 328 320 358 390 338 L390 430 L0 430 Z" fill="url(#sea)"/>
+          <path d="M0 368 C40 360 70 376 110 366 C150 356 180 374 220 364 C270 352 320 372 390 360" fill="none" stroke="#d7f3ff" stroke-width="2" opacity="0.45"/>
+          <path d="M0 392 C50 384 90 400 140 390 C190 380 240 398 300 388 C340 382 366 394 390 388" fill="none" stroke="#d7f3ff" stroke-width="2" opacity="0.28"/>
+          <path d="M0 418 C80 392 150 430 220 410 C290 390 340 424 390 404 L390 844 L0 844 Z" fill="#3f9a52"/>
+          <path d="M0 468 C90 438 160 486 240 460 C310 438 350 476 390 454 L390 844 L0 844 Z" fill="url(#meadow)"/>
+          <path d="M0 500 C70 478 140 522 210 498 C280 476 330 516 390 492 L390 844 L0 844 Z" fill="#2c7a3e"/>
+          <g fill="#3d9a4c" opacity="0.55">
+            <ellipse cx="48" cy="590" rx="10" ry="4"/>
+            <ellipse cx="92" cy="612" rx="12" ry="4"/>
+            <ellipse cx="150" cy="584" rx="9" ry="3"/>
+            <ellipse cx="248" cy="598" rx="11" ry="4"/>
+            <ellipse cx="310" cy="576" rx="10" ry="3"/>
+            <ellipse cx="340" cy="620" rx="12" ry="4"/>
+          </g>
+          <g class="leaf-sway">
+            <path d="M0 520 C18 470 8 430 0 400 L0 700 Z" fill="#1f5e32"/>
+            <ellipse cx="22" cy="548" rx="28" ry="62" fill="#246b38"/>
+            <ellipse cx="8" cy="500" rx="22" ry="36" fill="#2f8a44"/>
+            <circle cx="36" cy="512" r="18" fill="#3a9a4c"/>
+            <path d="M390 530 C372 476 384 432 390 398 L390 710 Z" fill="#1b5530"/>
+            <ellipse cx="368" cy="560" rx="32" ry="70" fill="#215f34"/>
+            <ellipse cx="382" cy="508" rx="24" ry="40" fill="#2c8240"/>
+            <circle cx="352" cy="524" r="20" fill="#348f46"/>
+          </g>
+          <g fill="#e25b8a">
+            <circle cx="54" cy="628" r="4"/>
+            <circle cx="78" cy="648" r="3.5"/>
+            <circle cx="318" cy="636" r="4"/>
+            <circle cx="342" cy="658" r="3.5"/>
+          </g>
+          <g fill="#f0c14a">
+            <circle cx="66" cy="640" r="3"/>
+            <circle cx="330" cy="648" r="3"/>
+          </g>
+          <path d="M0 612 C60 590 130 634 200 610 C270 588 330 632 390 608 L390 844 L0 844 Z" fill="#246b38"/>
+          <g fill="#1d5a30">
+            <rect x="16" y="688" width="6" height="48" rx="3"/>
+            <rect x="32" y="704" width="5" height="36" rx="2"/>
+            <rect x="46" y="694" width="4" height="42" rx="2"/>
+            <rect x="338" y="684" width="6" height="52" rx="3"/>
+            <rect x="354" y="702" width="5" height="38" rx="2"/>
+            <rect x="368" y="690" width="4" height="46" rx="2"/>
+          </g>
+        </svg>
       </div>
       <header class="hud">
-        <div>
-          <p id="pet-name" class="pet-name">Botamon</p>
-          <p class="hud-meta"><span id="pet-stage">Baby</span> · <span id="pet-quirk">Curious</span></p>
+        <div class="hud-card">
+          <p id="pet-name" class="display-name">Botamon</p>
+          <p class="hud-meta"><span id="pet-stage">Baby</span><span id="pet-quirk">Curious</span></p>
         </div>
         <div class="hud-badges">
           <span id="call-badge" class="call-badge hidden">Needs you</span>
@@ -62,6 +184,7 @@
         <div class="hud-stat"><span>Health</span><i id="hud-health"></i></div>
       </div>
       <div class="habitat-pet">
+        <div class="pet-shadow" aria-hidden="true"></div>
         <div id="sprite" class="sprite pet-sprite" aria-hidden="true"></div>
         <div id="mess-row" class="mess-row" aria-hidden="true"></div>
       </div>
@@ -69,22 +192,32 @@
       <p id="pet-feedback" class="feedback hidden" hidden></p>
       <p id="menu-hint" class="sr-only">Care actions are on the home screen.</p>
       <div class="care-dock" aria-label="Care actions">
-        <button type="button" class="care-btn" data-care="feed"><span class="care-icon" aria-hidden="true">🍖</span><span>Feed</span></button>
-        <button type="button" class="care-btn" data-care="train"><span class="care-icon" aria-hidden="true">◎</span><span>Train</span></button>
-        <button type="button" class="care-btn" data-care="clean"><span class="care-icon" aria-hidden="true">✦</span><span>Clean</span></button>
-        <button type="button" class="care-btn" data-care="sleep"><span class="care-icon" aria-hidden="true">☾</span><span>Sleep</span></button>
-        <button type="button" class="care-btn" data-care="heal"><span class="care-icon" aria-hidden="true">✚</span><span>Heal</span></button>
-        <button type="button" class="care-btn" data-care="praise"><span class="care-icon" aria-hidden="true">♡</span><span>Praise</span></button>
-        <button type="button" class="care-btn" data-care="lights"><span class="care-icon" aria-hidden="true">☀</span><span>Lights</span></button>
-        <button type="button" class="care-btn" data-care="battle"><span class="care-icon" aria-hidden="true">⚔</span><span>Battle</span></button>
+        <button type="button" class="care-btn care-feed" data-care="feed"><svg class="icon"><use href="#i-feed"/></svg><span>Feed</span></button>
+        <button type="button" class="care-btn care-train" data-care="train"><svg class="icon"><use href="#i-train"/></svg><span>Train</span></button>
+        <button type="button" class="care-btn care-clean" data-care="clean"><svg class="icon"><use href="#i-clean"/></svg><span>Clean</span></button>
+        <button type="button" class="care-btn care-sleep" data-care="sleep"><svg class="icon"><use href="#i-sleep"/></svg><span>Sleep</span></button>
+        <button type="button" class="care-btn care-heal" data-care="heal"><svg class="icon"><use href="#i-heal"/></svg><span>Heal</span></button>
+        <button type="button" class="care-btn care-praise" data-care="praise"><svg class="icon"><use href="#i-praise"/></svg><span>Praise</span></button>
+        <button type="button" class="care-btn care-lights" data-care="lights"><svg class="icon"><use href="#i-lights"/></svg><span>Lights</span></button>
+        <button type="button" class="care-btn care-battle" data-care="battle"><svg class="icon"><use href="#i-battle"/></svg><span>Battle</span></button>
       </div>
     </div>
 
     <div id="status-view" class="view panel-view hidden">
       <header class="page-head">
-        <button type="button" class="icon-btn page-back" aria-label="Back to home">‹</button>
+        <button type="button" class="icon-btn page-back" aria-label="Back to home"><svg class="icon"><use href="#i-back"/></svg></button>
         <h2 class="panel-title">Status</h2>
       </header>
+      <div class="sheet-hero">
+        <div class="sheet-portrait">
+          <div id="status-sprite" class="sprite sheet-sprite" aria-hidden="true"></div>
+        </div>
+        <div class="sheet-copy">
+          <p id="status-name" class="display-name">Botamon</p>
+          <p id="status-meta" class="status">Baby · Curious</p>
+          <p id="quirk-line" class="condition-line"></p>
+        </div>
+      </div>
       <div class="meters">
         <div class="meter"><span>Hunger</span><b id="meter-hunger"></b><i data-meter="hunger"></i></div>
         <div class="meter"><span>Strength</span><b id="meter-strength"></b><i data-meter="strength"></i></div>
@@ -101,21 +234,23 @@
         <div><dt>Win %</dt><dd id="stat-battles">0%</dd></div>
         <div><dt>Age</dt><dd id="stat-age">0m</dd></div>
       </dl>
-      <p id="condition-line" class="condition-line"></p>
-      <p id="quirk-line" class="condition-line"></p>
+      <p id="condition-line" class="condition-line sheet-note"></p>
       <button type="button" class="secondary-btn" data-care="scold">Scold a false call</button>
     </div>
 
     <div id="book-view" class="view panel-view hidden">
       <header class="page-head">
-        <button type="button" class="icon-btn page-back" aria-label="Back to home">‹</button>
+        <button type="button" class="icon-btn page-back" aria-label="Back to home"><svg class="icon"><use href="#i-back"/></svg></button>
         <h2 class="panel-title">Collection</h2>
       </header>
-      <p id="book-progress" class="status">0 / 32</p>
-      <div class="book-detail">
-        <div id="book-sprite" class="sprite mini" aria-hidden="true"></div>
-        <div>
-          <p id="book-name" class="pet-name">???</p>
+      <p id="book-progress" class="progress-pill">0 / 32</p>
+      <div class="book-detail" id="book-detail">
+        <div class="book-portrait">
+          <div id="book-sprite" class="sprite mini" aria-hidden="true"></div>
+          <span class="unknown-mark detail-mark" aria-hidden="true">?</span>
+        </div>
+        <div class="book-copy">
+          <p id="book-name" class="display-name">???</p>
           <p id="book-stage" class="pet-stage">Unknown</p>
           <p id="book-flags" class="status">Not met yet.</p>
           <p id="book-blurb" class="status">Raise or battle this Digimon to fill the page.</p>
@@ -126,37 +261,45 @@
 
     <div id="menu-view" class="view panel-view hidden">
       <header class="page-head">
-        <button type="button" class="icon-btn page-back" aria-label="Back">‹</button>
+        <button type="button" class="icon-btn page-back" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
         <h2 class="panel-title" id="menu-title">More</h2>
       </header>
+      <div class="more-hero">
+        <p class="eyebrow">Partner desk</p>
+        <p class="status">Bag, online play, and settings for this save.</p>
+      </div>
       <ul id="menu-list" class="menu-list"></ul>
       <p id="menu-help" class="sr-only">Tap a row to open it.</p>
     </div>
 
-    <div id="feed-view" class="view panel-view hidden">
+    <div id="feed-view" class="view panel-view feed-view hidden">
       <header class="page-head">
-        <button id="feed-cancel-btn" type="button" class="icon-btn" aria-label="Back to home">‹</button>
+        <button id="feed-cancel-btn" type="button" class="icon-btn" aria-label="Back to home"><svg class="icon"><use href="#i-back"/></svg></button>
         <h2 class="panel-title">Feed</h2>
       </header>
-      <p class="status">Meat fills hunger. Protein fills strength.</p>
+      <div class="feed-hero">
+        <p class="status">Meat fills hunger. Protein fills strength.</p>
+      </div>
       <div class="feed-choices">
-        <button id="meat-btn" type="button" class="choice-card"><strong>Meat</strong><span>Hunger and a little happiness</span></button>
-        <button id="protein-btn" type="button" class="choice-card"><strong>Protein</strong><span>Strength and energy</span></button>
+        <button id="meat-btn" type="button" class="choice-card choice-meat"><svg class="icon"><use href="#i-meat"/></svg><strong>Meat</strong><span>Hunger and a little happiness</span></button>
+        <button id="protein-btn" type="button" class="choice-card choice-protein"><svg class="icon"><use href="#i-protein"/></svg><strong>Protein</strong><span>Strength and energy</span></button>
       </div>
     </div>
 
     <div id="bag-view" class="view panel-view hidden">
       <header class="page-head">
-        <button type="button" class="icon-btn page-back" aria-label="Back">‹</button>
+        <button type="button" class="icon-btn page-back" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
         <h2 class="panel-title">Bag</h2>
       </header>
       <ul id="bag-list" class="menu-list"></ul>
       <p id="bag-help" class="status">Items unlock special evolution routes.</p>
     </div>
 
-    <div id="train-view" class="view panel-view hidden">
+    <div id="train-view" class="view panel-view train-view hidden">
       <h2 class="panel-title">Training</h2>
-      <div id="train-sprite" class="sprite train-sprite" aria-hidden="true"></div>
+      <div class="train-stage">
+        <div id="train-sprite" class="sprite train-sprite" aria-hidden="true"></div>
+      </div>
       <p id="train-round" class="status">Stop the marker in the green zone.</p>
       <div class="timing-track" id="timing-track" aria-hidden="true">
         <div id="timing-zone" class="timing-zone"></div>
@@ -167,33 +310,62 @@
     </div>
 
     <div id="battle-view" class="view battle-view hidden">
-      <div class="battle-sky" aria-hidden="true"></div>
+      <div class="battle-arena" aria-hidden="true">
+        <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="battleSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f0a15a"/>
+              <stop offset="0.42" stop-color="#f6d08a"/>
+              <stop offset="1" stop-color="#e08a52"/>
+            </linearGradient>
+            <linearGradient id="battleGround" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#c45b3a"/>
+              <stop offset="1" stop-color="#7a3426"/>
+            </linearGradient>
+          </defs>
+          <rect width="390" height="844" fill="url(#battleSky)"/>
+          <circle cx="68" cy="78" r="38" fill="#ffe7a8" opacity="0.75"/>
+          <path d="M0 210 C70 168 130 228 200 188 C270 150 330 206 390 176 L390 360 L0 360 Z" fill="#d97845"/>
+          <path d="M0 248 C80 214 150 268 230 236 C300 210 340 252 390 228 L390 420 L0 420 Z" fill="#c45b3a"/>
+          <path d="M0 300 C90 268 160 328 250 292 C320 264 350 308 390 286 L390 844 L0 844 Z" fill="url(#battleGround)"/>
+          <path d="M18 318 L46 250 L78 322 Z" fill="#8d3f2c"/>
+          <path d="M300 300 L338 228 L372 312 Z" fill="#7a3426"/>
+          <ellipse cx="118" cy="468" rx="96" ry="22" fill="#6e3224" opacity="0.4"/>
+          <ellipse cx="286" cy="392" rx="78" ry="16" fill="#6e3224" opacity="0.35"/>
+          <path d="M0 620 C80 590 160 640 250 608 C320 584 350 624 390 600 L390 844 L0 844 Z" fill="#6a2e22"/>
+        </svg>
+      </div>
       <h2 class="panel-title">Battle</h2>
       <div class="battle-row">
-        <div class="fighter">
+        <div class="fighter fighter-player">
           <div id="battle-player-sprite" class="sprite battle-sprite" aria-hidden="true"></div>
-          <p id="battle-player-name" class="mini-name">You</p>
-          <div class="hp-bar"><span id="battle-player-hp"></span></div>
-          <p id="battle-player-hp-text" class="hp-text">0</p>
+          <div class="hp-frame">
+            <p id="battle-player-name" class="mini-name">You</p>
+            <div class="hp-bar"><span id="battle-player-hp"></span></div>
+            <p id="battle-player-hp-text" class="hp-text">0</p>
+          </div>
         </div>
         <p class="vs">VS</p>
-        <div class="fighter">
+        <div class="fighter fighter-enemy">
           <div id="battle-enemy-sprite" class="sprite battle-sprite" aria-hidden="true"></div>
-          <p id="battle-enemy-name" class="mini-name">Foe</p>
-          <div class="hp-bar enemy"><span id="battle-enemy-hp"></span></div>
-          <p id="battle-enemy-hp-text" class="hp-text">0</p>
+          <div class="hp-frame">
+            <p id="battle-enemy-name" class="mini-name">Foe</p>
+            <div class="hp-bar enemy"><span id="battle-enemy-hp"></span></div>
+            <p id="battle-enemy-hp-text" class="hp-text">0</p>
+          </div>
         </div>
       </div>
       <p id="battle-log" class="battle-log">Choose a move.</p>
       <div class="battle-moves">
-        <button id="battle-attack-btn" type="button">Attack</button>
-        <button id="battle-guard-btn" type="button">Guard</button>
-        <button id="battle-burst-btn" type="button">Burst</button>
+        <button id="battle-attack-btn" type="button" class="move-btn"><svg class="icon"><use href="#i-battle"/></svg><strong>Attack</strong><span>A steady hit</span></button>
+        <button id="battle-guard-btn" type="button" class="move-btn"><svg class="icon"><use href="#i-guard"/></svg><strong>Guard</strong><span>Cut the next blow</span></button>
+        <button id="battle-burst-btn" type="button" class="move-btn"><svg class="icon"><use href="#i-burst"/></svg><strong>Burst</strong><span>Heavy, can miss</span></button>
       </div>
     </div>
 
     <div id="evolve-view" class="view panel-view evolve-view hidden">
       <h2 class="panel-title">Evolution</h2>
+      <div class="evolve-burst" aria-hidden="true"></div>
       <div id="evolve-sprite" class="sprite pet-sprite" aria-hidden="true"></div>
       <p id="evolve-text" class="status">Evolved!</p>
       <button id="evolve-ok-btn" type="button" class="primary-btn">Continue</button>
@@ -201,10 +373,12 @@
 
     <div id="online-view" class="view panel-view hidden">
       <header class="page-head">
-        <button type="button" class="icon-btn page-back" aria-label="Back">‹</button>
+        <button type="button" class="icon-btn page-back" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
         <h2 class="panel-title" id="online-title">Online</h2>
       </header>
-      <p id="online-status" class="status">Checking the server.</p>
+      <div class="more-hero">
+        <p class="status" id="online-status">Checking the server.</p>
+      </div>
       <ul id="online-list" class="menu-list"></ul>
       <div id="online-form" class="online-form hidden">
         <input id="online-input" type="text" maxlength="24" autocomplete="off" />
@@ -214,20 +388,108 @@
       <p id="online-detail" class="status"></p>
     </div>
 
-    <div id="story-view" class="view story-view hidden">
+    <div id="story-view" class="view story-view hidden" data-scene="lowtide">
+      <div class="story-backdrop" data-scene="lowtide" aria-hidden="true">
+        <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+          <rect width="390" height="844" fill="#7eb7d8"/>
+          <circle cx="318" cy="78" r="28" fill="#ffe08a"/>
+          <g class="cloud-drift" fill="#fff" opacity="0.82">
+            <ellipse cx="78" cy="118" rx="36" ry="13"/>
+            <ellipse cx="106" cy="110" rx="22" ry="11"/>
+            <ellipse cx="230" cy="150" rx="30" ry="11" opacity="0.7"/>
+          </g>
+          <path d="M0 300 C80 268 150 318 230 286 C300 260 340 300 390 278 L390 520 L0 520 Z" fill="#3e8fb0"/>
+          <path d="M0 360 C40 352 80 368 120 358" fill="none" stroke="#d7f3ff" stroke-width="2" opacity="0.4"/>
+          <path d="M0 470 C90 438 160 498 250 468 C320 444 350 482 390 460 L390 844 L0 844 Z" fill="#6f8f55"/>
+          <rect x="36" y="418" width="78" height="58" rx="6" fill="#c9844a"/>
+          <path d="M32 418 L75 388 L118 418 Z" fill="#8d4e28"/>
+          <rect x="248" y="436" width="92" height="50" rx="6" fill="#b56d3c"/>
+          <path d="M244 436 L294 408 L340 436 Z" fill="#7a4324"/>
+          <rect x="0" y="560" width="390" height="18" fill="#c2a36a"/>
+        </svg>
+      </div>
+      <div class="story-backdrop" data-scene="glasswater" aria-hidden="true">
+        <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+          <rect width="390" height="844" fill="#8fd0ea"/>
+          <circle cx="70" cy="86" r="26" fill="#fff4c4"/>
+          <path d="M0 280 C90 240 160 300 250 258 C320 228 350 270 390 248 L390 844 L0 844 Z" fill="#3e8eae"/>
+          <path d="M0 340 C50 328 90 352 140 336 C200 318 260 350 320 332 C350 324 372 338 390 330" fill="none" stroke="#e7fbff" stroke-width="3" opacity="0.45"/>
+          <path d="M40 430 L70 360 L110 438 Z" fill="#6d8a78"/>
+          <path d="M250 450 L292 368 L340 458 Z" fill="#5d7c6c"/>
+          <path d="M0 520 C80 490 160 540 250 508 C320 484 350 524 390 500 L390 844 L0 844 Z" fill="#2f6f86"/>
+          <rect x="168" y="470" width="54" height="18" rx="4" fill="#c9a36a"/>
+        </svg>
+      </div>
+      <div class="story-backdrop" data-scene="lantern" aria-hidden="true">
+        <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+          <rect width="390" height="844" fill="#243056"/>
+          <circle cx="300" cy="78" r="22" fill="#f4e2a8"/>
+          <circle cx="80" cy="70" r="2" fill="#fff"/>
+          <circle cx="140" cy="48" r="1.6" fill="#fff"/>
+          <circle cx="210" cy="86" r="1.8" fill="#fff"/>
+          <path d="M0 340 C80 300 150 360 230 318 C300 286 340 330 390 308 L390 844 L0 844 Z" fill="#2c2438"/>
+          <path d="M0 500 C90 470 160 530 250 496 C320 470 350 512 390 488 L390 844 L0 844 Z" fill="#1c1826"/>
+          <rect x="58" y="390" width="8" height="90" fill="#5a4630"/>
+          <circle cx="62" cy="384" r="14" fill="#ffb14a"/>
+          <rect x="300" y="404" width="8" height="86" fill="#5a4630"/>
+          <circle cx="304" cy="398" r="14" fill="#ffb14a"/>
+          <path d="M0 560 L390 560 L390 590 L0 590 Z" fill="#3a2e28"/>
+        </svg>
+      </div>
+      <div class="story-backdrop" data-scene="orchard" aria-hidden="true">
+        <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+          <rect width="390" height="844" fill="#f0c27a"/>
+          <circle cx="312" cy="80" r="30" fill="#ffe08a"/>
+          <path d="M0 300 C80 270 150 320 230 286 C300 260 340 300 390 278 L390 844 L0 844 Z" fill="#6f9a45"/>
+          <path d="M0 470 C90 440 160 500 250 466 C320 440 350 482 390 458 L390 844 L0 844 Z" fill="#3f6d32"/>
+          <rect x="48" y="360" width="10" height="70" fill="#6b4424"/>
+          <circle cx="53" cy="348" r="28" fill="#3f8a3c"/>
+          <circle cx="42" cy="356" r="8" fill="#e25b4a"/>
+          <circle cx="64" cy="340" r="7" fill="#e25b4a"/>
+          <rect x="310" y="372" width="10" height="68" fill="#6b4424"/>
+          <circle cx="315" cy="358" r="30" fill="#348038"/>
+          <circle cx="328" cy="350" r="8" fill="#e25b4a"/>
+        </svg>
+      </div>
+      <div class="story-backdrop" data-scene="registry" aria-hidden="true">
+        <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+          <rect width="390" height="844" fill="#d9c7a2"/>
+          <rect x="0" y="0" width="390" height="220" fill="#cbb892"/>
+          <rect x="28" y="80" width="70" height="140" fill="#8d7a5c"/>
+          <rect x="118" y="60" width="70" height="160" fill="#7d6c52"/>
+          <rect x="208" y="88" width="70" height="132" fill="#8d7a5c"/>
+          <rect x="298" y="70" width="64" height="150" fill="#75644c"/>
+          <path d="M0 250 L390 250 L390 844 L0 844 Z" fill="#8d7a5c"/>
+          <path d="M0 520 L390 520 L390 844 L0 844 Z" fill="#5c4d38"/>
+          <rect x="40" y="300" width="90" height="12" fill="#f4efe4" opacity="0.35"/>
+          <rect x="40" y="328" width="70" height="12" fill="#f4efe4" opacity="0.28"/>
+        </svg>
+      </div>
+      <div class="story-backdrop" data-scene="cloud" aria-hidden="true">
+        <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+          <rect width="390" height="844" fill="#9ec9f2"/>
+          <circle cx="80" cy="90" r="34" fill="#fff" opacity="0.8"/>
+          <circle cx="118" cy="82" r="26" fill="#fff" opacity="0.8"/>
+          <circle cx="300" cy="120" r="30" fill="#fff" opacity="0.7"/>
+          <path d="M0 360 C80 320 150 380 230 340 C300 310 340 360 390 330 L390 844 L0 844 Z" fill="#c9d8ee"/>
+          <path d="M0 500 C90 460 160 530 250 490 C320 460 350 510 390 480 L390 844 L0 844 Z" fill="#8aa4c4"/>
+          <ellipse cx="196" cy="430" rx="120" ry="28" fill="#e7f3ff" opacity="0.7"/>
+        </svg>
+      </div>
       <header class="story-head">
-        <button type="button" class="icon-btn page-back" aria-label="Leave the story">‹</button>
+        <button type="button" class="icon-btn page-back" aria-label="Leave the story"><svg class="icon"><use href="#i-back"/></svg></button>
         <div>
           <p class="panel-title" id="story-chapter">Story</p>
           <p id="story-area" class="story-area">Lowtide</p>
         </div>
       </header>
       <div class="story-stage">
+        <div class="story-shadow" aria-hidden="true"></div>
         <div id="story-sprite" class="sprite story-sprite" aria-hidden="true"></div>
       </div>
       <div class="story-panel">
         <p id="story-cast" class="story-cast" hidden></p>
-        <p id="story-speaker" class="story-speaker" hidden></p>
+        <p id="story-speaker" class="story-speaker nameplate" hidden></p>
         <p id="story-text" class="story-text"></p>
         <p id="story-partner" class="story-partner" hidden></p>
         <button id="story-continue" type="button" class="primary-btn">Continue</button>
@@ -239,7 +501,7 @@
 
     <div id="install-view" class="view panel-view hidden">
       <header class="page-head">
-        <button type="button" class="icon-btn page-back" aria-label="Back">‹</button>
+        <button type="button" class="icon-btn page-back" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
         <h2 class="panel-title">Install</h2>
       </header>
       <p id="install-status" class="status">Checking this browser.</p>
@@ -259,11 +521,11 @@
     <div id="toast" class="toast hidden" role="status"></div>
 
     <nav class="bottom-nav" id="bottom-nav" aria-label="Main sections">
-      <button type="button" data-nav="home"><span>⌂</span>Home</button>
-      <button type="button" data-nav="status"><span>▣</span>Status</button>
-      <button type="button" data-nav="story"><span>✎</span>Story</button>
-      <button type="button" data-nav="book"><span>▦</span>Book</button>
-      <button type="button" data-nav="more"><span>☰</span>More</button>
+      <button type="button" data-nav="home"><svg class="icon"><use href="#i-home"/></svg>Home</button>
+      <button type="button" data-nav="status"><svg class="icon"><use href="#i-status"/></svg>Status</button>
+      <button type="button" data-nav="story"><svg class="icon"><use href="#i-story"/></svg>Story</button>
+      <button type="button" data-nav="book"><svg class="icon"><use href="#i-book"/></svg>Book</button>
+      <button type="button" data-nav="more"><svg class="icon"><use href="#i-more"/></svg>More</button>
     </nav>
   </div>
 

@@ -1,4 +1,4 @@
-const CACHE = "vpet-shell-v2";
+const CACHE = "vpet-shell-v4";
 const SHELL = [
   "./",
   "./index.html",
@@ -23,6 +23,10 @@ const SHELL = [
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./assets/icons/apple-touch-icon.png",
+  "./assets/fonts/fredoka-600.ttf",
+  "./assets/fonts/fredoka-700.ttf",
+  "./assets/fonts/nunito-700.ttf",
+  "./assets/fonts/nunito-800.ttf",
 ];
 
 self.addEventListener("install", (event) => {
