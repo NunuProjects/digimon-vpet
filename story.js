@@ -83,7 +83,9 @@
     if (!require) return true;
     if (require.flag && !story.flags[require.flag]) return false;
     if (require.flag2 && !story.flags[require.flag2]) return false;
+    if (require.anyFlag && !require.anyFlag.some((key) => story.flags[key])) return false;
     if (require.notFlag && story.flags[require.notFlag]) return false;
+    if (require.notFlag2 && story.flags[require.notFlag2]) return false;
     if (require.minBond != null && story.bond < require.minBond) return false;
     if (require.minHappiness != null && (ctx.happiness || 0) < require.minHappiness) return false;
     if (require.minDiscipline != null && (ctx.discipline || 0) < require.minDiscipline) return false;
@@ -150,6 +152,15 @@
     return state.nodes[id] || null;
   }
 
+  function nextOf(node, ctx, story) {
+    if (node && Array.isArray(node.nextIf)) {
+      for (const rule of node.nextIf) {
+        if (meets(rule.require, ctx, story)) return rule.next;
+      }
+    }
+    return node && node.next;
+  }
+
   function visibleChoices(node, ctx, story) {
     if (!atLastLine(node, story)) return [];
     return (node.choices || []).filter((choice) => {
@@ -177,6 +188,7 @@
     partnerLine,
     meets,
     currentNode,
+    nextOf,
     currentLine,
     atLastLine,
     linesOf,

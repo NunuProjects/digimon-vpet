@@ -1298,7 +1298,7 @@
     const ctx = storyContext();
     api.remember(story, node, ctx);
     api.applyEffects(node, ctx, story);
-    let dest = nextId || (node && node.next) || story.node;
+    let dest = nextId || (node && api.nextOf(node, ctx, story)) || story.node;
     if (dest === "journal" && node && node.hub) story.flags.journalReturn = story.node;
     if (dest === "journal_back") dest = story.flags.journalReturn || "c1_hub";
     if (dest === "leave_story") {

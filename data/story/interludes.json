@@ -1,32 +1,3 @@
 {
-  "nodes": {
-    "c5_rules": {
-      "chapter": 5,
-      "area": "Reading room",
-      "speaker": "Aurel",
-      "text": "Aurel writes three rules on a card and does not hand it to you.\n\n\"One: a name may be quiet. Two: quiet must be chosen by the one who carries it. Three: I have been breaking the second rule and calling it the first.\"\n\nHe looks almost relieved to have said it aloud. Relief is not the same as change. He still holds the stamp.",
-      "set": {
-        "heardRules": true
-      },
-      "next": "c5_hub"
-    },
-    "c6_lastcare": {
-      "chapter": 6,
-      "area": "High shelf",
-      "speaker": "{partner}",
-      "text": "Before the last choice, {partner} asks for nothing heroic. A drink. A minute. The ordinary proof that tomorrow is still part of the plan.",
-      "partner": {
-        "curious": "\"After this, can we go somewhere the sky is only sky?\"",
-        "gentle": "\"Whatever you choose, choose it where I can see your face.\"",
-        "eager": "\"I am ready. I am also hungry. Both can be true.\"",
-        "bold": "\"If the sky argues, I am still here.\"",
-        "picky": "\"I want the ending that lets us eat afterward.\"",
-        "sleepy": "\"Wake me for the choice. I want to be awake for it.\"",
-        "steady": "\"I will stand where you stand.\"",
-        "stubborn": "\"Do not pick the quiet one just because it is easier to explain.\""
-      },
-      "needCare": true,
-      "next": "c6_choice"
-    }
-  }
+  "nodes": {}
 }
