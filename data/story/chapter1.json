@@ -2,448 +2,243 @@
   "nodes": {
     "c1_open": {
       "chapter": 1,
-      "chapterTitle": "Chapter 1: The Summons",
-      "area": "Kiriath Station",
+      "chapterTitle": "Chapter 1: The Count",
+      "area": "Dispatch tower",
       "scene": "station",
       "needCare": true,
       "lines": [
         {
-          "text": "The train stops under Kiriath with a sound like a held breath. Rain ticks on the glass roof. A clock over the platform reads 15:12. Your summons says 15:00. The badge in your hand says SOREN, and under the name, in smaller type, AGE 27."
+          "text": "Rain on the dispatch glass. Your shift ended twenty minutes ago, but the relief dispatcher called in sick, so you are still in the booth with a cold cup and the night log open to a page you have not corrected in three months."
         },
         {
-          "text": "You are an adult. PENIEL does not recruit anyone younger. The clerk who meets the train checks that fact the way she checks the photograph: bored, exact, already moving on."
+          "text": "You have a lease that renews in June, a union loan with two payments late, and a partner who sleeps under the console because the booth chair is yours. Before any of this, you ran night rail for Kiriath. That is still the job on your badge."
         },
         {
-          "text": "Before the summons you were a night dispatcher for the municipal rail, twenty-seven, with a rented room above a noodle shop and a partner who slept on the floor because the bed was too narrow. PENIEL did not pull you out of a school. It pulled you out of a shift. Your supervisor signed the leave without asking why. People in Kiriath have learned not to ask why when PENIEL calls."
-        },
-        {
-          "text": "People move around a taped square of floor. Inside the tape, a woman in a rail coat stands with one foot lifted. She does not blink. Rain has collected in her open eyes and does not fall. Beside her, a man in his forties has his mouth open on a word that never arrived. A paper cup hangs in his hand, still tipping, the coffee a brown tongue that has not finished leaving the rim."
+          "text": "Above the tower, the rain stops without the clouds leaving. A shape hangs where the weather should be: rings turning through rings, points of light pausing on each window of the booth, one by one."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
           "partner": {
-            "curious": "Why aren't they moving? If this is a drill, it's a sick one.",
-            "gentle": "They're stuck. Someone should cover their eyes. Nobody is covering their eyes.",
-            "eager": "If this is the emergency, we should already be working.",
-            "bold": "If something did that to them, I want to see it and hit it.",
-            "picky": "I don't like this station. The air tastes like metal and old blood.",
-            "sleepy": "I slept on the train. I still see them. They're not sleeping.",
-            "steady": "Stay close. We don't know the rules here yet.",
-            "stubborn": "I'm not walking past them like they're furniture."
+            "curious": "It's counting the windows. Same as the yard. Why is it counting us?",
+            "gentle": "Don't look straight at it. Please.",
+            "eager": "If we move now, maybe it loses the count.",
+            "bold": "Let it look. I'm not hiding under the desk.",
+            "picky": "The coffee's burnt and the sky is wrong. Great night.",
+            "sleepy": "I was asleep. I'm awake now. Tell me that's weather.",
+            "steady": "Radio first. Then we decide.",
+            "stubborn": "I'm not leaving the booth while it's still counting."
           }
         },
         {
-          "text": "A fly lands on the woman's cheek and walks into the rainwater of her eye. She does not flinch. A medic in a stained coat writes the time on a tag and ties it to the tape, not to her wrist. You understand why. Touching her might be how the lock spreads. Or it might not. Nobody here is willing to find out with their own hand."
+          "text": "The radio crackles. A voice you know from the news, not from your life, comes through on the emergency band."
         },
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "You're late, Soren. The east rail yard locked twelve days ago. Those two walked out of the edge of it this morning and stopped. Don't touch the tape. Don't touch them. If you vomit, do it off the platform. I've got enough fluids to mop."
+          "text": "Dispatch tower, this is Voss, PENIEL operations. If you can hear me, get out of the booth and come down to the market stair. Bring your partner. Leave the log."
         },
         {
-          "text": "Commander Hana Voss is forty-seven and shorter than the posters. Her coat is wet at the shoulders. A pale scar cuts through one eyebrow. She looks at your partner, then at you, then at the clock, as if all three are equipment that arrived in the wrong order."
+          "text": "You look at the log. The page still says SIGNAL FAULT, 02:14, train 441 diverted to east yard spur. Your handwriting. You close the book."
         },
         {
-          "speaker": "Voss",
-          "cast": "voss",
-          "text": "Dr. Soren signed for you. He is not coming down. Eat in the mess, then report to the gallery at 16:00. If your partner is hungry, feed them before you sit in a chair. Hungry partners tear. I've watched it."
+          "text": "The relief board still lists you as on duty until 06:00. Your name is written in grease pencil, the same pencil you used three months ago when the platforms filled and the radio started stacking calls on top of each other. You remember the passenger cars sitting nose to tail. You remember choosing the spur because the yard looked empty on the board. The board was wrong. Night crews were still walking the rails."
         },
         {
-          "text": "The clerk stamps your summons and hands you a coat that smells like someone else's rain. On the lining, a previous handler has written a date and then scratched it out. You put the coat on anyway. The platform wind is cold, and the frozen woman in the tape does not feel it."
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "If that light finishes the windows, this booth goes quiet the way the yard went quiet. I'm not interested in standing still with a cup in my hand. Move when I move."
         },
         {
-          "text": "A civil defense officer tells the crowd to keep moving. Most people obey. A few stare until the officer raises his voice. You understand the staring. You also understand why Voss wants it stopped. Staring is how a locking becomes a spectacle, and spectacles make handlers sloppy."
+          "text": "Your phone buzzes with a message from the landlord about the June renewal. You do not open it. The count pauses on the third window, patient as a clerk."
+        },
+        {
+          "text": "You run the night checklist because your hands need a job. Board clear. Spur closed. Yard cameras dark since the lock. The last item is the one you wrote yourself, and you skip it the way you have skipped it for three months. {partner} watches you skip it. They have watched you skip it every shift since."
+        },
+        {
+          "text": "The Glory's light moves to the fourth window. Your radio, still on the city band, carries a freight call from the south line and then a burst of static. Someone out there is still working. You are still the person who answers. Tonight the answer is a shape in the sky counting your glass."
+        },
+        {
+          "text": "The night the yard locked, the platforms were full because a southbound freight had stalled and dumped its delay onto every passenger line behind it. You had twelve minutes before the stalled freight's tail would foul the junction. The south siding showed a repair flag. The east spur showed clear. You sent 441 onto the spur and told yourself the yard crew would hear the horn and step off the rails. Some of them did. The Glory followed the train the way a count follows a door. By the time you understood, the cameras were already dead."
+        },
+        {
+          "text": "You wrote SIGNAL FAULT because the alternative was your name on a page the families would read. {partner} watched you write it. They did not stop you. They have not forgotten that they did not stop you either. That shared silence is part of why the booth feels smaller tonight."
+        },
+        {
+          "text": "When Voss's voice hits the radio, you think first of the lease, then of the loan, then of the locked booth, then of the forty-one people in the rain. The order embarrasses you. You stand up anyway. The count is on the fifth window. There is no time to become a better person before you move."
+        },
+        {
+          "text": "The relief dispatcher texts that she is still sick and asks if you can cover until dawn. You text back that the tower may not last until dawn. She sends a question mark. You do not explain. Explaining would take the minutes the count is using."
+        },
+        {
+          "text": "You check the spur switch indicator out of habit. It still shows closed, which is a lie the lock has made permanent. {partner} bumps your knee. The count moves to the next window. You pick up the radio and do not key it yet."
+        },
+        {
+          "text": "Before the Glory came, the booth had its own weather. The heater clicked. The freight board scrolled. {partner} dreamed under the console and kicked once, chasing something. You logged a late coal train and drank the burnt coffee and thought about the June renewal. The locked yard sat at the edge of the board as a dark block with no camera feed. You had learned not to look at that block for long. Looking made the pen line come back: SIGNAL FAULT. Tonight the looking found you first. The rings over the tower do not care about renewals or loans. They care about windows, and yours are lit."
+        },
+        {
+          "text": "The freight board keeps scrolling after the Glory arrives. A coal train clears the south junction. A passenger local asks for a platform. Habit makes you reach for the mic. {partner} catches your wrist. 'Not this count,' they say. 'This one is for us.' You let the local wait. For once, the rail can wait on you."
+        },
+        {
+          "text": "The heater clicks off. The booth goes quiet except for the count moving across the glass. You stand, coat on, and look once at the dark yard block on the board. Then you look away. {partner} is already at the door."
+        },
+        {
+          "text": "The count touches the last clear window. You open the booth door. Rain-smell and ozone come in together. {partner} goes first. You follow, and the tower falls behind you."
         }
       ],
       "choices": [
         {
-          "label": "Ask Voss what locked the yard.",
-          "next": "c1_ask_yard"
+          "label": "Take the log with you.",
+          "next": "c1_take_log",
+          "set": {
+            "took_log": true
+          }
         },
         {
-          "label": "Ask where your father is.",
-          "next": "c1_ask_father"
+          "label": "Leave the log, as Voss said.",
+          "next": "c1_leave_log",
+          "set": {
+            "left_log": true
+          }
         },
         {
-          "label": "Take {partner} to the mess first.",
-          "next": "c1_mess",
+          "label": "Ask {partner} what they want to do.",
+          "next": "c1_ask_partner",
           "bond": 1
         }
       ]
     },
-    "c1_ask_yard": {
+    "c1_ask_partner": {
       "chapter": 1,
-      "area": "Kiriath Station",
+      "area": "Dispatch tower",
       "scene": "station",
       "lines": [
         {
-          "speaker": "Voss",
-          "cast": "voss",
-          "text": "A Glory finished a measure. We drove the last one off before it finished. This one finished. The yard is still there. Forty-one adult workers are still there. They do not answer. Two of them walked to the edge because the lock isn't a wall. It's a habit the body forgets how to break."
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I want the book. If we leave it, somebody else writes the next line. Also I want out of this booth before the count hits the last window."
         },
         {
-          "speaker": "Voss",
-          "cast": "voss",
-          "text": "If you want a speech about why, ask the chaplain. I need handlers who can stand up when the next one arrives. If you freeze, say so. I can still spend someone else."
+          "text": "The light pauses on the last pane. You grab the log and the partner's leash clip and take the stairs two at a time."
         },
         {
-          "text": "Behind her, the man with the cup makes a sound. Not a word. Air leaving a throat that has forgotten the rest of the sentence. The medic does not look up."
+          "text": "On the stairs {partner} keeps glancing back at the dark booth. 'If the log is in your coat, don't let Voss see the shape of it yet,' they say. 'If it's still up there, we deal with whoever opens that door.' Then they take the last flight faster than you do."
         }
       ],
       "set": {
-        "asked_yard": true
+        "took_log": true
       },
-      "next": "c1_mess"
-    },
-    "c1_ask_father": {
-      "chapter": 1,
-      "area": "Kiriath Station",
-      "scene": "station",
-      "lines": [
-        {
-          "speaker": "Voss",
-          "cast": "voss",
-          "text": "Gallery. He watches from the glass. He does not do platforms. He did not do your mother's platform either, if you want the family version."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "He sent for you and stayed upstairs. That's a choice. Adults make those. They still cut."
-        }
-      ],
-      "set": {
-        "asked_father": true
-      },
-      "next": "c1_mess"
-    },
-    "c1_mess": {
-      "chapter": 1,
-      "area": "Handler mess",
-      "scene": "quarters",
-      "needCare": true,
-      "lines": [
-        {
-          "text": "The mess is a long room with steel tables and a window on the rain. Two other handlers are already there. Both are adults. One has his boots on the bench and a split lip he has not bothered to clean. The other sits with a partner whose left side hangs lower than the right, the hide along the ribs shiny with a scar that never closed right."
-        },
-        {
-          "speaker": "Nico",
-          "cast": "nico",
-          "text": "You're the Soren recruit. Took you long enough. I'm Nico Ardent. Twenty-nine. That's Rook. We already have a win on the board, so try not to slow the fucking board down."
-        },
-        {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "I'm Sera Quinn. Twenty-six. This is Moth. Don't open the bond all the way on the first sit. They tell you it feels like trust. It also feels like someone putting a hand inside your skull and stirring."
-        },
-        {
-          "speaker": "Nico",
-          "cast": "nico",
-          "text": "Sera closed hers and Moth still limps. That's not a lesson. That's a mistake she wants company for. We're adults. We can say that out loud."
-        },
-        {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "Eat. Voss checks trays. If your partner goes into a sync hungry, you both pay for it. Last month a handler from the reserve line opened hungry and bit through his own tongue when the pain came back up the bond. He lived. He doesn't talk right."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "partner": {
-            "curious": "Nico wants us to know he was here first. Sera wants us to be careful. Which one is lying?",
-            "gentle": "Moth looks tired. Can we sit near them?",
-            "eager": "A win on the board. I want one too.",
-            "bold": "Nico can keep his board. I'm not here to be ranked.",
-            "picky": "The food smells fine. Nico doesn't.",
-            "sleepy": "I'll eat. Then I want a bed that doesn't move.",
-            "steady": "We eat, we report, we watch both of them.",
-            "stubborn": "I'm not sitting where Nico points."
-          }
-        },
-        {
-          "text": "The food is plain and hot. You eat because Voss was right about hungry partners. Around you, adult handlers from the reserve line talk in low voices about the yard count and then stop when a tech walks through. The silence after the tech passes is its own report."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Eat more. If we fight today, I want you steady. I can be brave. I can't be brave on an empty stomach for both of us."
-        }
-      ],
-      "choices": [
-        {
-          "label": "Sit with Sera and ask about the scar.",
-          "next": "c1_sera",
-          "set": {
-            "sat_sera": true
-          },
-          "bond": 1
-        },
-        {
-          "label": "Answer Nico. You are not here to be ranked.",
-          "next": "c1_nico",
-          "set": {
-            "answered_nico": true
-          }
-        },
-        {
-          "label": "Eat in silence and watch the window.",
-          "next": "c1_window",
-          "set": {
-            "watched_window": true
-          }
-        }
-      ]
-    },
-    "c1_sera": {
-      "chapter": 1,
-      "area": "Handler mess",
-      "scene": "quarters",
-      "lines": [
-        {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "Training sync. I felt Moth's fear come through like my own, and I shut the door. The fight ended. The hide split along the ribs and stayed split. Voss wrote 'handler hesitation.' She didn't write what it cost Moth. I still wake up with the taste of Moth's blood in my mouth, and Moth wasn't even bleeding that night. The bond doesn't care whose body the wound belongs to."
-        },
-        {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "If you stay open, the Glory can use the bond. If you close it, your partner fights alone. Pick which hurt you can live with. Don't let Nico pick for you. He's still performing for a woman who only comes downstairs when he wins."
-        }
-      ],
       "bond": 1,
-      "next": "c1_gallery_call"
+      "next": "c1_stair"
     },
-    "c1_nico": {
+    "c1_take_log": {
       "chapter": 1,
-      "area": "Handler mess",
-      "scene": "quarters",
+      "area": "Dispatch tower",
+      "scene": "station",
       "lines": [
         {
-          "speaker": "Nico",
-          "cast": "nico",
-          "text": "Good. I hate the quiet ones. Quiet ones get chosen because adults like a handler who doesn't talk back. I'm not quiet. I'm useful."
+          "text": "You shove the log inside your coat. The last window ticks. You and {partner} hit the stairwell as the booth lights die behind you, not broken, just finished."
         },
         {
-          "speaker": "Nico",
-          "cast": "nico",
-          "text": "My mother is in the gallery when I win. If you're Soren's recruit—sorry, Soren's adult disappointment—your father is always in the gallery. Don't pretend that's the same thing. At least he has to look at you. Mine looks at the score."
+          "text": "On the stairwell your coat knocks the rail and the log shifts against your ribs. {partner} glances at the shape of it and says nothing. Outside, the market noise rises to meet you, ordinary and loud, as if the tower behind you had not just gone quiet."
+        },
+        {
+          "text": "Outside, the rain has stopped and the street shines. You keep one hand on the log through the coat. {partner} keeps one eye on your hand. Neither of you mentions it. The market stair is already loud with tape and orders."
         }
       ],
-      "next": "c1_gallery_call"
+      "next": "c1_stair"
     },
-    "c1_window": {
+    "c1_leave_log": {
       "chapter": 1,
-      "area": "Handler mess",
-      "scene": "quarters",
+      "area": "Dispatch tower",
+      "scene": "station",
       "lines": [
         {
-          "text": "Rain on the glass. Past the rain, the city stacks itself in wet concrete. Far east, a band of rail is darker than the rest, as if the light refuses to finish crossing it. A crane hangs over that dark with a container still hooked, the cable taut, the load neither rising nor falling."
+          "text": "You leave the book on the console. Halfway down the stair you hear the booth lock, a soft mechanical sigh. Whatever was on that page is behind a door you cannot open."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "That dark place is the yard. I can feel it from here. Like a held note. Like forty-one people holding their breath until the breath forgets how to end."
+          "text": "You left it. Okay. We'll see who picks it up."
+        },
+        {
+          "text": "The stairwell smells like wet concrete and old coffee. {partner} stays one step ahead, checking each landing. You keep reaching for a book that is no longer in your coat. The habit is embarrassing. You stop doing it before you hit the street."
+        },
+        {
+          "text": "You almost turn back for the book. {partner} blocks the stair with their body, not roughly, just enough. 'Door's locked,' they say. 'Going back gets people counted.' You hate that they are right. You keep walking."
         }
       ],
-      "set": {
-        "saw_yard": true
-      },
-      "next": "c1_gallery_call"
+      "next": "c1_stair"
     },
-    "c1_gallery_call": {
-      "chapter": 1,
-      "area": "Sync gallery",
-      "scene": "gallery",
-      "needCare": true,
-      "lines": [
-        {
-          "text": "The gallery is a ring of glass over four chairs. Three chairs have cables. The fourth is covered with a sheet stained brown at one corner. A number is stamped on the metal under the sheet's edge: L-04. Someone has tried to scrub the stain and given up."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "You ate. Good. Sit in chair two. Your partner stands on the mark. Do not look at the covered chair. It is not in service."
-        },
-        {
-          "text": "Dr. Ivo Soren is fifty-eight. He does not come down from the upper glass. His voice arrives through a speaker. He looks older than the photograph in your bag. He does not say your name. He says 'handler' the way other men say a tool number."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "The first sit is a calibration. If you feel pressure behind the eyes, say so. If you hear your partner's thoughts, do not answer them out loud. If you bleed from the nose or the ears, that is within tolerance. I need the numbers clean."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "partner": {
-            "curious": "He talks like we're a machine. Ask him why the fourth chair has a sheet and a stain.",
-            "gentle": "I'll stand on the mark. Don't let them strap you if you don't want it.",
-            "eager": "Let's sit. I want to know what the bond feels like when they turn it up.",
-            "bold": "If he wants clean numbers, he can come down and ask for them.",
-            "picky": "The chair smells like antiseptic and old iron. I don't like the sheet.",
-            "sleepy": "I'll stand. If I sway, it's the train, not fear.",
-            "steady": "We do the calibration. We keep our own count too.",
-            "stubborn": "I'm not standing on a mark because a speaker said so."
-          }
-        },
-        {
-          "text": "The covered chair ticks once, a small metal sound, as if the cables are settling. Ivo does not mention it. Sera, in the doorway, does. The tech nearest L-04 pretends to check a cable and moves so his body blocks the stain. You file that too. Adults in this building hide things with their bodies when words would be too clear."
-        }
-      ],
-      "choices": [
-        {
-          "label": "Ask Ivo about the covered chair.",
-          "next": "c1_chair",
-          "set": {
-            "asked_chair": true
-          }
-        },
-        {
-          "label": "Sit, and keep what you feel to yourself.",
-          "next": "c1_calibrate",
-          "set": {
-            "kept_calibration": true
-          }
-        },
-        {
-          "label": "Sit, and tell {partner} you will stay open.",
-          "next": "c1_calibrate_open",
-          "set": {
-            "promised_open": true
-          },
-          "bond": 1
-        }
-      ]
-    },
-    "c1_chair": {
-      "chapter": 1,
-      "area": "Sync gallery",
-      "scene": "gallery",
-      "lines": [
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "L-04 is a retired rig. The sheet is dust control. The stain is old coolant. Sit down."
-        },
-        {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "Retired rigs don't get new cables. Those cables are new. Coolant doesn't dry brown like that."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "Quinn. Out of the gallery unless you are scheduled. You know how a door works. Use it."
-        }
-      ],
-      "next": "c1_calibrate"
-    },
-    "c1_calibrate_open": {
-      "chapter": 1,
-      "area": "Sync gallery",
-      "scene": "gallery",
-      "lines": [
-        {
-          "text": "You sit. The pads are cold. When the chair wakes, {partner}'s attention arrives beside your own, bright and unmistakable. For a second you taste rain that {partner} is tasting. Then the chair turns up. Pain arrives behind your eyes like a nail. Blood runs from your nose onto the white pad. {partner} makes a sound you feel in your own teeth."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I can hear you deciding not to be afraid. You don't have to hide that from me. I can taste the blood. It's yours. It's also somehow mine."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "Bond amplitude high. Nasal bleed within tolerance. Note it. We will use that."
-        },
-        {
-          "text": "Under the chair's hum, a second pulse answers from below the floor. It is slower than the machine, almost patient. {partner} flinches toward it. Ivo writes AMPLITUDE and does not look at the floor."
-        }
-      ],
-      "bond": 1,
-      "next": "c1_alarm"
-    },
-    "c1_calibrate": {
-      "chapter": 1,
-      "area": "Sync gallery",
-      "scene": "gallery",
-      "lines": [
-        {
-          "text": "You sit. The pads are cold. The chair wakes with a low electrical smell. {partner} flinches on the mark, then holds still. A thin line of blood beads at your ear and stops. You keep your face still because the glass is full of people who grade stillness."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "Amplitude acceptable. You are holding back. That is safer for a first sit. It is also slower. We may not have slower. The city is already short of handlers who can stand."
-        },
-        {
-          "text": "Under the chair's hum, a second pulse answers from somewhere below the floor. It is slower than the machine. {partner} hears it too and looks down, ears or attention sharpening. Ivo's voice does not mention it. The tech at the wall pretends to adjust a cable that does not need adjusting."
-        }
-      ],
-      "next": "c1_alarm"
-    },
-    "c1_alarm": {
+    "c1_stair": {
       "chapter": 1,
       "area": "Market stair",
       "scene": "station",
+      "needCare": true,
       "lines": [
         {
-          "text": "The alarm is not a siren. It is a tone that makes the glass in the gallery tick. Voss is already moving. Someone in the corridor is shouting for a medic. The shout cuts off in the middle, not because the person calmed down."
+          "text": "The market stair is full of people with bread and wet coats. Tape marks a square of platform. Inside it, a woman in a rail coat stands with one foot lifted. Rain sits in her open eyes. Beside her, a man still holds a paper cup, the coffee halfway out and not falling."
         },
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "Measure over the market stair. Unfinished calibration or not, I need a body in a coat. Nico is across the city. Sera is grounded until Moth's side is cleared. That leaves you. If you freeze, say so now, and I'll spend someone else."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "They are not ready."
+          "text": "You're the dispatcher. Good. Those two walked off the yard edge this morning and stopped. Don't touch them. PENIEL needs handlers who already know the rail. You know the rail."
         },
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "The stair is full of adults buying bread. Ready is a luxury. Coat. Now. And wipe the blood off your face. The civilians panic when the handlers look already dead."
-        },
-        {
-          "text": "Outside, the rain has stopped without the clouds leaving. Above the market stair hangs a shape that is hard to keep in the eye: rings inside rings, a wheel that turns through another wheel, points of light that behave like eyes and like instruments. Looking too long makes your gums ache."
-        },
-        {
-          "text": "It is counting. You can tell because the lights pause on each window of the stairwell, one by one, as if taking inventory. On the third landing an adult porter has stopped with a crate on his shoulder. The crate is still heavy. His knees have begun to shake and cannot finish buckling."
+          "text": "The thing over your tower followed you. It's counting the stair now. I can put you in a coat, or I can watch this market go the way the yard went. Your call, but make it fast."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "partner": {
-            "curious": "It's counting the windows. Why windows? Why people?",
-            "gentle": "The people on the stair can't look away. We have to get them moving.",
-            "eager": "If we hit it before it finishes, the stair stays ours.",
-            "bold": "Let it count. I'm not kneeling to a wheel.",
-            "picky": "Don't look at the eyes. Look at the people.",
-            "sleepy": "I feel slow. Don't let me freeze like the ones on the platform.",
-            "steady": "We move the people first. Then we fight.",
-            "stubborn": "I'm looking. If it wants to be seen, it can see me back."
-          }
+          "text": "She said leave the log. You didn't, or you did. Either way she's looking at your hands."
         },
         {
-          "text": "Voss throws you a coat and a radio. The radio crackles with adult voices calling street names and bed counts. Someone says the Measure has started on the upper windows. Someone else says a porter is stuck on the third landing. You clip the radio to the borrowed coat and run. {partner} runs with you. The calibration blood has dried stiff on your lip. You leave it. There is no time to look clean."
+          "text": "A supervisor from the day shift is arguing with a medic about the tape. He wants the frozen pair moved before the morning crowd arrives. The medic tells him the last person who tried lost feeling in two fingers for a week. The supervisor looks at you, recognizes the dispatch badge, and asks if the tower is locked. You say yes. He asks if you saw the Glory arrive. You say yes. He does not ask about the log."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "PENIEL has three handlers in the city and two of them are already on the hospital side. I read your file on the way over. Night dispatcher, bonded, no combat record. I don't need a hero. I need someone who can stand on a stair without freezing."
+        },
+        {
+          "text": "The rings overhead tick to the next window of the market hall. A woman with a bread bag stops mid-step, then shakes herself and keeps walking. The count is not finished. It is practicing."
+        },
+        {
+          "text": "You recognize the frozen woman. She sells coffee at the yard gate on day shifts. Her name is on a tag the medic has tied to the tape, not to her wrist. You do not say the name out loud. Saying it would make the platform feel smaller and worse."
+        },
+        {
+          "text": "Voss hands you a coat that smells like someone else's rain. On the lining, a previous handler has written a date and scratched it out. You put the coat on. {partner} sniffs the hem and sneezes."
+        },
+        {
+          "text": "The day supervisor wants the frozen pair moved before the morning crowd films them. The medic refuses. Voss backs the medic. You stand between the tape and the bread line and feel the count tick across the market hall windows. {partner} stays at your knee, watching the rings, not the crowd."
+        },
+        {
+          "text": "A reporter tries to get past the tape with a phone held high. Voss takes the phone, deletes the clip in front of him, and gives it back. 'Film the bread line,' she says. 'Not the people who can't blink.' The reporter swears and leaves. {partner} watches the whole thing and says Voss is rude and correct."
+        },
+        {
+          "text": "The market noise comes back in pieces: a dropped tray, a radio, someone calling a name that does not answer."
+        },
+        {
+          "text": "Voss lifts two fingers from the tape, not a wave, just a signal to come closer. The frozen coffee seller still has rain in her eyes."
         }
       ],
       "choices": [
         {
-          "label": "Get the people off the stair before you fight.",
+          "label": "Take the coat. Fight.",
+          "next": "c1_fight_prep",
+          "set": {
+            "took_coat": true
+          }
+        },
+        {
+          "label": "Get people off the stair first.",
           "next": "c1_evacuate",
           "set": {
             "evacuated": true
           },
           "bond": 1
-        },
-        {
-          "label": "Go straight at the Measure. Speed matters.",
-          "next": "c1_fight_prep",
-          "set": {
-            "rushed_fight": true
-          }
         }
       ]
     },
@@ -453,15 +248,18 @@
       "scene": "station",
       "lines": [
         {
-          "text": "You shout until your throat hurts. A baker drops a tray. A woman in a work coat starts swearing, which is better than the silence on the platform. Voss's people pull the porter down the stair as the Measure's lights reach the top window. The crate hits the steps and splits. Fruit rolls into the gutter, bright and stupid and alive."
-        },
-        {
-          "text": "One man does not come. He stands with his hand on the rail, fingers locked. When a medic tries to pry him loose, the medic's own fingers stiffen for a second and then remember themselves. They leave him. Someone ties tape around the landing so the next person will not try to be kind."
+          "text": "You shout until a baker drops a tray. People move. One porter stays on the third landing, hand locked on the rail. A medic tries to pry him loose and jerks back when her own fingers stiffen. They tape the landing and leave him."
         },
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "Stair is mostly clear. Now earn the time you spent. And don't look at the one we left. Looking is how handlers start bargaining with a thing that doesn't bargain."
+          "text": "Stair's mostly clear. Now the coat. I don't have another handler on this side of the city."
+        },
+        {
+          "text": "A baker presses a warm roll into your hand and tells you to eat before you fight. You give it to {partner}. They eat it in two bites and look offended that there isn't another. Voss watches the exchange and checks her watch."
+        },
+        {
+          "text": "The porter on the landing makes a small sound, air leaving a throat. You stop. Voss catches your sleeve. 'Don't,' she says. 'I already lost a medic's fingers to that tape.' You leave him. The leaving stays with you through the fight."
         }
       ],
       "next": "c1_fight_prep"
@@ -473,22 +271,28 @@
       "needCare": true,
       "lines": [
         {
-          "text": "The Measure does not roar. A smaller shape peels off it and lands on the wet stone: a hard-shelled body with too many joints, wearing a Kabuterimon outline the way a hand wears a glove. Where the glove doesn't fit, something wet shows through, pink and wrong, pulsing in time with the wheels above. The staff will later call it a herald. Right now it is simply in the way, and it smells like hot copper and opened meat."
+          "text": "Something drops out of the turning rings and hits the wet stone. It has a hard shell and too many joints. Where the shell gaps, the inside is wet and moving. It smells like hot copper."
         },
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "Drive the herald back. If the Measure finishes the count, this stair becomes another yard. I will not lose a market on your first day if I can spend a handler instead. That's the job. Don't make me say it prettier."
+          "text": "Drive it back. If the count finishes, this stair stays like the yard."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Stay with me. If the chair is in your head, keep it there. I can fight better if I know you didn't leave. If I tear, don't look away."
+          "text": "Stay close. If you run back for that log, I'm not following you into a locked booth."
+        },
+        {
+          "text": "The herald's shell scrapes the stone when it turns. People behind the tape go silent. You feel the borrowed coat stick to the blood already drying on your lip. {partner} plants their feet and waits for you to do the same."
+        },
+        {
+          "text": "Voss shoves a radio into your hand. It crackles with street names and bed counts. You clip it to the borrowed coat. {partner} glances at the radio, then at the herald. 'If you start dispatching instead of fighting,' they say, 'I'm going to be annoyed.' You put the radio on your belt and face the shell."
         }
       ],
       "battle": {
         "foeId": "kabuterimon",
-        "name": "Measure herald",
+        "name": "Stair herald",
         "power": 18,
         "hp": 24,
         "win": "c1_win",
@@ -502,23 +306,23 @@
       "scene": "station",
       "lines": [
         {
-          "text": "{partner} is not ready to fight. Voss swears once, hard, pulls you both behind a stall, and sends Nico in from the far street. The herald's shell cracks under Rook's hit. Something inside the shell screams in a voice that is almost human and then isn't. The Measure's count breaks. The stair holds. Your hands shake anyway."
+          "text": "{partner} is not ready to fight. Voss swears and pulls you behind a stall. Another handler, a man with a split lip, comes in from the far street and breaks the shell. The count breaks with it."
         },
         {
           "speaker": "Nico",
           "cast": "nico",
-          "text": "First day and I already had to finish your work. Remember that. Also remember the sound it made. You'll hear it again."
+          "text": "You're welcome. I'm Nico. My husband's on that yard. So if you're the dispatcher, we're going to talk later."
         },
         {
-          "speaker": "Voss",
-          "cast": "voss",
-          "text": "Get stronger. Then come back. The next Glory will not wait for a training schedule."
+          "text": "You hate the relief of being pulled out. {partner} hates it more. Nico wipes his mouth and asks your name, then asks whether you were on duty the night the yard locked. You say you need a medic. He smiles without humor and lets you go."
+        },
+        {
+          "text": "Behind the stall, {partner} shakes with unused fight. You put a hand on their back. They allow it. Nico finishes the herald and looks at you like a man collecting a debt he has not named yet."
         }
       ],
       "set": {
         "nico_saved_stair": true
       },
-      "bond": -1,
       "next": "c1_after"
     },
     "c1_win": {
@@ -527,18 +331,18 @@
       "scene": "station",
       "lines": [
         {
-          "text": "The herald breaks apart. The glove of shell splits and the wet thing inside spills onto the stone, steaming, then goes still. The Measure's wheels slow. For a moment the eyes all turn toward you, not angry, only attentive, as if you have become a window worth counting. Then the shape lifts and is gone."
-        },
-        {
-          "text": "Your mouth will not finish a sentence. You start to say {partner}'s name and lose the end of it. Blood from the calibration has dried on your lip. A new line runs from your ear. Along {partner}'s side, a thin seam has opened in the hide, not deep, just enough to show that the bond wrote itself on the body. Ivo, on the gallery speaker someone left open, says, 'Write that down. Seam formation. Useful.'"
+          "text": "The shell splits. The wet inside spills and goes still. The rings overhead slow, then lift. Your mouth will not finish {partner}'s name for a few seconds. Blood runs from your nose onto the borrowed coat."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "You stayed. I felt you stay. Don't let them tell you the numbers matter more than that. And don't let them stitch me without asking."
+          "text": "You stayed. Good. Don't wipe that blood on the log if you brought the log."
         },
         {
-          "text": "Voss checks your pupils with a light and tells you to sit before you fall. You sit on the wet curb. {partner} sits with you. The market stair is full of adult voices again, shaky and alive. The porter on the landing is still taped off. Victory did not finish the day. It only kept the stair from becoming another yard."
+          "text": "Voss checks your pupils with a light and tells you to sit before you fall. You sit on the wet curb. The market fills with shaky voices. The porter on the landing is still taped off. The fight kept the stair from locking. It did not finish the day."
+        },
+        {
+          "text": "People come back onto the stair slowly, as if the stone might still lock. The baker retrieves a tray. The porter on the landing remains. Voss tells you to report to the infirmary and not to talk to the families yet. You nod. {partner} leans against your leg, shaking now that the fight is over."
         }
       ],
       "set": {
@@ -553,24 +357,21 @@
       "scene": "station",
       "lines": [
         {
-          "text": "The herald hits hard enough to put {partner} on the stone. You feel the hit in your own ribs through the bond, or through fear; you cannot tell which. Something in {partner}'s shoulder gives with a wet sound. Voss drags the fight sideways until Nico arrives and finishes it. The herald dies badly. Nico wipes his mouth and does not look at the wet on the stones."
+          "text": "The herald puts {partner} on the stone. You feel the hit in your own ribs. Nico Ardent finishes the fight from the side and does not look pleased about it."
         },
         {
           "speaker": "Nico",
           "cast": "nico",
-          "text": "You're welcome. Try standing up before the cameras leave. And get your partner off the ground. They're bleeding on my win."
+          "text": "Dispatcher, right? Tomas said the night booth was solid. Tomas is still standing in the yard. We'll talk."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I'm hurt. I'm still here. Don't look at Nico like you agree with him."
+          "text": "A medic tapes {partner}'s shoulder while Nico argues with Voss about who gets credit for the save. You sit on the curb and taste copper. The porter on the landing has not moved. Someone has added a second strip of tape, as if tape could finish what the count started."
         }
       ],
       "set": {
         "lost_measure": true,
         "nico_saved_stair": true
       },
-      "bond": -1,
       "next": "c1_after"
     },
     "c1_after": {
@@ -580,172 +381,189 @@
       "needCare": true,
       "lines": [
         {
-          "text": "The infirmary smells like iodine, wet coats, and the sweet rot of a burn that came in from the stair. Your unfinished sentence sits in your mouth like a stone. {partner} eats if you offer food, then watches the door. A medic stitches the seam in {partner}'s hide with the bored care of someone who has done this too often. The thread is black. The hide twitches."
+          "text": "The infirmary smells like iodine and wet wool. A medic tapes a split in {partner}'s hide. The thread is black."
         },
         {
-          "speaker": "Ward",
-          "cast": "ward",
-          "text": "Director Elias Ward. I walked the market stair after the count broke. You kept a district open. The city will be told this was an invasion, because the city can fight an invasion. Sleep if you can. Tomorrow the work gets less simple."
-        },
-        {
-          "text": "Ward's voice is warm. His coat is dry. He looks at the porter's empty place on the stair report and does not ask the porter's name. Then he is gone, already speaking to a camera in the corridor about courage and civic calm."
-        },
-        {
-          "speaker": "Ruth",
-          "cast": "ruth",
-          "text": "I'm Ruth Adeyemi. Fifty-one. I keep the chapel and I sit with handlers after. You don't have to tell me what you saw. If you want to tell someone, tell your partner first. They were there. If the quiet gets too loud tonight, come find me. Don't sit alone with a locked door and a clever idea about ending the noise. There is no clever idea. There is food, sleep, and a person who will stay."
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "I'm Sera. I used to patch people on that yard. Who signed the night log on the fourteenth? I'm asking because the signal records don't show a fault."
         },
         {
           "speaker": "Ivo",
           "cast": "ivo",
-          "text": "The speech interruption lasted forty seconds. The seam is new. I need to know what you saw in the Measure before the interruption. Details. Not feelings. Give me the report."
+          "text": "Ivo Soren. I treat the yard crews. My brother was on that shift. Signal faults usually dump a train onto a siding, not into a crowded yard. Funny thing."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "He wants the seeing. I want to know if you're all right. Also I want the stitch to stop pulling."
+          "text": "They're both looking at you. You can lie again. I'm right here either way."
         },
         {
-          "text": "While the medic works, you listen to the infirmary. A man in the next bay is asking for his brother, who was on the stair. The nurse says the brother is alive and taped off on the landing. The man asks when they will bring him in. The nurse does not answer. There is no answer that is not a lie or a cruelty."
+          "text": "While the medic works, Nico leans in the doorway and watches your hands. He asks, without preamble, whether the night booth can see the yard cameras. You say the cameras died in the lock. He nods like he already knew and hated hearing it confirmed."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We left him. I know why. I still hate it. If we get stronger, maybe next time we don't leave people. Don't promise me that yet. Just don't get used to leaving them."
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "Tomas texted me at 02:11. Said a train was coming onto the spur that shouldn't be there. Then nothing. If you were the one on the radio, you heard that text too, or you heard the silence after it."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Ignore him if you need to. He's been living in the clinic hallway for a week. Grief makes people rude. It doesn't make them wrong about the cameras."
+        },
+        {
+          "text": "Ivo writes your pulse on a card and asks, almost kindly, whether dispatchers still keep paper logs. You say some nights, yes. He says paper is useful when electronics lock. Then he leaves to call his wife."
+        },
+        {
+          "text": "Ruth Adeyemi comes in with a clean towel and does not ask you to narrate the fight. She asks whether you ate. You say not since the booth. She puts bread on the tray and tells the medic to finish the stitches before anyone asks for a report."
+        },
+        {
+          "text": "When the room clears, you sit with the towel in your lap and listen to the hospital speakers announce visiting hours. Your phone shows three missed calls from the day supervisor. You do not call back yet."
+        },
+        {
+          "text": "The infirmary window looks toward the yard road. You can see the clinic roof from here. Lenore is a small figure crossing between buildings with a bag on her shoulder. Ivo watches the same window and does not wave. Whatever marriage they have, it is under strain from the lock, and neither of them is performing that strain for you."
+        },
+        {
+          "text": "Sera comes back with a fresh roll of tape and a question she pretends is casual. 'Night booth logs,' she says. 'Paper or tablet?' You say both, depending on the shift. She nods and tapes {partner}'s seam with more care than the first medic used. Moth waits at her heel, favoring one side."
+        },
+        {
+          "text": "When you finally call the day supervisor back, he asks only whether the tower is sealed. You say yes. He says payroll will mark you absent until PENIEL releases you. The loan payment does not care about PENIEL. You hang up and sit down hard on the infirmary stool."
+        },
+        {
+          "text": "Ruth walks you to quarters and points out the lock. 'Nine o'clock,' she says. 'If you need me after that, bang on the chapel door. I sleep light.' She leaves. {partner} explores the bunk, the window, the heater. They approve of the heater. They do not approve of the lock."
+        },
+        {
+          "text": "You finally eat the bread Ruth left. {partner} eats too, then sleeps for twenty minutes with their head on your boot. You do not move. The missed calls can wait twenty minutes. The log, if you have it, stays in the coat."
         }
       ],
       "choices": [
         {
-          "label": "Tell Ivo what the Measure was counting.",
-          "next": "c1_tell_ivo",
+          "label": "Say the log is none of their business yet.",
+          "next": "c1_deflect",
           "set": {
-            "told_ivo": true
+            "deflected": true
           }
         },
         {
-          "label": "Keep the vision. Tell only {partner}.",
-          "next": "c1_keep_vision",
+          "label": "Tell Sera you were on duty. Nothing more.",
+          "next": "c1_partial",
           "set": {
-            "kept_vision": true
+            "partial_truth": true
+          }
+        },
+        {
+          "label": "Tell {partner} you'll talk when you're alone.",
+          "next": "c1_later",
+          "set": {
+            "promised_talk": true
           },
           "bond": 1
-        },
-        {
-          "label": "Tell Ruth the sentence you could not finish.",
-          "next": "c1_tell_ruth",
-          "set": {
-            "told_ruth_early": true
-          }
         }
       ]
     },
-    "c1_tell_ivo": {
+    "c1_deflect": {
       "chapter": 1,
       "area": "Infirmary",
       "scene": "wards",
       "lines": [
         {
-          "text": "You tell him about the windows, the count, the eyes that turned toward you, the porter they left on the landing. Ivo writes without looking up. He does not ask about the porter."
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Sure. I'll ask the paper, then. Paper doesn't get offended."
         },
         {
           "speaker": "Ivo",
           "cast": "ivo",
-          "text": "It counted thresholds. Useful. Sleep. Tomorrow Voss will put you behind the hedge with the others. Do not leave the grounds. Grief is a contaminant. We do not have time to culture it."
+          "text": "My brother doesn't get offended either. He doesn't do much of anything right now."
         },
         {
-          "speaker": "Ruth",
-          "cast": "ruth",
-          "text": "He heard you. He did not ask if you were hurt. Remember both facts. Adults survive by remembering both."
+          "text": "Sera shrugs and writes something in a pocket notebook. Ivo leaves to check a burn case. {partner} waits until both are gone and says, very quietly, that deflecting is still a kind of answer. You look at the tape on their hide and do not argue."
+        },
+        {
+          "text": "That night you dream of the log in Sera's hands. You wake and check your coat. The book is there, or it is not, depending on the morning you chose. {partner} is awake too, facing the yard."
         }
       ],
       "next": "c1_hub"
     },
-    "c1_keep_vision": {
+    "c1_partial": {
       "chapter": 1,
       "area": "Infirmary",
       "scene": "wards",
       "lines": [
         {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "Silence is also data. It is worse data. We will repeat the sit tomorrow. If you bleed again, we will measure that too."
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "On duty. Okay. That's a start. The rest can wait until you're not bleeding on my tape."
         },
+        {
+          "text": "Sera nods and lets the subject drop, which feels like a loan. Ivo hears 'on duty' from the doorway and stops walking for half a second. Then he keeps going. {partner} watches him go and says the physician heard more than Sera did."
+        },
+        {
+          "text": "Sera writes 'on duty' in her notebook and underlines it once. She does not underline it twice. 'Get some sleep,' she says. 'Tomorrow I'm going to ask the next question.'"
+        }
+      ],
+      "next": "c1_hub"
+    },
+    "c1_later": {
+      "chapter": 1,
+      "area": "Infirmary",
+      "scene": "wards",
+      "lines": [
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Thank you for keeping it with me. I saw the count too. It paused on us like we were a door. I don't want to be a door."
+          "text": "Alone, then. I'm holding you to it. I was in the booth. I heard the pen."
+        },
+        {
+          "text": "Sera accepts the delay with a look that says she will not wait forever. Ivo asks for a blood sample and leaves. In the quiet, {partner} puts their head near your knee and stays there until the medic says you can go to quarters."
+        },
+        {
+          "text": "You keep the promise badly. In quarters you start the sentence and stop. {partner} waits, then says, 'Tomorrow, then. I'm counting.' They turn to the yard window. You let them."
         }
       ],
       "bond": 1,
       "next": "c1_hub"
     },
-    "c1_tell_ruth": {
-      "chapter": 1,
-      "area": "Infirmary",
-      "scene": "wards",
-      "lines": [
-        {
-          "speaker": "Ruth",
-          "cast": "ruth",
-          "text": "You tried to say your partner's name and the end of it went missing. That happens after a deep look. It comes back. If it doesn't come back by morning, you come to the chapel, not to Ivo. And if you start thinking the missing piece is a reason to disappear, you come to the chapel faster."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "Chaplain. They are my handler today."
-        },
-        {
-          "speaker": "Ruth",
-          "cast": "ruth",
-          "text": "They are a person today. You can have the numbers after they sleep."
-        }
-      ],
-      "set": {
-        "told_ruth": true
-      },
-      "next": "c1_hub"
-    },
     "c1_hub": {
       "hub": true,
       "chapter": 1,
-      "chapterTitle": "Chapter 1: The Summons",
+      "chapterTitle": "Chapter 1: The Count",
       "area": "Handler quarters",
       "scene": "quarters",
       "lines": [
         {
-          "text": "Night in the quarters. The door locks from the outside at 21:00. {partner} is on the floor beside the bunk, awake, the black stitches shining. Somewhere down the hall a handler is crying without trying to hide it. Nobody goes to tell them to stop."
+          "text": "PENIEL gives you a bunk and a badge. The door locks from the outside at 21:00. {partner} faces the window that looks east, toward the yard, and does not sleep."
+        },
+        {
+          "text": "Before sleep you write the landlord's number on your hand so you will not forget the renewal in the morning. The ink smears. {partner} watches the east window. Neither of you mentions the log. The lock clicks at nine."
         }
       ],
       "choices": [
         {
-          "label": "Talk with {partner} before sleep.",
-          "next": "c1_night_partner",
+          "label": "Talk with {partner}.",
+          "next": "c1_night",
           "bond": 1
-        },
-        {
-          "label": "Read the yard board.",
-          "next": "side_yard_report"
         },
         {
           "label": "Read the journal.",
           "next": "journal"
         },
         {
-          "label": "Leave the story and care for {partner}.",
+          "label": "Leave and care for {partner}.",
           "next": "leave_story"
         },
         {
-          "label": "Lights out. Morning will bring the hedge.",
+          "label": "Sleep. Morning brings the rules.",
           "next": "c2_open",
           "require": {
             "minStage": "rookie"
           },
-          "locked": "Stay with care until your partner can stand as a Rookie. The next morning will open when they can fight.",
+          "locked": "Your partner needs more care and growth before the next fight.",
           "showLocked": true
         }
       ]
     },
-    "c1_night_partner": {
+    "c1_night": {
       "chapter": 1,
       "area": "Handler quarters",
       "scene": "quarters",
@@ -754,21 +572,31 @@
           "speaker": "{partner}",
           "cast": "partner",
           "partner": {
-            "curious": "If the Measure counts doors, what was it counting us as?",
-            "gentle": "I keep seeing the woman on the platform. Promise me we won't leave people like that if we can help it.",
-            "eager": "We drove it off. Tomorrow I want to be stronger.",
-            "bold": "Your father watched and didn't come down. I noticed.",
-            "picky": "The lock on the door is loud. I don't like being kept.",
-            "sleepy": "Stay until I sleep. The dark here is too quiet.",
-            "steady": "We did the day. Tomorrow we learn the rules, then we decide which ones to keep.",
-            "stubborn": "If they lock us in again, I'm sleeping against the door."
+            "curious": "If you tell them, what happens to the lease? The loan? Us?",
+            "gentle": "I keep seeing the woman on the platform. We sent that train.",
+            "eager": "We can still fix the log. Or we can keep moving. Pick one.",
+            "bold": "I'm not ashamed of the diversion. I'm ashamed of the lie.",
+            "picky": "This bunk smells like bleach. Also you still haven't said it out loud.",
+            "sleepy": "I'll sleep if you say the true sentence once.",
+            "steady": "We tell the truth or we don't. If we drift, the count catches up.",
+            "stubborn": "Say it. Signal fault is a coward's line."
           }
         },
         {
-          "text": "You sit on the floor until {partner}'s breathing slows. The lock clicks at 21:00, exactly as Voss said it would. In the morning the porter from the stair will still be on the landing. Nobody will have found a way to move him that does not risk another pair of hands."
+          "text": "You sit on the floor until the lock clicks. {partner} still faces the yard."
+        },
+        {
+          "text": "You tell {partner} about the landlord and the late loan payments, ordinary problems that now feel like they belong to someone else. {partner} listens, then asks the question under the ordinary ones: whether you diverted the train. You do not answer yet. {partner} turns back to the east window."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I can wait one night. I can't wait through another fight while you're still lying to the people bleeding next to us."
+        },
+        {
+          "text": "The quarters are warmer than the booth and less yours. Someone has left a spare blanket on the bunk. You put it on the floor for {partner}. They drag it to the east window and lie down facing the yard. You lie on the bunk and listen to the building settle. Sleep comes late and leaves early."
         }
       ],
-      "bond": 1,
       "next": "c1_hub"
     }
   }

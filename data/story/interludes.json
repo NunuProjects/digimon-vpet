@@ -7,20 +7,22 @@
       "scene": "station",
       "lines": [
         {
-          "text": "This story is for adults. The handler you play is twenty-seven. Every recruit and every partner's handler in PENIEL is an adult, mid-twenties or older. There are no child soldiers in this cast."
+          "text": "This story is for grown readers. The handlers in it are working professionals with jobs, debts, and people waiting on them. There are no minors in the cast."
         },
         {
-          "text": "The story contains war, visceral injury, body horror, betrayal, trauma, and strong language. It does not contain explicit sexual content."
+          "text": "It contains war, visceral injury, body horror, betrayal, trauma, and strong language. It does not contain explicit sexual content."
         },
         {
-          "text": "Despair appears. It is never offered as a solution. If you need to stop, leave the story and care for your partner. The next hour is still an hour you can keep."
+          "text": "Despair appears. It is never offered as a solution. If you need to stop, leave the story and care for your partner."
         }
       ],
       "choices": [
         {
-          "label": "I am an adult. Begin the summons.",
+          "label": "Begin.",
           "next": "c1_open",
-          "set": { "acceptedWarning": true }
+          "set": {
+            "acceptedWarning": true
+          }
         },
         {
           "label": "Leave the story.",
@@ -31,43 +33,39 @@
     "restart_notice": {
       "chapter": 1,
       "chapterTitle": "Watch With Me",
-      "area": "Kiriath Station",
+      "area": "Dispatch tower",
       "scene": "station",
       "lines": [
         {
-          "text": "The old road is gone. The previous story does not open from this save."
+          "text": "The old story does not open from this save. Your partner's care is unchanged."
         },
         {
-          "text": "A new summons is waiting in Kiriath. Your partner's care is unchanged. The story starts again at the warning, then the station."
+          "text": "The count starts again at the warning."
         }
       ],
       "next": "content_warning"
     },
     "bridge_changed": {
-      "chapter": 1,
-      "chapterTitle": "The partner changed",
       "area": "Handler quarters",
       "scene": "quarters",
       "lines": [
         {
-          "text": "The badge still opens your door. The partner beside you is not the one who walked in with it."
+          "text": "The badge still works. The partner beside you is not the body that walked in with it."
         },
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "Different body. Same chair, if you can still sit in it. PENIEL does not care what you evolved into. It cares whether an adult handler reports fed and able to bleed on schedule."
+          "text": "Different shape. Same roster slot, if you can still sit a shift. Report fed."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "I'm here. Tell me what I missed. I'll catch up."
+          "text": "I'm here. Catch me up before someone else does."
         }
       ],
       "next": "c1_hub"
     },
     "bridge_gone": {
-      "chapter": 1,
-      "chapterTitle": "No partner",
       "area": "Handler quarters",
       "scene": "quarters",
       "lines": [
@@ -77,7 +75,7 @@
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "Come back when you have a partner again. A chair without a bond is just furniture. I will not put an adult in it to die politely."
+          "text": "Come back when you have a partner. I'm not putting a handler in a chair alone."
         }
       ],
       "next": "c1_hub"
@@ -87,7 +85,7 @@
       "scene": "quarters",
       "lines": [
         {
-          "text": "You read back the last things Kiriath put in front of you."
+          "text": "You read back what the last shifts left behind."
         }
       ],
       "next": "journal_back"

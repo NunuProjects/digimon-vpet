@@ -8,60 +8,66 @@
       "needCare": true,
       "lines": [
         {
-          "text": "The garden is open because the cameras are off. Your tray card is blank. Nico will not sit at your table. A clerk says your city leave was never revoked because you were never granted any. The hedge is gone. The day feels thinner. In the infirmary, a handler from the reserve line is screaming because the painkillers were logged and never arrived."
+          "text": "Your tray card is blank. Nico will not sit with you. A clerk says your city leave was never granted. In the infirmary a handler is shouting because the painkillers were logged and never brought."
         },
         {
           "speaker": "Nico",
           "cast": "nico",
-          "text": "Someone told Voss I pushed Rook past a safe sync. My mother's pass was pulled. If it was you, say it. If it wasn't, find out who wants me small. I'm done being polite about it."
+          "text": "Somebody told Voss I pushed Rook past a safe sync. My yard pass got pulled. If it was you, say it. If it wasn't, find out who wants me off the board."
         },
         {
-          "text": "Nico's accusation lands whether or not you have seen Rook's burn. Someone has been talking. If you reported him, the someone is you. If you did not, the someone is still wearing PENIEL's coat. Either way, the Accuser has what it wanted: a room where trust is already thin."
+          "text": "Over the garden stands a tall stillness. A metal herald crouches at its feet. The loudspeakers click on."
         },
         {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "They're stripping the comforts and watching who breaks. Don't give them a show. And don't start thinking the stripping is a reason to vanish. That's what they write down as 'handler fatigue' after the fact."
-        },
-        {
-          "text": "Over the garden stands the Accuser: a tall stillness, almost kind in outline, with a MetalGreymon herald crouched at its feet like a dog that has learned a worse master. The herald's metal is wet. Something under the plates moves that should not move. The loudspeakers click on."
-        },
-        {
-          "text": "A voice that is not quite a voice asks the garden, 'Doth Job fear God for nought?' Then, simpler, for the handlers: 'Would you still fight if no one praised you?'"
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "Dinner at 19:00. My office. We will speak as family, briefly. Do not be late. If you are bleeding, clean it first. I will not have blood on the plates."
+          "text": "A voice asks the garden, \"Doth Job fear God for nought?\" Then, plainer: \"Would you still fight if no one praised you?\""
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "partner": {
-            "curious": "Why take the hedge away right before a Glory asks that question?",
-            "gentle": "Nico looks hurt. Even if he's sharp, he's hurt.",
-            "eager": "If they want a fight without praise, I'll give them a fight.",
-            "bold": "I don't need praise. I need a straight answer.",
-            "picky": "Dinner with Ivo is a trap with plates.",
-            "sleepy": "Everything feels taken away. Stay where I can see you.",
-            "steady": "We answer the question by what we do, not by a speech.",
-            "stubborn": "If they want me to curse, they can wait. I'm fighting because I choose to."
-          }
+          "text": "If you lied to Sera, I'm telling Voss after this fight. I'm not carrying your log and a Glory in the same week."
         },
         {
-          "text": "The garden grass is wet and too green. Without cameras, the place feels less like a refuge and more like a stage with the audience sent home. A clerk walks past you and does not see you. Or sees you and has been told not to. You cannot tell which, and the not-knowing is the point."
+          "text": "The garden grass is wet. Without cameras the place feels less like a refuge and more like a room someone forgot to finish. Pell, the reserve handler who bit through his tongue last month, is shouting in the infirmary. A medic tells you the dose was locked on Ward's order during a comfort review. She says the phrase like it tastes bad."
         },
         {
-          "text": "Pell's shouting from the infirmary cuts off, then starts again. The Accuser does not need to touch anyone. It only needs the city to start withholding ordinary care."
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "Tomas used to hate this garden. Said the hedges were for people who didn't have to work nights. Now I'd give a year of pay to walk him through it. So if you know something about that spur, stop spending my time."
         },
         {
-          "text": "You try your badge on the outer gate. It flashes red. A guard shrugs and says the system is updating. The guard is lying or repeating a lie. Either way, the hedge has been removed from the inside and locked from the outside. You are free to wander the grounds and unable to leave them. That is a more elegant prison than a chain."
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "I took the log to Voss this morning. She hasn't called you in yet. That means she's deciding whether you're a witness or a problem. Don't make her decide alone."
+        },
+        {
+          "text": "Your badge fails at the outer gate. A guard says the system is updating. You try again. Red. The grounds are open and the city is closed. You walk back past the garden and hear Pell shouting for a dose that should have arrived an hour ago."
+        },
+        {
+          "text": "Sera finds you by the dry fountain and tells you Voss has the log. 'I gave her until noon,' Sera says. 'After that I'm done protecting a page.' She does not wait for your answer."
+        },
+        {
+          "text": "By the fifth day the grounds have learned your schedule. Drill, mess, clinic if Lenore will see you, quarters. The Accuser arrives on a morning when the small comforts have already been taken: no leave, no visitors, no pain dose for Pell, no yard pass for Nico. You feel the absences before you see the stillness over the garden."
+        },
+        {
+          "text": "Sera tells you Voss has the log. If you confessed, Voss is waiting to hear you say it in your own voice. If you lied, Voss is waiting to see whether you will keep lying with the book in her drawer. {partner} has already decided what they will do if you keep lying. They told you so. They are not bluffing."
+        },
+        {
+          "text": "The loudspeaker clicks. Job's old question comes out of a cheap speaker over a wet garden. Nico laughs once, then stops. 'Of course it wants a speech,' he says. 'Everything in this city wants a speech.' Then the herald stands up."
+        },
+        {
+          "text": "Pell's shouting stops when a medic finally opens the locked cabinet. He takes the dose and closes his eyes. The anger stays in the room after the shouting ends. You understand him. The Accuser did not invent the locked cabinet. It only made the lock visible."
+        },
+        {
+          "text": "The Accuser's morning starts with small thefts. Your tray card is blank, so the mess waves you through without a meal until {partner} stares the server down and gets two bowls anyway. Nico's yard pass is gone. Pell's dose is late. Sera's patience is gone. You walk into the garden already stripped of the little things that make a shift bearable. Then the loudspeaker asks its question. You want to answer with a joke. The herald standing up makes the joke die in your mouth."
+        },
+        {
+          "text": "You try the outer gate again. Red. The guard shrugs. Behind you, the garden stillness is already gathering over the hedges. {partner} says, 'Whatever happens in there, I'm not letting you answer that loudspeaker alone.' Then the herald stands up."
         }
       ],
       "choices": [
         {
           "label": "Tell Nico you did not report him.",
-          "next": "c5_nico_clear",
+          "next": "c5_clear",
           "require": {
             "notFlag": "reported_nico"
           },
@@ -70,19 +76,20 @@
           }
         },
         {
-          "label": "Report Nico's unsafe sync to Voss.",
+          "label": "Report Nico's unsafe sync.",
           "next": "c5_report",
           "set": {
             "reported_nico": true
-          }
+          },
+          "bond": -1
         },
         {
-          "label": "Go to Ivo's dinner.",
-          "next": "c5_dinner"
+          "label": "Go straight to the fight.",
+          "next": "c5_fight_prep"
         }
       ]
     },
-    "c5_nico_clear": {
+    "c5_clear": {
       "chapter": 5,
       "area": "Open garden",
       "scene": "garden",
@@ -90,10 +97,16 @@
         {
           "speaker": "Nico",
           "cast": "nico",
-          "text": "Then someone else wants me off the board. Fine. I can hate a ghost. Don't expect thanks. If I find out you're lying, I'll make the next drill hurt on purpose."
+          "text": "Then somebody else wants me small. Fine. I can hate a ghost. Don't expect thanks."
+        },
+        {
+          "text": "Nico studies your face for a lie and apparently decides the truth is less useful than a target. He leaves to find Voss. {partner} says Nico is scared, and scared people get mean. You already knew that. Hearing it still helps."
+        },
+        {
+          "text": "Nico leaves. Sera arrives with two cups of water and gives one to {partner}. 'Voss has the book,' she tells you. 'Whatever you do in the garden, the paper is already moving.'"
         }
       ],
-      "next": "c5_dinner"
+      "next": "c5_fight_prep"
     },
     "c5_report": {
       "chapter": 5,
@@ -103,56 +116,20 @@
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "Noted. Ardent is restricted. If you reported him to buy favor, I will know by the next fight. I don't need saints. I need handlers who can live with what they signed."
+          "text": "Noted. Ardent is restricted."
         },
         {
           "speaker": "Nico",
           "cast": "nico",
-          "text": "So it was you. Good. Now I don't have to pretend. When this is over, you and I are going to have a conversation with our hands."
+          "text": "So it was you. Good. Now I don't have to pretend."
+        },
+        {
+          "text": "Voss restricts Nico and tells you not to expect gratitude from anyone. Nico's look, across the corridor, is pure promise. {partner} says reporting him may have been true and still cost you an ally. You do not have a good answer."
+        },
+        {
+          "text": "After Voss restricts Nico, Rook finds you in the corridor and stares. Not attacking. Measuring. {partner} steps between you and says, 'Not now.' Rook leaves. The garden stillness is already rising."
         }
       ],
-      "bond": -1,
-      "next": "c5_dinner"
-    },
-    "c5_dinner": {
-      "chapter": 5,
-      "area": "Ivo's office",
-      "scene": "gallery",
-      "lines": [
-        {
-          "text": "Two plates. Rice, fish, water. Ivo eats as if the meal is a task. For ten minutes he asks ordinary questions: sleep, appetite, whether the partner is healing, whether the burns are closing. It is the longest he has looked at you without a clipboard between you."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "Your mother would have asked those better. I am asking them anyway. I am late by twelve years. I know that."
-        },
-        {
-          "text": "The phone on his desk lights. WARD. Ivo looks at it, then at you, then stands. The almost-kindness leaves the room with him."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "Finish the fish. I have to take this. The dinner is over. Do not wait up. Waiting is another contaminant."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "He almost stayed. Then the work called. That's the hedge, even when the gate is open. Eat the fish. Don't throw it. You'll need the strength."
-        },
-        {
-          "text": "For a moment the office is almost a kitchen. Ivo asks whether the burns on your hands are closing. He does not touch them. He looks at them the way he looks at a gauge. Still, he asked. You hate how much that matters."
-        },
-        {
-          "text": "When the phone lights, his face closes like a door. You see the man who might have stayed, and then you see the man who built the chair. Both are your father. Neither is coming with you to the garden."
-        },
-        {
-          "text": "You finish the fish after he leaves because wasting food feels like another surrender. The office is quiet except for the building's generators. On the wall, a photograph of the gallery shows four chairs. The fourth is already covered, even in the photograph. The cover-up is older than your summons."
-        }
-      ],
-      "set": {
-        "dinner_cut": true
-      },
       "next": "c5_fight_prep"
     },
     "c5_fight_prep": {
@@ -162,25 +139,29 @@
       "needCare": true,
       "lines": [
         {
-          "text": "The Accuser waits. The herald rises, metal and heat, and asks with its body the same question the speakers asked. No cameras. No gallery applause. Voss is on the wall with a radio and no speech. When the herald moves, the wet under its plates strings and snaps."
+          "text": "The herald rises. No cameras. Voss is on the wall with a radio and no speech."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Look at me, not at the thing asking questions. I'm still on your side. Barely, if you lied. Still."
+        },
+        {
+          "text": "The herald's plates tick as it rises. Under the metal something wet strings and snaps. No one films this. If you go down here, the report will be a paragraph. You intend to stay up."
         },
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "Fight because the garden is full of staff who cannot. Praise is not coming. If you die, I'll write the true sentence. That's the best I can offer."
+          "text": "Fight because the garden is full of staff who can't. Praise isn't coming. If you die, I'll write the true sentence. That's the best I have."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I'm here. That's the audience that matters. Stay open if you can. If you can't, say so before the hit."
+          "text": "The garden is full of staff who came out because the loudspeaker told them to stay inside and they did not listen. Voss orders them back. Some go. Some stay at the windows. The Accuser does not care about the audience. The herald cares about the space between you and the people who cannot fight."
         },
         {
-          "text": "The herald's plates tick as it rises, a sound like cooling metal and something wetter underneath. No one films this. The absence of cameras makes the garden feel honest and more dangerous. If you die here, the report will be a paragraph. You intend not to die here."
+          "text": "You check {partner}'s stitches. They hold. You check your own arm, still sore from the hospital. It will do. Nico is restricted to the wall if you reported him. If you did not, he stands near the fountain with Rook and does not offer help. Sera is not here. She is in Voss's office with the log."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Look at me, not at the Accuser. The Accuser wants you alone. I'm right here."
+          "text": "The herald takes one step forward. The wet under its plates catches the light. You move."
         }
       ],
       "battle": {
@@ -199,12 +180,13 @@
       "scene": "garden",
       "lines": [
         {
-          "text": "The herald falls. The plates split. What was under them stops moving. The Accuser does not applaud. It inclines, almost politely, and withdraws. The speakers click off. Your hands shake with no one watching. {partner} is bleeding from the mouth and still standing."
+          "text": "The herald falls. The stillness withdraws. No one claps. {partner} is bleeding from the mouth and still standing."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We fought anyway. Remember that when they try to buy you with a kind word. Help me rinse this blood out before it dries."
+          "text": "You rinse {partner}'s mouth at the garden tap. The water runs pink, then clear. No one claps. A staffer brings a blanket and leaves it without speaking. The Accuser's question is still hanging in the wet air."
+        },
+        {
+          "text": "Ruth finds you at the tap and checks the bandage. 'Still here,' she says. 'Good. Eat something before the shaking turns into a worse idea.' She leaves bread. {partner} splits it with you."
         }
       ],
       "set": {
@@ -219,12 +201,18 @@
       "scene": "garden",
       "lines": [
         {
-          "text": "The herald puts {partner} down. You feel the garden tilt. A plate edge opens your forearm to the bone's neighborhood; the medic will later say it missed the artery by a mean little margin. Voss calls the reserve line. The Accuser leaves as if the question has been answered in the negative. You hate how much that hurts."
+          "text": "The herald puts {partner} down. A plate edge opens your forearm. Voss calls the reserve line. The stillness leaves."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "I got up. That's my answer. You can still choose yours. Don't you dare decide the hurt means you should disappear. I need you here, ugly and breathing."
+          "text": "I got up. You can still choose what you tell people. Don't decide the hurt means you should disappear. I need you breathing."
+        },
+        {
+          "text": "The medic says the plate missed the artery by a mean little margin. {partner} gets up on their own and leans on you only when the garden tilts. You hate how much the Accuser's silence hurts. {partner} tells you to hate it later. First, walk."
+        },
+        {
+          "text": "Lenore stitches the forearm herself because the infirmary is full. She asks if you want the true stitch count or a softer one. You say true. She gives it. {partner} watches the needle and does not look away."
         }
       ],
       "set": {
@@ -239,103 +227,135 @@
       "scene": "garden",
       "lines": [
         {
-          "text": "{partner} will not speak at first. The silence is not punishment. It is exhaustion with a question still in it. A medic wraps your arm or theirs, depending on the fight. The garden smells like wet metal and torn grass."
-        },
-        {
           "speaker": "Ruth",
           "cast": "ruth",
-          "text": "The Accuser's old question is about whether loyalty is only comfort. They took your comforts and watched. What you do next is the answer, not what you shout. If the answer in your head is that nothing matters and you should stop, come to the chapel. That thought is a wound. Wounds get treated. They do not get obeyed."
+          "text": "They took the small mercies and watched. If the thought in your head is that nothing matters and you should stop, come to the chapel. That thought is a wound. It doesn't get obeyed."
         },
         {
-          "text": "The garden is full of small wreckage: a torn radio strap, a medic's glove, a splash of blood already going brown in the wet grass. No one claps. A staffer brings water and does not meet your eyes. Praise would have been easier to refuse than this plain aftermath."
+          "text": "A medic wraps the worst wound. The garden smells like wet metal and torn grass. Sera brings water and does not ask about the log again. She has already done her part."
         },
         {
-          "speaker": "Voss",
-          "cast": "voss",
-          "text": "You stood. Or you fell and got up. Either way, write the report without poetry. Then eat. Handlers who skip meals after a Glory start hearing the Accuser in their own heads, and I don't have a pill for that."
+          "speaker": "Lenore",
+          "cast": "lenore",
+          "text": "I heard the loudspeaker from the clinic. Old words, cheap trick. If you're still standing, come by later and let me look at that arm. And if you're thinking of doing something stupid with the dark, don't. I have enough patients."
         },
         {
-          "text": "Ruth finds you before you can decide to be alone. She looks at the bandage, at {partner}, at your face, and says, 'Good. You're still here.' The sentence is small. After the Accuser, small sentences are the ones that hold."
+          "text": "You sit on the garden bench until the shaking eases. {partner} eats the bread Ruth brings and saves you the crust, which is a joke they make when they are trying not to be angry. You eat the crust. It tastes like ash and yeast."
+        },
+        {
+          "text": "Ivo passes with a burn kit and stops. He asks whether the Accuser said anything about the yard. You say it asked whether you would fight without praise. Ivo says that is a cheap question and walks on. Lenore, later, will call it a cruel one."
+        },
+        {
+          "text": "Nico finds you after the fight and asks if the Accuser scared you. You say yes. He says good, it should. Then he asks again about the booth. You answer or you don't. He watches your mouth the whole time."
+        },
+        {
+          "text": "You eat Ruth's bread on the garden bench. {partner} eats the crust. For a minute neither of you talks about the log or the Accuser. Then Sera's deadline, or Voss's card, comes back into your head, and the minute ends."
         }
       ],
       "choices": [
         {
-          "label": "Curse the work. Say the chairs are a cruelty.",
-          "next": "c5_curse",
+          "label": "Confess the divert to Voss.",
+          "next": "c5_confess",
           "set": {
-            "cursed_work": true
+            "confessed_voss": true,
+            "confessed": true
           },
-          "bond": -1
+          "bond": 1
         },
         {
-          "label": "Keep faith with {partner}. Sit until they speak.",
-          "next": "c5_faith",
+          "label": "Keep the lie.",
+          "next": "c5_keep_lie",
+          "set": {
+            "lied": true
+          }
+        },
+        {
+          "label": "Sit with {partner} until they speak.",
+          "next": "c5_sit",
           "set": {
             "kept_faith": true
           },
           "bond": 2
-        },
-        {
-          "label": "Ask Ruth what the hedge was for.",
-          "next": "c5_hedge",
-          "set": {
-            "asked_hedge": true
-          }
         }
       ]
     },
-    "c5_curse": {
+    "c5_confess": {
+      "chapter": 5,
+      "area": "Operations",
+      "scene": "quarters",
+      "lines": [
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "You diverted 441 and wrote signal fault. I'll put it in the file. I won't pretend I like you for saying it late. Sera already brought me the book."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "You waited until Voss had the book anyway. Fine. I'm still here. Don't make me do that again."
+        },
+        {
+          "text": "Voss makes you write the divert in your own hand on a fresh page. She reads it twice. Then she asks why you waited. You say you were afraid of the union, the families, the partner's face. She says fear is common and late truth is still late."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "I'm not absolving you. I'm putting you on the roster anyway, because I need handlers who can still stand. Don't make me regret the second part."
+        },
+        {
+          "text": "After Voss takes the written confession, she tells you the yard families will be informed in person, not by rumor. She asks if you will come. You say yes. {partner} says they will come too. Voss looks at the partner and says, 'Good. They've been more honest than you were.' It stings. It is also fair."
+        },
+        {
+          "text": "You write the divert in your own hand. The pen feels like the booth pen. Voss reads the page, folds it, and puts it in the file. 'Tomorrow the families,' she says. 'Tonight you sleep. If you can't sleep, walk the corridor. Don't walk off the grounds.'"
+        }
+      ],
+      "next": "c5_hub"
+    },
+    "c5_keep_lie": {
       "chapter": 5,
       "area": "Open garden",
       "scene": "garden",
       "lines": [
         {
-          "text": "You say the work is a cruelty. You say it with the ugly words the day earned. The words feel clean and dangerous. {partner} looks at you as if measuring whether you still mean them, the partner, inside the curse."
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Then I'm telling Voss myself. You can hate me for it after. I'm done being the only one who heard the pen."
+        },
+        {
+          "text": "You watch {partner} walk to Voss's office without you. Through the glass you see Voss open the log. {partner} does not look back. When they return, they sit on the far end of the bunk."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Hate the chairs if you need to. Don't hate the bond with the same mouth. And don't turn the curse on yourself. That's just the chairs winning in a quieter way."
-        }
-      ],
-      "next": "c5_hub"
-    },
-    "c5_faith": {
-      "chapter": 5,
-      "area": "Open garden",
-      "scene": "garden",
-      "lines": [
-        {
-          "text": "You sit. After a while {partner} leans against you and speaks."
+          "text": "She knows. I told her. You can be angry. I'm still fighting tomorrow. I'm just not lying with you."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I was waiting to see if you'd leave when no one clapped. You didn't. That's enough for tonight. Tomorrow we watch the hour. I already know they're going to ask for something worse."
-        },
-        {
-          "text": "While you sit, the garden lights come back on one by one. Someone has decided the trial is over. The returning light does not feel like mercy. It feels like a test being scored. {partner} ignores the lights and stays with you until the shaking in both your bodies slows."
-        }
-      ],
-      "next": "c5_hub"
-    },
-    "c5_hedge": {
-      "chapter": 5,
-      "area": "Chapel",
-      "scene": "chapel",
-      "lines": [
-        {
-          "speaker": "Ruth",
-          "cast": "ruth",
-          "text": "The hedge kept harm out and kept you from seeing the Ark. Both. Voss believes the first half. Ward believes the second half is mercy. I believe a person who cannot leave cannot give a real yes. You have the right to hear that before dawn."
-        },
-        {
-          "text": "On the way out of the chapel, you pass the nail with the dog tags. Ruth sees you look and says the partners of those handlers still live in the lower kennels. PENIEL kept the partners. It did not keep the people. That is another way of saying what the chairs are for."
+          "text": "Voss calls you in after {partner} leaves her office. She puts the log on the desk and asks if the partner is lying. You look at the page. Your handwriting. You can still say signal fault. The room waits. Whatever you say, the partner has already spent their trust to get you here."
         }
       ],
       "set": {
-        "told_ruth": true
+        "partner_told_voss": true
       },
+      "bond": -1,
+      "next": "c5_hub"
+    },
+    "c5_sit": {
+      "chapter": 5,
+      "area": "Open garden",
+      "scene": "garden",
+      "lines": [
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "You stayed when nobody clapped. That's something. The log is still the log."
+        },
+        {
+          "text": "The garden lights come back on one by one. The returning light does not feel like mercy. It feels like a test being scored. {partner} ignores the lights and stays until both your hands stop shaking."
+        },
+        {
+          "text": "When {partner} finally speaks, they ask whether you will go to Voss in the morning. You say you will, or you say you need the night. They accept the sentence you actually say, not the one they wanted."
+        }
+      ],
       "next": "c5_hub"
     },
     "c5_hub": {
@@ -346,7 +366,16 @@
       "scene": "quarters",
       "lines": [
         {
-          "text": "Night comes early. Tomorrow's card is already on the tray: LAST OPERATION. REPORT 05:00. No one has told you what the operation is. The bandage on your arm, or on {partner}, ticks with the pulse."
+          "text": "Tomorrow's card: LAST OPERATION. 05:00. Sera says she found two pairs of boots in the chapel closet and she's going to look under the floor tonight."
+        },
+        {
+          "text": "Sera knocks after lights-out and says the chapel closet boots are warm. She is going to look. She tells you not to follow unless she asks. Then she is gone down the corridor, Moth at her heel until she sends Moth back."
+        },
+        {
+          "text": "Sera's knock is already fading down the corridor. You stand at your door and listen. {partner} stands too. 'She told us not to follow,' you say. {partner} says, 'She also told Moth to stay. Look how that sits.'"
+        },
+        {
+          "text": "Sera is gone toward the chapel. You and {partner} look at each other. The card says 05:00. The night is not going to wait for a better feeling. You check the stitches, the water, the door. Then you decide whether to follow."
         }
       ],
       "choices": [
@@ -354,10 +383,6 @@
           "label": "Talk with {partner}.",
           "next": "c5_talk",
           "bond": 1
-        },
-        {
-          "label": "Check the infirmary.",
-          "next": "side_reserve"
         },
         {
           "label": "Read the journal.",
@@ -368,7 +393,7 @@
           "next": "leave_story"
         },
         {
-          "label": "Stay awake into the night watch.",
+          "label": "Stay up for the night watch.",
           "next": "c6_open"
         }
       ]
@@ -381,7 +406,10 @@
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "If they want you at 05:00, I want you here at midnight. We can decide the rest with our eyes open. If the dark starts talking like an exit, we wake Ruth. That's the plan. Keep the plan."
+          "text": "If they want you at 05:00, I want you here at midnight. If the dark starts talking like an exit, we wake Ruth."
+        },
+        {
+          "text": "You check the bandage and the lock on the door. {partner} asks whether Sera is really going under the chapel. You say she said she was. {partner} says then somebody should stay awake. The card on the tray says 05:00."
         }
       ],
       "next": "c5_hub"

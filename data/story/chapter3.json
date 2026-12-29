@@ -8,70 +8,86 @@
       "needCare": true,
       "lines": [
         {
-          "text": "The hospital quarter is bright with a heat that does not come from the sun. Paint blisters on a pharmacy sign and runs like wax. Nurses wheel beds into the street and keep their eyes down. An adult patient on the nearest bed has a sheet over his face. The sheet is smoking at one corner. Nobody lifts it."
+          "text": "Paint runs on the pharmacy sign. Nurses wheel beds into the street. A sheet over one patient is smoking at the corner. Nobody lifts it."
         },
         {
-          "text": "Above the ward roof walks a Furnace: a tall brightness with the shape of a person and none of a person's mercy. Where it looks, the air bends. A medic's glove melts to a rail and she tears her hand free with a sound she will hear later in her sleep. Staff on the loudspeaker keep saying the same instruction. Bow, and the heat passes. Stand, and it notices."
+          "text": "Above the ward roof walks a brightness with a person's outline and none of a person's patience. The loudspeaker says bow, and the heat passes. Stand, and it notices."
         },
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "Kneel. All handlers. The wards are still emptying. If the Furnace decides you are a refusal, it will burn a path through the beds to reach you. I will not trade an adult trauma ward for your pride. Kneel, or tell me you won't, and I'll put you where the heat can't use you as a door."
+          "text": "Kneel. The wards are still emptying. If that thing decides you're a refusal, it burns a path through the beds to reach you."
         },
         {
           "speaker": "Nico",
           "cast": "nico",
-          "text": "You heard her. Kneel. My mother is watching the feed. I'm not dying for a gesture. I've seen what this thing does to a standing man. His coat went first. Then the rest."
+          "text": "I'm kneeling. Tomas doesn't get a widow because I wanted a gesture. You do what you want, dispatcher."
         },
         {
           "speaker": "Sera",
           "cast": "sera",
-          "text": "If we all kneel, it learns that this city kneels. Moth can't kneel well with that side. I'm standing until the last bed is out. If I burn, I burn looking at it."
+          "text": "Moth can't kneel well. I'm standing until the last bed is out. You can help or you can watch."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "partner": {
-            "curious": "Is kneeling a trick, or a surrender?",
-            "gentle": "The patients can't kneel or stand. We have to get them out.",
-            "eager": "If we kneel we live to fight the herald. If we stand we buy time. Which is faster?",
-            "bold": "I'm not bowing to a fire.",
-            "picky": "I hate both choices. Pick the one that saves the beds.",
-            "sleepy": "The heat makes me slow. Tell me where to put my feet.",
-            "steady": "Voss wants the ward empty. Sera wants a witness. We can do the first without worshipping the second.",
-            "stubborn": "If I kneel, it's because I chose the patients, not because a Glory asked."
-          }
+          "text": "Patients first. After that, I'll follow your feet. I'd like to know whose feet I'm following."
         },
         {
-          "text": "The street is full of adult voices trying not to panic. A nurse shouts bed numbers. A medic shouts for saline. Someone shouts a name and then shouts it again when the first shout gets no answer. The heat makes the air shimmer so hard that faces look briefly like other faces."
+          "text": "The heat has a pace. It walks the roofline, pauses over a ward window, and moves on. Where it pauses, the glass bows inward. A nurse shouts bed numbers. Someone shouts a name and shouts it again when the first shout gets no answer."
         },
         {
-          "text": "You taste smoke before you see the Furnace clearly. {partner} presses close, not for comfort, for timing. If the bond is open, you will feel the burn twice. If it is closed, {partner} will feel it alone. The choice is already in your body from training, whether you want it there or not."
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "If you kneel, kneel where the stretchers can pass. If you stand, stand where I can still reach you with a burn kit. I'm not burying another crew because a handler wanted to look brave on a feed."
         },
         {
-          "speaker": "Voss",
-          "cast": "voss",
-          "text": "Eyes down when it looks at you. If you have to stand, stand for the beds, not for a speech. Speeches don't pull patients out of smoke."
+          "text": "Lenore is in the street with a clinic bag, cutting smoking cloth off a patient's arm. She sees you and jerks her chin toward the ward doors. Work first."
+        },
+        {
+          "text": "Civil defense trucks block the hospital road. A loudspeaker keeps repeating the kneel order until the words lose their edges. You check {partner}'s stitches. They hold. Your own hands are still taped from the stair fight. The tape will not survive this heat."
+        },
+        {
+          "text": "Lenore catches your sleeve for one second. 'If you see Ivo, tell him the burn ward is full,' she says. 'And tell him I'm not signing any PENIEL transfer papers today.' Then she is gone into the smoke."
+        },
+        {
+          "text": "The hospital quarter had been quiet an hour earlier. Then the brightness walked over the roof and the paint began to run. You arrive with Voss's coat still on and the smell of the stair fight still in the cloth. Nurses are moving beds with the speed of people who have drilled this and still hate it."
+        },
+        {
+          "text": "Ivo is in the street with a burn kit, shouting for saline. He sees you and points at the ward doors. 'If you're going to be useful, be useful there,' he says. 'My brother can wait. These people can't.' It is the first time he has put the yard second. You notice. You do not have time to decide what it means."
+        },
+        {
+          "text": "{partner} stays close enough that your shoulders bump when the crowd surges. The heat walks. The loudspeaker says kneel. Sera is already looking at the last bed still inside."
+        },
+        {
+          "text": "A civil defense officer tries to wave you back from the hospital road. Voss shows her badge and keeps walking. You follow. The heat walks too, patient, along the roofline, counting windows the way the Measure counted yours."
+        },
+        {
+          "text": "The hospital road is blocked, so you cut through the laundry yard with Voss. Steam from the vents mixes with smoke from the roof. A nurse runs past carrying a box of saline and does not see you. Inside the ward, the loudspeaker is still saying kneel. Some staff have already dropped to one knee beside the beds. Others are still moving. The brightness on the roof pauses over a ward window. The ward is full of burn cases and night-shift injuries, people with jobs and families waiting. The heat does not care about their jobs. It cares whether anyone stands."
+        },
+        {
+          "text": "You count the beds coming out, because counting is what your hands know. Twelve. Fourteen. A nurse loses count and starts again. {partner} stays at your left. The brightness on the roof pauses, walks, pauses. Voss tells you to stop counting and start moving."
         }
       ],
       "choices": [
         {
-          "label": "Kneel. Get the beds out. Live to fight.",
+          "label": "Kneel and clear the beds.",
           "next": "c3_kneel",
           "set": {
             "knelt": true
           }
         },
         {
-          "label": "Stand with Sera until the ward is clear.",
+          "label": "Stand with Sera.",
           "next": "c3_stand",
           "set": {
-            "stood": true
+            "stood": true,
+            "sera_trust": true
           },
           "bond": 1
         },
         {
-          "label": "Pull Sera down. She can hate you later.",
+          "label": "Pull Sera down, then go back for the bed.",
           "next": "c3_pull",
           "set": {
             "pulled_sera": true
@@ -85,20 +101,18 @@
       "scene": "hospital",
       "lines": [
         {
-          "text": "You kneel. The heat passes over your back like a hand that does not quite touch. The hair on your neck crisps. Sera stays standing. The Furnace turns its face toward her. Moth screams. The hide along Moth's bad side blisters and splits. A nurse drops a rail and runs. Sera's coat catches at the hem. She stamps it out without kneeling."
+          "text": "You kneel. Heat passes over your back. Sera stays standing. Moth screams. Sera's coat catches at the hem. She stamps it out without kneeling."
         },
         {
           "speaker": "Sera",
           "cast": "sera",
-          "text": "Get the last bed. Don't look at me like you can fix this from the ground. I can smell my own hair. I'm still standing."
+          "text": "Get the last bed. Don't look at me like you can fix this from the ground."
         },
         {
-          "speaker": "Voss",
-          "cast": "voss",
-          "text": "Soren. Stay down and cover the evac. Quinn made her choice. If she dies, that's on the Glory and on her. Don't make it on you by standing up late and stupid."
+          "text": "From the ground you can see the heat move across Sera's face. She does not kneel. You keep your forehead near the wet pavement because the stretchers are still coming out. The shame sits beside the usefulness. Both stay with you into the fight."
         },
         {
-          "text": "From the ground you can see the heat move across Sera's face. She does not kneel. Moth's scream goes through you even without a full bond. You keep your forehead near the wet pavement because Voss's order is the only thing standing between the remaining beds and a worse fire. The shame of kneeling sits beside the usefulness of it. Both stay."
+          "text": "A stretcher passes close enough that the heat follows it. You stay down. Sera stays up. When the last bed clears, Voss shouts for the fight. You stand. Your knees ache. Sera does not look at you."
         }
       ],
       "bond": -1,
@@ -110,26 +124,20 @@
       "scene": "hospital",
       "lines": [
         {
-          "text": "You stand. The heat finds you at once. Skin prickles, then burns. {partner} moves in front of you and takes the worst of the look. The smell of scorched hide fills your mouth through the bond. Sera nods without smiling. Together you drag the last bed through a door that is already warm to the touch. The patient is an adult man, conscious, swearing, alive. Your palms blister on the rail."
+          "text": "You stand. The heat finds you. {partner} takes the worst of it. You and Sera drag the last bed through a warm door. Your palms blister on the rail. The patient swears, alive."
         },
         {
-          "speaker": "Nico",
-          "cast": "nico",
-          "text": "You're going to get us all cooked for a story you can tell later. Look at your hands, hero."
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Okay. You stood. I'll remember that when the log comes up again."
         },
         {
-          "speaker": "Voss",
-          "cast": "voss",
-          "text": "Ward is clear. If you can still see, fight. If you can't, say so before you fall. I don't need another body in the street."
+          "text": "The burn on your palms will blister by night. You know that while you are still dragging the bed. Sera's coat is smoking. She does not thank you. She does look at you once, measuring, and then goes back for a nurse who has frozen in the doorway."
         },
         {
-          "text": "The burn on your palms will blister by night. You know that while you are still dragging the bed. The patient grips your sleeve and says thank you in a voice wrecked by smoke. You do not feel heroic. You feel the heat and the weight and Sera still standing beside you, coat smoking, eyes wet with pain she refuses to call tears."
+          "text": "The patient you drag out grips your taped hand and thanks you in a smoke-wrecked voice. You do not feel heroic. You feel the heat and the weight. Sera checks the patient's airway and moves to the next bed. For a minute the three of you are only a crew, and the log is not in the room."
         }
       ],
-      "set": {
-        "sera_trust": true
-      },
-      "bond": 1,
       "next": "c3_fight_prep"
     },
     "c3_pull": {
@@ -138,20 +146,20 @@
       "scene": "hospital",
       "lines": [
         {
-          "text": "You catch Sera's sleeve and pull. She hits the pavement hard. Moth stumbles with her. The Furnace's look passes over the empty place where she stood and burns a black oval into the wall. The oval is the height of a standing adult. If she had stayed, that oval would have been her."
+          "text": "You pull Sera down. The heat burns an oval in the wall where she stood. You go back for the bed. The skin on your wrist comes away with the rail."
         },
         {
           "speaker": "Sera",
           "cast": "sera",
-          "text": "I didn't ask you to save me. The last bed is still inside. You want to be useful, go get it. Don't expect thanks for taking my choice."
+          "text": "I didn't ask. The bed's out. We're not even."
         },
         {
-          "text": "You go back for the bed. The heat takes a strip of skin off your wrist. The patient is alive and furious. Sera does not thank you. Moth licks the burn on Sera's coat and watches you like a debt."
+          "text": "Sera's anger is clean and useful. She helps you lift the bed anyway. Moth limps beside her, watching you like a debt. The oval on the wall is the height of a standing person. You do not look at it twice."
+        },
+        {
+          "text": "After the bed is out, Sera checks your burned wrist and tapes it without gentleness. 'Next time ask before you grab me,' she says. 'I know you meant well. Meaning well still took my choice.'"
         }
       ],
-      "set": {
-        "sera_angry": true
-      },
       "next": "c3_fight_prep"
     },
     "c3_fight_prep": {
@@ -161,20 +169,21 @@
       "needCare": true,
       "lines": [
         {
-          "text": "A herald drops from the Furnace's brightness: a Greymon outline made of heat and scale, mouth open on a light that hurts to name. Where the outline thins, you can see ribs that are not bone, glowing, flexing. It plants itself between you and the ward doors. The doors are already smoking."
+          "text": "A herald drops from the brightness, scaled and glowing through the ribs. It plants itself in front of the ward doors."
         },
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "Break the herald. If it holds the doors, the smoke finishes what the Furnace started. There are still adults in the east corridor. Move."
+          "text": "Break it. Smoke's already in the east corridor."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I'm with you. Don't kneel to this one. If I catch, put me out and keep fighting. Don't stop to mourn a coat."
+          "text": "The herald's heat dries the rain off the street in a widening circle. Your taped hands stick to the coat lining. {partner} waits. Behind you a nurse is still counting beds out loud, as if the count itself could keep the doors open."
         },
         {
-          "text": "The herald's heat dries the rain off the street in a widening circle. Your blistered hands stick to the coat lining when you flex them. {partner} plants their feet. Somewhere behind you a nurse is still counting beds. The count is the only prayer this street has left."
+          "text": "The ward doors smoke. {partner} coughs once and sets their feet. Voss's radio calls for a second team that is not coming. You are the team. The herald turns its glowing ribs toward you."
+        },
+        {
+          "text": "Smoke thickens. You pull your shirt over your mouth. {partner} coughs and sets their feet anyway. The herald's ribs glow through the haze. Voss shouts once. You move."
         }
       ],
       "battle": {
@@ -193,22 +202,36 @@
       "scene": "hospital",
       "lines": [
         {
-          "text": "The herald collapses. The glowing ribs go dark and then soft, slumping into a heap that steams on the wet street. The Furnace stands still for a long moment, as if considering whether the city has passed a test. Then it walks away over the roofs, leaving blistered paint, a melted rail, and a silence full of coughing."
-        },
-        {
-          "text": "A medic bags the sheet-covered patient without lifting the sheet. You are glad and ashamed of being glad."
+          "text": "The herald collapses into a steaming heap. The brightness walks off over the roofs. A medic bags the sheet-covered patient without lifting the sheet."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "We held. My legs are shaking. Don't tell Voss that. And put something cold on your hands before the blisters fill."
+          "text": "Water. Then tape. Then you can decide what to tell Sera."
+        },
+        {
+          "text": "You sit on the curb while a nurse tapes your hands. {partner} drinks from a paper cup and watches the bagged patient being wheeled away. Nico kneels in the ash and calls Tomas's phone, knowing it will not ring. The call goes to a message Tomas recorded last winter. Nico hangs up before the beep."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "Two people in the east corridor made it out. Two didn't. I'm writing their names down before PENIEL turns them into a number. You can help, or you can go find water. Both are useful. Speeches aren't."
+        },
+        {
+          "text": "You find the names of the dead before night. Sera writes them on a card and tapes the card inside her locker. She lets you read it. Two names. Ages, shifts, who to call. She calls one family herself. She hands you the other number and waits while you dial. The person who answers asks if it was the Glory or the smoke. You say smoke. They ask if anyone knelt. You say some people did. They hang up."
+        },
+        {
+          "text": "{partner} sits with you after the call. They do not say the call was brave. They say your voice shook and that is fine. Then they ask for water, and the ordinary request pulls you back into the room."
+        },
+        {
+          "text": "Ivo finds you on the curb and checks the burns without asking permission, then asks permission after, which is backwards and oddly human. 'Come to the clinic if these blister,' he says. 'Lenore's better at burns than I am. Don't tell her I said that.'"
         }
       ],
       "set": {
         "won_furnace": true
       },
       "bond": 1,
-      "next": "c3_after"
+      "next": "c3_hub"
     },
     "c3_lose": {
       "chapter": 3,
@@ -216,141 +239,22 @@
       "scene": "hospital",
       "lines": [
         {
-          "text": "The herald drives you back into a doorway. Heat slaps the frame. {partner} takes a burn across the flank and goes down on one knee. Nico and Rook hit the herald from the side until it breaks. The ward holds. Your pride does not. The east corridor loses two patients to smoke before the doors open. Voss does not soften that number."
-        },
-        {
-          "speaker": "Nico",
-          "cast": "nico",
-          "text": "Kneeling would have been cheaper. Remember that when you write your report. Also remember their names if you can stand to ask."
+          "text": "The herald drives you into a doorway. Nico and Rook break it from the side. Two patients in the east corridor do not come out. Voss reads the number off a clipboard and does not soften it."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "We're alive. Some of them aren't. Nico can keep the speech. Help me up."
+          "text": "We're up. They're not. Help me stand."
+        },
+        {
+          "text": "After Nico breaks the herald, he does not gloat. He asks if you can still hold a radio. You say yes. He says good, because the yard families are calling the hospital and someone has to tell them the truth about the smoke. Voss takes that job herself. Nico looks at you like he wanted you to have to do it."
+        },
+        {
+          "text": "Voss reads the corridor count and assigns you to water duty because your hands are shaking too hard for stretchers. You carry cups. {partner} carries nothing and stays beside you. Nico watches from the ash and does not offer to trade jobs. The dead patients' names are not on any board yet. Sera is writing them down."
         }
       ],
       "set": {
         "lost_furnace": true
-      },
-      "next": "c3_after"
-    },
-    "c3_after": {
-      "chapter": 3,
-      "area": "Hospital stair",
-      "scene": "hospital",
-      "lines": [
-        {
-          "speaker": "Ward",
-          "cast": "ward",
-          "text": "The hospital held. I will tell the city the Furnace was driven off by courage. I will not tell them how many beds we lost to smoke. Panic is a second fire. Forgive me if that sounds like a lie. It is a mercy with a cost."
-        },
-        {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "Moth's side opened in the heat. Not healed. Just less stuck. If you stood, I saw it. If you knelt, I saw that too. If you pulled me down, I'm still angry, and I'm still breathing, and I hate that both are true."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "Report to the gallery. I need the pain-share numbers while they are fresh. The Furnace is a useful stressor. Burns heal or they don't. Data does not wait for grief."
-        },
-        {
-          "speaker": "Ruth",
-          "cast": "ruth",
-          "text": "He called it a stressor. The nurses are still counting burns and bags. Go to him if you must. Come to the chapel after, if you can still tell the difference between a test and a wound. If the bags are sitting in your head, say that too. Don't carry them into a locked room alone."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "I don't want to be a stressor. I want water. Then I want someone to tell me the truth about the two who didn't come out."
-        },
-        {
-          "text": "On the stair, a nurse sits with her melted glove in her lap and laughs once, a broken sound, then stops. She asks if the ward held. You tell her the truth you have: some of it did. She nods like a person filing a wound for later."
-        },
-        {
-          "text": "Your hands shake when the adrenaline drops. {partner}'s breathing is too fast. You count breaths with them until the count is ordinary again. Ordinary is a kind of victory. It is also temporary, and you both know it."
-        }
-      ],
-      "choices": [
-        {
-          "label": "Take {partner} for water before Ivo's numbers.",
-          "next": "c3_water",
-          "bond": 1
-        },
-        {
-          "label": "Report to Ivo while the numbers are fresh.",
-          "next": "c3_ivo",
-          "set": {
-            "reported_numbers": true
-          }
-        },
-        {
-          "label": "Sit with Sera on the stair.",
-          "next": "c3_sera_stair",
-          "set": {
-            "sat_sera_stair": true
-          }
-        }
-      ]
-    },
-    "c3_water": {
-      "chapter": 3,
-      "area": "Hospital stair",
-      "scene": "hospital",
-      "lines": [
-        {
-          "text": "You find a working tap. {partner} drinks like the fight is still happening. When the cup is empty, the shaking eases. A nurse tapes your palms. The tape pulls. You let it."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Thank you for the ordinary thing. The ordinary thing is how I know I'm still me. The herald didn't have ordinary things. That's how I knew it wasn't a person."
-        },
-        {
-          "text": "A nurse tapes your hands and tells you to keep them clean. You nod. Clean is a temporary condition in this quarter. You take the tape anyway. {partner} watches the nurse's face and then watches yours, checking that you are still in the room with them and not still on the burning street."
-        }
-      ],
-      "next": "c3_hub"
-    },
-    "c3_ivo": {
-      "chapter": 3,
-      "area": "Sync gallery",
-      "scene": "gallery",
-      "lines": [
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "Good. Pain-share is higher than calibration. Shared burn confirmed if you stood. The covered chair will need that range. Forget I said covered. Go sleep. If the burns keep you awake, take the pills the medic gives you. Don't invent your own solution."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "He said covered. He said chair. I'm not forgetting. I'm also not forgetting the bags."
-        }
-      ],
-      "set": {
-        "heard_covered": true
-      },
-      "next": "c3_hub"
-    },
-    "c3_sera_stair": {
-      "chapter": 3,
-      "area": "Hospital stair",
-      "scene": "hospital",
-      "lines": [
-        {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "If you pulled me down, I'm still angry. If you stood, I owe you a true sentence: the empty chair has a file number under the sheet. L-04. I saw it when they changed the cables. There was dried blood in the hinge. Not coolant."
-        },
-        {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "Don't say I told you. I want out of this program more than I want to be right. I would like to see another year without a chair in the room."
-        }
-      ],
-      "set": {
-        "heard_l04": true
       },
       "next": "c3_hub"
     },
@@ -362,7 +266,19 @@
       "scene": "quarters",
       "lines": [
         {
-          "text": "Night. The hospital quarter smells like wet ash even from here. In the morning, the lower wards stop agreeing on words. Your burned hands stick to the sheet when you try to sleep."
+          "text": "Night. Ash in the air. In the morning Sera has the night log on her bunk, open to your handwriting."
+        },
+        {
+          "text": "That night the quarters smell like wet ash. You wash smoke out of {partner}'s hide as well as you can. They let you. When you finish, they ask whether the two patients who died have names in your head yet. You say not yet. They say get the names before the report turns them into a count."
+        },
+        {
+          "text": "You wash ash out of your hair in the quarters sink. The water runs grey. {partner} waits until you finish, then asks for the same. You wash them carefully around the stitches. The ordinary work helps more than the hospital speeches did."
+        },
+        {
+          "text": "Sera tapes the names card inside her locker and makes you read it again. 'If the report says two casualties, I'm putting these names on Voss's desk,' she says. You offer to go with her. She says yes. {partner} comes too. The three of you walk the ash road without talking much."
+        },
+        {
+          "text": "Voss posts the corridor names on the ops board and tells the handlers to read them. You read them. {partner} stands beside you until you finish. Then you both go to quarters and wash the ash off."
         }
       ],
       "choices": [
@@ -370,10 +286,6 @@
           "label": "Talk with {partner}.",
           "next": "c3_talk",
           "bond": 1
-        },
-        {
-          "label": "Sit with Sera outside her door.",
-          "next": "side_sera_night"
         },
         {
           "label": "Read the journal.",
@@ -384,7 +296,7 @@
           "next": "leave_story"
         },
         {
-          "label": "Go to the lower wards.",
+          "label": "Go to Sera.",
           "next": "c4_open"
         }
       ]
@@ -397,15 +309,13 @@
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "I keep smelling the heat. If I wake up mean, it's the smell, not you. Stay anyway. If you can't sleep, we sit. We don't do anything stupid with the dark."
+          "text": "If I wake up mean, it's the smoke. Stay anyway. And if Sera has the book, don't make me hear the lie from her first."
         },
         {
-          "text": "You change the dressing on your hands or on {partner}'s burn, depending on who took the heat. The old dressing sticks. The new one is clean and already not enough. You talk about the patients who came out and the ones who did not, because not talking would be another kind of lock."
+          "text": "You change the dressing on whoever took the heat. The old tape sticks. You talk about the patients who came out and the ones who did not, because silence would be another locked door. {partner} listens, then asks whether Sera has found the log yet."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "If I dream the heat, wake me. If you dream the bags, I'll wake you. That's the deal. We don't do the dark alone."
+          "text": "You get the two names from Sera's card and say them once, quietly, so they stay names. {partner} repeats them. Then you both try to sleep. The ash smell makes sleep thin."
         }
       ],
       "next": "c3_hub"

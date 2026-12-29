@@ -3,46 +3,72 @@
     "c6_open": {
       "chapter": 6,
       "chapterTitle": "Chapter 6: Watch With Me",
-      "area": "Chapel roof",
+      "area": "Chapel steps",
       "scene": "chapel",
       "needCare": true,
       "lines": [
         {
-          "text": "Rain on the chapel roof. The city is a field of wet lights. {partner} sits with you on the steps because the quarters feel like a waiting room for a sentence. Your burns pull when you flex your hands. Somewhere in the hospital quarter a generator coughs and catches."
+          "text": "Rain on the chapel roof. {partner} sits with you on the steps. Your burns pull when you flex your hands."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Stay awake with me. One hour. If you sleep, I'll understand. I'll also know."
-        },
-        {
-          "text": "Your phone lights. IVO: Chair at 05:00. Do not be late. This is the work your mother could not finish. The message does not say her name. It does not need to."
+          "text": "Stay awake with me. One hour. If you sleep, I'll know."
         },
         {
           "speaker": "Sera",
           "cast": "sera",
-          "text": "I have a badge that opens the service stair. Moth and I can be gone before dawn. Come if you want out. If you stay, don't pretend you weren't asked. I am done being useful to a machine that eats yeses."
+          "text": "The boots in the closet are still warm. I'm going under the floor. If I'm not back by the hour, don't come after me alone. Get Voss."
         },
         {
           "speaker": "Nico",
           "cast": "nico",
-          "text": "Truce. You stand down. I take the first chair. My mother sees a win. You keep your partner out of whatever Ivo built. Everybody gets a smaller hurt. If you say no, say it to my face. I'm tired of people deciding for me in rooms I can't enter."
+          "text": "Ward says there's a way to open the yard if the right handler stands for it. He didn't say your name. He didn't have to. If you stand down, maybe Tomas walks. Think about it."
         },
         {
-          "text": "The chapel steps are cold through your coat. Rain finds the burn on your wrist and makes it ache. Below, Kiriath keeps its lights on. The locked yard is a dark bite in the east. You have fought the Measure, the Furnace, the Confusion, and the Accuser. PENIEL did not let you attend a single funeral. The absence sits on the steps with you."
+          "text": "Sera goes inside. The chapel door swings shut behind her. Moth waits on the step and will not follow, because Sera told Moth to stay."
         },
         {
-          "speaker": "Ward",
-          "cast": "ward",
-          "text": "I saw the light on the chapel steps. Whatever you decide before dawn, decide it as a person who wants the city to live. I will be in the chapel at first light. I will not force your hand tonight. Mercy that has to be forced is only another kind of violence."
+          "text": "The chapel steps are cold through your coat. Rain finds the burn on your wrist. Below, Kiriath keeps its lights on. The yard is a dark bite in the east. Sera checks Moth's side one last time and tells Moth to stay, in the voice she uses for patients who want to follow her into a bad room."
         },
         {
-          "text": "He leaves before you can answer. The rain fills the place where he stood. {partner} watches the chapel door and says, 'He wants you grateful. Don't give him that for free.'"
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "If Ward's been transferring handlers into a hole under his own chapel, I want to see it before dawn makes it official. You don't have to come. In fact, don't. You're loud when you're scared."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "She's going anyway. Watch with me, or go after her. Don't sit here pretending those are the same."
+        },
+        {
+          "text": "You check the time. 23:41. Sera's badge catches the chapel light. Nico's phone shows Tomas's photo on the lock screen. {partner} sits close enough that your shoulders touch. The hour has not started. The choices are already in the room."
+        },
+        {
+          "text": "Ruth leaves water on the step and does not stay. 'If you forget every verse,' she says, 'keep the hour in front of you.' Then she goes back inside, and a minute later you hear the lower stair door open and close."
+        },
+        {
+          "text": "Sera does not ask permission. She tells you the boots are warm and the stair is open and she is going down. Moth tries to follow. She kneels, says stay, and Moth stays, shaking. You have seen her use that voice on burn patients. It works. It also means she is going alone."
+        },
+        {
+          "text": "Nico waits until she is inside. Then he makes his offer. Ward has told him the yard can open if the counted handler stands. Nico does not pretend this is noble. He says Tomas has been in the rain for three months and he is done waiting for other people's courage. {partner} hears the offer and looks at you."
+        },
+        {
+          "text": "The hour starts because {partner} asks for it. Rain on the roof. The generator coughing. Sera's footsteps fading on the lower stair. You can watch, or follow, or listen to Nico. The night does not offer a fourth clean door."
+        },
+        {
+          "text": "You check your phone. No message from the landlord. One from the loan office, automated. You put the phone away. The hour {partner} asked for is more real than either message. Sera's footsteps are already gone."
+        },
+        {
+          "text": "You try to talk Sera out of the stair. She listens, nods, and goes anyway. 'If I wait for permission, Ward moves the boots,' she says. Moth whines. Sera kneels, says stay, and Moth stays. You have seen that work on patients. It works now. Then she is gone. Nico starts talking about the yard. {partner} asks for the hour. The night splits into three directions, and you only have one body."
+        },
+        {
+          "text": "Ruth's water is cold. You drink half and give {partner} the rest. Sera is already on the lower stair. Nico is already talking. The hour has not started, and the night is already spending people."
         }
       ],
       "choices": [
         {
-          "label": "Watch with {partner}. One hour.",
+          "label": "Watch with {partner}.",
           "next": "c6_watch",
           "set": {
             "watched_hour": true
@@ -50,23 +76,15 @@
           "bond": 2
         },
         {
-          "label": "Go to Ivo early. End the waiting.",
-          "next": "c6_early",
+          "label": "Go after Sera.",
+          "next": "c6_after_sera",
           "set": {
-            "went_early": true
-          },
-          "bond": -1
-        },
-        {
-          "label": "Help Sera run.",
-          "next": "c6_run",
-          "set": {
-            "ran_with_sera": true
+            "went_after_sera": true
           }
         },
         {
-          "label": "Take Nico's truce.",
-          "next": "c6_truce",
+          "label": "Hear Nico out.",
+          "next": "c6_nico",
           "set": {
             "nico_truce": true
           }
@@ -79,97 +97,102 @@
       "scene": "chapel",
       "lines": [
         {
-          "text": "You stay. The first ten minutes are only rain and the ache in your hands. {partner} asks what your rented room above the noodle shop smelled like. You tell them: garlic, wet coats, the rail radio left on low. They tell you what the kennel smelled like before PENIEL moved them upstairs: bleach and other partners' fear."
+          "text": "You stay. {partner} asks what the booth smelled like the night of the divert. You tell them: burnt coffee, wet wool, the radio left on. Halfway through the hour your eyes close. You jerk awake. {partner} is still there."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "If the chair takes me, will you still say my name in that room? Not the species. The name you gave me."
+          "text": "You almost went. Come back. Sera's been gone too long."
         },
         {
-          "text": "You say the name. {partner} repeats it, checking that the Confusion did not keep a piece of their mouth. Then they ask about the porter on the landing, the one the tape kept you from touching. You say you left him. {partner} says, 'We left him. Don't carry that alone. Don't drop it either.'"
-        },
-        {
-          "text": "Halfway through the hour your eyes close. The rain becomes the train. You jerk awake. {partner} is still there, watching you, not angry, only exact. 'You almost went. Come back.' You come back. The second half of the hour is harder because now you know how easy the leaving would be."
-        },
-        {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "You're still here. Good. I'm still leaving if the stair stays open. If you change your mind before dawn, the badge works once."
-        },
-        {
-          "text": "She goes. Nico does not come back. Ivo's second message arrives. You leave it dark. When the hour ends, neither of you has solved the morning. You have not left. {partner} leans against your shoulder and says, 'You watched. That's the whole thing. Don't dress it up.'"
-        },
-        {
-          "speaker": "Ruth",
-          "cast": "ruth",
-          "text": "Could ye not watch with me one hour? You could. Come inside when you're ready. The floor under this chapel is not only stone."
-        }
-      ],
-      "set": {
-        "told_ruth": true
-      },
-      "next": "c6_hub"
-    },
-    "c6_early": {
-      "chapter": 6,
-      "area": "Sync gallery",
-      "scene": "gallery",
-      "lines": [
-        {
-          "text": "The gallery is lit like an operating room. The sheet is off L-04. The cables are warm. The hinge is brown. Ivo is already gloved. A tray of instruments sits beside the chair, clean and bright and obscene."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "You came early. Good. Fear wastes time. Sit. Your partner on the mark. We begin when Ward arrives. If you feel the urge to run, say so, and I will have Voss walk you back. Running is not a treatment."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "You left me on the steps. I waited. I'm still here. Don't make me wait through the chair too. And don't sit in that thing like it's a kindness."
-        },
-        {
-          "text": "The instruments on the tray are labeled in Ivo's small handwriting. SEDATIVE. STABILIZER. SIGNATURE LEAD. The last one is not a medical word. It is a confession dressed as inventory. You look at it until Ivo turns the tray away."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "You came early because waiting is intolerable. I understand that. Understanding is not the same as letting you leave. Sit when I tell you. The city is already counting down."
-        }
-      ],
-      "next": "c6_hub"
-    },
-    "c6_run": {
-      "chapter": 6,
-      "area": "Service stair",
-      "scene": "yard",
-      "lines": [
-        {
-          "text": "The service stair smells like wet concrete and old smoke. Sera moves fast. Moth keeps up, limping. At the rail yard fence, floodlights snap on. Beyond the fence, adult workers stand in the rain with their tools still in their hands. One of them is mid-laugh. The laugh has no sound. Voss is already there."
+          "text": "The hour ends. Sera does not come out. Moth starts down the chapel stair and stops, whining. You find Sera's badge on the floor below, beside two pairs of boots and a third pair that is hers. She is standing with the other handlers, eyes open, rain that is not rain on her face. She does not blink. By the time Voss arrives, Sera has stopped breathing. The others are still locked and still alive. Sera is not."
         },
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "Quinn. Soren. Back inside. You can hate me after the city is still standing. If you climb that fence, the lock may take your hands the way it took theirs. I'm not fishing two more adults out of a frozen yard."
+          "text": "Don't touch her. Don't touch any of them. Get Moth upstairs."
         },
         {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "You asked me to run and then the lights came. Fine. We go back. We don't go back quiet. And we don't go back pretending this is care."
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "She asked us to get Voss. We watched instead. I'm not saying that's why. I'm saying she's gone."
         },
         {
-          "text": "At the fence, the frozen crane tech's eyes follow nothing. Rain runs into them and out again. Sera looks once and then looks at the service road, jaw tight. You understand the urge to climb the fence and also the fact that climbing it would not free anyone. It would only add two more names to the board."
+          "text": "During the hour you tell {partner} the true sentence about the spur, if you have not said it yet, or you say it again if you have. {partner} listens without interrupting. Then they ask whether you would divert the train again if the platforms were full. You do not answer quickly. The rain thickens."
         },
         {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "If we get out of this morning, I'm still leaving. Not because I'm brave. Because I'm done being a spare signature. If you stay, stay awake. Don't stay because you're numb."
+          "text": "When you go down and find Sera, her badge is face down in a puddle that should not exist indoors. Moth tries to wake her and cannot. Lenore arrives with Voss and checks for breath twice. There is none. Lenore closes Sera's eyes. Nobody makes a speech."
+        },
+        {
+          "speaker": "Lenore",
+          "cast": "lenore",
+          "text": "She came to my clinic after the yard lock and asked for names, not numbers. Write her name down. Sera Quinn. Don't let the report say handler."
+        },
+        {
+          "text": "You tell {partner} about the platforms, the spur, the pen, the three months of skipping the line. They listen. They ask why you did not divert to the south siding. You say the siding was under repair. They ask whether you checked. You say you checked the board. The board was wrong about the yard too. {partner} nods, not forgiving, not leaving."
+        },
+        {
+          "text": "When the hour ends you go down because Sera has not come back. The lower room is cold. Four handlers stand in a row. Sera stands with them, hand still on a sleeve. You say her name. She does not turn. Lenore arrives and does the work of checking what you already know."
+        },
+        {
+          "text": "Before you go down the stair, {partner} makes you drink the water Ruth left. 'If we find something bad,' they say, 'I want you upright.' You drink. Then you go. The lower room is colder than the chapel. Sera's hand is still on the other handler's sleeve. You say her name until Lenore arrives and takes over the saying."
+        },
+        {
+          "text": "Lenore writes the time. Voss seals the stair. Ruth stands in the chapel and does not pray out loud. You sit with Moth. {partner} sits with you. The night goes on longer than the hour did."
+        },
+        {
+          "text": "Moth will not leave the badge. Lenore sits on the chapel floor in her clinic coat and waits with Moth. She tells you to drink water. You drink. {partner} drinks. The ordinary act does not fix anything. It keeps you upright, which is what the next hour needs."
+        },
+        {
+          "text": "You say Sera's name until your voice goes rough. Lenore takes over. Voss seals the stair. The night does not offer a speech. It offers a badge, a partner, and a morning that will ask you to choose."
         }
       ],
+      "set": {
+        "sera_dead": true
+      },
       "next": "c6_hub"
     },
-    "c6_truce": {
+    "c6_after_sera": {
+      "chapter": 6,
+      "area": "Chapel stair",
+      "scene": "ark",
+      "lines": [
+        {
+          "text": "You go down. Sera is already inside the count, hand on a locked handler's sleeve. She looks at you once. Then her eyes stop moving. You grab her wrist and your own fingers stiffen. {partner} pulls you back. By morning Sera is dead. The handler she tried to free is still standing."
+        },
+        {
+          "speaker": "Voss",
+          "cast": "voss",
+          "text": "I told her not to go under alone. She went anyway. You went after her. Neither of you gets a second try."
+        },
+        {
+          "text": "Your stiffened fingers come back slowly, burning. Sera's do not. Moth lies down beside her and will not be moved until Lenore sits with them. Voss orders the stair sealed. Ward arrives late, looks at the locked handlers, and says nothing about Sera except that the stair was restricted."
+        },
+        {
+          "speaker": "Ward",
+          "cast": "ward",
+          "text": "She was told the lower floor was closed. I am sorry. Sorry does not open a lock."
+        },
+        {
+          "text": "Lenore does not let anyone cover Sera until she has written the time of death in the clinic book. She writes Sera Quinn, not handler. Moth watches the pen. When Lenore finishes, Moth lies down and puts their head on the badge."
+        },
+        {
+          "text": "Voss seals the stair and posts a guard. Ward arrives, looks at the locked handlers, and says the lower floor was restricted. Lenore asks him, very quietly, whether restricted floors usually contain living people. Ward says the Tithe keeps them alive. Lenore says Sera is not alive. Ward has no answer that is not a policy."
+        },
+        {
+          "text": "You stand in the chapel until your legs shake. {partner} stands with you. Neither of you says the hour was worth it. The hour happened. Sera did not come back."
+        },
+        {
+          "text": "You sit with Moth until Lenore takes over. {partner} brings water. Moth drinks a little. Nobody talks about mercy. The stair is sealed. Sera's badge stays in Lenore's pocket because Moth kept trying to carry it and dropping it."
+        }
+      ],
+      "set": {
+        "sera_dead": true
+      },
+      "bond": -1,
+      "next": "c6_hub"
+    },
+    "c6_nico": {
       "chapter": 6,
       "area": "Corridor",
       "scene": "quarters",
@@ -177,20 +200,31 @@
         {
           "speaker": "Nico",
           "cast": "nico",
-          "text": "Smart. Sleep. I'll take the morning. If Ivo argues, I'll tell him you were unfit. That's a gift. Try to see it. If this goes wrong, you can hate me later. At least you'll be alive to do it."
+          "text": "Sleep. I'll talk to Ward. If the yard opens, you can hate me later."
+        },
+        {
+          "text": "In the morning Sera is dead under the chapel. Nico does not mention her. He mentions Tomas."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "You gave him the chair. I hope you know what you bought. I'm still here. I wish you'd watched the hour instead."
+          "text": "You talked to Nico while she went under. I'm not going to dress that up."
         },
         {
-          "text": "Nico's truce sounds like mercy and feels like a locked door with a nicer handle. He wants the chair because he wants his mother to see him chosen. You want your partner out of Ivo's work. Those wants can share a hallway for one night. They cannot share a future."
+          "text": "While you talk with Nico, Moth starts howling on the chapel steps. By the time you run back, Sera is already standing in the lower room with her hand on a locked handler's sleeve. She does not answer. Lenore cannot find a pulse by morning."
         },
         {
-          "text": "After he leaves, {partner} does not speak for a long time. When they do, the sentence is simple: 'If he sits in that chair, someone is still being spent. It just won't be you.'"
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "I didn't know she'd go down there. Don't put that on me. I've got my own dead to count, except mine are still standing."
+        },
+        {
+          "text": "After the howling, you find Nico on the chapel steps. He looks at the sealed stair and says, 'I didn't send her down there.' You believe that part. You do not believe the rest of his calm. {partner} does not speak to him at all."
         }
       ],
+      "set": {
+        "sera_dead": true
+      },
       "bond": -1,
       "next": "c6_hub"
     },
@@ -202,7 +236,16 @@
       "scene": "chapel",
       "lines": [
         {
-          "text": "Dawn is close. The last operation will not wait for a better feeling."
+          "text": "Sera Quinn is dead. Moth will not leave her badge. Ward wants everyone in the chapel at dawn."
+        },
+        {
+          "text": "Moth will not eat. Lenore comes to the quarters with a bowl and sits on the floor until Moth takes a bite. She tells you Sera asked the clinic for names, not numbers. 'Keep that,' Lenore says. 'Institutes love numbers.' Then she leaves the bowl and goes back to the yard families."
+        },
+        {
+          "text": "Lenore leaves Sera's badge with Moth and tells you to sleep if you can. You cannot. {partner} cannot either. You sit on the floor until the sky starts to pale and Voss knocks for the chapel."
+        },
+        {
+          "text": "Voss tells you to stay out of the sealed stair. You stay out. Moth does not understand seals. Lenore keeps Moth at the clinic by sitting on the floor with them. You bring water. It is not enough. It is what there is."
         }
       ],
       "choices": [
@@ -210,10 +253,6 @@
           "label": "Talk with {partner}.",
           "next": "c6_talk",
           "bond": 1
-        },
-        {
-          "label": "Talk with Ruth before dawn.",
-          "next": "side_ruth_watch"
         },
         {
           "label": "Read the journal.",
@@ -224,7 +263,7 @@
           "next": "leave_story"
         },
         {
-          "label": "Go to the last operation.",
+          "label": "Go to the chapel at dawn.",
           "next": "c7_open"
         }
       ]
@@ -237,13 +276,13 @@
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Whatever door opens under this floor, we go through it together or we don't go. I'm not a spare part. If you're scared, say scared. Don't say gone."
+          "text": "Whatever Ward offers, Sera doesn't get a vote anymore. Remember that when he starts talking about mercy."
         },
         {
-          "text": "You tell {partner} the truth about the fear: that the chair scares you more than the heralds, because the heralds at least look like enemies. {partner} says the chair scares them too, because a herald can be hit and a chair asks you to sit still while someone else decides what your yes is worth."
+          "text": "Moth is still at the chapel door. You sit with Moth for a while. {partner} sits too. Nobody has a useful sentence. After a time Moth eats a piece of bread from your hand and then goes back to the badge."
         },
         {
-          "text": "You agree to eat before dawn even if neither of you is hungry. Hunger makes handlers stupid. You have both seen what stupid looks like on a training mat."
+          "text": "You tell {partner} you are afraid of the morning. They say fear is allowed. Disappearing is not. Then they ask you to say Sera's name. You say it. Moth, at the door, lifts their head."
         }
       ],
       "next": "c6_hub"

@@ -704,10 +704,36 @@ button:disabled { opacity: 0.45; }
 .story-emblem {
   width: 112px;
   height: 112px;
-  border-radius: 28px;
+  border-radius: 22px;
   border: 3px solid rgba(210, 220, 234, 0.35);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-  background: #243044 center/cover no-repeat;
+  overflow: hidden;
+  background: #243044;
+}
+.story-emblem svg { width: 100%; height: 100%; display: block; }
+.story-mode .bottom-nav {
+  background: #141a22;
+  border-top-color: #3a4658;
+  box-shadow: 0 -8px 18px rgba(0, 0, 0, 0.35);
+}
+.story-mode .bottom-nav button { color: #c5d0de; }
+.story-mode .bottom-nav button.active {
+  color: #f4efe4;
+  background: #2c3a4c;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+.story-mode .icon-btn {
+  background: #1c2430;
+  color: #e8eef6;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+.story-view .primary-btn {
+  background: #3d5a78;
+  color: #f4f7fb;
+  box-shadow: 0 4px 0 #24384c;
+}
+.story-view .menu-list li.active {
+  outline: 2px solid #8aa0b8;
 }
 .story-emblem[data-who="ivo"] { background-color: #2a3344; background-image: radial-gradient(circle at 50% 38%, #c5d0de 0 18px, transparent 19px), linear-gradient(#8aa0b8, #8aa0b8); background-size: 100% 100%, 42px 6px; background-position: center, center 68px; background-repeat: no-repeat; }
 .story-emblem[data-who="voss"] { background-color: #2c3038; background-image: radial-gradient(circle at 50% 36%, #e0c2b0 0 18px, transparent 19px), linear-gradient(#c45a3a, #c45a3a); background-size: 100% 100%, 48px 6px; background-position: center, center 70px; background-repeat: no-repeat; }

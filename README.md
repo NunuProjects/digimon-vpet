@@ -32,7 +32,7 @@ Alternate evolutions are recipes in `data/evolutions.json`. A recipe stays hidde
 
 ## Story
 
-Story is the adult eight-chapter story *Watch With Me*, set in the city of Kiriath. A content warning opens first. The handler is twenty-seven, and every recruit and partner handler is an adult. Scenes are stored in `data/story/`. The story view shows the speaking character or a simple human emblem, keeps narration unlabeled, and lets you tap Continue. Progress lives with the collection, so it survives a new egg, and it travels with export, import, and cloud save. Saves from the previous story restart cleanly and say so once. The partner's personality changes what they say and want. Care, bond, and growth open or close choices. Story fights use the normal battle screen. The road has five endings.
+Story is the eight-chapter story *Watch With Me*, set in the city of Kiriath. A content warning opens first. The handlers are grown professionals. The player is a night rail dispatcher whose partner shares the work. Scenes are stored in `data/story/`. The story view shows the speaking character or a simple human emblem, keeps narration unlabeled, and lets you tap Continue. Progress lives with the collection, so it survives a new egg, and it travels with export, import, and cloud save. Saves from the previous story restart cleanly and say so once. The partner's personality changes what they say and want. Care, bond, and growth open or close choices. Story fights use the normal battle screen. The road has five endings.
 
 ## Install
 

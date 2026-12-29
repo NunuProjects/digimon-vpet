@@ -2,54 +2,97 @@
   "nodes": {
     "c7_open": {
       "chapter": 7,
-      "chapterTitle": "Chapter 7: The Veil",
+      "chapterTitle": "Chapter 7: The Tithe",
       "area": "Chapel",
       "scene": "chapel",
       "needCare": true,
       "lines": [
         {
-          "text": "Dawn. The chapel doors are open. Ward stands at the front in a plain coat, hands folded, as if this were a wedding he intends to make gentle. He is sixty-two. He looks like a man who has practiced mercy until it became a policy."
+          "text": "Ward stands at the front of the chapel. The floor is open. Below, four handlers stand in a row, locked. Sera is not among them. Sera is in the infirmary under a sheet."
         },
         {
           "speaker": "Ward",
           "cast": "ward",
-          "text": "You have fought well. You have also seen what a finished measure does. I walked the locked yard. An adult porter was still breathing inside a pose he could not leave. Rain in his eyes. A hook still in his hand. I will not watch that become the whole city."
+          "text": "The Glories measure whether we can still refuse. A finished measure can be ransomed. The audit releases a district if it is given a bonded pair it has already counted. I have done this twice. Those handlers are downstairs. They are alive. The districts they bought are open."
         },
         {
           "speaker": "Ward",
           "cast": "ward",
-          "text": "The Glories are not invaders. They are an audit. They measure whether we are still many wills, still able to refuse. You have seen the count, the kneel, the stolen speech. The Veil believes we will fail. Our mercy is the Drawing Near: one will, one signature, no loneliness, no refusal for the audit to catch. The Ark under this floor can do it. Your signature matches. Your father's work made the match usable."
+          "text": "The yard counted you, dispatcher. The Glory came back to your tower because your hand was already on the measure. If you stand for the Tithe, the yard opens. Tomas walks. Ivo's brother walks. I will not pretend the price is small."
         },
         {
           "speaker": "Ivo",
           "cast": "ivo",
-          "text": "The equation is sound. Separate people keep failing the measure. One will cannot be divided against itself. Your mother failed because the chair took a yes she had not given. We have corrected the procedure. The next signature will be asked, and then it will be kept."
+          "text": "My brother is on that yard. If your log is a lie, say it now. If the Tithe is the only door, I want to hear you refuse it out loud so I know what I'm agreeing to."
         },
         {
-          "speaker": "Voss",
-          "cast": "voss",
-          "text": "I kept the hedge so you would live long enough to be useful. I did not know the use was this. I still need a city tomorrow. Do not ask me to bless the method. I bury handlers. I don't baptize machines."
+          "speaker": "Lenore",
+          "cast": "lenore",
+          "text": "Those people downstairs are my patients too. Ward calls them saved. They can't scratch an itch. Don't you dare call that mercy in my clinic."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "They're talking about us like ink. Ask what happens to me. Ask it in a human mouth."
+          "text": "He's asking us to stand where Sera stood. I'm not doing it unless you make me."
         },
         {
-          "text": "The chapel smells like wet wool and hot copper from the floor that has not opened yet. Ward's voice is gentle enough to be dangerous. You have heard that gentleness on the loudspeakers after a locking, telling the city that PENIEL is doing everything possible. Everything possible, it turns out, includes spending the people who can still say no."
+          "text": "Moth lies at the chapel door with Sera's badge between their paws. Ruth has set a cup of water beside them. Nobody has moved Sera's bunk. Her spare boots are still under it."
         },
         {
-          "speaker": "Ruth",
-          "cast": "ruth",
-          "text": "Listen to him. Then listen to what he does not say. He will not say the word theft. He will not say Lenore. He will say mercy until the word is smooth enough to swallow."
+          "speaker": "Ward",
+          "cast": "ward",
+          "text": "I walked the yard this morning. Tomas is still holding a lunch tin. Ivo's brother is still reaching for a rail. I can open that yard. I have opened others. The price is a pair the count already knows. I will not insult you by calling it painless."
         },
         {
-          "text": "Nico stands at the back of the chapel with his arms folded. Sera stands nearer the door. Voss stands where she can see both exits. The room is full of adults who have already chosen their corners. You have not. That is why every face keeps turning toward you."
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "If you stand, my brother might walk. If you don't, he stays in the rain. I'm not going to dress that up as a philosophy. I'm a doctor. I want my patient back."
+        },
+        {
+          "speaker": "Lenore",
+          "cast": "lenore",
+          "text": "And I want the people already downstairs to blink. Ward says they're saved. I checked their pupils. They're not saved. They're stored."
+        },
+        {
+          "text": "Ward has set chairs in the chapel as if this were a meeting. Voss stands by the door. Ivo stands by the open stair. Lenore does not sit. Moth does not come in. Ruth stands where she can see the closet of boots."
+        },
+        {
+          "text": "You look at the locked handlers below. One of them is still wearing a wedding ring. Another has a clinic bracelet from Lenore's ward. They are breathing. They are not here. Sera's absence is louder than Ward's voice."
+        },
+        {
+          "text": "Morning. Sera's body is in the infirmary. Moth will not leave the badge. Ward opens the chapel floor and shows you the room he has been calling a transfer. Four handlers stand in a row. They breathe. They do not blink when Lenore shines a light in their eyes. She does it anyway, because she is a nurse and the light is what she has."
+        },
+        {
+          "text": "Ward talks. Lenore writes pulses. Ivo stares at the stair. Nico watches the locked room. {partner} watches you. Nobody agrees on what the room downstairs is for, and Sera is not here to cut through it."
+        },
+        {
+          "text": "You have to answer in front of all of them. There is no booth to hide in. There is no log to close."
+        },
+        {
+          "text": "Ward asks you to look at the locked handlers before you answer. You look. One wedding ring. One clinic bracelet. Four pairs of eyes that do not track. Lenore stands beside you and says their names. Ward lets her. He is patient. Patience is part of how he sells the Tithe."
+        },
+        {
+          "text": "You count the locked handlers the way you used to count cars on a board. Four. Breathing. Not answering. Sera is not in the count. That absence is the only mercy in the room, and it is not mercy. It is death."
+        },
+        {
+          "text": "Ward lets Lenore say the locked handlers' names. He does not interrupt. When she finishes, he says the names of the districts those handlers bought: a south tank farm, a clinic annex. Both are open. Both have people walking around who do not know the price. Lenore says the people walking around would care if they knew. Ward says panic helps no one. Ivo stares at the stair and says his brother's name. Nico says Tomas. You stand there with your own name already on the count, and Sera's name already in the clinic book."
+        },
+        {
+          "text": "Before Ward speaks, Voss tells the room that Sera Quinn died under this chapel. She says the name twice. Ward inclines his head. He does not apologize again. The locked handlers below keep breathing."
+        },
+        {
+          "text": "Ivo asks to see his brother's name on Lenore's yard list. She shows him. He touches the paper and gives it back. 'If the Tithe opens the yard, I will have to live with the room downstairs,' he says. 'If it doesn't, I live with the rain. Don't ask me to like either.'"
+        },
+        {
+          "text": "Moth will not come inside. Lenore leaves the clinic long enough to stand in the chapel doorway with Sera's badge. Ward sees the badge and looks away first. That is the only time all morning he looks away."
+        },
+        {
+          "text": "You look at the locked handlers and then at {partner}. Ward waits. The room waits. Sera's badge is in Lenore's hand. You have to answer."
         }
       ],
       "choices": [
         {
-          "label": "Refuse Ward to his face.",
+          "label": "Refuse Ward.",
           "next": "c7_refuse",
           "set": {
             "refused_ward": true
@@ -57,17 +100,17 @@
           "bond": 1
         },
         {
-          "label": "Pretend to accept. Learn the room.",
-          "next": "c7_pretend",
+          "label": "Ask what happens to the partner.",
+          "next": "c7_ask",
           "set": {
-            "pretended": true
+            "asked_partner": true
           }
         },
         {
-          "label": "Ask what happens to the partners.",
-          "next": "c7_partners",
+          "label": "Say you'll think until the Cup arrives.",
+          "next": "c7_wait",
           "set": {
-            "asked_partners": true
+            "waited": true
           }
         }
       ]
@@ -80,231 +123,94 @@
         {
           "speaker": "Ward",
           "cast": "ward",
-          "text": "Refusal is the wound the audit hunts. I understand why you love it. Love will not unlock the yard. I have stood in that yard. Love did nothing for the porter."
+          "text": "Then the yard stays locked, and the next measure may finish somewhere worse. I will still be here when you change your mind."
         },
         {
           "speaker": "Ruth",
           "cast": "ruth",
-          "text": "A yes that cannot be withheld is not a yes. If you need a verse, take this one: choose life. Choice is the point. And life is not the same thing as a quiet that no one can refuse."
+          "text": "A ransom paid with a living person is still a theft. Sera already paid more than she owed."
         },
         {
-          "text": "Ward accepts the refusal the way a priest accepts a sinner who has not yet understood the sermon. He does not shout. He looks almost sad. The sadness is real. It is also useful to him. You keep your feet where they are and do not give him a softer sentence to work with."
-        }
-      ],
-      "next": "c7_branch"
-    },
-    "c7_pretend": {
-      "chapter": 7,
-      "area": "Chapel",
-      "scene": "chapel",
-      "lines": [
-        {
-          "speaker": "Ward",
-          "cast": "ward",
-          "text": "Thank you. Mercy is easier when adults are brave enough to stop fighting it."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "You're lying to him. Tell me you're lying to him. If you're not lying, say that too. I can take a true sentence. I can't take a soft one."
-        }
-      ],
-      "bond": -1,
-      "next": "c7_branch"
-    },
-    "c7_partners": {
-      "chapter": 7,
-      "area": "Chapel",
-      "scene": "chapel",
-      "lines": [
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "Partners are the bridge. After the Drawing Near, bridges are unnecessary. They will not suffer. They will not remain separate. That is the clean version. The unclean version is that the bond will be used until it is no longer a bond."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "He means I end. Say it in a human mouth if you're going to mean it."
-        },
-        {
-          "speaker": "Ward",
-          "cast": "ward",
-          "text": "No one ends. Everyone is kept. That is the mercy. I have buried enough separate people to know what separation costs."
-        },
-        {
-          "text": "Ivo's clean version and unclean version sit in the air together. Ward tries to smooth them into one mercy. Ruth does not help him. Sera, at the door, makes a sound that is almost a laugh and is not. {partner} steps closer to you, hide still marked from the last fight, and waits for your mouth to tell the truth."
-        },
-        {
-          "text": "You understand, finally, that the Drawing Near is not only a plan for the city. It is a plan for your partner's ending, sold as peace. The understanding does not make the next choice easier. It makes it unavoidable."
-        }
-      ],
-      "next": "c7_branch"
-    },
-    "c7_branch": {
-      "chapter": 7,
-      "area": "Chapel floor",
-      "scene": "ark",
-      "lines": [
-        {
-          "text": "Ruth presses a stone. The floor opens on a stair. Below, the Ark is a ring of pale metal around a chair that is L-04 without its sheet. The air smells like rain and hot copper. The straps are new. The hinge is not."
-        },
-        {
-          "text": "The stair down is narrow and damp. Your boots ring on the metal. The Ark's hum gets louder with each step. It is the same slower pulse you heard under the chair on the first day. Now it has a room."
-        }
-      ],
-      "nextIf": [
-        {
-          "require": {
-            "flag": "watched_hour"
-          },
-          "next": "c7_watched"
-        },
-        {
-          "require": {
-            "flag": "went_early"
-          },
-          "next": "c7_early"
-        },
-        {
-          "require": {
-            "flag": "ran_with_sera"
-          },
-          "next": "c7_ran"
-        },
-        {
-          "require": {
-            "flag": "nico_truce"
-          },
-          "next": "c7_nico"
-        }
-      ],
-      "next": "c7_watched"
-    },
-    "c7_watched": {
-      "chapter": 7,
-      "area": "Ark stair",
-      "scene": "ark",
-      "lines": [
-        {
-          "speaker": "Ruth",
-          "cast": "ruth",
-          "text": "You watched. So I can show you the rest. Lenore sat here. The Ark took her yes before she gave it. Her heart stopped in the straps. The lost hour was the city's first taste of that theft. She did not choose an exit. The machine chose for her. Don't you dare turn that into a story about leaving."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "That is not proven."
-        },
-        {
-          "speaker": "Ruth",
-          "cast": "ruth",
-          "text": "It is what she wrote on the underside of the chair. You never turned the chair over. I did. The writing is in her hand. It says: make them wait for a yes."
-        },
-        {
-          "text": "You turn the chair over with Ruth. The writing is there, scored deep. MAKE THEM WAIT FOR A YES. Under it, smaller: I DID NOT GIVE IT. The photograph from the gallery is not here. The absence is loud. Ivo looks at the underside and, for once, has no correction ready."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "She was afraid. Fear is not a protocol. We corrected the protocol. You will be asked. Then the city will live. That is the difference between her death and your service."
-        },
-        {
-          "speaker": "Ruth",
-          "cast": "ruth",
-          "text": "Asked, and then kept. That is not a yes. That is a lock with a signature on it."
-        }
-      ],
-      "set": {
-        "heard_lenore_name": true,
-        "saw_ark": true
-      },
-      "next": "c7_hub"
-    },
-    "c7_early": {
-      "chapter": 7,
-      "area": "Ark chamber",
-      "scene": "ark",
-      "lines": [
-        {
-          "text": "You are already in the chamber because you came early. The chair is warm. A file card on the arm reads L-04 / L. SOREN. Your name has been written under hers in pencil. The straps have been adjusted to your size."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "Sit. The Cup is coming. If we finish before it measures the chapel, the city lives. I will ask for your yes. Then the Ark will keep it. That is the correction."
-        },
-        {
-          "text": "You look at your name in pencil under Lenore's and feel the room tilt. Ivo sees the look and says the pencil is temporary. Temporary, in this building, has a way of becoming policy. {partner} stands on the mark because you are in the room, not because the mark deserves obedience."
-        }
-      ],
-      "set": {
-        "saw_ark": true
-      },
-      "next": "c7_hub"
-    },
-    "c7_ran": {
-      "chapter": 7,
-      "area": "Rail yard edge",
-      "scene": "yard",
-      "lines": [
-        {
-          "text": "Voss marched you back along the locked yard. Up close, the frozen adults are worse: rain on open eyes, a dropped hook still falling in a hand that cannot finish the drop, a laugh stuck on a face. Flies walk where they like. The bodies are alive enough to keep warm and not alive enough to swat."
-        },
-        {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "This is what Ward calls a failed audit. He wants to stop it by making sure no one can fail. I'd rather run again. I'd rather keep a no, even a useless one."
+          "text": "Nico laughs once, ugly. He says refusal is easy when your husband isn't the one in the rain. Lenore tells him to sit down before he says something he can't take back. He does not sit. He looks at the open stair."
         },
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "Run after. First we survive the morning. Look if you have to. Then look away and work. Staring is how handlers start bargaining with despair, and I will not lose you to that either."
+          "text": "I didn't know about the room under the chapel. That's on me. Sera's death is on whoever built the lock and whoever sent her toward it. We can sort blame after the Cup. Right now I need to know who is still willing to fight."
+        },
+        {
+          "text": "After you refuse, the chapel empties in pieces. Ivo leaves first, angry and silent. Nico leaves second, already planning. Lenore stays long enough to check the locked handlers' pulses and write the numbers down. Ruth locks the boot closet and puts the key in her own pocket."
+        },
+        {
+          "text": "Voss walks you back to quarters. At the door she says, 'If you confessed, the families will hear it from me tomorrow, not from a leak. If you didn't, they may hear it anyway. Sera's notes are thorough.' Then she leaves you with {partner} and the locked door."
+        },
+        {
+          "text": "You sit on the bunk. {partner} sits on the floor. Outside, the sky is already brightening without a sun. The Cup is coming whether the chapel agreed or not."
+        },
+        {
+          "text": "Nico finds you later and says refusal is a luxury. You say Sera refused the closed stair and paid for it. He flinches and leaves. {partner} says you were cruel and maybe right. Both can be true. You do not enjoy either."
         }
       ],
-      "set": {
-        "saw_yard_close": true
-      },
       "next": "c7_hub"
     },
-    "c7_nico": {
+    "c7_ask": {
       "chapter": 7,
-      "area": "Sync gallery",
-      "scene": "gallery",
+      "area": "Chapel",
+      "scene": "chapel",
       "lines": [
         {
-          "text": "Nico is in chair one, grinning for a camera. Ward thanks him. Ivo does not look up. A tech wheels L-04 past them toward the chapel lift. The sheet is gone. The brown hinge shows."
+          "speaker": "Ward",
+          "cast": "ward",
+          "text": "The partner locks with you. Neither of you dies. You simply stop being able to leave. I call that keeping."
         },
         {
-          "speaker": "Nico",
-          "cast": "nico",
-          "text": "That's not my chair. Why is the real chair going downstairs? You said I was first."
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "He means we stand in a room until we forget we wanted out. Say no."
         },
         {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "Because the signature is not yours. You were a useful noise. Your mother can watch the noise. The work needs Soren."
+          "text": "Lenore hears Ward's answer from the doorway and laughs without humor. She tells you that 'keeping' is what you do with jars. Then she takes Moth outside so Moth does not have to hear the rest."
         },
         {
-          "speaker": "Nico",
-          "cast": "nico",
-          "text": "You used me. Both of you. Fine. Then I'll take the real chair anyway. If someone is going to be spent, it can be the man who asked for it."
+          "text": "You go down one step and look at the locked handlers. Their breathing is slow and matched. {partner} stays at the top of the stair and says, 'If you take another step, I'm coming with you, and I'm not coming back up.' You step back."
         }
       ],
-      "set": {
-        "nico_knows": true
-      },
+      "next": "c7_hub"
+    },
+    "c7_wait": {
+      "chapter": 7,
+      "area": "Chapel",
+      "scene": "chapel",
+      "lines": [
+        {
+          "speaker": "Nico",
+          "cast": "nico",
+          "text": "If you won't stand, I will. Tomas has been in the rain for three months. Don't look at me like I'm the villain for wanting him back."
+        },
+        {
+          "text": "Ward accepts the delay with a small nod. Nico does not. He follows you into the corridor and says if you wait too long, he will stand himself. {partner} hears that and tells you Nico is not bluffing."
+        },
+        {
+          "text": "You tell Ward you need until the Cup arrives. He agrees. Nico does not. In the corridor Nico says if you wait, he will stand, and if the yard opens he will not apologize. {partner} tells you to believe him. You do."
+        }
+      ],
       "next": "c7_hub"
     },
     "c7_hub": {
       "hub": true,
       "chapter": 7,
-      "chapterTitle": "Chapter 7: The Veil",
+      "chapterTitle": "Chapter 7: The Tithe",
       "area": "Chapel",
       "scene": "chapel",
       "lines": [
         {
-          "text": "Outside, the sky over Kiriath brightens without a sun. The Cup is coming. The chapel smells like rain and hot copper from the open floor."
+          "text": "Outside, the sky brightens without a sun. The Cup is coming. Moth is still sitting beside Sera's badge."
+        },
+        {
+          "text": "Moth follows you as far as the quarters door and then turns back toward the clinic. Lenore whistles once. Moth goes to her. {partner} watches them go and says, 'Tomorrow we choose. Tonight we eat.' You eat."
+        },
+        {
+          "text": "You walk the chapel steps with {partner} until the sky brightens. Neither of you has a clean answer. You have the next fight, and then the choice. {partner} asks for food. You find bread. You eat on the steps like people who still have mouths that work."
         }
       ],
       "choices": [
@@ -312,10 +218,6 @@
           "label": "Talk with {partner}.",
           "next": "c7_talk",
           "bond": 1
-        },
-        {
-          "label": "Walk the yard line with Voss.",
-          "next": "side_voss_yard"
         },
         {
           "label": "Read the journal.",
@@ -339,16 +241,13 @@
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "If they try to spend me as a bridge, I want you to say no even if your voice shakes. I'll say it with you. If the Cup starts sounding like peace, remember the porter. Peace that cannot be refused is just another lock."
+          "text": "If you take the Tithe, I lock with you. If you refuse, we fight. Either way, don't you dare decide I'm a spare part."
         },
         {
-          "text": "You sit on the chapel steps with {partner} and name the choices without dressing them. Drink. Break. Watch. Betray. Run. None of them is clean. The adult thing is to stop waiting for a clean one. {partner} asks for water. You get the water. The ordinary act steadies both of you more than Ward's mercy did."
+          "text": "You sit with {partner} and name the choices without dressing them. Stand and open the yard. Refuse and keep walking. Let Nico try. None of them brings Sera back. {partner} asks for water. You get the water. The ordinary act helps more than Ward's speech did."
         },
         {
-          "text": "Outside, the first edge of the Cup's light touches the chapel glass. You stand up. The choosing is close enough now to taste, like copper and rain."
-        },
-        {
-          "text": "You go anyway."
+          "text": "You sleep an hour and wake to {partner} still watching the door. They say they dreamed the booth. You say you did too. Then you both get up, because the sky is brightening and Voss is already in the corridor."
         }
       ],
       "next": "c7_hub"

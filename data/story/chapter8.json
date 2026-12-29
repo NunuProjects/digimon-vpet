@@ -8,31 +8,49 @@
       "needCare": true,
       "lines": [
         {
-          "text": "The Cup stands over the city like a brightness the eye wants to trust. Rain stops. Adult faces on the streets lift. Some of them weep without knowing why. The locked yard does not weep. The people in it cannot."
+          "text": "The Cup stands over the city. People in the street lift their faces. The yard does not. Sera does not."
         },
         {
           "speaker": "Ward",
           "cast": "ward",
-          "text": "It offers an end to the measures if the opened will drink. I am asking you to drink. Not for me. For the porter in the yard. For every adult who froze mid-breath because we failed the audit."
+          "text": "It will end the measures if the counted pair stands. I am asking you to stand. For the yard. For the people still breathing in the rain."
         },
         {
-          "text": "A herald descends in a MagnaAngemon outline of light. The staff call it the Herald. {partner} calls it the bright one. It lands on the chapel roof and waits. Where the light thins, the body underneath is wrong: too many joints, a mouth that opens on a second mouth. Beauty is the glove. The wet is the hand."
+          "text": "A herald comes down in a bright hard shape, beautiful until the light thins and the body underneath shows too many joints."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "If we fight, we fight to keep a no in the world. Stay with me. If I tear, stay anyway."
+          "text": "We fight first. Then you choose. I'm not standing in that room unless you drag me."
         },
         {
-          "text": "The brightness makes the wet roofs shine like coins. People in the street lift their faces and some of them kneel without being told. Kneeling has become a habit since the Furnace. You hate how quickly a city learns to bow to a light."
-        },
-        {
-          "text": "Voss is on the chapel steps with a radio and a rifle she will not need against a Glory. She looks at you like a commander and, for half a second, like a person. Then the commander wins."
+          "text": "The brightness makes the wet roofs shine. Some people in the street kneel without being told. Kneeling has become a habit since the Furnace. Voss is on the chapel steps with a radio. She looks at Moth, then at you."
         },
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "Fight the herald. Then choose. If you drink, don't come to me for absolution. If you break the machine, be ready to fight again next month. If you do something else, make it something I can still defend to the city."
+          "text": "Fight the herald. Then choose. If you stand for Ward, don't come to me for a blessing. If you refuse, be ready for the next measure. Sera doesn't get a vote. You do."
+        },
+        {
+          "text": "The herald lands hard enough to crack a roof tile. {partner} moves in front of you without being asked. You feel the old booth fear and the newer fear of the locked room under the chapel. Both are useful. Neither is comfortable."
+        },
+        {
+          "text": "The Cup does not roar. It brightens. People in the street lift their faces and some of them weep. The yard stays dark. Voss tells you to fight the herald and then choose. She does not tell you which choice she wants. She looks tired enough to want all of them and none of them."
+        },
+        {
+          "text": "{partner} asks you to stay close in the fight. Not a speech. A practical request. If the bond is open, the herald can reach you through them. If it is closed, they take the hits alone. You already know which way you have been living. The fight will show it again."
+        },
+        {
+          "text": "When the herald falls, the stair is still open. Ward is still waiting. Sera is still dead. The yard is still locked. The choice is still yours."
+        },
+        {
+          "text": "The herald's light hurts to look at. You look at {partner} instead. They nod once. The fight starts. Behind you, Moth howls from the clinic door. Lenore does not hush them."
+        },
+        {
+          "text": "The herald's landing shakes dust from the chapel lintel. Voss keys her radio and gets static. The Cup is loud enough to drown the city band. {partner} steps forward. You step with them."
+        },
+        {
+          "text": "Before the herald lands, {partner} says, 'If I go down, finish the fight. Then come back for me. Don't stand in Ward's room because you're scared.' You say you heard them. The light hits the roof."
         }
       ],
       "battle": {
@@ -40,122 +58,95 @@
         "name": "Cup herald",
         "power": 32,
         "hp": 38,
-        "win": "c8_after_fight",
-        "lose": "c8_after_fight_lose",
-        "underleveled": "c8_after_fight_lose"
+        "win": "c8_choice",
+        "lose": "c8_choice",
+        "underleveled": "c8_choice"
       }
-    },
-    "c8_after_fight_lose": {
-      "chapter": 8,
-      "area": "Chapel roof",
-      "scene": "chapel",
-      "lines": [
-        {
-          "text": "The herald drives you to your knees. Light burns through cloth. {partner} goes down hard and gets up bleeding from the mouth. Nico, or Sera, or Voss's reserve line — whoever is still standing — buys the last minute. The bright one withdraws. The Cup remains. Your loss does not cancel the choice. It only makes the choice heavier. A medic slaps a pad on the worst burn and tells you to keep your eyes open."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We're still here. Choose while we are. Don't choose the quiet that ends us."
-        }
-      ],
-      "set": {
-        "lost_cup": true
-      },
-      "next": "c8_choice"
-    },
-    "c8_after_fight": {
-      "chapter": 8,
-      "area": "Chapel roof",
-      "scene": "chapel",
-      "lines": [
-        {
-          "text": "The herald breaks. The light goes out of the second mouth. What remains on the roof is a wet shape that steams and then stills. The Cup does not leave. It waits, patient as a held door. Below, the Ark is open. Your hands are shaking. {partner} leans on you and does not pretend otherwise."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We won the fight. The harder thing is still in front of us. Stay awake for it."
-        },
-        {
-          "text": "Medics move across the roof. Someone wraps your burns. Someone else checks {partner}'s mouth for blood and finds it. The Cup watches all of this with patient light. Victory over the herald has not moved the real choice an inch. You wipe your hands and go down the stair toward the open floor."
-        }
-      ],
-      "set": {
-        "won_cup": true
-      },
-      "bond": 1,
-      "next": "c8_choice"
     },
     "c8_choice": {
       "chapter": 8,
-      "area": "Ark chamber",
+      "area": "Chapel floor",
       "scene": "ark",
       "lines": [
         {
-          "text": "The chamber is full of adults who want different futures. Ward holds out a cup of ordinary water that is not ordinary. Ivo stands by L-04. Ruth stands by the stair. Sera is at the door. Nico is somewhere in the room, or not, depending on the night you chose. The straps on the chair are open."
+          "text": "The herald is down. Ward holds the stair open. Nico is at the edge of the locked room. Lenore is in the doorway with Sera's badge in her hand. {partner} stands close enough to touch."
         },
         {
           "speaker": "Ward",
           "cast": "ward",
-          "text": "Drink, and the measures end. No more locked yards. No more adults frozen mid-breath."
+          "text": "Stand, and the yard opens."
         },
         {
           "speaker": "Ruth",
           "cast": "ruth",
-          "text": "Or break the Ark, and keep the right to refuse, and live with the Glories still in the sky. That is a hard life. It is still a life."
+          "text": "Or refuse, and keep the right to walk out of this chapel under your own power."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "Or we hold the hour open and make them wait for a yes. I'm with you for that, if you watched, and if you still know my voice."
+          "text": "Or we hold the hour and make them count the divert without spending us. I'll do that with you if you watched, and if you told the truth."
         },
         {
-          "text": "The water in Ward's cup does not steam. It looks like rain caught in a clean glass. That ordinariness is the trap. Ivo's hand rests on the chair back. Ruth's hand rests on the stair rail. {partner} stands close enough that you can feel the heat of the last fight still in their body."
+          "text": "Lenore sets Sera's badge on the stair rail. Nico stares at the locked room. Ward waits with his hands folded. {partner} asks, quietly, whether you are going to tell the yard families the truth if you walk out of here."
         },
         {
-          "text": "You think of the porter left on the landing, of the locked yard, of Lenore's unfinished yes, of the hour you did or did not watch. The people in this room want incompatible things. Ward wants a city that cannot fail. Ivo wants the equation finished. Ruth wants a yes that can still be withheld. {partner} wants to remain a separate voice beside yours."
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Whatever you pick, pick it awake. I'm tired of watching you decide things in the dark and explain them later."
         },
         {
-          "text": "You look at {partner}. They are still with you. The straps on the chair are open. Whatever happens next will stick."
+          "text": "The stair smells like rain and hot metal. Below, the locked handlers breathe in the same slow rhythm. You think of Sera's hand on a sleeve. You think of the spur. You think of {partner} in the booth, hearing the pen. The choice is not a puzzle. It is a bill."
+        },
+        {
+          "text": "Ward does not raise his voice. Nico does not lower his. Lenore keeps one hand on the rail. Ruth keeps one hand on the chapel door. {partner} waits for your mouth to move."
+        },
+        {
+          "text": "Lenore puts Sera's badge on the rail and steps back. Ruth holds the chapel door. Voss holds the radio. Nico holds the edge of the stair. {partner} holds your gaze. The room is full of people who want different futures. You are the one who has to speak."
+        },
+        {
+          "text": "You look at each face and try to hear what they are not saying. Ward is not saying he is afraid the next measure will finish over the hospital. Ivo is not saying he would trade you for his brother. Nico is not saying he would trade you for Tomas. Lenore is not saying she will forgive a Tithe. Ruth is not saying she can stop it. {partner} is not saying they will survive a closed bond. Sera is not saying anything. That is the loudest fact in the room."
+        },
+        {
+          "text": "The herald is down. The stair is open. You can still walk away from the room. You can still walk into it. {partner} waits for you to say which."
+        },
+        {
+          "text": "Ward does not fill the silence. He lets you stand in it. The Cup brightens over the city. The yard stays dark. Your mouth is still your own, for now. Sera's badge catches the light on the rail, and nobody picks it up."
+        },
+        {
+          "text": "Moth waits outside the chapel door with Sera's spare boots. Nobody has the heart to move them."
         }
       ],
       "choices": [
         {
-          "label": "Hold the hour. Force a covenant that still needs a yes.",
+          "label": "Hold the hour. Confess. Refuse the Tithe.",
           "next": "end_watch",
           "require": {
             "flag": "watched_hour",
-            "minBond": 6,
-            "anyFlag": [
-              "told_ruth",
-              "told_partner_only",
-              "kept_faith"
-            ]
+            "flag2": "confessed",
+            "minBond": 6
           },
-          "locked": "This door needs the night watch, a strong bond, and at least one truth you kept with Ruth, your partner, or the fight itself.",
+          "locked": "This needs the night watch, a confession, and a strong bond.",
           "showLocked": true
         },
         {
-          "label": "Stand aside. Nico takes the chair, and the bill comes due.",
-          "next": "end_nico",
-          "require": {
-            "flag": "nico_truce",
-            "notFlag": "watched_hour"
-          },
-          "locked": "Nico only takes the chair if you gave him the truce and did not watch the hour.",
-          "showLocked": true
-        },
-        {
-          "label": "Drink. End the measures.",
+          "label": "Stand for the Tithe. Open the yard.",
           "next": "end_cup"
         },
         {
-          "label": "Break the Ark. Keep the right to refuse.",
+          "label": "Let Nico stand in your place.",
+          "next": "end_nico",
+          "require": {
+            "flag": "nico_truce"
+          },
+          "locked": "Nico only offers if you heard him out.",
+          "showLocked": true
+        },
+        {
+          "label": "Refuse and wreck the Tithe count.",
           "next": "end_break"
         },
         {
-          "label": "Win the room and lose the bond.",
+          "label": "Walk away from the bond.",
           "next": "end_hedge",
           "require": {
             "maxBond": 3
@@ -167,174 +158,155 @@
     },
     "end_watch": {
       "chapter": 8,
-      "area": "Ark chamber",
-      "scene": "ark",
-      "ending": "Watch With Me",
-      "lines": [
-        {
-          "text": "You do not drink. You do not smash the ring in a rage. You and {partner} sit the hour inside the Ark and refuse to finish a yes that was never asked cleanly. The Cup waits. The audit waits. For the first time, the machine has to hear a no spoken by two separate voices."
-        },
-        {
-          "text": "The covenant that returns is smaller and harder: many wills, still able to refuse, still able to stay. The measures do not vanish. They slow. The locked yard does not spring open. A nurse at the edge says one frozen hand has begun to tremble. Trembling is not rescue. It is a start."
-        },
-        {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "If the covenant will not take a forced yes, it will take the builder who tried to force one. I can still finish the equation if I sit. Get out of my way."
-        },
-        {
-          "text": "He sits in L-04 before anyone can stop him and closes the straps himself. He is trying to finish the theft, not to save you. The Ark takes the unmatched signature and the man who built the theft. He does not say your name. He looks at you once, furious that the machine obeyed a no. Then the chair is empty."
-        },
-        {
-          "speaker": "Ruth",
-          "cast": "ruth",
-          "text": "He chose the chair because he could not bear a world he did not control. That is not a gift. Do not follow him into it. The no you spoke is the thing that held."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We're still two. I'm hungry. Stay for breakfast. The city can learn to live with a slower sky."
-        }
-      ],
-      "nextIf": [
-        {
-          "require": {
-            "anyFlag": [
-              "stood",
-              "pulled_sera",
-              "sera_trust",
-              "ran_with_sera",
-              "sera_night"
-            ]
-          },
-          "next": "end_watch_sera"
-        }
-      ],
-      "next": "end_watch_yard"
-    },
-    "end_watch_sera": {
-      "chapter": 8,
-      "area": "Chapel steps",
+      "area": "Chapel",
       "scene": "chapel",
       "ending": "Watch With Me",
       "lines": [
         {
-          "speaker": "Sera",
-          "cast": "sera",
-          "text": "Moth and I are still here. I'm still leaving the program. I'm not leaving the city. If you want a friend who isn't a handler, you know where the mess is. Bring food. I'm tired of speeches."
+          "text": "You tell the room about the spur and the false line. Then you and {partner} refuse to stand. The Cup waits. The yard does not spring open. One frozen hand at the edge begins to tremble. Trembling is not rescue."
         },
         {
-          "text": "You and {partner} eat in the ordinary morning. The Cup is gone. The work is not. You watched. That remains true. Your burns will scar. The scars will stay."
-        }
-      ],
-      "next": "ending_hub"
-    },
-    "end_watch_yard": {
-      "chapter": 8,
-      "area": "Rail yard edge",
-      "scene": "yard",
-      "ending": "Watch With Me",
-      "lines": [
-        {
-          "text": "Sera is at the yard when the edge locks another meter. She is not frozen. She is close enough that the sight will not leave her. You did not stand for her when it counted, and the ending does not pretend otherwise. She does not look at you. Moth does."
+          "speaker": "Lenore",
+          "cast": "lenore",
+          "text": "Sera is still dead. Say her name when you talk about tonight. Don't let Ward turn her into a reason."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "We saved a no. We did not save everyone. Eat anyway. Then we go help at the edge. Help is not the same as forgetting."
+          "text": "We're still two. I'm hungry. The lie is out. That's as far as tonight goes."
+        },
+        {
+          "text": "You walk to the yard edge with Lenore. Tomas's lunch tin is still in his hand. The trembling finger is real and small. Nico does not thank you. He stands at the tape and talks to his husband anyway. Moth stays at the clinic until Lenore finds a bed for them."
+        },
+        {
+          "speaker": "Ivo",
+          "cast": "ivo",
+          "text": "My brother is still out there. I'm angry. I'm also done pretending a locked handler is a medical success. If you lied to me, I know now. If you told the truth, I heard it. Either way, come by the clinic if the burns open."
+        },
+        {
+          "text": "In the morning the landlord's message is still unopened. The loan is still late. The yard is still mostly locked. You feed {partner} and go to the clinic because Lenore asked you to say Sera's name where Moth can hear it. You do."
+        },
+        {
+          "text": "The yard families gather at the tape when they hear someone confessed. You tell them the true sentence. Some of them shout. One of them thanks you, which is worse. Nico does not shout. He asks whether Tomas felt the rain. Lenore says she does not know. You stand there until the shouting thins."
+        },
+        {
+          "text": "You go to the clinic because Lenore asked. Moth is on a blanket in the back room. You say Sera's name. Moth lifts their head. Lenore nods once and goes back to a patient. Ivo is in the doorway, listening. He does not interrupt."
+        },
+        {
+          "text": "Later you walk the yard tape with {partner}. Tomas is still holding the lunch tin. The trembling finger has stopped again. Nico stands on the other side of the tape and does not speak to you. You do not force it. {partner} says the families have the true sentence now. That does not open the yard. It does mean you are done writing signal fault."
+        },
+        {
+          "text": "The lease still renews in June. The loan is still late. You call the landlord and ask for the week he offered. He gives it. Ordinary trouble, still yours. You go back to quarters and feed your partner."
+        },
+        {
+          "text": "Voss files your confession. The families hear it from her, with you in the room. Afterward you sit on the clinic step with {partner} and Lenore's tea. The yard is still locked. The lie is not. That is the ending you can stand inside."
+        },
+        {
+          "text": "You sleep in quarters that night with the door unlocked, because Voss stopped locking it after the chapel. {partner} sleeps facing you, not the yard. In the morning the loan office calls. You answer. Ordinary trouble. You can carry it."
+        },
+        {
+          "text": "Nico finds you at the tape and asks if you will keep saying the true sentence when the families get tired of hearing it. You say yes. He nods and goes back to talking to Tomas through the lock. {partner} stays with you until the clinic lights go out."
         }
       ],
       "next": "ending_hub"
     },
     "end_break": {
       "chapter": 8,
-      "area": "Ark chamber",
+      "area": "Chapel stair",
       "scene": "ark",
-      "ending": "Break the Ark",
+      "ending": "Break the Ransom",
       "lines": [
         {
-          "text": "You break the ring. Metal screams. The Cup recoils, not defeated, only delayed. The measures remain possible. The Drawing Near does not. People in the street keep their own faces. Some of them are crying. Some of them are swearing. Both sounds are separate. That is the point."
+          "text": "You break the count marks on the stair. The locked handlers downstairs do not wake. The yard does not open. The Tithe cannot be paid tonight. Ward looks older."
         },
         {
           "speaker": "Ward",
           "cast": "ward",
-          "text": "You have chosen a longer grief. I hope you can bear the next locked yard. I will still walk it. I will still hate what I see."
+          "text": "You have chosen a longer grief. The next measure may finish. I will still walk the yard."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "We can refuse. That's the point. Help me up. The chamber is falling in. Don't go back for souvenirs."
+          "text": "We can refuse. Sera still doesn't get to. Help me up."
         },
         {
-          "text": "Outside, the rain starts again. It is only rain. People flinch anyway. A woman in a rail coat laughs because she can still decide to laugh. The sound is ugly and alive. You hold on to it while the chamber smoke thins."
-        }
-      ],
-      "nextIf": [
-        {
-          "require": {
-            "flag": "confronted_ivo"
-          },
-          "next": "end_break_ivo_gone"
-        }
-      ],
-      "next": "end_break_ivo_lives"
-    },
-    "end_break_ivo_gone": {
-      "chapter": 8,
-      "area": "Ark stair",
-      "scene": "ark",
-      "ending": "Break the Ark",
-      "lines": [
-        {
-          "text": "Ivo goes back for the notes. The stair folds. You call. He does not answer. Later there is no body to bury, only a coat on a rail and a pencil under the sheet that is no longer covering anything. The coat still smells like antiseptic and rain."
+          "text": "The locked handlers downstairs remain standing. Lenore checks them and shakes her head. Voss posts a guard on the stair. You and {partner} walk out into rain that is only rain. Sera's badge stays on the rail until Lenore takes it to the clinic."
         },
         {
-          "speaker": "Ruth",
-          "cast": "ruth",
-          "text": "He could not look at you and could not leave the work. Both were true. Mourn the man. Do not rebuild his machine. And do not follow him into the dark. Grief is not a summons."
-        }
-      ],
-      "next": "ending_hub"
-    },
-    "end_break_ivo_lives": {
-      "chapter": 8,
-      "area": "Chapel steps",
-      "scene": "chapel",
-      "ending": "Break the Ark",
-      "lines": [
-        {
-          "text": "Ivo lives. He stands in the rain and cannot look at you. The city is still separate, still frightened, still able to say no. {partner} leans on your leg and asks for food like a creature who intends to keep living."
+          "text": "Voss files a report that does not mention the Tithe. Lenore files a clinic note that does. You sign both. {partner} watches you sign and asks whether the yard families will get the true sentence. You say you will take it to them yourself."
         },
         {
-          "speaker": "Ivo",
-          "cast": "ivo",
-          "text": "You broke the only instrument I trusted. I will not thank you. I will also not rebuild it while you are in the room. That is the most honesty I have left."
+          "text": "You take the true sentence to the yard families yourself. Some shout. One woman asks why Sera had to die for a lock Ward built. You say you do not have a clean answer. {partner} stands beside you while the shouting happens. Afterward Lenore gives you tea and does not ask you to feel better."
+        },
+        {
+          "text": "The Tithe marks on the stair stay broken. Ward does not repair them that night. Voss posts a guard. You and {partner} walk back through rain. Sera's name is on the clinic book. You read it once and leave it there."
+        },
+        {
+          "text": "The families argue on the clinic steps. Lenore lets them. You stay until the arguing thins. {partner} asks if you will keep telling the true sentence when it gets old. You say yes. They say they will check."
+        },
+        {
+          "text": "Voss asks if you will stay on the roster. You say yes, for now. {partner} says they will stay if you stay honest. You say you will try. They say trying is a start, and they want the rest of the sentence later."
         }
       ],
       "next": "ending_hub"
     },
     "end_cup": {
       "chapter": 8,
-      "area": "Ark chamber",
+      "area": "Chapel stair",
       "scene": "ark",
-      "ending": "Drink the Cup",
+      "ending": "The Tithe",
       "lines": [
         {
-          "text": "You drink. The water tastes like rain and copper. The measures stop. The yard unlocks. Adult workers blink and fall, suddenly able to finish the motions they started twelve days ago. People smile with one timing. On the chapel steps, a hundred mouths say {partner}'s comfort at once."
-        },
-        {
-          "text": "You reach for your partner and find a warmth that belongs to everyone. The no you might have spoken arrives already agreed to. Peace holds. Refusal does not. The porter from the yard is alive and cannot remember how to want anything that the city does not want with him."
+          "text": "You stand. {partner} locks with you because the bond leaves them no other door. The yard opens. Tomas blinks. Ivo's brother falls to his knees in the rain. You see all of that from a room you cannot leave. Your eyes stay open. Your feet do not move."
         },
         {
           "speaker": "Ward",
           "cast": "ward",
-          "text": "You see? No one is alone now. No one can fail the audit. No one can leave."
+          "text": "You see? The yard is open. You are kept. No one else has to pay."
         },
         {
-          "text": "You try to answer as yourself. The sentence comes out in the city's shared voice. It is kind. It is not yours. {partner}'s voice is in it, and so is Ward's, and so is a hundred strangers. You cannot find the seam where you used to end."
+          "text": "You try to say {partner}'s name. The sound stays in your mouth. Sera is still dead. The yard is open. You are not free."
         },
         {
-          "text": "In the street, the unlocked workers sit where they fell and smile when Ward speaks. The smiles arrive together. A man who was laughing in the yard finishes the laugh, and the laugh has no surprise in it. You try to feel relief. What you feel is a door closing somewhere behind your own eyes."
+          "text": "From the locked room you can see the stair and not move toward it. {partner} stands beside you, eyes open, breath slow. Somewhere above, the yard is loud with people waking. The sound reaches you and stops at your feet. Ward's mercy holds. Your refusal does not."
+        },
+        {
+          "text": "Above you, someone laughs in the opened yard. The laugh reaches the locked room and means nothing your body can answer. {partner}'s eyes find yours and cannot turn away. Ward's voice comes down the stair, warm and finished."
+        },
+        {
+          "text": "The yard opens. You hear it and cannot turn your head. {partner} is beside you, locked in the same slow breath. Ward's voice says you are kept. Sera is still dead. The lunch tin in Tomas's hand finally falls. You see that much. You cannot go to it."
+        },
+        {
+          "text": "Somewhere above, Tomas drops the lunch tin. You hear it. You cannot pick it up. {partner}'s hand is an inch from yours and neither of you can close the distance. Ward calls that peace. Your body calls it a locked door."
+        }
+      ],
+      "next": "ending_hub"
+    },
+    "end_nico": {
+      "chapter": 8,
+      "area": "Chapel stair",
+      "scene": "ark",
+      "ending": "Nico's Trade",
+      "lines": [
+        {
+          "text": "Nico stands. Rook locks with him. The audit does not take the trade. The yard stays locked. Nico does not come back up the stair. Tomas is still in the rain. Nico's last clear sentence, before the lock takes his mouth, is for his husband, not for you."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "The trade failed. He's gone the way Sera went, slower. We keep watch for the people who can still speak."
+        },
+        {
+          "text": "Rook lies on the chapel steps and will not eat. Lenore sits with Rook until the shaking slows. Nico's phone rings in his coat on the stair. The screen shows Tomas's old picnic photo. Nobody answers it."
+        },
+        {
+          "text": "Voss seals the stair. Lenore argues with her and loses. You stand in the chapel with {partner} and Rook and the sound of rain. The trade did not open the yard. It only added Nico to the count."
+        },
+        {
+          "text": "Rook will not leave the stair. Lenore sits with Rook through the night. You and {partner} sit too, because leaving would be another kind of lie. In the morning the yard is still locked. Nico is still below. The trade failed. The bill is a partner on the steps and a husband in the rain."
+        },
+        {
+          "text": "Lenore writes Nico's name under Sera's in the clinic book. She writes the time. Rook watches the pen. You stand in the doorway with {partner} and do not offer a speech. There isn't one that helps."
         }
       ],
       "next": "ending_hub"
@@ -343,51 +315,32 @@
       "chapter": 8,
       "area": "Chapel roof",
       "scene": "chapel",
-      "ending": "The Hedge Removed",
+      "ending": "The Closed Bond",
       "lines": [
         {
-          "text": "You win the last fight and break the Ark because no one in the room will drink for you and the bond is already too thin to hold the hour. The city stands. {partner} looks at you and does not open the bond. The door stays shut. You can still feed them. You can still sit nearby. The sync will not come. The seam in the hide heals crooked."
+          "text": "You refuse the Tithe and break the count. The city stands. {partner} looks at you and does not open the bond. You can still feed them. The sync will not come."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "I stayed as long as I could. You kept a margin until there was nothing left to share. I'm alive. Don't ask me to pretend that's the same as us. And don't you dare turn this grief into an exit. I still want you fed. I just won't open the door."
+          "text": "I stayed as long as I could. You kept me at a distance until there was nothing left to share. I'm alive. Don't ask me to pretend that's the same as us. And don't turn this into an exit. I still want you fed."
         },
         {
           "speaker": "Ruth",
           "cast": "ruth",
-          "text": "Grief is not a reason to disappear. Eat. Sleep. Come to the chapel if the quiet gets too loud. The next hour is still an hour you can keep. A closed bond is a wound. Wounds get treated. They do not get obeyed."
+          "text": "Grief is not a reason to disappear. Eat. Sleep. Come to the chapel if the quiet gets too loud."
         },
         {
-          "text": "You walk back to the quarters with {partner} beside you and the bond shut like a healed door that will not open. The city noise comes through the window in separate voices. You feed them. You sit. The grief stays. So do you. That is the only ending this road will allow."
-        }
-      ],
-      "next": "ending_hub"
-    },
-    "end_nico": {
-      "chapter": 8,
-      "area": "Ark chamber",
-      "scene": "ark",
-      "ending": "Nico's Hour",
-      "lines": [
-        {
-          "text": "Nico takes the chair because you gave him the truce and the morning found him still trying to be chosen. The Ark does not care about proof. It takes the nearest willing signature. Nico's grin holds for a second, then becomes the city's shared calm. Rook screams once and then goes quiet in a way that is worse. Nothing about this saves the yard cleanly. It only spends the man who asked to be spent."
+          "text": "You feed {partner}. They eat. They do not lean on you. The bond stays shut. Sera is still dead. The city noise comes through the window in separate voices. You sit with the grief and do not obey it."
         },
         {
-          "speaker": "Nico",
-          "cast": "nico",
-          "text": "Tell my mother I won."
+          "text": "Ruth leaves a cup of water outside your door. You drink it. {partner} drinks from their own bowl and sleeps facing the wall, not you. In the morning the bond is still shut. You feed them anyway."
         },
         {
-          "text": "His mother arrives too late, pass in hand, and finds a son who answers kindly and does not know her favorite joke. You live. The truce has a bill. {partner} stays beside you and does not say I told you so. Rook will not look at the chair."
+          "text": "You keep the ordinary hours because Ruth asked and because {partner} still eats if you put the bowl down. The bond stays shut. You do not try to force it. Forcing would be another theft. Sera's name stays on Lenore's clinic book. You say it when you pass the chapel."
         },
         {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "We keep watch now. Not for a machine. For the people who still have their own voices. Eat. Then we sit with Rook. Grief is work. We do the work."
-        },
-        {
-          "text": "Later, in the mess, Nico's empty chair stays empty. You do not sit in it. {partner} eats. Rook does not. The bill for the truce is a man who won nothing and a partner who still has his own silence. You keep watch anyway."
+          "text": "In the morning {partner} eats and then lies down facing the wall. You clean the bowl. Ruth knocks and asks if you slept. You say a little. She says a little is enough to start. You start with breakfast, again, because that is the work left."
         }
       ],
       "next": "ending_hub"
@@ -400,10 +353,28 @@
       "scene": "station",
       "lines": [
         {
-          "text": "The story has reached an ending. You can read the journal, care for your partner, or begin again from the warning."
+          "text": "The story has reached an ending. Sera Quinn is still dead. You can read the journal, care for your partner, or begin again."
         },
         {
-          "text": "Whatever ending you reached, the city is still outside, and your partner still needs care. The story does not ask you to vanish into it. It asks you to carry what you chose back into the ordinary hours."
+          "text": "Whatever you chose, the ordinary hours are still waiting: food, sleep, a partner who needs care. The story does not ask you to vanish into it."
+        },
+        {
+          "text": "Sera Quinn is still dead. The partner beside you still needs food and sleep. Those are the next true things."
+        },
+        {
+          "text": "The clinic light is still on across the yard road. Lenore is still working. You can go there after you feed your partner. The story is finished. The ordinary hours are not."
+        },
+        {
+          "text": "Moth is still at the clinic. The yard is still a question. Your partner still needs breakfast. Start there."
+        },
+        {
+          "text": "If you begin again, the booth will still be counting down. If you leave, your partner will still be hungry. Either way, the next hour is real."
+        },
+        {
+          "text": "Feed your partner. Sleep if you can. The yard will still be there in the morning."
+        },
+        {
+          "text": "Sera Quinn's name stays in the clinic book. Say it when you pass. Then feed your partner, because that work is still yours."
         }
       ],
       "choices": [

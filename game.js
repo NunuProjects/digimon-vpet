@@ -1324,6 +1324,19 @@
     render();
   }
 
+  function storyEmblemSvg(who) {
+    const marks = {
+      voss: '<svg viewBox="0 0 96 96"><rect width="96" height="96" rx="18" fill="#2c3038"/><circle cx="48" cy="36" r="16" fill="#e0c2b0"/><path d="M24 78c4-16 14-24 24-24s20 8 24 24" fill="#c45a3a"/><rect x="30" y="30" width="36" height="4" fill="#1a1c20"/></svg>',
+      ivo: '<svg viewBox="0 0 96 96"><rect width="96" height="96" rx="18" fill="#2a3344"/><circle cx="48" cy="36" r="16" fill="#d5dde8"/><path d="M24 78c4-16 14-24 24-24s20 8 24 24" fill="#8aa0b8"/><rect x="34" y="58" width="28" height="6" fill="#e8eef6"/></svg>',
+      ward: '<svg viewBox="0 0 96 96"><rect width="96" height="96" rx="18" fill="#2a2834"/><circle cx="48" cy="36" r="16" fill="#e6d7b0"/><path d="M24 78c4-16 14-24 24-24s20 8 24 24" fill="#6a6248"/><circle cx="48" cy="62" r="5" fill="#d8c48a"/></svg>',
+      ruth: '<svg viewBox="0 0 96 96"><rect width="96" height="96" rx="18" fill="#24302c"/><circle cx="48" cy="36" r="16" fill="#d5ddd4"/><path d="M24 78c4-16 14-24 24-24s20 8 24 24" fill="#6d8478"/><rect x="46" y="54" width="4" height="22" fill="#e8efe8"/></svg>',
+      nico: '<svg viewBox="0 0 96 96"><rect width="96" height="96" rx="16" fill="#33261c"/><circle cx="48" cy="36" r="16" fill="#f0c090"/><path d="M24 78c4-16 14-24 24-24s20 8 24 24" fill="#a86a32"/><path d="M34 34h8M54 34h8" stroke="#3a2414" stroke-width="2"/></svg>',
+      sera: '<svg viewBox="0 0 96 96"><rect width="96" height="96" rx="18" fill="#1e2830"/><circle cx="48" cy="36" r="16" fill="#c5d7e2"/><path d="M24 78c4-16 14-24 24-24s20 8 24 24" fill="#4d6d7c"/><rect x="40" y="56" width="16" height="4" fill="#9bb8c8"/></svg>',
+      lenore: '<svg viewBox="0 0 96 96"><rect width="96" height="96" rx="18" fill="#243038"/><circle cx="48" cy="36" r="16" fill="#e4d2c4"/><path d="M24 78c4-16 14-24 24-24s20 8 24 24" fill="#7a9aaa"/><rect x="44" y="54" width="8" height="18" fill="#e8eef2"/><rect x="39" y="59" width="18" height="8" fill="#e8eef2"/></svg>',
+    };
+    return marks[who] || marks.voss;
+  }
+
   function storyScene(node) {
     if (node && node.scene) return node.scene;
     const name = String((node && node.area) || "").toLowerCase();
@@ -1385,6 +1398,7 @@
       els.storyEmblem.hidden = !human;
       els.storyEmblem.dataset.who = human ? line.cast : "";
       els.storyEmblem.setAttribute("aria-label", human ? speaker || line.cast : "");
+      els.storyEmblem.innerHTML = human ? storyEmblemSvg(line.cast) : "";
     }
     if (els.storySprite) {
       const showId = human ? "" : (cast || (state.hatched && !state.dead ? state.creatureId : ""));
@@ -1694,6 +1708,7 @@
     Object.keys(views).forEach((key) => {
       views[key].classList.toggle("hidden", key !== name);
     });
+    if (els.screen) els.screen.classList.toggle("story-mode", name === "story");
     requestAnimationFrame(() => {
       if (window.DigimonAnimations && DigimonAnimations.layoutAll) DigimonAnimations.layoutAll();
     });

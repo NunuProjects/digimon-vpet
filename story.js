@@ -23,6 +23,7 @@
     ruth: true,
     nico: true,
     sera: true,
+    lenore: true,
   };
 
   const state = {
