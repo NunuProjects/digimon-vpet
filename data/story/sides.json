@@ -1,50 +1,23 @@
 {
   "nodes": {
-    "side_pan": {
-      "chapter": 1,
-      "area": "Rock shelf",
-      "speaker": "Kabuterimon",
-      "text": "The Kabuterimon has Hobb's pan strapped to one arm. \"A shield should be wide. This one is wide. I will return it when the town is less pointy.\"",
-      "choices": [
-        { "label": "Offer a trade: a smooth stone for the pan", "next": "side_pan_trade", "bond": 1 },
-        { "label": "Let {partner} ask, stubbornly, until they yield", "next": "side_pan_ask", "require": { "personality": "stubborn" }, "locked": "This only works if {partner} is stubborn enough to outlast a beetle." },
-        { "label": "Leave it for now", "next": "c1_hub" }
-      ]
-    },
-    "side_pan_trade": {
-      "chapter": 1,
-      "area": "Rock shelf",
-      "speaker": "Kabuterimon",
-      "text": "They accept the stone with great seriousness. \"Round. Hard to stab with. Acceptable.\" The pan comes home smelling like tide.",
-      "set": { "panDone": true },
-      "reward": { "happiness": 1 },
-      "next": "side_pan_hobb"
-    },
-    "side_pan_ask": {
-      "chapter": 1,
-      "area": "Rock shelf",
-      "speaker": "Kabuterimon",
-      "text": "{partner} does not raise a voice. {partner} simply does not leave. The Kabuterimon lasts four minutes, then sighs the pan back into the world.",
-      "set": { "panDone": true },
-      "bond": 1,
-      "next": "side_pan_hobb"
-    },
-    "side_pan_hobb": {
-      "chapter": 1,
-      "area": "Market stall",
-      "speaker": "Hobb",
-      "text": "Hobb inspects the pan, finds one new dent, and decides not to mention it. \"The clerk asked Brin who would notice a missing ferry hand. Brin said everyone. The clerk wrote that down like a recipe.\"",
-      "set": { "hobbTold": true },
-      "next": "c1_hub"
-    },
     "side_buoy": {
       "chapter": 2,
       "area": "Glasswater",
       "speaker": "Brin",
       "text": "Brin's buoy has drifted into the reeds. Without it, the ferry guesses. Gomamon pretends this is funny. The guessing is not funny.",
       "choices": [
-        { "label": "Wade in with {partner}", "next": "side_buoy_get", "require": { "minStage": "rookie" }, "locked": "{partner} is still too small for the reeds." },
-        { "label": "Ask the reed village", "next": "side_buoy_ask" }
+        {
+          "label": "Wade in with {partner}",
+          "next": "side_buoy_get",
+          "require": {
+            "minStage": "rookie"
+          },
+          "locked": "{partner} is still too small for the reeds."
+        },
+        {
+          "label": "Ask the reed village",
+          "next": "side_buoy_ask"
+        }
       ]
     },
     "side_buoy_get": {
@@ -52,9 +25,13 @@
       "area": "Reeds",
       "speaker": "Brin",
       "text": "{partner} comes back wet and proud, buoy rope in tow. Brin checks the knot twice and says thank you once, which for Brin is a speech.",
-      "set": { "buoyDone": true },
+      "set": {
+        "buoyDone": true
+      },
       "bond": 1,
-      "reward": { "energy": 1 },
+      "reward": {
+        "energy": 1
+      },
       "next": "c2_hub"
     },
     "side_buoy_ask": {
@@ -76,8 +53,12 @@
       "area": "Night market",
       "speaker": "Wick",
       "text": "The card is under a tray of lantern oil. Wick laughs, embarrassed. \"I put it down to hold the tray. The tray did not need holding.\"",
-      "set": { "cardDone": true },
-      "reward": { "happiness": 1 },
+      "set": {
+        "cardDone": true
+      },
+      "reward": {
+        "happiness": 1
+      },
       "next": "c3_hub"
     },
     "side_pack": {
@@ -86,8 +67,18 @@
       "speaker": "Mira",
       "text": "Lillymon needs the ordinary fruit packed and the memory fruit left on the branch. \"If a Lowtide child bites an afternoon that is not theirs, they will grieve a person they never met.\"",
       "choices": [
-        { "label": "Pack only the ordinary fruit", "next": "side_pack_ok", "bond": 1 },
-        { "label": "Slip one memory fruit into the crate", "next": "side_pack_bad", "set": { "packedMemory": true } }
+        {
+          "label": "Pack only the ordinary fruit",
+          "next": "side_pack_ok",
+          "bond": 1
+        },
+        {
+          "label": "Slip one memory fruit into the crate",
+          "next": "side_pack_bad",
+          "set": {
+            "packedMemory": true
+          }
+        }
       ]
     },
     "side_pack_ok": {
@@ -95,7 +86,9 @@
       "area": "Packing shed",
       "speaker": "Mira",
       "text": "The crates smell like plain sweetness. Mira ties the last knot. \"You can be trusted with a small thing. I notice that.\"",
-      "set": { "packDone": true },
+      "set": {
+        "packDone": true
+      },
       "next": "c4_hub"
     },
     "side_pack_bad": {
@@ -103,7 +96,10 @@
       "area": "Packing shed",
       "speaker": "Mira",
       "text": "Mira finds the fruit before the cart leaves. She does not shout. She puts it back on the branch as if returning a borrowed coat.\n\n\"Curiosity is not the same as permission.\"",
-      "set": { "packDone": true, "miraWary": true },
+      "set": {
+        "packDone": true,
+        "miraWary": true
+      },
       "bond": -1,
       "next": "c4_hub"
     },
@@ -113,8 +109,18 @@
       "speaker": "Zudomon",
       "text": "Zudomon taps a cracked gauge. \"Water is honest. Gauges lie when they break. If this one lies high, I open the gate too soon. If it lies low, Lowtide floods polite and sudden.\"",
       "choices": [
-        { "label": "Hold the gauge while {partner} braces the pipe", "next": "side_gauge_fix", "require": { "minStage": "champion" }, "locked": "This repair wants a champion's weight." },
-        { "label": "Mark the true waterline on the stone", "next": "side_gauge_mark" }
+        {
+          "label": "Hold the gauge while {partner} braces the pipe",
+          "next": "side_gauge_fix",
+          "require": {
+            "minStage": "champion"
+          },
+          "locked": "This repair wants a champion's weight."
+        },
+        {
+          "label": "Mark the true waterline on the stone",
+          "next": "side_gauge_mark"
+        }
       ]
     },
     "side_gauge_fix": {
@@ -122,8 +128,12 @@
       "area": "Dam",
       "speaker": "Zudomon",
       "text": "The gauge needle settles. Zudomon nods once. \"Tell Palmon the dam will not invent a flood.\"",
-      "set": { "gaugeDone": true },
-      "reward": { "item": "sparkchip" },
+      "set": {
+        "gaugeDone": true
+      },
+      "reward": {
+        "item": "sparkchip"
+      },
       "next": "c2_hub"
     },
     "side_gauge_mark": {
@@ -131,7 +141,9 @@
       "area": "Dam",
       "speaker": "Zudomon",
       "text": "You scratch the true line into the stone. It is not a repair. It is a promise to look again. Zudomon accepts promises that come with marks.",
-      "set": { "gaugeDone": true },
+      "set": {
+        "gaugeDone": true
+      },
       "next": "c2_hub"
     },
     "side_slate": {
@@ -139,7 +151,9 @@
       "area": "High roost",
       "speaker": "Piyomon",
       "text": "Piyomon's weather slate shows rain over the Registry and sun over Lowtide. \"That is not weather. That is a filing. Rain means a name was put away wet.\"",
-      "set": { "slateSeen": true },
+      "set": {
+        "slateSeen": true
+      },
       "next": "c3_hub"
     }
   }

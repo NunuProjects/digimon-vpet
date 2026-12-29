@@ -23,6 +23,7 @@
   function freshProgress() {
     return {
       node: "",
+      line: 0,
       flags: {},
       bond: 2,
       journal: [],
@@ -37,9 +38,10 @@
     if (!collection.story || typeof collection.story !== "object") collection.story = freshProgress();
     const story = collection.story;
     story.flags = story.flags && typeof story.flags === "object" ? story.flags : {};
-    story.journal = Array.isArray(story.journal) ? story.journal.slice(-40) : [];
+    story.journal = Array.isArray(story.journal) ? story.journal.slice(-80) : [];
     story.bond = Math.max(0, Math.min(10, Number(story.bond) || 0));
     story.node = typeof story.node === "string" ? story.node : "";
+    story.line = Math.max(0, Number(story.line) || 0);
     story.ending = typeof story.ending === "string" ? story.ending : "";
     story.partnerKey = typeof story.partnerKey === "string" ? story.partnerKey : "";
     story.seenBridge = typeof story.seenBridge === "string" ? story.seenBridge : "";
@@ -69,7 +71,8 @@
     return String(text || "")
       .replaceAll("{partner}", partner)
       .replaceAll("{stage}", ctx.stageLabel || "")
-      .replaceAll("{personality}", ctx.personalityName || "");
+      .replaceAll("{personality}", ctx.personalityName || "")
+      .replaceAll("{species}", ctx.speciesName || "");
   }
 
   function stageOrder(stage) {
@@ -79,6 +82,7 @@
   function meets(require, ctx, story) {
     if (!require) return true;
     if (require.flag && !story.flags[require.flag]) return false;
+    if (require.flag2 && !story.flags[require.flag2]) return false;
     if (require.notFlag && story.flags[require.notFlag]) return false;
     if (require.minBond != null && story.bond < require.minBond) return false;
     if (require.minHappiness != null && (ctx.happiness || 0) < require.minHappiness) return false;
@@ -86,23 +90,50 @@
     if (require.minStage && stageOrder(ctx.stage) < stageOrder(require.minStage)) return false;
     if (require.maxStage && stageOrder(ctx.stage) > stageOrder(require.maxStage)) return false;
     if (require.personality && ctx.personality !== require.personality) return false;
+    if (require.species && ctx.speciesId !== require.species) return false;
+    if (require.notSpecies && ctx.speciesId === require.notSpecies) return false;
     return true;
   }
 
-  function partnerLine(node, ctx) {
-    if (!node.partner) return "";
-    if (typeof node.partner === "string") return fill(node.partner, ctx);
-    const line = node.partner[ctx.personality] || node.partner.curious || "";
-    return fill(line, ctx);
+  function linesOf(node) {
+    if (!node) return [];
+    if (Array.isArray(node.lines) && node.lines.length) return node.lines;
+    return [{
+      speaker: node.speaker || "",
+      cast: node.cast || "",
+      text: node.text || "",
+      partner: node.partner,
+    }];
+  }
+
+  function currentLine(node, story) {
+    const lines = linesOf(node);
+    if (!lines.length) return { speaker: "", cast: "", text: "" };
+    const index = Math.min(story.line || 0, lines.length - 1);
+    return lines[index];
+  }
+
+  function atLastLine(node, story) {
+    const lines = linesOf(node);
+    return (story.line || 0) >= Math.max(0, lines.length - 1);
+  }
+
+  function partnerLine(line, ctx) {
+    if (!line || !line.partner) return "";
+    if (typeof line.partner === "string") return fill(line.partner, ctx);
+    const spoken = line.partner[ctx.personality] || line.partner.curious || "";
+    return fill(spoken, ctx);
   }
 
   function remember(story, node, ctx) {
     if (!node || node.hub) return;
-    const line = fill(node.text, ctx).split("\n")[0];
-    if (!line) return;
-    const entry = `${node.speaker || "Note"}: ${line}`;
+    const line = currentLine(node, { line: 0 });
+    const text = fill(line.text || node.text, ctx).split("\n")[0];
+    if (!text) return;
+    const speaker = fill(line.speaker || "", ctx);
+    const entry = speaker ? `${speaker}: ${text}` : text;
     if (story.journal[story.journal.length - 1] !== entry) story.journal.push(entry);
-    if (story.journal.length > 40) story.journal = story.journal.slice(-40);
+    if (story.journal.length > 80) story.journal = story.journal.slice(-80);
   }
 
   function applyEffects(node, ctx, story) {
@@ -120,7 +151,18 @@
   }
 
   function visibleChoices(node, ctx, story) {
-    return (node.choices || []).filter((choice) => !choice.require || meets(choice.require, ctx, story) || choice.showLocked);
+    if (!atLastLine(node, story)) return [];
+    return (node.choices || []).filter((choice) => {
+      if (!choice.require || meets(choice.require, ctx, story)) return true;
+      return Boolean(choice.locked || choice.showLocked);
+    });
+  }
+
+  function castId(line, ctx) {
+    if (!line) return ctx.speciesId || "";
+    if (line.cast === "partner") return ctx.speciesId || "";
+    if (line.cast) return line.cast;
+    return "";
   }
 
   window.VPET_STORY = {
@@ -129,12 +171,17 @@
     progressOf,
     isReady: () => state.ready,
     meta: () => state.meta,
+    nodes: () => state.nodes,
     nodeCount: () => Object.keys(state.nodes).length,
     fill,
     partnerLine,
     meets,
     currentNode,
+    currentLine,
+    atLastLine,
+    linesOf,
     visibleChoices,
+    castId,
     remember,
     applyEffects,
     startNode() {

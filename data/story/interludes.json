@@ -1,20 +1,5 @@
 {
   "nodes": {
-    "c1_evening": {
-      "chapter": 1,
-      "area": "Ledger house",
-      "speaker": "Palmon",
-      "text": "Evening makes the ledger look kinder than it is. Palmon sharpens a pencil until the point is almost rude.\n\n\"People think a census is a list of who exists. It is a list of who we have agreed to notice. Agreement can be edited. That is why I keep the book where I sleep.\"\n\nShe glances at {partner}, then at the door. \"If you stay the night in Lowtide, lock nothing. Locks make the clerk curious.\"",
-      "next": "c1_hub"
-    },
-    "c1_soup": {
-      "chapter": 1,
-      "area": "Market stall",
-      "speaker": "Hobb",
-      "text": "Hobb ladles soup and talks to the pot, which cannot interrupt. \"Nim hated this soup. Said it tasted like the ferry rope. Nim ate two bowls anyway. That is how you know someone belongs to a place. They complain and stay.\"\n\nHe pushes the heel of the bread toward {partner}. \"Belonging is not a prize. It is a habit you can still practice after a bad morning.\"",
-      "reward": { "happiness": 1 },
-      "next": "c1_hub"
-    },
     "c2_night": {
       "chapter": 2,
       "area": "Ferry",
@@ -42,7 +27,9 @@
       "area": "Night market",
       "speaker": "Wick",
       "text": "Wick shows you Pell's last delivered letter. The handwriting is ordinary. The signature is a blank the width of a name.\n\n\"I still know who wrote it,\" Wick says. \"Knowing is not the same as the road knowing. I fly anyway. If I stop, the blank wins by default.\"",
-      "set": { "sawPellLetter": true },
+      "set": {
+        "sawPellLetter": true
+      },
       "next": "c3_hub"
     },
     "c4_nightrows": {
@@ -58,7 +45,9 @@
       "area": "Reading room",
       "speaker": "Aurel",
       "text": "Aurel writes three rules on a card and does not hand it to you.\n\n\"One: a name may be quiet. Two: quiet must be chosen by the one who carries it. Three: I have been breaking the second rule and calling it the first.\"\n\nHe looks almost relieved to have said it aloud. Relief is not the same as change. He still holds the stamp.",
-      "set": { "heardRules": true },
+      "set": {
+        "heardRules": true
+      },
       "next": "c5_hub"
     },
     "c6_lastcare": {

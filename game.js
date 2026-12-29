@@ -65,9 +65,13 @@
     storyChapter: document.getElementById("story-chapter"),
     storyArea: document.getElementById("story-area"),
     storySpeaker: document.getElementById("story-speaker"),
+    storyCast: document.getElementById("story-cast"),
+    storySprite: document.getElementById("story-sprite"),
     storyText: document.getElementById("story-text"),
     storyPartner: document.getElementById("story-partner"),
+    storyContinue: document.getElementById("story-continue"),
     storyChoices: document.getElementById("story-choices"),
+    storyMore: document.getElementById("story-more"),
     storyHelp: document.getElementById("story-help"),
     installView: document.getElementById("install-view"),
     installStatus: document.getElementById("install-status"),
@@ -178,6 +182,7 @@
     battleEnemy: null,
     book: null,
     visit: null,
+    story: null,
   };
   const spriteLoads = {};
   const BATTLE_ANIMS = ["battle_idle", "attack", "special", "guard", "dodge", "hit", "ko", "victory", "defeat"];
@@ -1157,6 +1162,8 @@
       stageLabel: stageInfo(state.stage).label,
       personality: state.personality || "curious",
       personalityName: personalityInfo().name,
+      speciesId: creature ? creature.id : "",
+      speciesName: creature ? creature.name : "",
       happiness: state.happiness,
       discipline: state.discipline,
       applyReward: applyStoryReward,
@@ -1180,6 +1187,10 @@
     }
     const story = window.VPET_STORY.progressOf(collection);
     if (!story.node) story.node = window.VPET_STORY.startNode();
+    if (story.node && window.VPET_STORY.isReady() && !window.VPET_STORY.nodes()[story.node]) {
+      story.node = window.VPET_STORY.startNode();
+      story.line = 0;
+    }
     const partnerKey = state.hatched && !state.dead ? `${state.creatureId}:${state.stage}` : "none";
     if (story.partnerKey && story.partnerKey !== partnerKey && story.seenBridge !== partnerKey) {
       story.flags.bridge = true;
@@ -1208,22 +1219,51 @@
       els.storyChoices.innerHTML = "";
       return;
     }
+    const line = api.currentLine(node, story);
     const choices = api.visibleChoices(node, ctx, story);
-    const signature = [story.node, menuIndex, state.creatureId, state.personality, choices.map((choice) => choice.label).join(",")].join("|");
-    els.storyChapter.textContent = node.chapterTitle || `Chapter ${node.chapter || story.chapter}`;
+    const signature = [story.node, story.line, menuIndex, state.creatureId, state.personality, choices.map((choice) => choice.label).join(",")].join("|");
+    const chapterTitles = (api.meta() && api.meta().chapters) || [];
+    const chapterNumber = node.chapter || story.chapter;
+    els.storyChapter.textContent = node.chapterTitle || (chapterTitles[chapterNumber - 1] ? `Chapter ${chapterNumber}: ${chapterTitles[chapterNumber - 1]}` : `Chapter ${chapterNumber}`);
     els.storyArea.textContent = node.area || "";
-    els.storySpeaker.textContent = node.speaker || "";
+    const speaker = api.fill(line.speaker || "", ctx);
+    els.storySpeaker.hidden = !speaker;
+    els.storySpeaker.textContent = speaker;
     if (story.node === "journal") {
-      const recent = (story.journal || []).slice(-6);
+      const recent = (story.journal || []).slice(-8);
       els.storyText.textContent = recent.length ? recent.join("\n\n") : "The journal is still blank.";
     } else {
-      els.storyText.textContent = api.fill(node.text, ctx);
+      els.storyText.textContent = api.fill(line.text || "", ctx);
     }
-    const aside = api.partnerLine(node, ctx);
+    const aside = api.partnerLine(line, ctx);
     els.storyPartner.hidden = !aside;
     els.storyPartner.textContent = aside;
-    els.storyHelp.textContent = node.battle ? "A fight is waiting. OK starts it." : choices.length ? "Left and Right choose. OK confirms." : "OK continues. Back leaves the road for now.";
-    if (signature === storySignature && els.storyChoices.childElementCount === choices.length) return;
+    const cast = api.castId(line, ctx);
+    const castCreature = cast ? creatureById(cast) : null;
+    const sameSpecies = Boolean(castCreature && ctx.speciesId && cast === ctx.speciesId && line.cast && line.cast !== "partner");
+    if (els.storyCast) {
+      els.storyCast.hidden = !sameSpecies;
+      els.storyCast.textContent = sameSpecies ? `${speaker || castCreature.name} is a ${castCreature.name}, same as {partner}.`.replace("{partner}", ctx.partnerName) : "";
+    }
+    if (els.storySprite) {
+      const showId = cast || (state.hatched && !state.dead ? state.creatureId : "");
+      els.storySprite.hidden = !showId;
+      if (showId) ensureSprite("story", els.storySprite, showId, { loop: "idle", facing: line.cast === "partner" || !line.cast ? "right" : "left" });
+    }
+    const canContinue = !choices.length;
+    if (els.storyContinue) {
+      els.storyContinue.classList.toggle("hidden", !canContinue);
+      els.storyContinue.textContent = node.battle && api.atLastLine(node, story) ? "Start the fight" : "Continue";
+    }
+    els.storyHelp.textContent = node.battle && api.atLastLine(node, story)
+      ? "A fight is waiting. Tap Continue, or press OK."
+      : choices.length
+        ? "Left and Right choose. OK confirms. Tap a choice to take it."
+        : "Tap Continue, or press OK. Back leaves the road for now.";
+    if (signature === storySignature && els.storyChoices.childElementCount === choices.length) {
+      updateStoryChoiceCue();
+      return;
+    }
     storySignature = signature;
     els.storyChoices.innerHTML = "";
     choices.forEach((choice, index) => {
@@ -1238,6 +1278,17 @@
       });
       els.storyChoices.appendChild(li);
     });
+    updateStoryChoiceCue();
+    const active = els.storyChoices.querySelector("li.active");
+    if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest" });
+  }
+
+  function updateStoryChoiceCue() {
+    if (!els.storyMore || !els.storyChoices) return;
+    const list = els.storyChoices;
+    const overflow = list.scrollHeight > list.clientHeight + 4;
+    const atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 4;
+    els.storyMore.classList.toggle("hidden", !overflow || atEnd);
   }
 
   function goStory(nextId) {
@@ -1258,6 +1309,7 @@
       return;
     }
     story.node = dest;
+    story.line = 0;
     const arrived = api.currentNode(story);
     if (arrived && arrived.chapter) story.chapter = Math.max(story.chapter, arrived.chapter);
     menuIndex = 0;
@@ -1279,6 +1331,14 @@
         els.storyHelp.textContent = `${currentCreature().name} needs care before the road continues.`;
         return;
       }
+    }
+    if (!api.atLastLine(node, story)) {
+      api.remember(story, node, ctx);
+      story.line = (story.line || 0) + 1;
+      storySignature = "";
+      saveState();
+      render();
+      return;
     }
     if (node.battle) {
       startStoryBattle(node);
@@ -3104,6 +3164,13 @@
   els.evolveOkBtn.addEventListener("click", closeEvolve);
   els.deathEggBtn.addEventListener("click", resetPet);
   if (els.installBtn) els.installBtn.addEventListener("click", promptInstall);
+  if (els.storyContinue) els.storyContinue.addEventListener("click", () => {
+    if (uiScreen === "story") advanceStory();
+  });
+  if (els.storyText) els.storyText.addEventListener("click", () => {
+    if (uiScreen === "story" && els.storyContinue && !els.storyContinue.classList.contains("hidden")) advanceStory();
+  });
+  if (els.storyChoices) els.storyChoices.addEventListener("scroll", updateStoryChoiceCue);
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     deferredInstall = event;
