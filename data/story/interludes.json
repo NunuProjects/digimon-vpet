@@ -1,22 +1,5 @@
 {
   "nodes": {
-    "c3_rain": {
-      "chapter": 3,
-      "area": "Lantern road",
-      "speaker": "Vesper",
-      "text": "Rain comes in sideways. The live lanterns hiss. The filed ones stay dry, which is worse.\n\nVesper walks without hurrying. \"Weather used to be weather. Now I have to ask whether a wet road is a storm or a name being put away. I hate questions that make the sky untrustworthy.\"\n\n{partner} shakes water off and waits for the next post.",
-      "next": "c3_hub"
-    },
-    "c3_letter": {
-      "chapter": 3,
-      "area": "Night market",
-      "speaker": "Wick",
-      "text": "Wick shows you Pell's last delivered letter. The handwriting is ordinary. The signature is a blank the width of a name.\n\n\"I still know who wrote it,\" Wick says. \"Knowing is not the same as the road knowing. I fly anyway. If I stop, the blank wins by default.\"",
-      "set": {
-        "sawPellLetter": true
-      },
-      "next": "c3_hub"
-    },
     "c4_nightrows": {
       "chapter": 4,
       "area": "Orchard",

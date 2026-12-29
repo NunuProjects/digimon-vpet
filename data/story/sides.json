@@ -1,25 +1,5 @@
 {
   "nodes": {
-    "side_card": {
-      "chapter": 3,
-      "area": "Lantern road",
-      "speaker": "Wick",
-      "text": "Wick the Patamon has lost the route card that says which lanterns are lit for the living. Without it, messages go to names that no longer answer.",
-      "next": "side_card2"
-    },
-    "side_card2": {
-      "chapter": 3,
-      "area": "Night market",
-      "speaker": "Wick",
-      "text": "The card is under a tray of lantern oil. Wick laughs, embarrassed. \"I put it down to hold the tray. The tray did not need holding.\"",
-      "set": {
-        "cardDone": true
-      },
-      "reward": {
-        "happiness": 1
-      },
-      "next": "c3_hub"
-    },
     "side_pack": {
       "chapter": 4,
       "area": "Packing shed",
@@ -61,16 +41,6 @@
       },
       "bond": -1,
       "next": "c4_hub"
-    },
-    "side_slate": {
-      "chapter": 3,
-      "area": "High roost",
-      "speaker": "Piyomon",
-      "text": "Piyomon's weather slate shows rain over the Registry and sun over Lowtide. \"That is not weather. That is a filing. Rain means a name was put away wet.\"",
-      "set": {
-        "slateSeen": true
-      },
-      "next": "c3_hub"
     }
   }
 }
