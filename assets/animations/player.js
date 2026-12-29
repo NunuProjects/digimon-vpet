@@ -24,7 +24,99 @@
   const manifests = new Map();
   const images = new Map();
   const players = new Set();
+  const boundsCache = new Map();
+  const speciesBounds = new Map();
+  let measureCanvas = null;
+  let measureCtx = null;
   let running = false;
+
+  function unionBox(a, b) {
+    if (!a) return b ? { x: b.x, y: b.y, w: b.w, h: b.h } : null;
+    if (!b) return { x: a.x, y: a.y, w: a.w, h: a.h };
+    const x = Math.min(a.x, b.x);
+    const y = Math.min(a.y, b.y);
+    const right = Math.max(a.x + a.w, b.x + b.w);
+    const bottom = Math.max(a.y + a.h, b.y + b.h);
+    return { x, y, w: right - x, h: bottom - y };
+  }
+
+  function measureImage(img, fw, fh, frames) {
+    if (!measureCanvas) {
+      measureCanvas = document.createElement("canvas");
+      measureCtx = measureCanvas.getContext("2d", { willReadFrequently: true });
+    }
+    measureCanvas.width = fw;
+    measureCanvas.height = fh;
+    const frameBoxes = [];
+    let union = null;
+    for (let f = 0; f < frames; f += 1) {
+      measureCtx.clearRect(0, 0, fw, fh);
+      measureCtx.drawImage(img, f * fw, 0, fw, fh, 0, 0, fw, fh);
+      const data = measureCtx.getImageData(0, 0, fw, fh).data;
+      let minX = fw;
+      let minY = fh;
+      let maxX = -1;
+      let maxY = -1;
+      for (let y = 0; y < fh; y += 1) {
+        for (let x = 0; x < fw; x += 1) {
+          if (data[(y * fw + x) * 4 + 3] > 16) {
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      const box = maxX >= 0 ? { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 } : null;
+      frameBoxes.push(box);
+      union = unionBox(union, box);
+    }
+    return { frames: frameBoxes, union };
+  }
+
+  async function boundsFor(manifest, name) {
+    const anim = manifest && manifest.animations[name];
+    if (!anim) return null;
+    const src = manifest.dir + anim.file;
+    if (!boundsCache.has(src)) {
+      const img = await loadImage(src);
+      boundsCache.set(src, measureImage(img, manifest.frameWidth, manifest.frameHeight, anim.frames));
+    }
+    return boundsCache.get(src);
+  }
+
+  function warmSpeciesBounds(manifest) {
+    if (!manifest) return Promise.resolve(null);
+    if (speciesBounds.has(manifest.species)) {
+      const cached = speciesBounds.get(manifest.species);
+      return cached && typeof cached.then === "function" ? cached : Promise.resolve(cached || null);
+    }
+    const pending = (async () => {
+      let union = null;
+      const area = manifest.frameWidth * manifest.frameHeight;
+      for (const name of Object.keys(manifest.animations)) {
+        const measured = await boundsFor(manifest, name);
+        if (!measured || !measured.union) continue;
+        const cover = (measured.union.w * measured.union.h) / area;
+        if (cover > 0.86) continue;
+        union = unionBox(union, measured.union);
+      }
+      speciesBounds.set(manifest.species, union);
+      for (const player of players) {
+        if (player.manifest === manifest) player.layout();
+      }
+      return union;
+    })();
+    speciesBounds.set(manifest.species, pending);
+    pending.catch(() => speciesBounds.delete(manifest.species));
+    return pending;
+  }
+
+  function orientBox(box, frameWidth, flipped) {
+    if (!box) return null;
+    if (!flipped) return box;
+    return { x: frameWidth - box.x - box.w, y: box.y, w: box.w, h: box.h };
+  }
 
   function getIndex() {
     if (!indexPromise) indexPromise = fetch(BASE + "index.json").then((r) => r.json());
@@ -76,16 +168,31 @@
       this.container = container;
       this.canvas = document.createElement("canvas");
       this.canvas.className = "digimon-sprite";
-      Object.assign(this.canvas.style, { width: "100%", height: "100%", objectFit: "contain", imageRendering: "pixelated", display: "block" });
+      Object.assign(this.canvas.style, {
+        position: "absolute",
+        left: "0px",
+        top: "0px",
+        width: "100%",
+        height: "100%",
+        objectFit: "contain",
+        imageRendering: "pixelated",
+        display: "block",
+        pointerEvents: "none",
+        zIndex: "1",
+      });
       this.ctx = this.canvas.getContext("2d");
       container.appendChild(this.canvas);
       this.loopName = "idle";
       this.facing = "left";
       this.current = null;
+      this.frameBox = null;
+      this.animBox = null;
       this.onEvent = null;
       this.speed = 1;
       this.fidgets = true;
       this.nextFidget = performance.now() + 3000 + Math.random() * 4000;
+      this.resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(() => this.layout()) : null;
+      if (this.resizeObserver) this.resizeObserver.observe(container);
       players.add(this);
       if (!running) {
         running = true;
@@ -101,6 +208,9 @@
       this.canvas.height = m.frameHeight;
       this.ctx.imageSmoothingEnabled = false;
       this.current = null;
+      this.frameBox = null;
+      this.animBox = null;
+      warmSpeciesBounds(m);
       await this.start(this.loopName in m.animations ? this.loopName : "idle");
       return this;
     }
@@ -121,7 +231,11 @@
       const token = (this.token = (this.token || 0) + 1);
       const img = await loadImage(m.dir + a.file);
       if (token !== this.token || m !== this.manifest) return false;
+      const measured = await boundsFor(m, name);
+      if (token !== this.token || m !== this.manifest) return false;
       if (this.current && this.current.done) this.current.done(false);
+      this.animBox = measured ? measured.union : null;
+      this.frameBoxes = measured ? measured.frames : null;
       this.current = { name, a, img, time: 0, last: performance.now(), frame: -1, done: opts.done || null };
       this.draw(0);
       return true;
@@ -205,10 +319,77 @@
       ctx.clearRect(0, 0, m.frameWidth, m.frameHeight);
       if (this.facing !== m.facing) ctx.setTransform(-1, 0, 0, 1, m.frameWidth, 0);
       ctx.drawImage(c.img, f * m.frameWidth, 0, m.frameWidth, m.frameHeight, 0, 0, m.frameWidth, m.frameHeight);
+      this.frameBox = this.frameBoxes && this.frameBoxes[f] ? this.frameBoxes[f] : this.animBox;
+      this.layout();
+    }
+
+    layout() {
+      const el = this.container;
+      const m = this.manifest;
+      if (!el || !m || !this.canvas) return;
+      const cw = el.clientWidth;
+      const ch = el.clientHeight;
+      if (cw < 8 || ch < 8) return;
+      const flipped = this.facing !== m.facing;
+      const centered = el.dataset.fit === "center";
+      const cachedBounds = speciesBounds.get(m.species);
+      const speciesBox = cachedBounds && cachedBounds.w ? cachedBounds : null;
+      const fitSource = centered ? (this.animBox || this.frameBox || speciesBox) : (unionBox(speciesBox, this.animBox) || this.frameBox);
+      const fitBox = orientBox(fitSource, m.frameWidth, flipped);
+      if (!fitBox || fitBox.w < 1 || fitBox.h < 1) return;
+      const pad = centered ? 2 : 4;
+      const availW = Math.max(8, cw - pad * 2);
+      const availH = Math.max(8, ch - pad * 2);
+      const scale = Math.min(availW / fitBox.w, availH / fitBox.h);
+      const dispW = m.frameWidth * scale;
+      const dispH = m.frameHeight * scale;
+      const left = centered
+        ? (cw - fitBox.w * scale) / 2 - fitBox.x * scale
+        : (cw - fitBox.w * scale) / 2 - fitBox.x * scale;
+      const top = centered
+        ? (ch - fitBox.h * scale) / 2 - fitBox.y * scale
+        : ch - pad - (fitBox.y + fitBox.h) * scale;
+      Object.assign(this.canvas.style, {
+        width: `${dispW}px`,
+        height: `${dispH}px`,
+        left: `${left}px`,
+        top: `${top}px`,
+        right: "auto",
+        bottom: "auto",
+        transform: "none",
+      });
+      this.layoutShadow(centered, left, top, scale, flipped);
+    }
+
+    layoutShadow(centered, left, top, scale, flipped) {
+      const el = this.container;
+      let shadow = el.querySelector(":scope > .sprite-shadow");
+      if (centered) {
+        if (shadow) shadow.hidden = true;
+        return;
+      }
+      if (!shadow) {
+        shadow = document.createElement("div");
+        shadow.className = "sprite-shadow";
+        shadow.setAttribute("aria-hidden", "true");
+        el.insertBefore(shadow, el.firstChild);
+      }
+      shadow.hidden = false;
+      const m = this.manifest;
+      const foot = orientBox(this.frameBox || this.animBox, m.frameWidth, flipped);
+      if (!foot) return;
+      const footX = left + (foot.x + foot.w / 2) * scale;
+      const footY = top + (foot.y + foot.h) * scale;
+      const shadowW = Math.max(28, Math.min(el.clientWidth - 8, foot.w * scale * 0.78));
+      shadow.style.width = `${shadowW}px`;
+      shadow.style.height = `${Math.max(8, shadowW * 0.18)}px`;
+      shadow.style.left = `${footX}px`;
+      shadow.style.top = `${footY}px`;
     }
 
     destroy() {
       players.delete(this);
+      if (this.resizeObserver) this.resizeObserver.disconnect();
       this.token = (this.token || 0) + 1;
       this.canvas.remove();
     }
@@ -260,9 +441,14 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 
+  window.addEventListener("resize", () => {
+    for (const player of players) player.layout();
+  });
+
   window.DigimonAnimations = {
     create,
     attachAll,
+    layoutAll: () => { for (const player of players) player.layout(); },
     has: async (id) => Boolean(await resolve(id)),
     list: async () => Object.keys((await getIndex()).species),
     manifest: loadManifest,

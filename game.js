@@ -855,11 +855,11 @@
     spriteLoads[key] = species;
     try {
       if (sprites[key]) {
-        await withTimeout(sprites[key].setSpecies(species), 2500, null);
+        await withTimeout(sprites[key].setSpecies(species), 6000, null);
       } else {
         sprites[key] = await withTimeout(
           DigimonAnimations.create(el, species, { loop: (opts && opts.loop) || "idle", facing: (opts && opts.facing) || "left" }),
-          2500,
+          6000,
           null
         );
       }
@@ -1563,6 +1563,7 @@
       btn.setAttribute("aria-label", known ? creature.name : "Unknown partner");
       const sprite = document.createElement("div");
       sprite.className = "sprite mini" + (known ? "" : " unknown");
+      sprite.dataset.fit = "center";
       if (known) {
         paintSprite(sprite, creature);
         ensureSprite("book-" + id, sprite, id, { loop: "idle" });
@@ -1622,6 +1623,9 @@
     };
     Object.keys(views).forEach((key) => {
       views[key].classList.toggle("hidden", key !== name);
+    });
+    requestAnimationFrame(() => {
+      if (window.DigimonAnimations && DigimonAnimations.layoutAll) DigimonAnimations.layoutAll();
     });
   }
 
@@ -3111,7 +3115,17 @@
 
   function applyDebugParams() {
     const stage = params.get("stage");
-    if (stage && DATA.TEST_STAGE_FORMS[stage]) {
+    const species = params.get("species");
+    if (DEBUG && species && DATA.CREATURES[species]) {
+      state = hatchedPet(species);
+      state.effort = Number(params.get("effort") || state.effort);
+      state.careMistakes = Number(params.get("mistakes") || 0);
+      state.battlesWon = Number(params.get("wins") || 0);
+      state.battlesLost = Number(params.get("losses") || 0);
+      recordRaised(state.creatureId);
+      updatePersonality();
+      setFeedback("");
+    } else if (stage && DATA.TEST_STAGE_FORMS[stage]) {
       state = hatchedPet(DATA.TEST_STAGE_FORMS[stage]);
       state.effort = Number(params.get("effort") || state.effort);
       state.careMistakes = Number(params.get("mistakes") || 0);
