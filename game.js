@@ -141,6 +141,7 @@
   let battleSession = null;
   let animFrame = 0;
   let audioCtx = null;
+  let quietSim = false;
   let lastActionAt = 0;
   let pendingEvolve = null;
   let battleBusy = false;
@@ -247,6 +248,7 @@
       migratedFromV1: false,
       lastCatchUpAppliedMs: 0,
       personality: "curious",
+      careLog: {},
       eggId: "plain",
       disciplineAcc: 0,
     };
@@ -313,6 +315,7 @@
       careActions: 0,
       careBonusClaimed: false,
       dawncrestAwarded: false,
+      loginBonusPending: false,
     };
   }
 
@@ -328,6 +331,7 @@
     next.careActions = Math.max(0, Number(next.careActions) || 0);
     next.careBonusClaimed = Boolean(next.careBonusClaimed);
     next.dawncrestAwarded = Boolean(next.dawncrestAwarded);
+    next.loginBonusPending = Boolean(next.loginBonusPending);
     return next;
   }
 
@@ -457,6 +461,8 @@
     merged.battlesWon = Math.max(0, Number(merged.battlesWon) || 0);
     merged.battlesLost = Math.max(0, Number(merged.battlesLost) || 0);
     merged.personality = DATA.PERSONALITIES && DATA.PERSONALITIES[merged.personality] ? merged.personality : "curious";
+    merged.careLog = merged.careLog && typeof merged.careLog === "object" ? merged.careLog : {};
+    if (!raw || !raw.careLog) merged.careLog = { train: merged.stageTrain, woken: merged.sleepDisturbances };
     merged.eggId = DATA.EGGS && DATA.EGGS[merged.eggId] ? merged.eggId : "plain";
     merged.disciplineAcc = Math.max(0, Number(merged.disciplineAcc) || 0);
     return merged;
@@ -487,15 +493,37 @@
 
   function updatePersonality() {
     if (!state.hatched) return;
+    const log = state.careLog || {};
+    const mistakes = state.careMistakes || 0;
+    const scores = {
+      stubborn: mistakes / 3,
+      picky: (state.overfeedCount || 0) / 2,
+      sleepy: ((log.sleep || 0) + (log.woken || 0)) / 3,
+      bold: ((state.battlesWon || 0) + (state.battlesLost || 0)) / 3,
+      eager: (log.train || state.stageTrain || 0) / 3,
+      steady: ((state.scoldWins || 0) + (state.discipline >= 3 ? 1 : 0)) / 2,
+      gentle: mistakes <= 1 ? ((state.praiseWins || 0) + (log.clean || 0) * 0.5) / 3 : 0,
+    };
     let next = "curious";
-    if ((state.overfeedCount || 0) >= 3 || (state.stageOverfeeds || 0) >= 2) next = "picky";
-    else if ((state.sleepDisturbances || 0) >= 3) next = "sleepy";
-    else if ((state.battlesWon || 0) + (state.battlesLost || 0) >= 4) next = "bold";
-    else if ((state.stageTrain || 0) >= 4 || (state.effort || 0) >= 8) next = "eager";
-    else if ((state.discipline || 0) >= 3) next = "steady";
-    else if ((state.happiness || 0) >= 3 && (state.careMistakes || 0) <= 1) next = "gentle";
-    else if ((state.careMistakes || 0) >= 4) next = "stubborn";
+    let best = 1;
+    Object.keys(scores).forEach((id) => {
+      if (scores[id] >= best) {
+        best = scores[id] + 0.001;
+        next = id;
+      }
+    });
     state.personality = next;
+  }
+
+  function logCare(kind) {
+    state.careLog = state.careLog || {};
+    state.careLog[kind] = (state.careLog[kind] || 0) + 1;
+    updatePersonality();
+  }
+
+  function addFeedback(message, ms) {
+    const current = state.feedback && now() < state.feedbackUntil ? `${state.feedback} ` : "";
+    setFeedback(`${current}${message}`, ms || 6000);
   }
 
   function noteCareAction() {
@@ -510,7 +538,7 @@
       collection.careBonusClaimed = true;
       state.happiness = clamp(state.happiness + 1, 0, 4);
       state.energy = clamp(state.energy + 1, 0, 4);
-      setFeedback("Daily care bonus: happiness and energy up.", 5200);
+      addFeedback("Daily care bonus: happiness and energy up.");
       sfx("bonus");
     }
     saveCollection();
@@ -532,6 +560,7 @@
     const today = todayKey();
     if (collection.lastLoginDay === today) {
       refreshEggUnlocks();
+      claimLoginBonus();
       awardDawncrest();
       return;
     }
@@ -541,13 +570,19 @@
     collection.careActions = 0;
     collection.careBonusClaimed = false;
     refreshEggUnlocks();
-    if (state.hatched && !state.dead && !state.frozen) {
-      state.happiness = clamp(state.happiness + 1, 0, 4);
-      setFeedback(`Daily visit bonus. Streak ${collection.loginStreak}.`, 5600);
-      sfx("bonus");
-    }
+    collection.loginBonusPending = true;
+    claimLoginBonus();
     awardDawncrest();
     saveCollection();
+  }
+
+  function claimLoginBonus() {
+    if (!collection.loginBonusPending || !state.hatched || state.dead) return;
+    collection.loginBonusPending = false;
+    state.happiness = clamp(state.happiness + 1, 0, 4);
+    state.energy = clamp(state.energy + 1, 0, 4);
+    addFeedback(`Daily visit bonus. Streak ${collection.loginStreak}.`);
+    sfx("bonus");
   }
 
   function selectedEgg() {
@@ -987,9 +1022,14 @@
     else if (item.id === "reset") requestNewEgg();
   }
 
+  let menuSignature = "";
+
   function renderMenuList() {
     const items = currentMenu();
     els.menuTitle.textContent = uiScreen === "care" ? "Care" : uiScreen === "options" ? "Options" : "Menu";
+    const signature = [uiScreen, menuIndex, state.frozen, paceId, musicOn, sfxOn, state.lightsOn, items.map((item) => item.id).join(",")].join("|");
+    if (signature === menuSignature && els.menuList.childElementCount === items.length) return;
+    menuSignature = signature;
     els.menuList.innerHTML = "";
     items.forEach((item, index) => {
       const li = document.createElement("li");
@@ -1094,6 +1134,7 @@
   }
 
   function markAction() {
+    quietSim = false;
     lastActionAt = now();
   }
 
@@ -1121,6 +1162,7 @@
   function registerMistake(reason) {
     state.careMistakes += 1;
     state.stageCareMistakes += 1;
+    updatePersonality();
     state.happiness = clamp(state.happiness - 1, 0, 4);
     state.calling = null;
     state.callAgeMs = 0;
@@ -1151,6 +1193,7 @@
   function disturbSleep() {
     if (!state.sleeping) return false;
     state.sleepDisturbances += 1;
+    logCare("woken");
     wakeUp();
     setFeedback(`${currentCreature().name} was woken up.`);
     return true;
@@ -1257,6 +1300,7 @@
   }
 
   function advance(dtMs, silent) {
+    quietSim = Boolean(silent);
     if (!state.hatched || state.dead || dtMs <= 0) return;
     if (state.frozen) return;
     const clock = pace();
@@ -1383,6 +1427,7 @@
       remaining -= step;
       simulated += step;
     }
+    quietSim = false;
     state.lastTick = now();
     if (elapsed > 15000) {
       const mins = Math.max(1, Math.round(capped / 60000));
@@ -1406,8 +1451,9 @@
     mode = "idle";
     recordRaised(state.creatureId);
     updatePersonality();
-    awardDawncrest();
     setFeedback(`${currentCreature().name} hatched from a ${egg.name}!`);
+    claimLoginBonus();
+    awardDawncrest();
     sfx("hatch");
     deathAnimPlayed = false;
     saveState();
@@ -1437,7 +1483,7 @@
     if (mode !== "feed") return;
     markAction();
     const name = currentCreature().name;
-    if (state.personality === "stubborn" && state.hunger < 4 && Math.random() < 0.25) {
+    if (state.personality === "stubborn" && state.hunger > 0 && state.hunger < 4 && Math.random() < 0.25) {
       setFeedback(`${name} is feeling stubborn and refused meat.`);
       playPet("refuse");
       sfx("refuse");
@@ -1475,7 +1521,7 @@
     if (mode !== "feed") return;
     markAction();
     const name = currentCreature().name;
-    if (state.personality === "picky" && state.strengthHearts < 4 && Math.random() < 0.3) {
+    if (state.personality === "picky" && state.strengthHearts > 0 && state.strengthHearts < 4 && Math.random() < 0.3) {
       setFeedback(`${name} is feeling picky and refused protein.`);
       playPet("refuse");
       sfx("refuse");
@@ -1519,6 +1565,7 @@
       setFeedback(`${currentCreature().name} is clean again.`);
       sfx("clean");
       playPet("clean");
+      logCare("clean");
       noteCareAction();
     }
     uiScreen = "home";
@@ -1555,8 +1602,8 @@
       state.discipline = clamp(state.discipline + 1, 0, 4);
       state.scoldWins += 1;
       clearCallIf("discipline");
-      maybeAwardItem("calmribbon", state.scoldWins >= 3);
       setFeedback(`${currentCreature().name} was scolded.`);
+      maybeAwardItem("calmribbon", state.scoldWins >= 3);
       playPet("angry");
       noteCareAction();
     } else {
@@ -1574,7 +1621,7 @@
     if ((state.inventory || []).length >= 6) return;
     state.earnedItems[id] = true;
     state.inventory.push(id);
-    setFeedback(`Found ${DATA.ITEMS[id].name}.`);
+    addFeedback(`Found ${DATA.ITEMS[id].name}.`);
   }
 
   function praise() {
@@ -1603,8 +1650,8 @@
       state.praiseWins += 1;
       state.happiness = clamp(state.happiness + 1, 0, 4);
       if (state.happiness >= 3) state.discipline = clamp(state.discipline + 1, 0, 4);
-      maybeAwardItem("glowseed", state.praiseWins >= 3);
       setFeedback(`${currentCreature().name} looks proud.`);
+      maybeAwardItem("glowseed", state.praiseWins >= 3);
       playPet("petted");
       noteCareAction();
     }
@@ -1621,6 +1668,7 @@
       setFeedback("Already sleeping.");
     } else {
       startSleep();
+      logCare("sleep");
       setFeedback(`${currentCreature().name} went to sleep.`);
       playPet("sleep");
     }
@@ -1797,6 +1845,7 @@
     state.energy = clamp(state.energy - 1, 0, 4);
     state.hunger = clamp(state.hunger - 1, 0, 4);
     state.stageTrain += 1;
+    logCare("train");
     state.effort += 1;
     state.weight = Math.max(4, state.weight - 2);
     const name = currentCreature().name;
@@ -1831,6 +1880,17 @@
     if (state.weight > range.max) return 1;
     if (state.weight < range.min) return 1;
     return 0;
+  }
+
+  function battlePool(stageId) {
+    const base = DATA.OPPONENTS[stageId] || DATA.OPPONENTS.rookie;
+    const template = base[0];
+    const known = new Set(base.map((foe) => foe.id));
+    const extra = Object.values(DATA.CREATURES)
+      .filter((c) => c.stage === template.stage && !known.has(c.id))
+      .map((c) => ({ ...c, strength: template.strength, hp: template.hp }));
+    const pool = base.concat(extra).filter((foe) => foe.id !== state.creatureId);
+    return pool.length ? pool : base;
   }
 
   function startBattle() {
@@ -1869,7 +1929,7 @@
       render();
       return;
     }
-    const pool = DATA.OPPONENTS[state.stage] || DATA.OPPONENTS.rookie;
+    const pool = battlePool(state.stage);
     const foe = pool[Math.floor(Math.random() * pool.length)];
     recordMet(foe.id);
     const playerMax = 16 + stage.order * 4 + state.strength * 2;
@@ -2025,12 +2085,12 @@
     if (won) {
       state.battlesWon += 1;
       state.stageBattlesWon += 1;
-      maybeAwardItem("sparkchip", state.battlesWon >= 3);
       collection.lifetimeWins += 1;
       refreshEggUnlocks();
       state.happiness = clamp(state.happiness + 1, 0, 4);
       if (Math.random() < 0.2) makeInjured("battle strain");
       setFeedback(`Won against ${battleSession.foe.name}!`);
+      maybeAwardItem("sparkchip", state.battlesWon >= 3);
       els.battleLog.textContent = "Victory! Returning soon...";
       sfx("win");
     } else {
@@ -2103,7 +2163,7 @@
   }
 
   function beep(freq, dur, type) {
-    if (!sfxOn) return;
+    if (!sfxOn || quietSim) return;
     const ctx = ensureAudio();
     if (!ctx) return;
     const osc = ctx.createOscillator();
@@ -2399,8 +2459,14 @@
   });
 
   document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopMusic();
+      return;
+    }
     if (!document.hidden) {
       catchUp();
+      applyDailyLogin();
+      if (musicOn && audioCtx) startMusic();
       saveState();
       render();
     }
@@ -2410,8 +2476,9 @@
   collection.lifetimeWins = Math.max(collection.lifetimeWins, state.battlesWon || 0);
   refreshEggUnlocks();
   applyDebugParams();
-  applyDailyLogin();
   catchUp();
+  updatePersonality();
+  applyDailyLogin();
   saveState();
   render();
   setInterval(liveTick, TIME.liveTick);

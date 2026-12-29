@@ -106,7 +106,7 @@ Open `assets/animations/gallery.html` to preview every animation.
 
 A first visit each calendar day grants a small happiness bonus and keeps a streak. Three care actions in a day grant a daily care bonus. A 3-day streak unlocks the Dawn Egg and Dawncrest. Five lifetime battle wins unlock the Spark Egg. Raising a baby unlocks that baby's egg for the next hatch.
 
-Care shapes a personality such as Gentle, Eager, Bold, Picky, Sleepy, Steady, or Stubborn. Each quirk slightly changes praise, training, battles, feeding, sleep, or discipline.
+Care history shapes a personality such as Gentle, Eager, Bold, Picky, Sleepy, Steady, or Stubborn. A new hatch starts Curious, then the strongest care pattern wins. Each quirk slightly changes praise, training, battles, feeding, sleep, or discipline. The daily visit bonus waits if you open the page on an egg, then applies when that egg hatches.
 
 The Book records Digimon you have raised or met. It uses the existing animation sprites and original notes. Book progress stays after death or New Egg.
 
