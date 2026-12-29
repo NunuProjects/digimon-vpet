@@ -3412,8 +3412,17 @@
       showView("online");
       renderOnline();
     } else if (["storage", "farm", "quests", "colosseum", "raid", "shop", "evolve"].includes(uiScreen)) {
+      const hubView = document.getElementById("hub-view");
+      const body = document.getElementById("hub-body");
+      const entering = !hubView || hubView.classList.contains("hidden") || !body || body.dataset.screen !== uiScreen;
       showView("hub");
-      if (window.VPET_EXPANSION) window.VPET_EXPANSION.renderHub(uiScreen);
+      if (window.VPET_EXPANSION) {
+        if (entering) window.VPET_EXPANSION.renderHub(uiScreen);
+        else {
+          const badge = body.querySelector(".data-badge span");
+          if (badge) badge.textContent = `${window.VPET_EXPANSION.vault().data} Data`;
+        }
+      }
     } else if (uiScreen === "menu" || uiScreen === "care" || uiScreen === "options") {
       showView("menu");
       renderMenuList();

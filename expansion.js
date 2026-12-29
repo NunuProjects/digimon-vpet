@@ -570,10 +570,89 @@
     renderHub("shop");
   }
 
+  function decorSvg(id) {
+    const art = {
+      "moss-bed": `<svg viewBox="0 0 108 62" aria-hidden="true"><ellipse cx="54" cy="50" rx="46" ry="10" fill="#1f5a28" opacity="0.28"/><path d="M8 46c8-22 28-34 46-34s38 12 46 34c-10 8-28 12-46 12S18 54 8 46z" fill="#3f8f45"/><path d="M18 44c8-14 22-22 36-22s28 8 36 22c-8 5-22 8-36 8s-28-3-36-8z" fill="#6fbf4a"/><circle cx="34" cy="36" r="5" fill="#b6ef78"/><circle cx="58" cy="32" r="6" fill="#8ed85a"/><circle cx="74" cy="40" r="4" fill="#d7f5a2"/><path d="M28 48c4-8 8-8 10 0M62 46c3-7 8-7 10 0" fill="none" stroke="#2f7a34" stroke-width="2"/></svg>`,
+      "wind-charm": `<svg viewBox="0 0 54 92" aria-hidden="true"><ellipse cx="27" cy="86" rx="16" ry="5" fill="#1f5a28" opacity="0.28"/><rect x="24" y="28" width="6" height="56" rx="2" fill="#8d4e28"/><path d="M10 30h34" stroke="#6a3418" stroke-width="4" stroke-linecap="round"/><path d="M27 32v10" stroke="#f0c14a" stroke-width="2"/><path d="M18 44h18l-3 16H21z" fill="#f0c14a" stroke="#b8860b" stroke-width="2"/><circle cx="27" cy="68" r="5" fill="#e25b8a"/><path d="M27 73v8" stroke="#e25b8a" stroke-width="2"/></svg>`,
+      "lantern-post": `<svg viewBox="0 0 58 108" aria-hidden="true"><ellipse cx="29" cy="102" rx="16" ry="5" fill="#1f5a28" opacity="0.28"/><rect x="25" y="46" width="8" height="54" rx="2" fill="#8d4e28"/><rect x="16" y="22" width="26" height="28" rx="6" fill="#ffb14a" stroke="#8d4e28" stroke-width="3"/><rect x="22" y="28" width="14" height="16" rx="3" fill="#ffe7a8"/><path d="M18 22h22l-4-8H22z" fill="#6a3418"/><circle cx="29" cy="36" r="4" fill="#fff6d2"/></svg>`,
+      "reed-screen": `<svg viewBox="0 0 72 118" aria-hidden="true"><ellipse cx="36" cy="112" rx="28" ry="5" fill="#1f5a28" opacity="0.28"/><rect x="8" y="18" width="56" height="92" rx="6" fill="#efe0a0" stroke="#8a7030" stroke-width="3"/><path d="M18 22v84M28 22v84M38 22v84M48 22v84M58 22v84" stroke="#c4a24e" stroke-width="3"/><path d="M12 40h48M12 62h48M12 84h48" stroke="#b0893a" stroke-width="2"/><path d="M14 18c2-10 8-14 8-14s2 8 6 14M40 18c2-10 8-14 8-14s2 8 6 14" fill="#6fbf4a"/></svg>`,
+      "stone-path": `<svg viewBox="0 0 150 36" aria-hidden="true"><ellipse cx="28" cy="22" rx="18" ry="10" fill="#d9cbb6" stroke="#8d8170" stroke-width="2"/><ellipse cx="68" cy="18" rx="16" ry="9" fill="#efe6d6" stroke="#8d8170" stroke-width="2"/><ellipse cx="108" cy="23" rx="18" ry="10" fill="#cfc3b0" stroke="#8d8170" stroke-width="2"/><ellipse cx="138" cy="17" rx="12" ry="8" fill="#e7dccb" stroke="#8d8170" stroke-width="2"/></svg>`,
+    };
+    return art[id] || "";
+  }
+
+  function itemIcon(item) {
+    if (item.kind === "decor") return `<span class="decor-preview">${decorSvg(item.id)}</span>`;
+    const icons = {
+      "field-ration": `<svg viewBox="0 0 48 48"><ellipse cx="24" cy="30" rx="14" ry="10" fill="#e08a3a"/><path d="M14 28c2-10 18-10 20 0" fill="#f0c14a"/><rect x="20" y="12" width="8" height="8" rx="2" fill="#8d4e28"/></svg>`,
+      "bright-paste": `<svg viewBox="0 0 48 48"><rect x="14" y="12" width="20" height="26" rx="6" fill="#f0c14a"/><rect x="18" y="8" width="12" height="8" rx="2" fill="#e25b8a"/><circle cx="24" cy="26" r="5" fill="#fff6d2"/></svg>`,
+      "warm-broth": `<svg viewBox="0 0 48 48"><path d="M10 22h28v8c0 8-6 12-14 12s-14-4-14-12z" fill="#e08a3a"/><path d="M16 16c2 4 2 6 0 8M24 14c2 4 2 6 0 8M32 16c2 4 2 6 0 8" fill="none" stroke="#fff6d2" stroke-width="2"/></svg>`,
+      "drill-token": `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" fill="#f0c14a" stroke="#b8860b" stroke-width="3"/><path d="M24 14v20M16 24h16" stroke="#8d4e28" stroke-width="3"/></svg>`,
+      "focus-band": `<svg viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="12" rx="6" fill="#1f8f78"/><circle cx="24" cy="24" r="5" fill="#ffe7a8"/></svg>`,
+      "clean-cloth": `<svg viewBox="0 0 48 48"><path d="M12 16h24l-4 22H16z" fill="#d7f0e8" stroke="#1f8f78" stroke-width="2"/><path d="M18 22h12" stroke="#1f8f78" stroke-width="2"/></svg>`,
+      "field-bandage": `<svg viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="12" rx="3" fill="#fff6d2" stroke="#c45128" stroke-width="2"/><path d="M24 14v20M16 24h16" stroke="#e24b3b" stroke-width="3"/></svg>`,
+      "rest-tea": `<svg viewBox="0 0 48 48"><path d="M12 18h20v12c0 6-4 10-10 10s-10-4-10-10z" fill="#8fbf62"/><path d="M32 22h6c2 0 4 2 4 5s-2 5-4 5h-6" fill="none" stroke="#1f6d5c" stroke-width="2"/></svg>`,
+      "pasture-bell": `<svg viewBox="0 0 48 48"><path d="M14 28c0-8 4-14 10-14s10 6 10 14v4H14z" fill="#f0c14a"/><rect x="12" y="32" width="24" height="4" rx="2" fill="#b8860b"/><circle cx="24" cy="38" r="3" fill="#8d4e28"/></svg>`,
+      "shade-tree": `<svg viewBox="0 0 48 48"><rect x="22" y="26" width="5" height="14" fill="#8d4e28"/><circle cx="24" cy="20" r="12" fill="#3f8f45"/><circle cx="16" cy="22" r="7" fill="#6fbf4a"/></svg>`,
+      "forage-basket": `<svg viewBox="0 0 48 48"><path d="M12 22h24l-3 16H15z" fill="#c4a24e"/><path d="M16 22c0-8 16-8 16 0" fill="none" stroke="#8a7030" stroke-width="3"/><circle cx="20" cy="30" r="3" fill="#e25b8a"/><circle cx="28" cy="32" r="3" fill="#f0c14a"/></svg>`,
+      "armor-digimental": `<svg viewBox="0 0 48 48"><path d="M24 8 38 14v12c0 8-6 13-14 16-8-3-14-8-14-16V14z" fill="#d9cbb6" stroke="#8d8170" stroke-width="2"/></svg>`,
+      "x-antibody": `<svg viewBox="0 0 48 48"><rect x="18" y="8" width="12" height="32" rx="4" fill="#7eb6e0"/><rect x="8" y="18" width="32" height="12" rx="4" fill="#7eb6e0"/></svg>`,
+      "spirit-ember": `<svg viewBox="0 0 48 48"><path d="M24 8c8 10 12 14 12 22a12 12 0 1 1-24 0c0-8 4-12 12-22z" fill="#e08a3a"/><path d="M24 20c4 5 6 7 6 11a6 6 0 1 1-12 0c0-4 2-6 6-11z" fill="#ffe7a8"/></svg>`,
+    };
+    return `<span class="shop-icon">${icons[item.id] || icons["field-ration"]}</span>`;
+  }
+
+  function bannerSvg(theme) {
+    const scenes = {
+      reed: `<svg viewBox="0 0 320 92" preserveAspectRatio="xMidYMid slice"><rect width="320" height="92" fill="#2f8a62"/><path d="M0 58c40-16 80 8 120-6s80 10 120-4 60 8 80 2v42H0z" fill="#1f6d5c"/><path d="M24 70V28M36 74V22M48 68V34" stroke="#d7c27a" stroke-width="4"/><circle cx="250" cy="28" r="14" fill="#ffe7a8"/></svg>`,
+      tide: `<svg viewBox="0 0 320 92" preserveAspectRatio="xMidYMid slice"><rect width="320" height="92" fill="#4aa7e4"/><path d="M0 50c30 10 50-8 80 0s50 12 80 0 50-10 80 2 50 4 80-2v42H0z" fill="#2f86a8"/><path d="M0 68c40-8 70 8 110 0s70-8 110 2 60 2 100-4v26H0z" fill="#1f5f8a"/><ellipse cx="70" cy="62" rx="16" ry="6" fill="#d9cbb6"/></svg>`,
+      kiln: `<svg viewBox="0 0 320 92" preserveAspectRatio="xMidYMid slice"><rect width="320" height="92" fill="#e08a3a"/><path d="M0 60h320v32H0z" fill="#a34428"/><path d="M210 62V28h46v34z" fill="#7a3426"/><path d="M222 28c6-12 16-12 22 0" fill="#ffb14a"/><circle cx="70" cy="30" r="12" fill="#ffe7a8"/></svg>`,
+      lantern: `<svg viewBox="0 0 320 92" preserveAspectRatio="xMidYMid slice"><rect width="320" height="92" fill="#2f3d78"/><path d="M0 58c50-18 90 6 140-4s90 8 180-6v44H0z" fill="#243056"/><rect x="48" y="28" width="10" height="34" fill="#8d4e28"/><rect x="42" y="18" width="22" height="16" rx="3" fill="#ffb14a"/><rect x="250" y="34" width="10" height="28" fill="#8d4e28"/><rect x="244" y="24" width="22" height="16" rx="3" fill="#ffb14a"/></svg>`,
+      glass: `<svg viewBox="0 0 320 92" preserveAspectRatio="xMidYMid slice"><rect width="320" height="92" fill="#7ec8c0"/><path d="M0 60c40-12 80 8 130-2s90 8 190-4v38H0z" fill="#2a6d78"/><circle cx="70" cy="40" r="16" fill="#3f8f45"/><circle cx="96" cy="46" r="12" fill="#6fbf4a"/><circle cx="250" cy="36" r="18" fill="#3f8f45"/><circle cx="78" cy="38" r="4" fill="#e25b8a"/></svg>`,
+      storm: `<svg viewBox="0 0 320 92" preserveAspectRatio="xMidYMid slice"><rect width="320" height="92" fill="#4d5d78"/><path d="M0 62c40-10 80 8 130 0s100-8 190 4v26H0z" fill="#243044"/><ellipse cx="80" cy="28" rx="28" ry="12" fill="#d9e2ea"/><ellipse cx="120" cy="24" rx="22" ry="10" fill="#eef3f6"/><path d="M168 18l-8 18h10l-8 16" fill="none" stroke="#ffe7a8" stroke-width="3"/></svg>`,
+    };
+    return scenes[theme] || scenes.reed;
+  }
+
+  function pastureSvg() {
+    return `<svg viewBox="0 0 320 248" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="248" fill="#7ebce8"/><circle cx="268" cy="34" r="18" fill="#ffd56a"/><circle cx="268" cy="34" r="28" fill="#ffe7a3" opacity="0.28"/><ellipse cx="62" cy="42" rx="30" ry="11" fill="#fff" opacity="0.9"/><ellipse cx="92" cy="38" rx="18" ry="9" fill="#fff" opacity="0.82"/><ellipse cx="214" cy="58" rx="24" ry="9" fill="#fff" opacity="0.7"/><path d="M0 86c48-22 92 10 142-6s96 14 178-8v46H0z" fill="#6aa8be"/><ellipse cx="48" cy="108" rx="22" ry="16" fill="#2f7a42"/><rect x="46" y="112" width="5" height="18" rx="2" fill="#6b4424"/><path d="M0 124c54-18 108 12 168-4s104 12 152 0v124H0z" fill="#7fbf58"/><path d="M0 162c52-16 104 12 162-2s108 12 158 0v86H0z" fill="#5ea24a"/><path d="M0 198c60-12 118 10 176-2s96 10 144 0v50H0z" fill="#3f8f45"/><ellipse cx="274" cy="176" rx="34" ry="10" fill="#2c7a3e" opacity="0.45"/><rect x="268" y="138" width="8" height="40" rx="3" fill="#6b4424"/><ellipse cx="272" cy="128" rx="26" ry="22" fill="#2f7a42"/><ellipse cx="252" cy="136" rx="16" ry="14" fill="#3f8f45"/><ellipse cx="290" cy="134" rx="15" ry="13" fill="#348f46"/><circle cx="268" cy="118" r="12" fill="#3a9a4c"/><path d="M8 176h70M8 188h70" stroke="#c4a24e" stroke-width="3"/><path d="M14 168v28M40 168v28M66 168v28" stroke="#8d4e28" stroke-width="3"/><path d="M0 176c40-8 80 8 120 0s80-8 120 2 50 2 80-2" fill="none" stroke="#c4a24e" stroke-width="7" opacity="0.85"/><circle cx="36" cy="214" r="3.5" fill="#e25b8a"/><circle cx="52" cy="222" r="3" fill="#f0c14a"/><circle cx="292" cy="208" r="3.5" fill="#e25b8a"/><circle cx="304" cy="218" r="3" fill="#f0c14a"/></svg>`;
+  }
+
+  function raidArenaSvg() {
+    return `<svg viewBox="0 0 320 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="250" fill="#f0a15a"/><circle cx="54" cy="42" r="20" fill="#ffe7a8" opacity="0.8"/><path d="M0 88c40-22 80 10 130-8s90 14 190-8v50H0z" fill="#d97845"/><path d="M0 128c50-18 100 12 160-4s110 12 160 0v122H0z" fill="#c45b3a"/><path d="M0 188c60-16 120 12 190-2s90 10 130 0v64H0z" fill="#7a3426"/><path d="M28 150 48 108 70 152Z" fill="#8d3f2c"/><path d="M248 146 276 96 304 150Z" fill="#7a3426"/><ellipse cx="160" cy="214" rx="78" ry="14" fill="#6e3224" opacity="0.35"/></svg>`;
+  }
+
+  function itemName(id) {
+    const shop = (expansion().shop || []).find((item) => item.id === id || item.itemId === id);
+    if (shop) return shop.name;
+    const packed = data().EVOLUTIONS && data().EVOLUTIONS.items && data().EVOLUTIONS.items[id];
+    return packed ? packed.name : id;
+  }
+
+  function recipeNeeds(recipe) {
+    const bits = [];
+    if (recipe.type === "jogress") bits.push(`Partners: ${(recipe.partners || []).map(creatureName).join(" and ")}`);
+    else if (recipe.type === "fusion") bits.push(`${recipe.materials || 3} stored partners, ${stageLabel(recipe.minStage || "rookie")} or higher`);
+    else if (recipe.from) bits.push(`From ${recipe.from.map(creatureName).join(", ")}`);
+    if (recipe.item) bits.push(`Needs ${itemName(recipe.item)}`);
+    if (recipe.minWins) bits.push(`${recipe.minWins} battle wins`);
+    bits.push(recipe.permanent === false ? "Temporary form" : "Permanent form");
+    return bits.join(" · ");
+  }
+
+  function moveButton(label, hint, icon, action, kind) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `move-btn raid-${kind}`;
+    btn.innerHTML = `<svg class="icon"><use href="#${icon}"/></svg><strong>${label}</strong><span>${hint}</span>`;
+    btn.addEventListener("click", action);
+    return btn;
+  }
+
   function paintDecor() {
     const host = document.getElementById("habitat-decor");
     if (!host) return;
-    host.innerHTML = vault.decor.map((id) => `<span class="decor decor-${id}"></span>`).join("");
+    host.innerHTML = vault.decor.map((id) => `<span class="decor decor-${id}">${decorSvg(id)}</span>`).join("");
   }
 
   function clearHubSprites() {
@@ -640,7 +719,9 @@
     const labels = { storage: "Storage", farm: "Farm", quests: "Quests", colosseum: "Colosseum", raid: "Raid", shop: "Shop", evolve: "Evolve" };
     title.textContent = labels[screen] || screen;
     const hub = document.getElementById("hub-view");
-    if (hub) hub.scrollTop = 0;
+    const sameScreen = body.dataset.screen === screen;
+    const keepScroll = sameScreen && hub ? hub.scrollTop : 0;
+    body.dataset.screen = screen;
     body.innerHTML = "";
     body.appendChild(dataBadge());
     paintDecor();
@@ -651,6 +732,7 @@
     if (screen === "colosseum") renderCups(body, active);
     if (screen === "evolve") renderEvolve(body, active);
     if (screen === "raid") renderRaid(body, active);
+    if (hub) hub.scrollTop = keepScroll;
   }
 
   function renderStorageFarm(body, screen, active) {
@@ -663,11 +745,22 @@
     if (screen === "farm") {
       const pasture = document.createElement("div");
       pasture.className = "farm-pasture";
+      pasture.innerHTML = pastureSvg();
+      const spots = [
+        { left: 4, bottom: 108, depth: "far" },
+        { left: 46, bottom: 118, depth: "far" },
+        { left: 24, bottom: 62, depth: "mid" },
+        { left: 6, bottom: 18, depth: "near" },
+        { left: 52, bottom: 14, depth: "near" },
+        { left: 30, bottom: 28, depth: "mid" },
+      ];
       vault.pets.forEach((pet, index) => {
+        const spot = spots[index % spots.length];
         const slot = document.createElement("div");
-        slot.className = "farm-walker";
-        slot.style.left = `${4 + index * 23}%`;
-        slot.style.animationDelay = `${index * 0.4}s`;
+        slot.className = `farm-walker ${spot.depth}`;
+        slot.style.left = `${spot.left}%`;
+        slot.style.bottom = `${spot.bottom}px`;
+        slot.dataset.home = String(spot.left);
         slot.appendChild(portrait(pet.creatureId, "farm-sprite"));
         const name = document.createElement("span");
         name.textContent = creatureName(pet.creatureId);
@@ -683,18 +776,17 @@
       body.appendChild(pasture);
       const actions = document.createElement("div");
       actions.className = "hub-actions";
-      if (vault.farm.shade) {
-        actions.appendChild(button("Rest under the tree", () => {
+      const rest = button("Rest under the tree", () => {
           if (vault.farm.restDay === todayKey()) return note("They already rested today.");
           vault.pets.forEach((pet) => { pet.happiness = Math.min(4, (pet.happiness || 0) + 1); });
           vault.farm.restDay = todayKey();
           saveVault();
           note("The stored partners rested.");
           renderHub("farm");
-        }, "primary"));
-      }
-      if (vault.farm.forage) {
-        actions.appendChild(button("Send them foraging", () => {
+      }, "primary");
+      rest.disabled = !vault.farm.shade;
+      actions.appendChild(rest);
+      const forage = button("Send them foraging", () => {
           const farm = expansion().farm || {};
           if (vault.farm.forageDay !== todayKey()) {
             vault.farm.forageDay = todayKey();
@@ -707,21 +799,22 @@
           addData(gain);
           note(`The farm gathered ${gain} Data.`);
           renderHub("farm");
-        }, "primary"));
-      }
-      if (vault.pets.length >= 2) {
-        actions.appendChild(button("Let them play", () => {
-          vault.pets.forEach((pet) => { pet.happiness = Math.min(4, (pet.happiness || 0) + 1); });
-          saveVault();
-          note("The stored partners played together.");
-          renderHub("farm");
-        }));
-      }
+      }, "primary");
+      forage.disabled = !vault.farm.forage;
+      actions.appendChild(forage);
+      const play = button("Let them play", () => {
+        vault.pets.forEach((pet) => { pet.happiness = Math.min(4, (pet.happiness || 0) + 1); });
+        saveVault();
+        note("The stored partners played together.");
+        renderHub("farm");
+      }, "primary");
+      play.disabled = vault.pets.length < 2;
+      actions.appendChild(play);
       body.appendChild(actions);
       farmTimer = setInterval(() => {
         document.querySelectorAll(".farm-walker").forEach((node, index) => {
-          const home = 4 + index * 22;
-          node.style.left = `${home + Math.sin(Date.now() / 700 + index) * 3}%`;
+          const home = Number(node.dataset.home || 8);
+          node.style.left = `${home + Math.sin(Date.now() / 700 + index) * 2.4}%`;
         });
       }, 80);
     }
@@ -769,8 +862,11 @@
         if (!needed) return;
       }
       const row = document.createElement("div");
-      row.className = "hub-card";
-      row.innerHTML = `<strong>${item.name}</strong><span>${item.hint} · ${item.price} Data</span>`;
+      row.className = "hub-card shop-card";
+      row.insertAdjacentHTML("beforeend", itemIcon(item));
+      const copy = document.createElement("div");
+      copy.innerHTML = `<strong>${item.name}</strong><span>${item.hint} · ${item.price} Data</span>`;
+      row.appendChild(copy);
       const owned = (item.kind === "decor" && vault.decor.includes(item.id))
         || (item.effect === "shade" && vault.farm.shade)
         || (item.effect === "forage" && vault.farm.forage);
@@ -789,7 +885,7 @@
       card.className = `quest-card theme-${quest.theme || "reed"}`;
       const banner = document.createElement("div");
       banner.className = "quest-banner";
-      banner.innerHTML = `<strong>${quest.name}</strong><span>${unlocked ? quest.hint : "Clear the previous area first."}</span>`;
+      banner.innerHTML = `${bannerSvg(quest.theme)}<strong>${quest.name}</strong><span>${unlocked ? quest.hint : "Clear the previous area first."}</span>`;
       card.appendChild(banner);
       const ladder = document.createElement("div");
       ladder.className = "quest-ladder";
@@ -836,7 +932,10 @@
       const progress = vault.cups[cup.id] || { step: 0, active: false, wins: 0, day: "", entries: 0 };
       const card = document.createElement("article");
       card.className = "hub-card cup-card";
-      card.innerHTML = `<strong>${cup.name}</strong><span>${cup.hint} ${stageLabel(cup.stage)} only. Entry ${cup.entryFee} Data.</span>`;
+      const banner = document.createElement("div");
+      banner.className = "cup-banner";
+      banner.innerHTML = `${bannerSvg(cup.theme || "reed")}<strong>${cup.name}</strong><span>${cup.hint} ${stageLabel(cup.stage)} only. Entry ${cup.entryFee} Data.</span>`;
+      card.appendChild(banner);
       const bracket = document.createElement("div");
       bracket.className = "cup-bracket";
       (cup.rounds || []).forEach((id, index) => {
@@ -890,8 +989,7 @@
       row.className = "hub-card evolve-card";
       row.appendChild(portrait(recipe.to, "hub-sprite"));
       const copy = document.createElement("div");
-      const kind = recipe.type === "jogress" ? "Jogress joins two named partners." : recipe.type === "fusion" ? "Fusion combines stored partners." : recipe.hint;
-      copy.innerHTML = `<strong>${recipe.name}</strong><span>${reason || kind}</span>`;
+      copy.innerHTML = `<strong>${recipe.name}</strong><span>${recipeNeeds(recipe)}</span><span>${reason || recipe.hint || ""}</span>`;
       row.appendChild(copy);
       const use = button(reason ? "Locked" : "Use", () => useRecipe(recipe.id), reason ? "" : "primary");
       use.disabled = Boolean(reason);
@@ -984,6 +1082,7 @@
   function renderRaidBattle(body, state, online) {
     const arena = document.createElement("div");
     arena.className = "raid-battle";
+    arena.innerHTML = raidArenaSvg();
     const boss = document.createElement("div");
     boss.className = "sprite raid-sprite";
     boss.dataset.fit = "ground";
@@ -1021,13 +1120,19 @@
       log.textContent = state.log;
       body.appendChild(log);
     }
-    if (online && state.status === "open") {
-      body.appendChild(button("Attack", () => window.VPET_ONLINE.send({ type: "raid_move", raidId: state.raidId, action: "attack" }), "primary"));
-      body.appendChild(button("Guard", () => window.VPET_ONLINE.send({ type: "raid_move", raidId: state.raidId, action: "guard" })));
-      body.appendChild(button("Leave raid", () => window.VPET_ONLINE.send({ type: "raid_leave", raidId: state.raidId })));
-    } else if (!online && !state.over) {
-      body.appendChild(button("Attack", () => soloAct("attack"), "primary"));
-      body.appendChild(button("Guard", () => soloAct("guard")));
+    if ((online && state.status === "open") || (!online && !state.over)) {
+      const moves = document.createElement("div");
+      moves.className = "raid-moves";
+      const attack = () => online
+        ? window.VPET_ONLINE.send({ type: "raid_move", raidId: state.raidId, action: "attack" })
+        : soloAct("attack");
+      const guard = () => online
+        ? window.VPET_ONLINE.send({ type: "raid_move", raidId: state.raidId, action: "guard" })
+        : soloAct("guard");
+      moves.appendChild(moveButton("Attack", "A steady hit", "i-battle", attack, "attack"));
+      moves.appendChild(moveButton("Guard", "Cut the next blow", "i-guard", guard, "guard"));
+      body.appendChild(moves);
+      if (online) body.appendChild(button("Leave raid", () => window.VPET_ONLINE.send({ type: "raid_leave", raidId: state.raidId })));
     }
     if (online && state.status === "won") body.appendChild(button("Claim reward", () => window.VPET_ONLINE.send({ type: "raid_claim", raidId: state.raidId }), "primary"));
     if ((online && state.status !== "open") || (!online && state.over)) {

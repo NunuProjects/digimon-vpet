@@ -1,4 +1,4 @@
-const CACHE = "vpet-shell-v7";
+const CACHE = "vpet-shell-v9";
 const SHELL = [
   "./",
   "./index.html",

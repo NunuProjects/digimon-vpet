@@ -199,7 +199,7 @@ button, input { font: inherit; }
   align-items: center;
   justify-content: flex-end;
   min-height: 0;
-  padding-bottom: 2px;
+  padding: 28px 12px 16px;
 }
 .sprite-shadow {
   position: absolute;
@@ -218,11 +218,12 @@ button, input { font: inherit; }
   image-rendering: pixelated;
 }
 .pet-sprite {
-  width: min(92%, 340px);
-  height: 100%;
-  max-height: 100%;
-  flex: 1 1 auto;
+  width: min(74%, 268px);
+  height: min(78%, 268px);
+  max-height: 268px;
+  flex: 0 1 auto;
   min-height: 0;
+  margin-top: auto;
 }
 .train-sprite { width: min(100%, 240px); height: 168px; }
 .battle-sprite { width: 100%; height: min(28vh, 188px); }
@@ -660,8 +661,8 @@ button:disabled { opacity: 0.45; }
 }
 .move-btn .icon { grid-row: span 2; align-self: center; width: 28px; height: 28px; }
 .move-btn span { color: var(--ink-soft); font-size: 0.8rem; }
-#battle-attack-btn .icon { color: #c4452d; }
-#battle-guard-btn .icon { color: #1f8f78; }
+#battle-attack-btn .icon, .raid-attack .icon { color: #c4452d; }
+#battle-guard-btn .icon, .raid-guard .icon { color: #1f8f78; }
 #battle-burst-btn .icon { color: #c4921c; }
 .battle-view.hit { animation: shake 180ms ease; }
 @keyframes shake {
@@ -886,6 +887,8 @@ button:disabled { opacity: 0.45; }
   .battle-sprite { height: min(22vh, 148px); }
   .story-sprite { height: min(26vh, 168px); }
   .story-panel { max-height: 46%; }
+  .habitat-pet { padding-top: 34px; }
+  .pet-sprite { width: min(68%, 196px); height: min(62%, 176px); max-height: 176px; }
 }
 
 .hub-body { display: grid; gap: 10px; }
@@ -921,59 +924,89 @@ button:disabled { opacity: 0.45; }
 .data-badge .icon { width: 18px; height: 18px; }
 .menu-mode { display: flex; align-items: center; gap: 10px; }
 .menu-mode .icon { width: 22px; height: 22px; color: #1f8f78; }
-.shop-tabs, .hub-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.quest-card { padding: 0; overflow: hidden; }
-.quest-banner { padding: 14px 12px 10px; color: white; }
-.quest-banner span { color: rgba(255,255,255,0.9); }
-.theme-reed .quest-banner { background: linear-gradient(135deg, #3f9a62, #1f6d5c); }
-.theme-tide .quest-banner { background: linear-gradient(135deg, #3d8ec4, #1f5f8a); }
-.theme-kiln .quest-banner { background: linear-gradient(135deg, #e08a3a, #a34428); }
-.theme-lantern .quest-banner { background: linear-gradient(135deg, #6a4ea8, #2f3d78); }
-.theme-glass .quest-banner { background: linear-gradient(135deg, #4aa88a, #2a6d78); }
-.theme-storm .quest-banner { background: linear-gradient(135deg, #4d5d78, #243044); }
+.shop-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hub-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.hub-actions .hub-btn { min-height: 48px; }
+.quest-card, .cup-card { padding: 0; overflow: hidden; }
+.quest-banner, .cup-banner {
+  position: relative;
+  min-height: 92px;
+  padding: 14px 12px 10px;
+  color: white;
+  overflow: hidden;
+}
+.quest-banner svg, .cup-banner svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.quest-banner strong, .quest-banner span, .cup-banner strong, .cup-banner span { position: relative; z-index: 1; }
+.quest-banner span, .cup-banner span { color: rgba(255,255,255,0.92); }
+.cup-card .cup-bracket, .cup-card .status, .cup-card .hub-btn { margin-left: 10px; margin-right: 10px; }
+.cup-card .hub-btn { width: calc(100% - 20px); margin-bottom: 10px; }
+.shop-card { grid-template-columns: 64px 1fr; align-items: center; }
+.shop-card .hub-btn { grid-column: 1 / -1; }
+.shop-icon, .decor-preview {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: linear-gradient(#dff3c8, #8fbf62);
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+}
+.shop-icon svg, .decor-preview svg { width: 58px; height: 58px; }
+.evolve-card span + span { margin-top: 2px; }
 .quest-ladder, .cup-bracket, .raid-party { display: flex; gap: 8px; overflow-x: auto; padding: 8px 10px; }
 .quest-step, .cup-bout, .raid-mate { min-width: 78px; display: grid; justify-items: center; gap: 4px; opacity: 0.72; }
+.raid-mate { opacity: 1; }
 .quest-step.current, .cup-bout.current, .quest-step.done, .cup-bout.done { opacity: 1; }
 .quest-step.done, .cup-bout.done { filter: saturate(0.7); }
 .quest-step span, .cup-bout span, .raid-mate span { font-size: 0.72rem; text-align: center; color: var(--ink); }
 .quest-card .status, .quest-card .hub-btn, .cup-card .status { margin: 0 10px 10px; }
 .farm-pasture {
   position: relative;
-  min-height: 214px;
-  padding-top: 8px;
+  min-height: 248px;
   border-radius: 18px;
-  overflow: visible;
-  background:
-    radial-gradient(circle at 20% 80%, #8fbf62, transparent 36%),
-    linear-gradient(#b7e08a, #6fa24a);
+  overflow: hidden;
+  background: #8fbf62;
 }
-.farm-sprite { width: 92px; height: 108px; }
+.farm-pasture > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.farm-sprite { width: 70px; height: 78px; }
 .farm-walker {
   position: absolute;
-  bottom: 8px;
-  width: 96px;
+  width: 88px;
   display: grid;
   justify-items: center;
   gap: 2px;
-  transition: left 0.2s linear;
+  transition: left 0.25s linear;
+  z-index: 1;
 }
+.farm-walker.far { transform: scale(0.78); transform-origin: 50% 100%; }
+.farm-walker.mid { transform: scale(0.9); transform-origin: 50% 100%; }
 .farm-walker span { font-size: 0.72rem; color: #1c2b24; font-weight: 800; background: rgba(255,255,255,0.72); border-radius: 999px; padding: 0 6px; }
 .raid-battle {
+  position: relative;
   display: grid;
   place-items: end center;
-  min-height: 180px;
+  min-height: 214px;
   border-radius: 18px;
-  background: linear-gradient(#f0a15a, #c45b3a);
+  overflow: hidden;
+  background: #c45b3a;
 }
-.raid-sprite { width: min(72%, 190px); height: 160px; }
+.raid-battle > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.raid-sprite { position: relative; z-index: 1; width: min(84%, 236px); height: 178px; }
+.raid-party { padding: 4px 6px; }
+.raid-party .quest-sprite { width: 58px; height: 58px; }
 .raid-telegraph {
   margin: 0;
-  padding: 8px 10px;
-  border-radius: 12px;
-  background: #ffe0b0;
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 2px solid #c45128;
+  background: #fff1c9;
   color: #7a2e12;
   font-weight: 800;
+  text-align: center;
+  box-shadow: 0 3px 0 rgba(140, 60, 16, 0.18);
 }
+.raid-moves { display: grid; gap: 8px; }
+.raid-moves .move-btn { width: 100%; }
 .raid-mate.away { opacity: 0.5; }
 .raid-meter { display: grid; gap: 4px; }
 .raid-meter i {
@@ -1010,24 +1043,13 @@ button:disabled { opacity: 0.45; }
 @keyframes flash-pop { from { opacity: 0; } 40% { opacity: 1; } to { opacity: 0; } }
 .habitat-decor { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .habitat-pet .sprite { z-index: 1; }
-.decor { position: absolute; display: block; }
-.decor-moss-bed {
-  left: 6px;
-  bottom: 2%;
-  width: 132px;
-  height: 54px;
-  border-radius: 60% 40% 46% 54%;
-  background:
-    radial-gradient(circle at 28% 38%, #b6ef78 0 10px, transparent 11px),
-    radial-gradient(circle at 62% 46%, #8ed85a 0 12px, transparent 13px),
-    linear-gradient(#6fbf4a, #2f7a34);
-  border: 3px solid #1f5a28;
-  box-shadow: 0 4px 0 rgba(20, 60, 24, 0.28);
-}
-.decor-wind-charm { right: 10px; top: 18%; width: 18px; height: 54px; border-radius: 9px; background: #f0c14a; border: 2px solid #b8860b; box-shadow: 0 22px 0 -6px #e08a3a; }
-.decor-lantern-post { right: 14px; bottom: 6%; width: 14px; height: 72px; background: #8d4e28; border-radius: 4px; box-shadow: 0 -18px 0 8px #ffb14a, 0 0 0 2px #6a3418; }
-.decor-reed-screen { left: 8px; top: 16%; width: 22px; height: 110px; background: repeating-linear-gradient(#efe0a0 0 9px, #c4a24e 9px 13px); border: 2px solid #8a7030; border-radius: 8px; }
-.decor-stone-path { left: 18%; bottom: 1%; width: 150px; height: 22px; background: radial-gradient(circle, #efe6d6 42%, transparent 44%) 0 0 / 30px 22px; }
+.decor { position: absolute; display: block; bottom: 4px; }
+.decor svg { display: block; width: 100%; height: 100%; }
+.decor-moss-bed { left: 2px; width: 108px; height: 62px; bottom: 0; }
+.decor-wind-charm { right: 64px; width: 58px; height: 100px; }
+.decor-lantern-post { right: 2px; width: 62px; height: 114px; }
+.decor-reed-screen { left: 78px; width: 64px; height: 108px; }
+.decor-stone-path { left: 50%; width: 140px; height: 34px; margin-left: -70px; bottom: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .cloud-drift, .bird-drift, .leaf-sway, .sun-disc, .battle-view.hit { animation: none; }

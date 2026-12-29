@@ -123,6 +123,7 @@
   "cups": [
     {
       "id": "reed-cup",
+      "theme": "reed",
       "name": "Reed Cup",
       "hint": "A short Rookie bracket.",
       "stage": "rookie",
@@ -135,6 +136,7 @@
     },
     {
       "id": "tide-cup",
+      "theme": "tide",
       "name": "Tide Cup",
       "hint": "A longer Rookie bracket.",
       "stage": "rookie",
@@ -147,6 +149,7 @@
     },
     {
       "id": "kiln-cup",
+      "theme": "kiln",
       "name": "Kiln Cup",
       "hint": "Champion bracket with a rising field.",
       "stage": "champion",
@@ -159,6 +162,7 @@
     },
     {
       "id": "crown-cup",
+      "theme": "storm",
       "name": "Crown Cup",
       "hint": "Ultimate bracket. Entry is costly.",
       "stage": "ultimate",
