@@ -323,6 +323,13 @@ button.ghost-ink {
   .sprite.mini { width: 104px; height: 92px; }
 }
 
+@media (max-width: 420px) {
+  .shell { margin: 6px auto 8px; }
+  .top h1 { font-size: 1.28rem; }
+  .sub { margin-bottom: 6px; }
+  .device { padding: 12px 12px 14px; }
+}
+
 @media (max-width: 380px) {
   .stats { grid-template-columns: 1fr 1fr; }
   .battle-moves { grid-template-columns: 1fr; }

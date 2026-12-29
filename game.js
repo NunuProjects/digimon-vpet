@@ -695,9 +695,15 @@
     return "idle";
   }
 
+  function spriteUsable(sprite, el) {
+    return Boolean(sprite && sprite.canvas && el && el.contains(sprite.canvas));
+  }
+
   function destroySprite(key) {
     if (sprites[key]) {
+      const el = sprites[key].container;
       try { sprites[key].destroy(); } catch (err) { /* ignore */ }
+      if (el && el.digimonSprite === sprites[key]) el.digimonSprite = null;
       sprites[key] = null;
     }
   }
@@ -712,7 +718,8 @@
     paintSprite(el, creature);
     if (window.DigimonAnimations) el.classList.add("anim-pending");
     if (!window.DigimonAnimations) return null;
-    if (!sprites[key] && el.digimonSprite) sprites[key] = el.digimonSprite;
+    if (sprites[key] && !spriteUsable(sprites[key], el)) sprites[key] = null;
+    if (!sprites[key] && spriteUsable(el.digimonSprite, el)) sprites[key] = el.digimonSprite;
     if (sprites[key] && sprites[key].species === species) {
       el.classList.add("anim-ready");
       if (opts && opts.facing) sprites[key].setFacing(opts.facing);
@@ -844,6 +851,8 @@
       const known = Boolean(collection.raised[id] || collection.met[id]);
       if (!known) {
         destroySprite("book");
+        els.bookSprite.classList.remove("anim-ready", "anim-pending");
+        els.bookSprite.innerHTML = "";
         return;
       }
       await ensureSprite("book", els.bookSprite, id, { loop: "idle" });
@@ -951,7 +960,12 @@
     if (uiScreen === "menu") {
       if (item.id === "status") uiScreen = "status";
       else if (item.id === "bag") uiScreen = "bag";
-      else if (item.id === "book") { uiScreen = "book"; bookIndex = 0; }
+      else if (item.id === "book") {
+        uiScreen = "book";
+        const ids = rosterIds();
+        const current = ids.indexOf(state.creatureId);
+        bookIndex = current >= 0 ? current : 0;
+      }
       else if (item.id === "battle") startBattle();
       else if (item.id === "care") { uiScreen = "care"; menuIndex = 0; }
       else if (item.id === "options") { uiScreen = "options"; menuIndex = 0; }
@@ -2153,6 +2167,10 @@
     }
     const ctx = ensureAudio();
     if (!ctx) return;
+    if (ctx.state === "suspended") {
+      musicTimer = setTimeout(playMusicStep, 400);
+      return;
+    }
     const note = MUSIC_NOTES[musicStep % MUSIC_NOTES.length];
     musicStep += 1;
     if (note[0] > 0) {
@@ -2180,7 +2198,6 @@
     saveAudioFlags();
     if (musicOn) startMusic();
     else stopMusic();
-    uiScreen = "home";
     render();
   }
 
@@ -2191,7 +2208,6 @@
       ensureAudio();
       sfx("menu");
     }
-    uiScreen = "home";
     render();
   }
 
@@ -2396,14 +2412,15 @@
   applyDebugParams();
   applyDailyLogin();
   catchUp();
-  if (musicOn) startMusic();
   saveState();
   render();
   setInterval(liveTick, TIME.liveTick);
 
-  document.addEventListener("pointerdown", () => {
+  function unlockAudioFromGesture() {
     if (musicOn) startMusic();
-  }, { once: true });
+  }
+  document.addEventListener("pointerdown", unlockAudioFromGesture, { once: true });
+  document.addEventListener("keydown", unlockAudioFromGesture, { once: true });
 
   if (DEBUG) {
     window.__vpet = {
