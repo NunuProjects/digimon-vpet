@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digimon V-Pet</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <p class="eyebrow">Browser V-Pet</p>
+      <h1>Digimon V-Pet</h1>
+      <p class="sub">Hatch a Baby I, care for it, and keep a save in this browser.</p>
+    </header>
+
+    <section class="device" aria-live="polite">
+      <div class="screen">
+        <div id="egg-view" class="view">
+          <div class="egg" aria-hidden="true"></div>
+          <p class="status">A Digi-Egg is waiting.</p>
+          <button id="hatch-btn" type="button">Hatch</button>
+        </div>
+
+        <div id="pet-view" class="view hidden">
+          <div id="sprite" class="sprite" aria-hidden="true"></div>
+          <p id="pet-name" class="pet-name">Botamon</p>
+          <p id="pet-stage" class="pet-stage">Baby I</p>
+          <p id="pet-status" class="status">Just hatched.</p>
+
+          <dl class="stats">
+            <div><dt>Hunger</dt><dd id="stat-hunger">0</dd></div>
+            <div><dt>Strength</dt><dd id="stat-strength">0</dd></div>
+            <div><dt>Happiness</dt><dd id="stat-happy">0</dd></div>
+            <div><dt>Care</dt><dd id="stat-care">0</dd></div>
+            <div><dt>Weight</dt><dd id="stat-weight">0</dd></div>
+            <div><dt>Age</dt><dd id="stat-age">0</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="feed-btn" type="button" disabled>Feed</button>
+        <button id="train-btn" type="button" disabled>Train</button>
+        <button id="clean-btn" type="button" disabled>Clean</button>
+        <button id="rest-btn" type="button" disabled>Rest</button>
+        <button id="reset-btn" type="button" class="ghost">New Egg</button>
+      </div>
+    </section>
+
+    <p class="note">Sprites are placeholders until approved pixel art is ready. Official encyclopedia art stays local and is not published here.</p>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
