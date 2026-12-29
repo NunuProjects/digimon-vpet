@@ -240,6 +240,11 @@
       "scene": "hospital",
       "lines": [
         {
+          "speaker": "Ward",
+          "cast": "ward",
+          "text": "The hospital held. I will tell the city the Furnace was driven off by courage. I will not tell them how many beds we lost to smoke. Panic is a second fire. Forgive me if that sounds like a lie. It is a mercy with a cost."
+        },
+        {
           "speaker": "Sera",
           "cast": "sera",
           "text": "Moth's side opened in the heat. Not healed. Just less stuck. If you stood, I saw it. If you knelt, I saw that too. If you pulled me down, I'm still angry, and I'm still breathing, and I hate that both are true."
@@ -341,7 +346,7 @@
         {
           "speaker": "Sera",
           "cast": "sera",
-          "text": "Don't say I told you. I want out of this program more than I want to be right. I'm twenty-six. I would like to see twenty-seven without a chair in the room."
+          "text": "Don't say I told you. I want out of this program more than I want to be right. I would like to see another year without a chair in the room."
         }
       ],
       "set": {

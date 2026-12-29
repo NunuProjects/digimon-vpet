@@ -114,10 +114,10 @@
           "text": "The water in Ward's cup does not steam. It looks like rain caught in a clean glass. That ordinariness is the trap. Ivo's hand rests on the chair back. Ruth's hand rests on the stair rail. {partner} stands close enough that you can feel the heat of the last fight still in their body."
         },
         {
-          "text": "You think of Hale on the landing, of the porter in the yard, of Lenore's writing under the seat, of the hour you did or did not watch. The choice is not a puzzle. It is a bill. Someone will pay it. The only question left is who, and whether a no will still be possible afterward."
+          "text": "You think of the porter left on the landing, of the locked yard, of Lenore's unfinished yes, of the hour you did or did not watch. The people in this room want incompatible things. Ward wants a city that cannot fail. Ivo wants the equation finished. Ruth wants a yes that can still be withheld. {partner} wants to remain a separate voice beside yours."
         },
         {
-          "text": "You look at {partner} and ask, without speaking, whether they are still with you. The answer is in the way they stand. Whatever you choose next, you choose it as an adult who has seen the bill. There is no clean door left. There is only the door you can live with after the choosing is done."
+          "text": "You look at {partner}. They are still with you. The straps on the chair are open. Whatever happens next will stick."
         }
       ],
       "choices": [
@@ -137,7 +137,7 @@
           "showLocked": true
         },
         {
-          "label": "Let Nico take the chair.",
+          "label": "Stand aside. Nico takes the chair, and the bill comes due.",
           "next": "end_nico",
           "require": {
             "flag": "nico_truce",
@@ -148,24 +148,7 @@
         },
         {
           "label": "Drink. End the measures.",
-          "next": "end_cup",
-          "require": {
-            "anyFlag": [
-              "pretended",
-              "went_early"
-            ]
-          },
-          "locked": "The cup is easiest to take if you already leaned toward Ward or went early to Ivo.",
-          "showLocked": true
-        },
-        {
-          "label": "Drink, because the yard is worse than any no.",
-          "next": "end_cup",
-          "require": {
-            "maxBond": 4
-          },
-          "locked": "A stronger bond makes this surrender harder to choose.",
-          "showLocked": true
+          "next": "end_cup"
         },
         {
           "label": "Break the Ark. Keep the right to refuse.",
@@ -197,23 +180,20 @@
         {
           "speaker": "Ivo",
           "cast": "ivo",
-          "text": "If you hold it open, the Ark will take the nearest unmatched signature. That is me. I built the theft. I can pay it. This is not a noble speech. It is a bill."
+          "text": "If the covenant will not take a forced yes, it will take the builder who tried to force one. I can still finish the equation if I sit. Get out of my way."
         },
         {
-          "text": "He steps into the ring before you can decide whether to stop him. The light takes the equation and the man who hid inside it. He does not say your name. He looks at you once, as if trying. Then the chair is empty, and the straps hang open, and the hinge is only metal again."
+          "text": "He sits in L-04 before anyone can stop him and closes the straps himself. He is trying to finish the theft, not to save you. The Ark takes the unmatched signature and the man who built the theft. He does not say your name. He looks at you once, furious that the machine obeyed a no. Then the chair is empty."
         },
         {
           "speaker": "Ruth",
           "cast": "ruth",
-          "text": "He chose a payment. You chose a watch. Those are not the same gift. Don't mix them up later when grief wants a simpler story. And don't follow him into the ring. Payment is not a door you are required to take."
+          "text": "He chose the chair because he could not bear a world he did not control. That is not a gift. Do not follow him into it. The no you spoke is the thing that held."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
           "text": "We're still two. I'm hungry. Stay for breakfast. The city can learn to live with a slower sky."
-        },
-        {
-          "text": "After Ivo steps into the ring, the chamber is very quiet. Ruth does not pray. Voss swears once, softly, and then starts calling for medics who cannot help the man already gone. {partner} stays against your side. The two of you breathe on different counts. That difference is the whole point of what you just refused to give up."
         }
       ],
       "nextIf": [
@@ -222,7 +202,9 @@
             "anyFlag": [
               "stood",
               "pulled_sera",
-              "sera_trust"
+              "sera_trust",
+              "ran_with_sera",
+              "sera_night"
             ]
           },
           "next": "end_watch_sera"
@@ -364,7 +346,7 @@
       "ending": "The Hedge Removed",
       "lines": [
         {
-          "text": "You win the last fight. The Ark is broken or abandoned; the city stands. {partner} looks at you and does not open the bond. The door stays shut. You can still feed them. You can still sit nearby. The sync will not come. The seam in the hide heals crooked."
+          "text": "You win the last fight and break the Ark because no one in the room will drink for you and the bond is already too thin to hold the hour. The city stands. {partner} looks at you and does not open the bond. The door stays shut. You can still feed them. You can still sit nearby. The sync will not come. The seam in the hide heals crooked."
         },
         {
           "speaker": "{partner}",
@@ -389,7 +371,7 @@
       "ending": "Nico's Hour",
       "lines": [
         {
-          "text": "Nico takes the chair to prove he was the chosen one. The Ark does not care about proof. It takes the nearest willing signature. Nico's grin holds for a second, then becomes the city's shared calm. Rook screams once, a raw adult sound, and then goes quiet in a way that is worse."
+          "text": "Nico takes the chair because you gave him the truce and the morning found him still trying to be chosen. The Ark does not care about proof. It takes the nearest willing signature. Nico's grin holds for a second, then becomes the city's shared calm. Rook screams once and then goes quiet in a way that is worse. Nothing about this saves the yard cleanly. It only spends the man who asked to be spent."
         },
         {
           "speaker": "Nico",

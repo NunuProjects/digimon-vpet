@@ -13,15 +13,7 @@
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "My soul is exceeding sorrowful, even unto—"
-        },
-        {
-          "text": "{partner} stops, startled by the old words, then finishes in a plain voice."
-        },
-        {
-          "speaker": "{partner}",
-          "cast": "partner",
-          "text": "Stay awake with me. One hour. If you sleep, I'll understand. I'll also know. We're adults. We can tell the truth about that."
+          "text": "Stay awake with me. One hour. If you sleep, I'll understand. I'll also know."
         },
         {
           "text": "Your phone lights. IVO: Chair at 05:00. Do not be late. This is the work your mother could not finish. The message does not say her name. It does not need to."
@@ -29,7 +21,7 @@
         {
           "speaker": "Sera",
           "cast": "sera",
-          "text": "I have a badge that opens the service stair. Moth and I can be gone before dawn. Come if you want out. If you stay, don't pretend you weren't asked. I'm twenty-six and I am done being useful to a machine that eats yeses."
+          "text": "I have a badge that opens the service stair. Moth and I can be gone before dawn. Come if you want out. If you stay, don't pretend you weren't asked. I am done being useful to a machine that eats yeses."
         },
         {
           "speaker": "Nico",
@@ -37,16 +29,15 @@
           "text": "Truce. You stand down. I take the first chair. My mother sees a win. You keep your partner out of whatever Ivo built. Everybody gets a smaller hurt. If you say no, say it to my face. I'm tired of people deciding for me in rooms I can't enter."
         },
         {
-          "text": "The chapel steps are cold through your coat. Rain finds the burn on your wrist and makes it ache. Below, Kiriath keeps its lights on like a dare. The locked yard is a dark bite in the east, and even from here you can feel the unfinished motions waiting inside it."
+          "text": "The chapel steps are cold through your coat. Rain finds the burn on your wrist and makes it ache. Below, Kiriath keeps its lights on. The locked yard is a dark bite in the east. You have fought the Measure, the Furnace, the Confusion, and the Accuser. PENIEL did not let you attend a single funeral. The absence sits on the steps with you."
         },
         {
-          "text": "You are twenty-seven. You have fought three Glories and buried nothing, because PENIEL does not let handlers attend the funerals of the people they failed to clear. The absence of funerals is its own kind of haunting. {partner} knows that without being told."
+          "speaker": "Ward",
+          "cast": "ward",
+          "text": "I saw the light on the chapel steps. Whatever you decide before dawn, decide it as a person who wants the city to live. I will be in the chapel at first light. I will not force your hand tonight. Mercy that has to be forced is only another kind of violence."
         },
         {
-          "text": "Ruth leaves a cup of water on the chapel step and does not stay to watch you drink it. The water is ordinary. You drink it anyway. Ordinary things are how you stay inside your own life when the morning wants to turn you into a signature."
-        },
-        {
-          "text": "You check the time. 23:41. Dawn is a number, not a feeling. Ivo's message sits unopened or opened, depending on whether you can stand his voice tonight. {partner} does not ask you to be brave. They ask you to stay. The difference matters."
+          "text": "He leaves before you can answer. The rain fills the place where he stood. {partner} watches the chapel door and says, 'He wants you grateful. Don't give him that for free.'"
         }
       ],
       "choices": [
@@ -88,23 +79,31 @@
       "scene": "chapel",
       "lines": [
         {
-          "text": "You stay. The hour is ordinary and hard. Rain, breath, the city's generators. {partner} talks about food, then about fear, then about the porter still on the stair, then about nothing. You answer. Once the dark offers the old lie: that stopping would be quieter. You say that out loud. {partner} puts a shoulder against you and says, 'No. We sit. We eat in the morning. We don't obey that thought.'"
+          "text": "You stay. The first ten minutes are only rain and the ache in your hands. {partner} asks what your rented room above the noodle shop smelled like. You tell them: garlic, wet coats, the rail radio left on low. They tell you what the kennel smelled like before PENIEL moved them upstairs: bleach and other partners' fear."
         },
         {
           "speaker": "{partner}",
           "cast": "partner",
-          "text": "You watched. Whatever they ask at dawn, they don't get to say you slept through me."
+          "text": "If the chair takes me, will you still say my name in that room? Not the species. The name you gave me."
+        },
+        {
+          "text": "You say the name. {partner} repeats it, checking that the Confusion did not keep a piece of their mouth. Then they ask about the porter on the landing, the one the tape kept you from touching. You say you left him. {partner} says, 'We left him. Don't carry that alone. Don't drop it either.'"
+        },
+        {
+          "text": "Halfway through the hour your eyes close. The rain becomes the train. You jerk awake. {partner} is still there, watching you, not angry, only exact. 'You almost went. Come back.' You come back. The second half of the hour is harder because now you know how easy the leaving would be."
+        },
+        {
+          "speaker": "Sera",
+          "cast": "sera",
+          "text": "You're still here. Good. I'm still leaving if the stair stays open. If you change your mind before dawn, the badge works once."
+        },
+        {
+          "text": "She goes. Nico does not come back. Ivo's second message arrives. You leave it dark. When the hour ends, neither of you has solved the morning. You have not left. {partner} leans against your shoulder and says, 'You watched. That's the whole thing. Don't dress it up.'"
         },
         {
           "speaker": "Ruth",
           "cast": "ruth",
-          "text": "Could ye not watch with me one hour? You could. Come inside when you're ready. The floor under this chapel is not only stone. And thank you for saying the dark thought out loud. That's how adults keep it from becoming a plan."
-        },
-        {
-          "text": "Near the end of the hour, Sera passes the chapel and does not stop. She sees you awake and nods once. Nico does not come. Ivo's second message arrives and you do not open it. The rain thickens. {partner}'s breathing stays beside yours. The hour does not save the morning. It only means the morning will not find you having abandoned the one person who asked you to stay."
-        },
-        {
-          "text": "You talk about Hale, about the two patients lost to smoke, about Lenore's unfinished yes. {partner} listens and adds the things they noticed: Ivo's hands, Ward's gentleness, Voss's tags in the drawer. The hour becomes a ledger of truths instead of a vigil of dread. When it ends, you are tired and still yourselves."
+          "text": "Could ye not watch with me one hour? You could. Come inside when you're ready. The floor under this chapel is not only stone."
         }
       ],
       "set": {

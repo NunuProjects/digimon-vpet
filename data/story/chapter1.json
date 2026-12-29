@@ -14,6 +14,9 @@
           "text": "You are an adult. PENIEL does not recruit anyone younger. The clerk who meets the train checks that fact the way she checks the photograph: bored, exact, already moving on."
         },
         {
+          "text": "Before the summons you were a night dispatcher for the municipal rail, twenty-seven, with a rented room above a noodle shop and a partner who slept on the floor because the bed was too narrow. PENIEL did not pull you out of a school. It pulled you out of a shift. Your supervisor signed the leave without asking why. People in Kiriath have learned not to ask why when PENIEL calls."
+        },
+        {
           "text": "People move around a taped square of floor. Inside the tape, a woman in a rail coat stands with one foot lifted. She does not blink. Rain has collected in her open eyes and does not fall. Beside her, a man in his forties has his mouth open on a word that never arrived. A paper cup hangs in his hand, still tipping, the coffee a brown tongue that has not finished leaving the rim."
         },
         {
@@ -82,7 +85,7 @@
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "If you want a speech about why, ask the chaplain. I need handlers who can stand up when the next one arrives. You're twenty-seven. Act like it."
+          "text": "If you want a speech about why, ask the chaplain. I need handlers who can stand up when the next one arrives. If you freeze, say so. I can still spend someone else."
         },
         {
           "text": "Behind her, the man with the cup makes a sound. Not a word. Air leaving a throat that has forgotten the rest of the sentence. The medic does not look up."
@@ -204,7 +207,7 @@
         {
           "speaker": "Sera",
           "cast": "sera",
-          "text": "If you stay open, the Glory can use the bond. If you close it, your partner fights alone. Pick which hurt you can live with. Don't let Nico pick for you. He's twenty-nine and still performing for a woman who only comes downstairs when he wins."
+          "text": "If you stay open, the Glory can use the bond. If you close it, your partner fights alone. Pick which hurt you can live with. Don't let Nico pick for you. He's still performing for a woman who only comes downstairs when he wins."
         }
       ],
       "bond": 1,
@@ -330,7 +333,7 @@
         {
           "speaker": "Ivo",
           "cast": "ivo",
-          "text": "Quinn. Out of the gallery unless you are scheduled. You are twenty-six, not twelve. You know how a door works."
+          "text": "Quinn. Out of the gallery unless you are scheduled. You know how a door works. Use it."
         }
       ],
       "next": "c1_calibrate"
@@ -352,6 +355,9 @@
           "speaker": "Ivo",
           "cast": "ivo",
           "text": "Bond amplitude high. Nasal bleed within tolerance. Note it. We will use that."
+        },
+        {
+          "text": "Under the chair's hum, a second pulse answers from below the floor. It is slower than the machine, almost patient. {partner} flinches toward it. Ivo writes AMPLITUDE and does not look at the floor."
         }
       ],
       "bond": 1,
@@ -369,6 +375,9 @@
           "speaker": "Ivo",
           "cast": "ivo",
           "text": "Amplitude acceptable. You are holding back. That is safer for a first sit. It is also slower. We may not have slower. The city is already short of handlers who can stand."
+        },
+        {
+          "text": "Under the chair's hum, a second pulse answers from somewhere below the floor. It is slower than the machine. {partner} hears it too and looks down, ears or attention sharpening. Ivo's voice does not mention it. The tech at the wall pretends to adjust a cable that does not need adjusting."
         }
       ],
       "next": "c1_alarm"
@@ -503,7 +512,7 @@
         {
           "speaker": "Voss",
           "cast": "voss",
-          "text": "Grow. Then come back. The next Glory will not wait for a birthday. You're already an adult. Start acting like the war noticed."
+          "text": "Get stronger. Then come back. The next Glory will not wait for a training schedule."
         }
       ],
       "set": {
@@ -574,6 +583,14 @@
           "text": "The infirmary smells like iodine, wet coats, and the sweet rot of a burn that came in from the stair. Your unfinished sentence sits in your mouth like a stone. {partner} eats if you offer food, then watches the door. A medic stitches the seam in {partner}'s hide with the bored care of someone who has done this too often. The thread is black. The hide twitches."
         },
         {
+          "speaker": "Ward",
+          "cast": "ward",
+          "text": "Director Elias Ward. I walked the market stair after the count broke. You kept a district open. The city will be told this was an invasion, because the city can fight an invasion. Sleep if you can. Tomorrow the work gets less simple."
+        },
+        {
+          "text": "Ward's voice is warm. His coat is dry. He looks at the porter's empty place on the stair report and does not ask the porter's name. Then he is gone, already speaking to a camera in the corridor about courage and civic calm."
+        },
+        {
           "speaker": "Ruth",
           "cast": "ruth",
           "text": "I'm Ruth Adeyemi. Fifty-one. I keep the chapel and I sit with handlers after. You don't have to tell me what you saw. If you want to tell someone, tell your partner first. They were there. If the quiet gets too loud tonight, come find me. Don't sit alone with a locked door and a clever idea about ending the noise. There is no clever idea. There is food, sleep, and a person who will stay."
@@ -581,7 +598,7 @@
         {
           "speaker": "Ivo",
           "cast": "ivo",
-          "text": "The speech interruption lasted forty seconds. The seam is new. I need to know what you saw in the Measure before the interruption. Details. Not feelings. You are twenty-seven. You can give a report."
+          "text": "The speech interruption lasted forty seconds. The seam is new. I need to know what you saw in the Measure before the interruption. Details. Not feelings. Give me the report."
         },
         {
           "speaker": "{partner}",

@@ -11,6 +11,14 @@
           "text": "Morning arrives as a tone in the ceiling. The door unlocks at 06:00. A printed card on the tray says: TRAINING. GARDEN CLOSED. CITY LEAVE REVOKED. Under that, in Voss's handwriting: ADULT HANDLERS. ACT LIKE IT."
         },
         {
+          "speaker": "Ward",
+          "cast": "ward",
+          "text": "Handlers, the hedge is temporary. I know it feels like a punishment. It is a kindness. The city is frightened, and frightened cities make mistakes with the people who protect them. Stay inside. Let us carry the harder knowledge for you."
+        },
+        {
+          "text": "He says kindness the way other men say lock. Voss does not contradict him in front of the handlers. After he leaves, she says only, 'Eat. Then train.'"
+        },
+        {
           "speaker": "Voss",
           "cast": "voss",
           "text": "You live inside the hedge now. No city friends. No unsupervised grief. No walking the market because you feel like it. The last cohort went soft on the outside and died on the inside. Two of them were older than you. Age did not save them. I will not repeat that funeral."
@@ -245,7 +253,7 @@
         {
           "speaker": "Nico",
           "cast": "nico",
-          "text": "That's my mother. She comes for results. If you're going to pity me, do it somewhere I can't hear. I'm twenty-nine. I don't need a stranger's soft voice."
+          "text": "That's my mother. She comes for results. If you're going to pity me, do it somewhere I can't hear. I don't need a stranger's soft voice."
         },
         {
           "text": "A medic tapes the worst of the damage and tells you to keep the wound dry. The tape smells like the infirmary. In the corridor, two adult techs argue about cable tolerances as if the argument is about machines and not about the bodies the machines open."
@@ -444,7 +452,7 @@
           "text": "Down the hall, Nico is on the phone with someone who does not answer. He leaves a message anyway, short and ugly, and hangs up like the phone insulted him. Sera's door stays shut. The hedge is working. You are safer. You are also more alone."
         },
         {
-          "text": "Before sleep you write three true sentences in the journal the game keeps for you: the hedge is a lock, the bond can open a body, and your father is hiding a chair. Writing them does not make them safer. It makes them harder to steal."
+          "text": "Before sleep you write three true sentences on the back of the summons: the hedge is a lock, the bond can open a body, and your father is hiding a chair. Writing them does not make them safer. It makes them harder to steal."
         }
       ],
       "next": "c2_hub"
