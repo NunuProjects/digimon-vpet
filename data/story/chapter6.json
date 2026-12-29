@@ -21,7 +21,7 @@
         { "speaker": "{partner}", "cast": "partner", "text": "That was the echo. It's up here too. I want it back in my mouth, not in the sky." },
         { "speaker": "Senn", "cast": "garudamon", "text": "Then don't let anyone file it to be kind. Kindness with a stamp is still a stamp." }
       ],
-      "next": "c6_vale"
+      "next": "i6_senn"
     },
     "c6_vale": {
       "chapter": 6,
@@ -53,6 +53,7 @@
       "choices": [
         { "label": "Ask {partner} to stay for the choice", "next": "c6_lastcare", "require": { "minBond": 3 }, "locked": "{partner} isn't sure you've been walking together." },
         { "label": "Go home and care, then return", "next": "c6_walkback" },
+        { "label": "Wait out the night on the shelf", "next": "i6_night" },
         { "label": "Read the journal", "next": "journal" },
         { "label": "Return to care", "next": "leave_story" }
       ]
@@ -133,7 +134,10 @@
       "area": "Dam",
       "lines": [
         { "speaker": "Holt", "cast": "zudomon", "text": "The gauge told the truth. The gate opened when it should. Lowtide is wet from the names, not from my dam." },
-        { "speaker": "{partner}", "cast": "partner", "text": "We fixed that needle. I'm glad it still works when the sky doesn't." }
+        { "speaker": "{partner}", "cast": "partner", "text": "We fixed that needle. I'm glad it still works when the sky doesn't." },
+        { "speaker": "Nim", "cast": "gabumon", "text": "Give me the day in pieces. Name, breakfast, knot. I'll catch up. Don't make me do it all in the street." },
+        { "speaker": "Len", "cast": "palmon", "text": "We'll do it in pieces. Speed got them back. Care is how they stay." },
+        { "speaker": "{partner}", "cast": "partner", "text": "I'm staying. Tell me who needs a bucket and who needs a name said twice." }
       ],
       "ending": "high-water",
       "reward": { "item": "sparkchip", "happiness": 1 },
@@ -145,7 +149,10 @@
       "lines": [
         { "speaker": "Holt", "cast": "zudomon", "text": "The gauge lied low. I opened late, then the street took water. We bail until morning. A mark on the stone wasn't a repair." },
         { "speaker": "Hobb", "cast": "gabumon", "text": "Stall's wet. Soup survived. That's the report." },
-        { "speaker": "{partner}", "cast": "partner", "text": "Next time we brace the pipe. Tonight we carry buckets." }
+        { "speaker": "{partner}", "cast": "partner", "text": "Next time we brace the pipe. Tonight we carry buckets." },
+        { "speaker": "Nim", "cast": "gabumon", "text": "I'm back, and the stall is wet, and I still don't know the day. Hobb says it's a day for soup. I'll start there." },
+        { "speaker": "Len", "cast": "palmon", "text": "We chose speed and we skipped a repair. Both bills came due. We'll pay them. I'm still writing." },
+        { "text": "You carry buckets with {partner} until the street is walkable. The names keep arriving while you work." }
       ],
       "ending": "high-water",
       "reward": { "item": "sparkchip", "happiness": 1 },
@@ -170,7 +177,11 @@
         { "speaker": "Len", "cast": "palmon", "text": "One name a day. Lowtide will complain about the pace and keep showing up. That's the job." },
         { "speaker": "Mira", "cast": "lillymon", "text": "I'll send ordinary fruit. The memory fruit stays on the branch until the person who lived the day asks for it." },
         { "speaker": "Len", "cast": "palmon", "text": "I'm adding {partner} to the margin again. Still here. That's the whole trick." },
-        { "speaker": "{partner}", "cast": "partner", "text": "Ink, not pencil. I asked for that in chapter one. I'm glad someone remembered." }
+        { "speaker": "{partner}", "cast": "partner", "text": "Ink, not pencil. I asked for that back in Lowtide. I'm glad someone remembered." },
+        { "speaker": "Nim", "cast": "gabumon", "text": "Tomorrow it's Pell, if Wick agrees. Then Tavi, if Mira agrees. I'll wait my turn in the mornings and complain about the pace like everyone else." },
+        { "speaker": "Wick", "cast": "patamon", "text": "I agree. I want Pell's stop lit before I fly it." },
+        { "speaker": "Hobb", "cast": "gabumon", "text": "One name a day is slow. Slow is still a plate on the stall. I'll keep setting it." },
+        { "text": "Lowtide complains, and then shows up for the next name. {partner} walks you back to the care screen when the ink dries." }
       ],
       "ending": "open-ledger",
       "reward": { "item": "glowseed", "happiness": 1 },
@@ -194,7 +205,11 @@
         { "text": "Nim borrows a day and spends it on the ferry, visible to the whole street. At dusk Nim gives the day back, angry and practical." },
         { "speaker": "Nim", "cast": "gabumon", "text": "It's a door with a clerk beside it. I'll take the day. I won't thank the clerk." },
         { "speaker": "{partner}", "cast": "partner", "text": "I dislike the clerk. I can still sleep. Both facts stay true." },
-        { "speaker": "Len", "cast": "palmon", "text": "I'll write the borrowed days in the margin. If Aurel breaks the asking, I want a record." }
+        { "speaker": "Len", "cast": "palmon", "text": "I'll write the borrowed days in the margin. If Aurel breaks the asking, I want a record." },
+        { "speaker": "Aurel", "cast": "magnaangemon", "text": "Ask me again tomorrow. I'll answer in the reading room, not from a stamp in the street." },
+        { "speaker": "Nim", "cast": "gabumon", "text": "I'll ask. I'll also keep a scrap in Hobb's apron, in case the clerk gets tired of asking." },
+        { "speaker": "{partner}", "cast": "partner", "text": "I still dislike the clerk. I'm still going to sleep. Wake me if the asking stops." },
+        { "text": "The Registry stays open. The town keeps a second list. Neither side gets to pretend the other isn't there." }
       ],
       "ending": "kept-weather",
       "reward": { "item": "calmribbon" },

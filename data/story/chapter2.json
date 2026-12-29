@@ -130,6 +130,53 @@
           "next": "c2_slate"
         },
         {
+          "label": "Ask Dace about the guard order",
+          "next": "i2_dace",
+          "require": {
+            "flag": "wreckDone"
+          },
+          "locked": "Dace won't talk shop until the notebook is settled."
+        },
+        {
+          "label": "Help Orris redraw one door",
+          "next": "i2_orris",
+          "require": {
+            "flag": "metOrris"
+          },
+          "locked": "You haven't found Orris yet."
+        },
+        {
+          "label": "Ask Holt about the flood winter",
+          "next": "i2_holt"
+        },
+        {
+          "label": "Ask Brin about Nim's seat",
+          "next": "i2_seat"
+        },
+        {
+          "label": "See Quill update the map",
+          "next": "i2_quill",
+          "require": {
+            "flag": "orrisDoor"
+          },
+          "locked": "Orris hasn't redrawn a door yet."
+        },
+        {
+          "label": "Fetch Brin's spare rope",
+          "next": "side_rope",
+          "require": {
+            "notFlag": "ropeDone"
+          }
+        },
+        {
+          "label": "Walk the shore after the ferry ties up",
+          "next": "i2_nightwalk",
+          "require": {
+            "flag": "metOrris"
+          },
+          "locked": "Find Orris before the shore walk."
+        },
+        {
           "label": "Take the lantern road",
           "next": "c2_leave",
           "require": {
@@ -246,6 +293,21 @@
           "speaker": "Orris",
           "cast": "tentomon",
           "text": "I'm Orris. Yes, same kind as Quill. No, I'm not Quill. People keep making that mistake even when they can see me."
+        },
+        {
+          "speaker": "Orris",
+          "cast": "tentomon",
+          "text": "Yesterday I stood on the platform and said my name to three neighbors. Two walked past. One heard me and then forgot by the soup post. I'm not asking you to pity that. I'm asking you to get the notebook so Quill can put the path back in ink."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "We heard you. We'll keep saying Orris on the way to the wreck."
+        },
+        {
+          "speaker": "Orris",
+          "cast": "tentomon",
+          "text": "Do that. And if Dace asks for a fight, don't pretend it's a misunderstanding. Dace is following a stamp. Stamps don't get embarrassed. People do."
         },
         {
           "speaker": "Orris",
@@ -534,7 +596,7 @@
         }
       ],
       "needCare": true,
-      "next": "c3_open"
+      "next": "road_lantern"
     },
     "side_buoy": {
       "chapter": 2,

@@ -5,20 +5,38 @@
       "chapterTitle": "Chapter 4: Orchard of Afternoons",
       "area": "Orchard",
       "lines": [
-        { "text": "The orchard is quiet the way a workroom is quiet. Rows of ordinary fruit. Rows of fruit that shine a little wrong. A cart waits by the packing shed with empty crates." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "I'm Mira. Some fruit is lunch. Some fruit is a day someone lost. You may look at both. You may eat only one kind without asking." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "The cart is for Lowtide. If the wrong crates go on it, a child bites an afternoon that isn't theirs and grieves a person they never met." },
-        { "speaker": "{partner}", "cast": "partner", "partner": {
-          "picky": "I can smell the difference. I don't like that memories have a taste.",
-          "eager": "Lunch first. Then the wrong fruit. I can wait if you say wait.",
-          "gentle": "We won't eat anything you haven't named as lunch.",
-          "curious": "Why does the lost fruit shine?",
-          "bold": "If someone's shipping grief to Lowtide, I want the name of the shipper.",
-          "sleepy": "The orchard is warm. I'm still listening.",
-          "steady": "Show us which rows are safe.",
-          "stubborn": "I won't eat a day that isn't mine. You don't have to warn me twice."
-        } },
-        { "speaker": "Mira", "cast": "lillymon", "text": "Good. Walk the rows with me when you're ready. The cellar stays shut until I trust your hands." }
+        {
+          "text": "The orchard is quiet the way a workroom is quiet. Rows of ordinary fruit. Rows of fruit that shine a little wrong. A cart waits by the packing shed with empty crates."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "I'm Mira. Some fruit is lunch. Some fruit is a day someone lost. You may look at both. You may eat only one kind without asking."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "The cart is for Lowtide. If the wrong crates go on it, a child bites an afternoon that isn't theirs and grieves a person they never met."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "partner": {
+            "picky": "I can smell the difference. I don't like that memories have a taste.",
+            "eager": "Lunch first. Then the wrong fruit. I can wait if you say wait.",
+            "gentle": "We won't eat anything you haven't named as lunch.",
+            "curious": "Why does the lost fruit shine?",
+            "bold": "If someone's shipping grief to Lowtide, I want the name of the shipper.",
+            "sleepy": "The orchard is warm. I'm still listening.",
+            "steady": "Show us which rows are safe.",
+            "stubborn": "I won't eat a day that isn't mine. You don't have to warn me twice."
+          }
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "Good. Walk the rows with me when you're ready. The cellar stays shut until I trust your hands."
+        }
       ],
       "next": "c4_hub"
     },
@@ -28,67 +46,227 @@
       "area": "Orchard",
       "hub": true,
       "lines": [
-        { "text": "The cellar door is shut. The cart is still empty. {partner} keeps to the ordinary rows unless you say otherwise." }
+        {
+          "text": "The cellar door is shut. The cart is still empty. {partner} keeps to the ordinary rows unless you say otherwise."
+        }
       ],
       "choices": [
-        { "label": "Walk the memory rows with Mira", "next": "c4_rows" },
-        { "label": "Pack the Lowtide crates", "next": "side_pack", "require": { "notFlag": "packDone" } },
-        { "label": "Root cellar", "next": "c4_cellar" },
-        { "label": "Taste an ordinary pear", "next": "c4_pear" },
-        { "label": "Ask Mira what she lost", "next": "c4_mira_loss" },
-        { "label": "Cover the fruit at dusk", "next": "c4_nightrows" },
-        { "label": "Watch the shipping clerk's mark", "next": "c4_mark", "require": { "flag": "cellarDone" }, "locked": "The cellar is still closed to you." },
-        { "label": "Sit with {partner} under an ordinary tree", "next": "c4_sit" },
-        { "label": "Read the journal", "next": "journal" },
-        { "label": "Ask the way to the Registry", "next": "c4_leave", "require": { "flag": "cellarDone", "flag2": "packDone" }, "locked": "Finish the cellar and the crates before you leave." },
-        { "label": "Return to care", "next": "leave_story" }
+        {
+          "label": "Walk the memory rows with Mira",
+          "next": "c4_rows"
+        },
+        {
+          "label": "Pack the Lowtide crates",
+          "next": "side_pack",
+          "require": {
+            "notFlag": "packDone"
+          }
+        },
+        {
+          "label": "Root cellar",
+          "next": "c4_cellar"
+        },
+        {
+          "label": "Taste an ordinary pear",
+          "next": "c4_pear"
+        },
+        {
+          "label": "Ask Mira what she lost",
+          "next": "c4_mira_loss"
+        },
+        {
+          "label": "Cover the fruit at dusk",
+          "next": "c4_nightrows"
+        },
+        {
+          "label": "Watch the shipping clerk's mark",
+          "next": "c4_mark",
+          "require": {
+            "flag": "cellarDone"
+          },
+          "locked": "The cellar is still closed to you."
+        },
+        {
+          "label": "Sit with {partner} under an ordinary tree",
+          "next": "c4_sit"
+        },
+        {
+          "label": "Ask Mira her friend's name",
+          "next": "i4_friend",
+          "require": {
+            "flag": "miraLoss"
+          },
+          "locked": "Mira hasn't told you about her friend yet."
+        },
+        {
+          "label": "Sit with Bramble off the door",
+          "next": "i4_bramble",
+          "require": {
+            "flag": "cellarDone"
+          },
+          "locked": "Bramble is still holding the door."
+        },
+        {
+          "label": "Help Mira hold the cart",
+          "next": "i4_cart",
+          "require": {
+            "flag": "sawCrate"
+          },
+          "locked": "You haven't read the crate note yet."
+        },
+        {
+          "label": "Read Tavi's catalogue with Mira",
+          "next": "i4_catalogue",
+          "require": {
+            "flag": "knowsTavi"
+          },
+          "locked": "Mira hasn't told you Tavi's name yet."
+        },
+        {
+          "label": "Sort lunch fruit for the reed kids",
+          "next": "side_lunch",
+          "require": {
+            "notFlag": "lunchDone"
+          }
+        },
+        {
+          "label": "Walk the rows with Mira at night",
+          "next": "i4_night"
+        },
+        {
+          "label": "Read the journal",
+          "next": "journal"
+        },
+        {
+          "label": "Ask the way to the Registry",
+          "next": "c4_leave",
+          "require": {
+            "flag": "cellarDone",
+            "flag2": "packDone"
+          },
+          "locked": "Finish the cellar and the crates before you leave."
+        },
+        {
+          "label": "Return to care",
+          "next": "leave_story"
+        }
       ]
     },
     "c4_rows": {
       "chapter": 4,
       "area": "Memory rows",
       "lines": [
-        { "text": "Mira stops at a fruit the color of late sun. She doesn't pick it." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "This one is Nim's afternoon on the ferry. If you eat it, you'll know a true thing. You'll also spend a day that wasn't yours." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "I can tell you what I know without the fruit. It'll be slower. It'll still be true." },
-        { "speaker": "{partner}", "cast": "partner", "text": "I'd rather hear Mira. If you eat it, I'll wait here. I won't pretend I like it." }
+        {
+          "text": "Mira stops at a fruit the color of late sun. She doesn't pick it."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "This one is Nim's afternoon on the ferry. If you eat it, you'll know a true thing. You'll also spend a day that wasn't yours."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "I can tell you what I know without the fruit. It'll be slower. It'll still be true."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I'd rather hear Mira. If you eat it, I'll wait here. I won't pretend I like it."
+        }
       ],
       "choices": [
-        { "label": "Leave the fruit and ask Mira", "next": "c4_ask", "set": { "askedMira": true }, "bond": 1 },
-        { "label": "Eat Nim's afternoon", "next": "c4_eat", "set": { "ateMemoryFruit": true } }
+        {
+          "label": "Leave the fruit and ask Mira",
+          "next": "c4_ask",
+          "set": {
+            "askedMira": true
+          },
+          "bond": 1
+        },
+        {
+          "label": "Eat Nim's afternoon",
+          "next": "c4_eat",
+          "set": {
+            "ateMemoryFruit": true
+          }
+        }
       ]
     },
     "c4_ask": {
       "chapter": 4,
       "area": "Memory rows",
       "lines": [
-        { "speaker": "Mira", "cast": "lillymon", "text": "Nim argued with the clerk. Not loudly. Nim said a name isn't safer for being unspoken. The clerk said grief spreads by being repeated." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "They were both afraid. Only one of them had a stamp. Nim is still in Lowtide. The stamp is why half the street walks past." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "You asked instead of eating. Bramble will hear that from me. Bramble is the Togemon at the cellar door, and Bramble takes my word seriously." },
-        { "speaker": "{partner}", "cast": "partner", "text": "Thank you for telling us without making us steal a day." }
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "Nim argued with the clerk. Not loudly. Nim said a name isn't safer for being unspoken. The clerk said grief spreads by being repeated."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "They were both afraid. Only one of them had a stamp. Nim is still in Lowtide. The stamp is why half the street walks past."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "You asked instead of eating. Bramble will hear that from me. Bramble is the Togemon at the cellar door, and Bramble takes my word seriously."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Thank you for telling us without making us steal a day."
+        }
       ],
-      "set": { "knowsNim": true },
+      "set": {
+        "knowsNim": true
+      },
       "next": "c4_hub"
     },
     "c4_eat": {
       "chapter": 4,
       "area": "Memory rows",
       "lines": [
-        { "text": "For a minute you're on the ferry. Nim laughs at Brin's bad joke, then stops laughing because a white-winged clerk is counting seats." },
-        { "speaker": "Nim", "cast": "gabumon", "text": "If they file me, tell Brin the ferry knot was the left one." },
-        { "text": "The fruit is gone. Your mouth tastes like someone else's courage. {partner} watches you come back from a day you didn't live." },
-        { "speaker": "{partner}", "cast": "partner", "text": "You went somewhere I couldn't follow. Next time, tell me before you leave." }
+        {
+          "text": "For a minute you're on the ferry. Nim laughs at Brin's bad joke, then stops laughing because a white-winged clerk is counting seats."
+        },
+        {
+          "speaker": "Nim",
+          "cast": "gabumon",
+          "text": "If they file me, tell Brin the ferry knot was the left one."
+        },
+        {
+          "text": "The fruit is gone. Your mouth tastes like someone else's courage. {partner} watches you come back from a day you didn't live."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "You went somewhere I couldn't follow. Next time, tell me before you leave."
+        }
       ],
-      "set": { "knowsNim": true, "miraWary": true },
+      "set": {
+        "knowsNim": true,
+        "miraWary": true
+      },
       "next": "c4_after_eat"
     },
     "c4_after_eat": {
       "chapter": 4,
       "area": "Memory rows",
       "lines": [
-        { "text": "Mira takes the stem from your hand. She doesn't raise her voice." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "Now you know. You also spent Nim's afternoon without asking Nim. The cellar will remember that. So will I." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "I won't throw you out. I also won't call that trust." }
+        {
+          "text": "Mira takes the stem from your hand. She doesn't raise her voice."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "Now you know. You also spent Nim's afternoon without asking Nim. The cellar will remember that. So will I."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "I won't throw you out. I also won't call that trust."
+        }
       ],
       "bond": -1,
       "next": "c4_hub"
@@ -97,33 +275,78 @@
       "chapter": 4,
       "area": "Root cellar",
       "lines": [
-        { "text": "A Togemon fills the cellar door. The spines are lowered, not friendly, not theatrical." },
-        { "speaker": "Bramble", "cast": "togemon", "text": "I'm Bramble. Mira said no one without her word. I am the word, standing up." },
-        { "speaker": "{partner}", "cast": "partner", "text": "We can ask, or we can try to pass. Passing looks like a bad idea from here." }
+        {
+          "text": "A Togemon fills the cellar door. The spines are lowered, not friendly, not theatrical."
+        },
+        {
+          "speaker": "Bramble",
+          "cast": "togemon",
+          "text": "I'm Bramble. Mira said no one without her word. I am the word, standing up."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "We can ask, or we can try to pass. Passing looks like a bad idea from here."
+        }
       ],
       "choices": [
-        { "label": "Show Mira's trust", "next": "c4_cellar_open", "require": { "flag": "askedMira", "notFlag": "miraWary" }, "locked": "Bramble wants Mira's trust, not a story about it." },
-        { "label": "Try to pass anyway", "next": "c4_boss" }
+        {
+          "label": "Show Mira's trust",
+          "next": "c4_cellar_open",
+          "require": {
+            "flag": "askedMira",
+            "notFlag": "miraWary"
+          },
+          "locked": "Bramble wants Mira's trust, not a story about it."
+        },
+        {
+          "label": "Try to pass anyway",
+          "next": "c4_boss"
+        }
       ]
     },
     "c4_cellar_open": {
       "chapter": 4,
       "area": "Root cellar",
       "lines": [
-        { "speaker": "Bramble", "cast": "togemon", "text": "Mira said you asked instead of eating. Door's open. Don't touch crates that aren't yours." },
-        { "text": "Inside, crates of blank slips wait like fruit that never ripened. One crate is stamped QUIET REGISTRY. A second crate is addressed to Lowtide, care of the ledger house." },
-        { "speaker": "{partner}", "cast": "partner", "text": "They're shipping blanks to Len. That's this week, not a someday problem." }
+        {
+          "speaker": "Bramble",
+          "cast": "togemon",
+          "text": "Mira said you asked instead of eating. Door's open. Don't touch crates that aren't yours."
+        },
+        {
+          "text": "Inside, crates of blank slips wait like fruit that never ripened. One crate is stamped QUIET REGISTRY. A second crate is addressed to Lowtide, care of the ledger house."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "They're shipping blanks to Len. That's this week, not a someday problem."
+        }
       ],
-      "set": { "cellarDone": true },
+      "set": {
+        "cellarDone": true
+      },
       "next": "c4_slips"
     },
     "c4_slips": {
       "chapter": 4,
       "area": "Root cellar",
       "lines": [
-        { "speaker": "Mira", "cast": "lillymon", "text": "They store the slips here because cold slows the forgetting. Or speeds it. The clerk was vague, which is how I know he was certain." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "If that Lowtide crate leaves, Len gets a stack of blanks and a polite note. I can hold the cart one day. I can't hold it forever." },
-        { "speaker": "{partner}", "cast": "partner", "text": "Then we go to the Registry before the cart does." }
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "They store the slips here because cold slows the forgetting. Or speeds it. The clerk was vague, which is how I know he was certain."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "If that Lowtide crate leaves, Len gets a stack of blanks and a polite note. I can hold the cart one day. I can't hold it forever."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Then we go to the Registry before the cart does."
+        }
       ],
       "next": "c4_hub"
     },
@@ -131,8 +354,14 @@
       "chapter": 4,
       "area": "Root cellar",
       "lines": [
-        { "speaker": "Bramble", "cast": "togemon", "text": "Then you go through me. I don't chase. I become the doorway." },
-        { "text": "The cellar stairs are behind Bramble. The fight will be close and heavy." }
+        {
+          "speaker": "Bramble",
+          "cast": "togemon",
+          "text": "Then you go through me. I don't chase. I become the doorway."
+        },
+        {
+          "text": "The cellar stairs are behind Bramble. The fight will be close and heavy."
+        }
       ],
       "needCare": true,
       "battle": {
@@ -150,7 +379,11 @@
       "chapter": 4,
       "area": "Root cellar",
       "lines": [
-        { "speaker": "Bramble", "cast": "togemon", "text": "Small partner. Big door. Come back grown, or come back trusted." }
+        {
+          "speaker": "Bramble",
+          "cast": "togemon",
+          "text": "Small partner. Big door. Come back grown, or come back trusted."
+        }
       ],
       "next": "c4_hub"
     },
@@ -158,19 +391,39 @@
       "chapter": 4,
       "area": "Root cellar",
       "lines": [
-        { "text": "Bramble sits down, spines drooping. The door is open." },
-        { "speaker": "Bramble", "cast": "togemon", "text": "Door's open. I still think asking was cheaper. Don't make me say that twice." },
-        { "text": "Inside, crates of blank slips wait. One is stamped QUIET REGISTRY. One is addressed to Lowtide." },
-        { "speaker": "{partner}", "cast": "partner", "text": "We got in. Mira's going to know we forced it." }
+        {
+          "text": "Bramble sits down, spines drooping. The door is open."
+        },
+        {
+          "speaker": "Bramble",
+          "cast": "togemon",
+          "text": "Door's open. I still think asking was cheaper. Don't make me say that twice."
+        },
+        {
+          "text": "Inside, crates of blank slips wait. One is stamped QUIET REGISTRY. One is addressed to Lowtide."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "We got in. Mira's going to know we forced it."
+        }
       ],
-      "set": { "cellarDone": true, "forcedCellar": true, "miraWary": true },
+      "set": {
+        "cellarDone": true,
+        "forcedCellar": true,
+        "miraWary": true
+      },
       "next": "c4_slips"
     },
     "c4_boss_lose": {
       "chapter": 4,
       "area": "Orchard",
       "lines": [
-        { "speaker": "Mira", "cast": "lillymon", "text": "Drink this. Bramble didn't chase you. The door is still shut. Heal, then decide if you want trust or a bruise." }
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "Drink this. Bramble didn't chase you. The door is still shut. Heal, then decide if you want trust or a bruise."
+        }
       ],
       "next": "c4_hub"
     },
@@ -178,35 +431,98 @@
       "chapter": 4,
       "area": "Orchard",
       "lines": [
-        { "text": "The pear is only a pear. Juice, grit, a little sun." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "Good. If you can still taste lunch, the orchard hasn't taken the day from you." },
-        { "speaker": "{partner}", "cast": "partner", "text": "This one's mine. I'm not sharing the last bite. I am sharing the fact that it's ordinary." }
+        {
+          "text": "The pear is only a pear. Juice, grit, a little sun."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "Good. If you can still taste lunch, the orchard hasn't taken the day from you."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "This one's mine. I'm not sharing the last bite. I am sharing the fact that it's ordinary."
+        }
       ],
-      "reward": { "energy": 1 },
+      "reward": {
+        "energy": 1
+      },
       "next": "c4_hub"
     },
     "c4_mira_loss": {
       "chapter": 4,
       "area": "Orchard",
       "lines": [
-        { "speaker": "Mira", "cast": "lillymon", "text": "I had a friend who catalogued blossoms. A Lillymon, like me. The clerk asked whether the catalogue caused her pain." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "She said no. He filed her anyway, because the catalogue mentioned a winter she survived and wouldn't stop mentioning. He called that prevention." },
-        { "text": "Mira sets the basket down." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "I grow the afternoons he missed. It isn't justice. It's refusal. If you want to help, don't eat them. Help me keep the cart honest." },
-        { "speaker": "{partner}", "cast": "partner", "text": "We'll help with the cart. I'm sorry about your friend. I can still say that even if the census can't." }
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "I had a friend who catalogued blossoms. A Lillymon, like me. The clerk asked whether the catalogue caused her pain."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "She said no. He filed her anyway, because the catalogue mentioned a winter she survived and wouldn't stop mentioning. He called that prevention."
+        },
+        {
+          "text": "Mira sets the basket down."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "I grow the afternoons he missed. It isn't justice. It's refusal. If you want to help, don't eat them. Help me keep the cart honest."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "The cart is the stake. Not a feeling. If the stamped crate reaches Len, Lowtide gets a stack of blanks and a note that says the filing is routine. I can hold the wheel for a day. After that, the driver flies."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Then we don't spend the day tasting fruit. We see the cellar, pack the lunch crates, and go."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "Eat lunch first. I meant that. Then go."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "We'll help with the cart. I'm sorry about your friend. I can still say that even if the census can't."
+        }
       ],
-      "set": { "miraLoss": true },
+      "set": {
+        "miraLoss": true
+      },
       "next": "c4_hub"
     },
     "c4_nightrows": {
       "chapter": 4,
       "area": "Orchard",
       "lines": [
-        { "text": "At dusk the memory fruit gives off a faint sound, like a room after someone has left it. Mira covers the ripest ones with cloth." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "They're louder when the town is lonely. I don't blame the fruit. I blame the habit of putting pain where no one can answer it." },
-        { "text": "She offers {partner} a cloth corner to hold. It's a small job." },
-        { "speaker": "{partner}", "cast": "partner", "text": "I've got it. Tell me when the row is covered." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "That's the whole job. Small jobs are how trust practices." }
+        {
+          "text": "At dusk the memory fruit gives off a faint sound, like a room after someone has left it. Mira covers the ripest ones with cloth."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "They're louder when the town is lonely. I don't blame the fruit. I blame the habit of putting pain where no one can answer it."
+        },
+        {
+          "text": "She offers {partner} a cloth corner to hold. It's a small job."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I've got it. Tell me when the row is covered."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "That's the whole job. Small jobs are how trust practices."
+        }
       ],
       "bond": 1,
       "next": "c4_hub"
@@ -215,29 +531,51 @@
       "chapter": 4,
       "area": "Packing shed",
       "lines": [
-        { "text": "On the Lowtide crate, under the stamp, someone has written a delivery note in a neat hand: blank slips for the ledger, to be filed on arrival." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "That's Aurel's hand. He doesn't come himself anymore. He sends paper and expects the town to cooperate." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "If you reach the Registry before the cart, you can still argue with a person. If the cart arrives first, you'll be arguing with a stack." },
-        { "speaker": "{partner}", "cast": "partner", "text": "Then we don't linger. I still want one ordinary pear before the road." }
+        {
+          "text": "On the Lowtide crate, under the stamp, someone has written a delivery note in a neat hand: blank slips for the ledger, to be filed on arrival."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "That's Aurel's hand. He doesn't come himself anymore. He sends paper and expects the town to cooperate."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "If you reach the Registry before the cart, you can still argue with a person. If the cart arrives first, you'll be arguing with a stack."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Then we don't linger. I still want one ordinary pear before the road."
+        }
       ],
-      "set": { "sawCrate": true },
+      "set": {
+        "sawCrate": true
+      },
       "next": "c4_hub"
     },
     "c4_sit": {
       "chapter": 4,
       "area": "Orchard",
       "lines": [
-        { "text": "You sit under an ordinary tree. The memory rows shine a little and stay where they are." },
-        { "speaker": "{partner}", "cast": "partner", "partner": {
-          "curious": "If I ate a fruit of my own afternoon, would I learn something I already know?",
-          "gentle": "Mira's tired. We should leave the shining fruit alone.",
-          "eager": "Cellar, crates, then the Registry. I can keep the order if you can.",
-          "bold": "If Bramble wants a fight, I want to be fed first.",
-          "picky": "Pear was good. I don't want the shining ones. I'm repeating myself on purpose.",
-          "sleepy": "Shade is good. Wake me before the cart moves.",
-          "steady": "We've seen the stamp. That's enough to choose the next road.",
-          "stubborn": "Nobody puts my afternoon in a crate. I'll say that at the Registry too."
-        } }
+        {
+          "text": "You sit under an ordinary tree. The memory rows shine a little and stay where they are."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "partner": {
+            "curious": "If I ate a fruit of my own afternoon, would I learn something I already know?",
+            "gentle": "Mira's tired. We should leave the shining fruit alone.",
+            "eager": "Cellar, crates, then the Registry. I can keep the order if you can.",
+            "bold": "If Bramble wants a fight, I want to be fed first.",
+            "picky": "Pear was good. I don't want the shining ones. I'm repeating myself on purpose.",
+            "sleepy": "Shade is good. Wake me before the cart moves.",
+            "steady": "We've seen the stamp. That's enough to choose the next road.",
+            "stubborn": "Nobody puts my afternoon in a crate. I'll say that at the Registry too."
+          }
+        }
       ],
       "bond": 1,
       "next": "c4_hub"
@@ -246,45 +584,100 @@
       "chapter": 4,
       "area": "Registry road",
       "lines": [
-        { "speaker": "Mira", "cast": "lillymon", "text": "The Registry likes visitors who arrive already convinced. Arrive hungry for a fact instead. And feed {partner}. Conviction isn't a meal." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "If you kept my trust, I'll come if you call for witnesses. If you didn't, I'll stay with the cart and keep it from leaving early. That's the help I can still give." },
-        { "speaker": "{partner}", "cast": "partner", "text": "I'm fed. I'm not convinced of Aurel. Let's go ask him a plain question." }
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "The Registry likes visitors who arrive already convinced. Arrive hungry for a fact instead. And feed {partner}. Conviction isn't a meal."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "If you kept my trust, I'll come if you call for witnesses. If you didn't, I'll stay with the cart and keep it from leaving early. That's the help I can still give."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I'm fed. I'm not convinced of Aurel. Let's go ask him a plain question."
+        }
       ],
       "needCare": true,
-      "next": "c5_open"
+      "next": "road_registry"
     },
     "side_pack": {
       "chapter": 4,
       "area": "Packing shed",
       "lines": [
-        { "speaker": "Mira", "cast": "lillymon", "text": "Ordinary fruit in the Lowtide crates. Memory fruit stays on the branch. If a child bites an afternoon that isn't theirs, they'll grieve a person they never met." },
-        { "speaker": "{partner}", "cast": "partner", "text": "We can pack only lunch. Or we can slip a memory fruit in and see what happens. I don't like the second one." }
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "Ordinary fruit in the Lowtide crates. Memory fruit stays on the branch. If a child bites an afternoon that isn't theirs, they'll grieve a person they never met."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "We can pack only lunch. Or we can slip a memory fruit in and see what happens. I don't like the second one."
+        }
       ],
       "choices": [
-        { "label": "Pack only the ordinary fruit", "next": "side_pack_ok", "bond": 1 },
-        { "label": "Slip one memory fruit into the crate", "next": "side_pack_bad", "set": { "packedMemory": true } }
+        {
+          "label": "Pack only the ordinary fruit",
+          "next": "side_pack_ok",
+          "bond": 1
+        },
+        {
+          "label": "Slip one memory fruit into the crate",
+          "next": "side_pack_bad",
+          "set": {
+            "packedMemory": true
+          }
+        }
       ]
     },
     "side_pack_ok": {
       "chapter": 4,
       "area": "Packing shed",
       "lines": [
-        { "text": "The crates smell like plain sweetness. Mira ties the last knot and checks it twice." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "You can be trusted with a small thing. I notice that." },
-        { "speaker": "{partner}", "cast": "partner", "text": "Lunch stays lunch. Good." }
+        {
+          "text": "The crates smell like plain sweetness. Mira ties the last knot and checks it twice."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "You can be trusted with a small thing. I notice that."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "Lunch stays lunch. Good."
+        }
       ],
-      "set": { "packDone": true },
+      "set": {
+        "packDone": true
+      },
       "next": "c4_hub"
     },
     "side_pack_bad": {
       "chapter": 4,
       "area": "Packing shed",
       "lines": [
-        { "text": "Mira finds the fruit before the cart leaves. She doesn't shout. She puts it back on the branch as if returning a borrowed coat." },
-        { "speaker": "Mira", "cast": "lillymon", "text": "Curiosity isn't permission. The crate can still go. My trust can't." },
-        { "speaker": "{partner}", "cast": "partner", "text": "I told you I didn't like that. Next time, listen before the knot is tied." }
+        {
+          "text": "Mira finds the fruit before the cart leaves. She doesn't shout. She puts it back on the branch as if returning a borrowed coat."
+        },
+        {
+          "speaker": "Mira",
+          "cast": "lillymon",
+          "text": "Curiosity isn't permission. The crate can still go. My trust can't."
+        },
+        {
+          "speaker": "{partner}",
+          "cast": "partner",
+          "text": "I told you I didn't like that. Next time, listen before the knot is tied."
+        }
       ],
-      "set": { "packDone": true, "miraWary": true },
+      "set": {
+        "packDone": true,
+        "miraWary": true
+      },
       "bond": -1,
       "next": "c4_hub"
     }

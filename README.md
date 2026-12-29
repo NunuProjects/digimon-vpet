@@ -24,7 +24,7 @@ The handheld screen shows the pet. OK opens a compact menu. Left and Right chang
 
 ## Story
 
-Story is a six-chapter road through Lowtide, Glasswater, the Lantern Road, the Orchard, the Quiet Registry, and the Cloud Shelf. Progress lives with the collection, so it survives a new egg, and it travels with export, import, and cloud save. The partner's personality changes the asides. Care, bond, and growth open or close choices. Story fights use the normal battle screen.
+Story is a six-chapter road through Lowtide, Glasswater, the Lantern Road, the Orchard, the Quiet Registry, and the Cloud Shelf. Scenes are stored in `data/story/`. The handheld shows the speaking character, keeps narration unlabeled, and lets you tap Continue. Progress lives with the collection, so it survives a new egg, and it travels with export, import, and cloud save. The partner's personality changes what they say and want. Care, bond, and growth open or close choices. Story fights use the normal battle screen. The road has three endings.
 
 ## Install
 

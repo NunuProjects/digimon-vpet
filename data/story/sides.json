@@ -1,3 +1,77 @@
 {
-  "nodes": {}
+  "nodes": {
+    "side_scrap": {
+      "chapter": 1,
+      "area": "Market stall",
+      "lines": [
+        { "speaker": "Hobb", "cast": "gabumon", "text": "Pip asked me to keep Sera's name on a scrap. I did. Now three other people want scraps. My apron isn't a census." },
+        { "speaker": "Hobb", "cast": "gabumon", "text": "If you and {partner} will carry scraps to Len, I'll keep cooking. I can't do both and still watch Nim's peg." },
+        { "speaker": "{partner}", "cast": "partner", "text": "We'll carry them. Names on scraps are still names." },
+        { "text": "You take four scraps: Sera, Nim, and two ferry names Hobb refuses to let the stall forget. Len reads each one aloud before putting it in the margin." },
+        { "speaker": "Len", "cast": "palmon", "text": "This isn't the book. It's a bridge to the book. Tell Hobb I'll keep the scraps until the ink can take them." },
+        { "speaker": "Hobb", "cast": "gabumon", "text": "Good. My apron can go back to being an apron." }
+      ],
+      "set": { "scrapDone": true },
+      "reward": { "happiness": 1 },
+      "next": "c1_hub"
+    },
+    "side_rope": {
+      "chapter": 2,
+      "area": "Ferry",
+      "lines": [
+        { "speaker": "Brin", "cast": "gomamon", "text": "The spare ferry rope is fraying. If it snaps mid-lake, I pole home and the reeds wait. I need a new coil from Holt's shed, and Holt wants a witness that the shed lock still works." },
+        { "speaker": "{partner}", "cast": "partner", "text": "We can walk to the dam and back. If the rope's bad, I'd rather know before we're on the water." },
+        { "text": "Holt opens the shed, checks the lock, and hands over a dry coil. The walk back is longer than it looks. {partner} complains about the weight and keeps carrying anyway." },
+        { "speaker": "Holt", "cast": "zudomon", "text": "Lock's honest. Tell Brin the coil is too." },
+        { "speaker": "Brin", "cast": "gomamon", "text": "Knot holds. Thanks. If the lake tries to forget the ferry, the rope won't help. It'll still get us home today." }
+      ],
+      "set": { "ropeDone": true },
+      "bond": 1,
+      "reward": { "energy": 1 },
+      "next": "c2_hub"
+    },
+    "side_oil": {
+      "chapter": 3,
+      "area": "Night market",
+      "lines": [
+        { "speaker": "Vesper", "cast": "tailmon", "text": "The live lanterns are low on oil. The market seller wants payment in route work, not coin. Wick can spare an hour if someone walks the posts with a can." },
+        { "speaker": "Wick", "cast": "patamon", "text": "I'll fly the can if you count the posts. I spill when I count and fly at the same time." },
+        { "text": "You count. Wick pours. {partner} watches the flames come back to ordinary height." },
+        { "speaker": "Vesper", "cast": "tailmon", "text": "Road. Well. Shrine. Market. All four live flames are fed. That's a night I can trust." },
+        { "speaker": "{partner}", "cast": "partner", "text": "The dark posts are still dark. At least the live ones won't quit on us." },
+        { "speaker": "Wick", "cast": "patamon", "text": "I'll take that. Ordinary light is a delivery too." }
+      ],
+      "set": { "oilDone": true },
+      "reward": { "happiness": 1 },
+      "next": "c3_hub"
+    },
+    "side_lunch": {
+      "chapter": 4,
+      "area": "Orchard",
+      "lines": [
+        { "speaker": "Mira", "cast": "lillymon", "text": "The reed kids are coming for lunch fruit. I need someone to walk the ordinary rows and pull anything that shines. If one memory fruit gets into a lunch basket, I'll hear about it from a crying parent." },
+        { "speaker": "{partner}", "cast": "partner", "text": "I can smell the difference. I'll point. You pick." },
+        { "text": "You walk the rows. {partner} stops twice at fruit that shines and once at a pear that's only bruised. Mira checks the baskets and finds them clean." },
+        { "speaker": "Mira", "cast": "lillymon", "text": "Lunch stays lunch. That's the whole job, and you did it." },
+        { "speaker": "Mira", "cast": "lillymon", "text": "Take a pear for the road. Not the shining kind. I don't have to say that twice, do I?" },
+        { "speaker": "{partner}", "cast": "partner", "text": "You don't. I'm already eating the ordinary one." }
+      ],
+      "set": { "lunchDone": true },
+      "reward": { "energy": 1 },
+      "next": "c4_hub"
+    },
+    "side_copy": {
+      "chapter": 5,
+      "area": "Reading room",
+      "lines": [
+        { "speaker": "Aurel", "cast": "magnaangemon", "text": "If you want the town to argue with me, they need copies of the letters, not rumors. I'll allow copies. I won't allow the originals to leave the room." },
+        { "speaker": "{partner}", "cast": "partner", "text": "We'll copy them. If you're offering, I'm still watching the stamp." },
+        { "text": "You copy Nim's knot line, Pell's note to Wick, and Tavi's note to Mira. The copies are plain. That's the point." },
+        { "speaker": "Aurel", "cast": "magnaangemon", "text": "Take them. If the town reads them and still asks me to stop, I'll have to answer a person, not a mood." },
+        { "speaker": "Rook", "cast": "metalgreymon", "text": "Copies aren't theft. Don't make me revise that sentence." }
+      ],
+      "set": { "copiedLetters": true },
+      "next": "c5_hub"
+    }
+  }
 }

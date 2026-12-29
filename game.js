@@ -1243,7 +1243,7 @@
     const sameSpecies = Boolean(castCreature && ctx.speciesId && cast === ctx.speciesId && line.cast && line.cast !== "partner");
     if (els.storyCast) {
       els.storyCast.hidden = !sameSpecies;
-      els.storyCast.textContent = sameSpecies ? `${speaker || castCreature.name} is a ${castCreature.name}, same as {partner}.`.replace("{partner}", ctx.partnerName) : "";
+      els.storyCast.textContent = sameSpecies ? `${speaker || castCreature.name} is a ${castCreature.name}, the same species as ${ctx.partnerName}.` : "";
     }
     if (els.storySprite) {
       const showId = cast || (state.hatched && !state.dead ? state.creatureId : "");
