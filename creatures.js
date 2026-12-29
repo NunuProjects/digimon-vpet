@@ -20,11 +20,25 @@
     return response.json();
   }
 
+  function localFixtures() {
+    const local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    return local && new URLSearchParams(location.search).get("fixtures") === "1";
+  }
+
   root.VPET_DATA_READY = Promise.all([
     loadJson("data/digimon.json"),
     loadJson("data/game-config.json"),
-  ]).then(([roster, config]) => {
+    loadJson("data/expansion.json"),
+    loadJson("data/evolutions.json"),
+    localFixtures() ? loadJson("data/test-fixtures/evolutions.json") : Promise.resolve(null),
+  ]).then(([roster, config, expansion, evolutions, fixtures]) => {
     const creatures = indexById(roster.digimon);
+    if (fixtures && Array.isArray(fixtures.species)) {
+      fixtures.species.forEach((entry) => {
+        if (entry && entry.id) creatures[entry.id] = entry;
+      });
+    }
+    const recipes = (evolutions.recipes || []).concat(fixtures && fixtures.recipes ? fixtures.recipes : []);
     if (!creatures.botamon) throw new Error("digimon.json is missing botamon");
     root.VPET_DATA = {
       STAGES: config.stages,
@@ -39,6 +53,9 @@
       TEST_STAGE_FORMS: config.testStageForms || {},
       LEGACY_IDS: config.legacyIds || {},
       LEGACY_STAGES: config.legacyStages || {},
+      EXPANSION: expansion || {},
+      EVOLUTIONS: { recipes, items: (evolutions && evolutions.items) || {} },
+      FIXTURES: Boolean(fixtures),
     };
     return root.VPET_DATA;
   }).catch((err) => {

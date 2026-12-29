@@ -184,6 +184,7 @@
         <div class="hud-stat"><span>Health</span><i id="hud-health"></i></div>
       </div>
       <div class="habitat-pet">
+        <div id="habitat-decor" class="habitat-decor" aria-hidden="true"></div>
         <div id="sprite" class="sprite pet-sprite" data-fit="ground" aria-hidden="true"></div>
         <div id="mess-row" class="mess-row" aria-hidden="true"></div>
       </div>
@@ -514,6 +515,15 @@
       <h2 class="panel-title">Goodbye</h2>
       <p id="death-text" class="status">Your pet passed away.</p>
       <button id="death-egg-btn" type="button" class="primary-btn">New Egg</button>
+      <button id="death-storage-btn" type="button" class="secondary-btn hidden">Open storage</button>
+    </div>
+
+    <div id="hub-view" class="view panel-view hidden">
+      <header class="page-head">
+        <button type="button" class="icon-btn page-back" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+        <h2 class="panel-title" id="hub-title">Storage</h2>
+      </header>
+      <div id="hub-body" class="hub-body"></div>
     </div>
 
     <div id="toast" class="toast hidden" role="status"></div>
@@ -552,6 +562,7 @@
   <script src="assets/animations/player.js"></script>
   <script src="online.js"></script>
   <script src="story.js"></script>
+  <script src="expansion.js"></script>
   <script>
     window.VPET_DATA_READY.then(function () {
       var script = document.createElement("script");

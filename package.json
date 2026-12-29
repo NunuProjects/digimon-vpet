@@ -5,7 +5,8 @@
   "scripts": {
     "stage": "node scripts/stage-public.mjs",
     "dev": "npm run stage && wrangler dev --local --port 8787",
-    "db:local": "wrangler d1 execute digimon-vpet --local --file worker/schema.sql"
+    "db:local": "wrangler d1 execute digimon-vpet --local --file worker/schema.sql",
+    "validate:recipes": "node scripts/validate-recipes.mjs"
   },
   "devDependencies": {
     "wrangler": "4.177.0"

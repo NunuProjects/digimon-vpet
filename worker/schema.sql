@@ -54,3 +54,10 @@ CREATE TABLE IF NOT EXISTS rates (
   window_start INTEGER NOT NULL,
   count INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS raid_claims (
+  raid_id TEXT NOT NULL,
+  player_id TEXT NOT NULL,
+  claimed_at INTEGER NOT NULL,
+  PRIMARY KEY (raid_id, player_id)
+);

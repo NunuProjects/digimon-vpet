@@ -888,6 +888,73 @@ button:disabled { opacity: 0.45; }
   .story-panel { max-height: 46%; }
 }
 
+.hub-body { display: grid; gap: 8px; }
+.hub-card {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: #fffaf1;
+}
+.hub-card strong, .hub-pet strong { display: block; }
+.hub-card span, .hub-pet span { display: block; color: var(--ink-soft); font-size: 0.86rem; }
+.hub-btn { width: 100%; }
+.hub-pet { grid-template-columns: 108px 1fr; align-items: center; }
+.hub-pet .hub-btn { grid-column: 1 / -1; }
+.hub-sprite, .farm-sprite { width: 108px; height: 108px; overflow: visible; }
+.farm-slot { width: 116px; }
+.farm-pasture {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 120px;
+  padding: 10px;
+  border-radius: 18px;
+  background: linear-gradient(#d7f0c8, #b7d98a);
+}
+.farm-slot { width: 116px; display: grid; justify-items: center; gap: 4px; }
+.farm-slot span { font-size: 0.78rem; color: var(--ink); }
+.raid-arena {
+  display: grid;
+  place-items: end center;
+  min-height: 168px;
+  padding: 8px;
+  border-radius: 18px;
+  background: linear-gradient(#c9e7f6, #8fbf7a);
+}
+.raid-sprite { width: min(70%, 180px); height: 150px; }
+.raid-meter { display: grid; gap: 4px; }
+.raid-meter i {
+  display: block;
+  height: 10px;
+  border-radius: 99px;
+  background: #ead7b4;
+  position: relative;
+  overflow: hidden;
+}
+.raid-meter i::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fill, 0%);
+  background: linear-gradient(90deg, #3cb56a, #1f8f78);
+}
+#raid-code {
+  width: 100%;
+  min-height: 44px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 10px;
+  font: inherit;
+}
+.habitat-decor { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.habitat-pet .sprite { z-index: 1; }
+.decor { position: absolute; display: block; }
+.decor-moss-bed { left: 18px; bottom: 18%; width: 54px; height: 18px; border-radius: 50%; background: #3f8a45; }
+.decor-wind-charm { right: 22px; top: 42%; width: 10px; height: 28px; border-radius: 6px; background: #f0c14a; }
+.decor-lantern-post { right: 36px; bottom: 22%; width: 8px; height: 36px; background: #8d4e28; box-shadow: 0 -10px 0 4px #ffb14a; }
+
 @media (prefers-reduced-motion: reduce) {
   .cloud-drift, .bird-drift, .leaf-sway, .sun-disc, .battle-view.hit { animation: none; }
   .care-btn:active, .primary-btn:active, .menu-list li:active { transform: none; }

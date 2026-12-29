@@ -53,6 +53,7 @@
     battleView: document.getElementById("battle-view"),
     evolveView: document.getElementById("evolve-view"),
     deathView: document.getElementById("death-view"),
+    hubView: document.getElementById("hub-view"),
     hatchBtn: document.getElementById("hatch-btn"),
     eggShell: document.getElementById("egg-shell"),
     eggName: document.getElementById("egg-name"),
@@ -157,6 +158,7 @@
     deathSprite: document.getElementById("death-sprite"),
     deathText: document.getElementById("death-text"),
     deathEggBtn: document.getElementById("death-egg-btn"),
+    deathStorageBtn: document.getElementById("death-storage-btn"),
     confirmModal: document.getElementById("confirm-modal"),
     confirmYesBtn: document.getElementById("confirm-yes-btn"),
     confirmNoBtn: document.getElementById("confirm-no-btn"),
@@ -208,6 +210,14 @@
   }
 
   function currentCreature() {
+    if (state.formId && DATA.CREATURES[state.formId] && (!state.formUntil || now() < state.formUntil)) {
+      return creatureById(state.formId);
+    }
+    if (state.formId && state.formUntil && now() >= state.formUntil) {
+      state.formId = "";
+      state.formUntil = 0;
+      state.formPower = 0;
+    }
     return creatureById(state.creatureId);
   }
 
@@ -243,6 +253,13 @@
       discipline: 0,
       stuffed: false,
       inventory: [],
+      petUid: "",
+      generation: 1,
+      inheritPower: 0,
+      formId: "",
+      formUntil: 0,
+      formPower: 0,
+      formBase: "",
       stagePraise: 0,
       lastPraiseAt: 0,
       praiseWins: 0,
@@ -500,6 +517,14 @@
     if (!raw || !raw.careLog) merged.careLog = { train: merged.stageTrain, woken: merged.sleepDisturbances };
     merged.eggId = DATA.EGGS && DATA.EGGS[merged.eggId] ? merged.eggId : "plain";
     merged.disciplineAcc = Math.max(0, Number(merged.disciplineAcc) || 0);
+    merged.petUid = merged.petUid || "";
+    merged.generation = Math.max(1, Number(merged.generation) || 1);
+    merged.inheritPower = Math.max(0, Number(merged.inheritPower) || 0);
+    merged.formId = merged.formId && DATA.CREATURES[merged.formId] ? merged.formId : "";
+    merged.formUntil = Math.max(0, Number(merged.formUntil) || 0);
+    merged.formPower = Math.max(0, Number(merged.formPower) || 0);
+    merged.formBase = merged.formBase || "";
+    if (window.VPET_EXPANSION) window.VPET_EXPANSION.ensurePetUid(merged);
     return merged;
   }
 
@@ -519,6 +544,7 @@
     state.lastTick = now();
     localStorage.setItem(SAVE_KEY, JSON.stringify(state));
     saveCollection();
+    if (window.VPET_EXPANSION) window.VPET_EXPANSION.save();
   }
 
   function personalityInfo() {
@@ -657,10 +683,11 @@
 
   function syncChrome() {
     const hatched = Boolean(state.hatched && !state.dead);
-    const immersive = mode === "train" || mode === "battle" || mode === "evolve" || mode === "feed" || !state.hatched || state.dead;
+    const stored = window.VPET_EXPANSION && window.VPET_EXPANSION.vault().pets.length;
+    const immersive = mode === "train" || mode === "battle" || mode === "evolve" || mode === "feed" || ((!state.hatched || state.dead) && !stored);
     els.screen.classList.toggle("immersive", immersive);
     if (els.bottomNav) {
-      els.bottomNav.classList.toggle("hidden", !hatched || immersive);
+      els.bottomNav.classList.toggle("hidden", (!hatched && !stored) || immersive);
       const current = uiScreen === "menu" || uiScreen === "options" || uiScreen === "bag" || uiScreen === "online" || uiScreen === "online-panel" || uiScreen === "install" ? "more" : uiScreen === "home" ? "home" : uiScreen;
       els.bottomNav.querySelectorAll("button").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.nav === current);
@@ -670,9 +697,12 @@
   }
 
   function goNav(section) {
-    if (!state.hatched || state.dead || busy()) return;
+    const stored = window.VPET_EXPANSION && window.VPET_EXPANSION.vault().pets.length;
+    if ((!state.hatched || state.dead) && !stored) return;
+    if ((!state.hatched || state.dead) && section !== "more" && section !== "home") return;
+    if (busy()) return;
     menuIndex = 0;
-    if (section === "home") uiScreen = "home";
+    if (section === "home") uiScreen = stored && (!state.hatched || state.dead) ? "storage" : "home";
     else if (section === "status") uiScreen = "status";
     else if (section === "story") {
       openStory();
@@ -749,7 +779,8 @@
   function currentPower() {
     const creature = currentCreature();
     const bold = state.personality === "bold" ? 2 : 0;
-    return (creature.power || 8) + state.strengthHearts * 2 + Math.floor(state.effort / 2) + bold;
+    const inherit = window.VPET_EXPANSION ? window.VPET_EXPANSION.powerBonus(state) : 0;
+    return (creature.power || 8) + state.strengthHearts * 2 + Math.floor(state.effort / 2) + bold + inherit;
   }
 
   function winRate() {
@@ -1013,6 +1044,13 @@
   const MENUS = {
     root: [
       { id: "bag", label: "Bag" },
+      { id: "storage", label: "Storage" },
+      { id: "farm", label: "Farm" },
+      { id: "quests", label: "Quests" },
+      { id: "colosseum", label: "Colosseum" },
+      { id: "raid", label: "Raid" },
+      { id: "shop", label: "Shop" },
+      { id: "evolve", label: "Evolve" },
       { id: "online", label: "Online" },
       { id: "options", label: "Settings" },
     ],
@@ -1082,14 +1120,15 @@
   }
 
   function openMenu() {
-    if (!state.hatched || state.dead) return;
+    const stored = window.VPET_EXPANSION && window.VPET_EXPANSION.vault().pets.length;
+    if ((!state.hatched || state.dead) && !stored) return;
     uiScreen = "menu";
     menuIndex = 0;
     render();
   }
 
   function closeMenu() {
-    if (uiScreen === "options" || uiScreen === "bag") {
+    if (uiScreen === "options" || uiScreen === "bag" || ["storage", "farm", "quests", "colosseum", "raid", "shop", "evolve"].includes(uiScreen)) {
       uiScreen = "menu";
       menuIndex = 0;
     } else if (uiScreen === "online-panel") {
@@ -1110,11 +1149,13 @@
       stopTrainMarker();
       return;
     }
-    if (!state.hatched) {
+    if (!state.hatched && uiScreen !== "menu") {
+      if (uiScreen === "storage" || uiScreen === "farm") return;
       hatch();
       return;
     }
-    if (state.dead) {
+    if (state.dead && uiScreen !== "menu") {
+      if (uiScreen === "storage" || uiScreen === "farm") return;
       resetPet();
       return;
     }
@@ -1130,6 +1171,7 @@
       return;
     }
     if (uiScreen === "status" || uiScreen === "bag" || uiScreen === "book") return;
+    if (["storage", "farm", "quests", "colosseum", "raid", "shop", "evolve"].includes(uiScreen)) return;
     if (uiScreen === "online-panel") {
       const line = onlineLines[menuIndex];
       if (line && line.action) line.action();
@@ -1151,6 +1193,10 @@
       else if (item.id === "care") { uiScreen = "care"; menuIndex = 0; }
       else if (item.id === "options") { uiScreen = "options"; menuIndex = 0; }
       else if (item.id === "online") { uiScreen = "online"; menuIndex = 0; openOnline(); }
+      else if (["storage", "farm", "quests", "colosseum", "raid", "shop", "evolve"].includes(item.id)) {
+        uiScreen = item.id;
+        menuIndex = 0;
+      }
       render();
       return;
     }
@@ -1620,6 +1666,7 @@
       battle: els.battleView,
       evolve: els.evolveView,
       death: els.deathView,
+      hub: els.hubView,
     };
     Object.keys(views).forEach((key) => {
       views[key].classList.toggle("hidden", key !== name);
@@ -1738,6 +1785,7 @@
     state.sleeping = false;
     state.calling = null;
     state.deathCause = cause;
+    if (window.VPET_EXPANSION) window.VPET_EXPANSION.recordDeath(state, currentCreature().name);
     mode = "idle";
     sfx("death");
   }
@@ -1935,6 +1983,7 @@
     }
     quietSim = false;
     state.lastTick = now();
+    if (window.VPET_EXPANSION) window.VPET_EXPANSION.tickFarm(capped);
     if (elapsed > 15000) {
       const mins = Math.max(1, Math.round(capped / 60000));
       const capNote = elapsed > TIME.offlineCap ? " Catch-up was capped at 72 hours." : "";
@@ -1943,12 +1992,72 @@
     if (pendingEvolve && !state.dead) mode = "evolve";
   }
 
+  window.VPET_GAME = {
+    getState: () => state,
+    setScreen(name) { uiScreen = name; render(); },
+    save() { saveState(); render(); },
+    feedback(text) { setFeedback(text); render(); },
+    foeById,
+    startChallenge(foeId, challenge) {
+      const foe = foeById(foeId);
+      if (!foe) {
+        setFeedback("That opponent is missing.");
+        render();
+        return;
+      }
+      startBattle(foe, challenge);
+    },
+    replaceActive(next) {
+      state = normalizeState(next);
+      saveState();
+      render();
+    },
+    storeActive() {
+      if (!window.VPET_EXPANSION || !state.hatched || state.dead) return "No partner to store.";
+      if (window.VPET_EXPANSION.storageFull()) return "Storage is full.";
+      const vault = window.VPET_EXPANSION.vault();
+      window.VPET_EXPANSION.ensurePetUid(state);
+      if (vault.pets.some((pet) => pet.petUid === state.petUid)) return "That partner is already stored.";
+      vault.pets.push(window.VPET_EXPANSION.snapshotPet(state));
+      window.VPET_EXPANSION.save();
+      state = freshEgg();
+      uiScreen = "storage";
+      saveState();
+      render();
+      return "";
+    },
+    activateStored(petUid) {
+      if (!window.VPET_EXPANSION) return "Storage is unavailable.";
+      const vault = window.VPET_EXPANSION.vault();
+      const stored = window.VPET_EXPANSION.findStored(petUid);
+      if (!stored) return "That partner is not in storage.";
+      if (state.hatched && !state.dead) {
+        if (window.VPET_EXPANSION.storageFull() && vault.pets.length >= (window.VPET_EXPANSION.expansion().storageSlots || 8)) {
+          // swapping frees the stored slot first
+        }
+        if (vault.pets.length >= (window.VPET_EXPANSION.expansion().storageSlots || 8) && !vault.pets.some((pet) => pet.petUid === petUid)) {
+          return "Storage is full.";
+        }
+      }
+      window.VPET_EXPANSION.removeStored(petUid);
+      if (state.hatched && !state.dead) vault.pets.push(window.VPET_EXPANSION.snapshotPet(state));
+      window.VPET_EXPANSION.save();
+      stored.stored = false;
+      stored.lastTick = now();
+      state = normalizeState(stored);
+      saveState();
+      render();
+      return "";
+    },
+  };
+
   function hatch() {
     const egg = selectedEgg();
     const starter = egg.starter && DATA.CREATURES[egg.starter]
       ? egg.starter
       : DATA.STARTER_IDS[Math.floor(Math.random() * DATA.STARTER_IDS.length)];
     state = hatchedPet(starter);
+    if (window.VPET_EXPANSION) window.VPET_EXPANSION.applyInherit(state);
     state.eggId = egg.id || "plain";
     if (egg.happiness != null) state.happiness = clamp(egg.happiness, 0, 4);
     if (egg.discipline != null) state.discipline = clamp(egg.discipline, 0, 4);
@@ -2399,8 +2508,29 @@
     return pool.length ? pool : base;
   }
 
-  function startBattle() {
-    if (!canAct()) return;
+  function foeById(id) {
+    const groups = DATA.OPPONENTS || {};
+    for (const stageId of Object.keys(groups)) {
+      const found = (groups[stageId] || []).find((entry) => entry.id === id);
+      if (found) return found;
+    }
+    const creature = DATA.CREATURES[id];
+    if (!creature) return null;
+    return {
+      id: creature.id,
+      name: creature.name,
+      stage: creature.stage,
+      attribute: creature.attribute || "Free",
+      power: creature.power || 16,
+      strength: 4,
+      hp: 28 + (stageInfo(creature.stage).order || 2) * 6,
+      color: creature.color,
+    };
+  }
+
+  function startBattle(forcedFoe, challenge) {
+    if (!forcedFoe && !canAct()) return;
+    if (forcedFoe && (!state.hatched || state.dead || mode !== "idle")) return;
     const stage = stageInfo(state.stage);
     if (!stage.canBattle) {
       setFeedback("Battles unlock at the Rookie stage.");
@@ -2430,13 +2560,14 @@
       render();
       return;
     }
-    if (now() - (state.lastBattleAt || 0) < TIME.battleCooldown) {
+    if (!forcedFoe && now() - (state.lastBattleAt || 0) < TIME.battleCooldown) {
       setFeedback("Rest a moment before the next battle.");
       render();
       return;
     }
     const pool = battlePool(state.stage);
-    const foe = pool[Math.floor(Math.random() * pool.length)];
+    const foe = forcedFoe || pool[Math.floor(Math.random() * pool.length)];
+    if (!foe) return;
     recordMet(foe.id);
     const playerMax = 16 + stage.order * 4 + state.strength * 2;
     mode = "battle";
@@ -2449,6 +2580,7 @@
       burstsLeft: 2,
       guarding: false,
       over: false,
+      challenge: challenge || null,
     };
     state.energy = clamp(state.energy - 1, 0, 4);
     markAction();
@@ -2597,6 +2729,11 @@
       if (Math.random() < 0.2) makeInjured("battle strain");
       setFeedback(`Won against ${battleSession.foe.name}!`);
       maybeAwardItem("sparkchip", state.battlesWon >= 3);
+      if (window.VPET_EXPANSION) {
+        const rewards = window.VPET_EXPANSION.expansion().rewards || {};
+        window.VPET_EXPANSION.addData(rewards.battleWin || 6);
+        window.VPET_EXPANSION.onBattleEnd(true, battleSession);
+      }
       els.battleLog.textContent = "Victory! Returning soon...";
       sfx("win");
     } else {
@@ -2604,6 +2741,11 @@
       state.stageBattlesLost += 1;
       if (Math.random() < 0.45) makeInjured("lost battle");
       state.happiness = clamp(state.happiness - 1, 0, 4);
+      if (window.VPET_EXPANSION) {
+        const rewards = window.VPET_EXPANSION.expansion().rewards || {};
+        window.VPET_EXPANSION.addData(rewards.battleLoss || 2);
+        window.VPET_EXPANSION.onBattleEnd(false, battleSession);
+      }
       setFeedback(`Lost to ${battleSession.foe.name}. Your pet is injured.`);
       els.battleLog.textContent = "Defeat... Returning soon...";
       sfx("lose");
@@ -2620,6 +2762,8 @@
         storyBattle = null;
         uiScreen = "story";
         finishStoryBattle(won, done);
+      } else if (window.VPET_EXPANSION && window.VPET_EXPANSION.afterChallenge) {
+        uiScreen = window.VPET_EXPANSION.afterChallenge(won) || "home";
       } else {
         uiScreen = "home";
       }
@@ -2789,6 +2933,7 @@
     return {
       pet: state,
       collection,
+      vault: window.VPET_EXPANSION ? window.VPET_EXPANSION.vault() : null,
       cardName: creature ? creature.name : "",
       attribute: creature ? creature.attribute : "Free",
       power: state.hatched ? currentPower() : 0,
@@ -2815,6 +2960,7 @@
     if (!save || !save.pet) return;
     state = normalizeState(save.pet);
     if (save.collection) collection = normalizeCollection(save.collection);
+    if (save.vault && window.VPET_EXPANSION) window.VPET_EXPANSION.replace(save.vault);
     pendingEvolve = null;
     mode = "idle";
     uiScreen = "home";
@@ -2833,7 +2979,7 @@
   }
 
   function exportSave() {
-    const blob = new Blob([JSON.stringify({ version: 2, pet: state, collection, exportedAt: now() }, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ version: 2, pet: state, collection, vault: window.VPET_EXPANSION ? window.VPET_EXPANSION.vault() : null, exportedAt: now() }, null, 2)], { type: "application/json" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     link.download = "digimon-vpet-save.json";
@@ -3154,10 +3300,26 @@
     const hatched = Boolean(state.hatched && state.creatureId);
     els.screen.classList.toggle("sleeping", Boolean(hatched && state.sleeping && !state.dead));
 
-    if (state.dead) {
+    if (state.dead && (uiScreen === "storage" || uiScreen === "farm" || uiScreen === "menu")) {
+      if (uiScreen === "menu") {
+        showView("menu");
+        renderMenuList();
+      } else {
+        showView("hub");
+        if (window.VPET_EXPANSION) window.VPET_EXPANSION.renderHub(uiScreen);
+      }
+    } else if (state.dead) {
       showView("death");
       const awayNote = state.feedback && now() < state.feedbackUntil ? ` ${state.feedback}` : "";
       els.deathText.textContent = `${currentCreature().name} passed away from ${state.deathCause || "neglect"}.${awayNote}`;
+      const stored = window.VPET_EXPANSION && window.VPET_EXPANSION.vault().pets.length;
+      if (els.deathStorageBtn) els.deathStorageBtn.classList.toggle("hidden", !stored);
+    } else if (!hatched && (uiScreen === "storage" || uiScreen === "farm")) {
+      showView("hub");
+      if (window.VPET_EXPANSION) window.VPET_EXPANSION.renderHub(uiScreen);
+    } else if (!hatched && uiScreen === "menu") {
+      showView("menu");
+      renderMenuList();
     } else if (!hatched) {
       showView("egg");
       renderEgg();
@@ -3215,6 +3377,12 @@
       bits.push(`Discipline ${state.discipline}/4`);
       bits.push(`Streak ${collection.loginStreak}`);
       if (range) bits.push(`Ideal ${range.min}-${range.max}g`);
+      if (window.VPET_EXPANSION) {
+        const vault = window.VPET_EXPANSION.vault();
+        bits.push(`${vault.data} Data`);
+        bits.push(`Gen ${state.generation || vault.lineage.generation || 1}`);
+        if (vault.lineage.parentName) bits.push(`From ${vault.lineage.parentName}`);
+      }
       els.condition.textContent = bits.join(" · ");
       const quirk = personalityInfo();
       els.quirkLine.textContent = `${quirk.name}: ${quirk.quirk}`;
@@ -3233,6 +3401,9 @@
     } else if (uiScreen === "online" || uiScreen === "online-panel") {
       showView("online");
       renderOnline();
+    } else if (["storage", "farm", "quests", "colosseum", "raid", "shop", "evolve"].includes(uiScreen)) {
+      showView("hub");
+      if (window.VPET_EXPANSION) window.VPET_EXPANSION.renderHub(uiScreen);
     } else if (uiScreen === "menu" || uiScreen === "care" || uiScreen === "options") {
       showView("menu");
       renderMenuList();
@@ -3287,6 +3458,7 @@
     } else {
       state.lastTick = now();
     }
+    if (window.VPET_EXPANSION) window.VPET_EXPANSION.tickFarm(TIME.liveTick);
     render();
   }
 
@@ -3316,6 +3488,12 @@
   els.battleBurstBtn.addEventListener("click", () => playerMove("burst"));
   els.evolveOkBtn.addEventListener("click", closeEvolve);
   els.deathEggBtn.addEventListener("click", resetPet);
+  if (els.deathStorageBtn) {
+    els.deathStorageBtn.addEventListener("click", () => {
+      uiScreen = "storage";
+      render();
+    });
+  }
   if (els.installBtn) els.installBtn.addEventListener("click", promptInstall);
   if (els.storyContinue) els.storyContinue.addEventListener("click", () => {
     if (uiScreen === "story") advanceStory();

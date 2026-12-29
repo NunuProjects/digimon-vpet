@@ -1,0 +1,91 @@
+{
+  "currencyName": "Data",
+  "storageSlots": 8,
+  "farm": {
+    "tickMs": 60000,
+    "effortPerTick": 1,
+    "dailyEffortCap": 12,
+    "happinessEveryTicks": 8
+  },
+  "lineage": {
+    "maxGenerationBonus": 3,
+    "strengthHeartBonusCap": 1,
+    "powerBonusCap": 4
+  },
+  "rewards": {
+    "battleWin": 6,
+    "battleLoss": 2,
+    "questClear": 18,
+    "colosseumWin": 24,
+    "raidClear": 40,
+    "soloRaidClear": 16
+  },
+  "shop": [
+    { "id": "field-ration", "name": "Field ration", "hint": "Restores one hunger heart.", "price": 8, "kind": "food", "effect": "hunger" },
+    { "id": "bright-paste", "name": "Bright paste", "hint": "Restores one happiness heart.", "price": 8, "kind": "food", "effect": "happiness" },
+    { "id": "drill-token", "name": "Drill token", "hint": "Adds 4 effort to the active partner.", "price": 14, "kind": "training", "effect": "effort" },
+    { "id": "pasture-bell", "name": "Pasture bell", "hint": "Raises the farm's daily effort cap by 4.", "price": 30, "kind": "farm", "effect": "farmCap" },
+    { "id": "moss-bed", "name": "Moss bed", "hint": "A soft bed for the habitat.", "price": 20, "kind": "decor", "effect": "decor" },
+    { "id": "wind-charm", "name": "Wind charm", "hint": "A hanging charm for the habitat.", "price": 20, "kind": "decor", "effect": "decor" },
+    { "id": "lantern-post", "name": "Lantern post", "hint": "A warm post beside the path.", "price": 26, "kind": "decor", "effect": "decor" },
+    { "id": "armor-digimental", "name": "Plate Crest", "hint": "An armor item for a later recipe.", "price": 36, "kind": "recipe", "effect": "recipeItem", "itemId": "armor-digimental" },
+    { "id": "x-antibody", "name": "Cross Serum", "hint": "An antibody item for a later recipe.", "price": 40, "kind": "recipe", "effect": "recipeItem", "itemId": "x-antibody" },
+    { "id": "spirit-ember", "name": "Spirit Ember", "hint": "A spirit item for a later recipe.", "price": 34, "kind": "recipe", "effect": "recipeItem", "itemId": "spirit-ember" }
+  ],
+  "quests": [
+    {
+      "id": "reed-path",
+      "name": "Reed Path",
+      "hint": "Three challengers, then the path keeper.",
+      "minStage": "rookie",
+      "ladder": ["gabumon", "patamon", "tentomon"],
+      "boss": "garurumon",
+      "rewardData": 18
+    },
+    {
+      "id": "kiln-rise",
+      "name": "Kiln Rise",
+      "hint": "A hotter ladder for grown partners.",
+      "minStage": "champion",
+      "ladder": ["greymon", "birdramon", "kabuterimon"],
+      "boss": "metalgreymon",
+      "rewardData": 28
+    }
+  ],
+  "cups": [
+    {
+      "id": "reed-cup",
+      "name": "Reed Cup",
+      "hint": "Rookie only. Entry costs 10 Data.",
+      "stage": "rookie",
+      "entryFee": 10,
+      "rounds": ["gomamon", "palmon", "gabumon"],
+      "prizeData": 24
+    },
+    {
+      "id": "kiln-cup",
+      "name": "Kiln Cup",
+      "hint": "Champion only. Entry costs 16 Data.",
+      "stage": "champion",
+      "entryFee": 16,
+      "rounds": ["ikkakumon", "togemon", "angemon"],
+      "prizeData": 36
+    }
+  ],
+  "raid": {
+    "id": "reef-tyrant",
+    "name": "Reef Tyrant",
+    "hint": "A shared boss. Results are decided by the server.",
+    "visualSpecies": "zudomon",
+    "hp": 220,
+    "soloHp": 110,
+    "soloPlayerHp": 80,
+    "soloRetaliation": 4,
+    "minStage": "rookie",
+    "maxPlayers": 4,
+    "soloDailyLimit": 3,
+    "playerHp": 96,
+    "bossRetaliation": 3,
+    "rewardData": 40
+  }
+}

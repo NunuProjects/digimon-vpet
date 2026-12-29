@@ -22,6 +22,14 @@ Hatch an egg, care for one partner, and keep the save in this browser.
 
 The home screen shows the partner in a habitat. Care buttons sit under the pet. The bottom bar opens Status, Story, Collection, and More. Arrow keys, Enter, and Esc still work. On the egg screen, the side buttons change the egg and Hatch starts the partner.
 
+## Expansion
+
+More opens Storage, Farm, Quests, Colosseum, Raid, Shop, and Evolve.
+
+Storage keeps extra partners. A stored partner does not age, starve, or die. The Farm gives stored partners a small daily effort gain. Quests are ladders of opponents with a boss. The Colosseum runs stage-locked cups with a Data entry fee. Raids can be fought solo, or online with server-decided damage and a reward that can be claimed once. Data is the shop currency. When a partner's life ends, the next egg inherits a small capped bonus and the generation count rises.
+
+Alternate evolutions are recipes in `data/evolutions.json`. A recipe stays hidden until its target species exists in the roster. See `docs/alternate-evolutions.md`. Check recipes with `node scripts/validate-recipes.mjs`.
+
 ## Story
 
 Story is a six-chapter road through Lowtide, Glasswater, the Lantern Road, the Orchard, the Quiet Registry, and the Cloud Shelf. Scenes are stored in `data/story/`. The story view shows the speaking character, keeps narration unlabeled, and lets you tap Continue. Progress lives with the collection, so it survives a new egg, and it travels with export, import, and cloud save. The partner's personality changes what they say and want. Care, bond, and growth open or close choices. Story fights use the normal battle screen. The road has three endings.
@@ -189,6 +197,7 @@ Add query parameters to the page URL. These work only on localhost. They overwri
 | `?hungry=1` | Empty hunger |
 | `?debug=1` | Expose `window.__vpet` helpers in the console |
 | `?wins=5` | With a stage jump, set battle wins |
+| `?fixtures=1` | Local only. Loads test species and recipes that production never ships |
 
 Example: `index.html?stage=rookie&speed=10`
 

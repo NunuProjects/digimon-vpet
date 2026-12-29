@@ -8,6 +8,43 @@ const SPECIES = new Set([
   "pichimon", "gomamon", "ikkakumon", "zudomon",
   "yukimibotamon", "tailmon", "angewomon", "magnadramon",
 ]);
+const SPECIES_POWER = new Map();
+let rosterReady = null;
+let raidConfig = { hp: 220, playerHp: 96, maxPlayers: 4, rewardData: 40, bossRetaliation: 3 };
+
+async function refreshRoster(env) {
+  if (!rosterReady) {
+    rosterReady = (async () => {
+      try {
+        const rosterRes = await env.ASSETS.fetch(new Request("https://assets.local/data/digimon.json"));
+        const roster = await rosterRes.json();
+        (roster.digimon || []).forEach((entry) => {
+          if (!entry || !entry.id) return;
+          SPECIES.add(entry.id);
+          SPECIES_POWER.set(entry.id, clampInt(entry.power, 1, 80, 12));
+        });
+      } catch (err) {
+        rosterReady = null;
+      }
+      try {
+        const raidRes = await env.ASSETS.fetch(new Request("https://assets.local/data/expansion.json"));
+        const expansion = await raidRes.json();
+        if (expansion && expansion.raid) {
+          raidConfig = {
+            hp: clampInt(expansion.raid.hp, 40, 2000, 220),
+            playerHp: clampInt(expansion.raid.playerHp, 10, 160, 96),
+            maxPlayers: clampInt(expansion.raid.maxPlayers, 1, 4, 4),
+            rewardData: clampInt((expansion.rewards && expansion.rewards.raidClear) || expansion.raid.rewardData, 1, 200, 40),
+            bossRetaliation: clampInt(expansion.raid.bossRetaliation, 1, 12, 3),
+          };
+        }
+      } catch (err) {
+        /* keep defaults */
+      }
+    })();
+  }
+  await rosterReady;
+}
 
 const STAGES = new Set(["baby", "rookie", "champion", "ultimate"]);
 const REACTIONS = new Set(["hi", "nice", "cheer", "thanks"]);
@@ -23,6 +60,7 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS trades (id TEXT PRIMARY KEY, from_id TEXT NOT NULL, to_id TEXT NOT NULL, from_offer TEXT NOT NULL, to_offer TEXT, from_confirm INTEGER NOT NULL DEFAULT 0, to_confirm INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL, updated_at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS gifts (id TEXT PRIMARY KEY, from_id TEXT NOT NULL, to_id TEXT NOT NULL, kind TEXT NOT NULL, claimed INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS rates (rate_key TEXT PRIMARY KEY, window_start INTEGER NOT NULL, count INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS raid_claims (raid_id TEXT NOT NULL, player_id TEXT NOT NULL, claimed_at INTEGER NOT NULL, PRIMARY KEY (raid_id, player_id))`,
 ];
 
 let schemaReady = null;
@@ -131,7 +169,7 @@ function publicCard(raw) {
 function validateSave(payload) {
   if (!payload || typeof payload !== "object") return "Save must be an object.";
   const text = JSON.stringify(payload);
-  if (text.length > 20000) return "Save is too large.";
+  if (text.length > 180000) return "Save is too large.";
   const pet = payload.pet;
   if (!pet || typeof pet !== "object") return "Save is missing the pet.";
   if (pet.hatched && !SPECIES.has(pet.creatureId)) return "Unknown Digimon.";
@@ -141,6 +179,20 @@ function validateSave(payload) {
   });
   pet.battlesWon = clampInt(pet.battlesWon, 0, 100000, 0);
   pet.battlesLost = clampInt(pet.battlesLost, 0, 100000, 0);
+  if (payload.vault) {
+    const vault = payload.vault;
+    if (typeof vault !== "object") return "Vault must be an object.";
+    vault.data = clampInt(vault.data, 0, 1000000, 0);
+    const pets = Array.isArray(vault.pets) ? vault.pets : [];
+    if (pets.length > 8) return "Storage is too large.";
+    const seen = new Set();
+    for (const stored of pets) {
+      if (!stored || !stored.petUid || !SPECIES.has(stored.creatureId) || !STAGES.has(stored.stage)) return "Stored partner is invalid.";
+      if (seen.has(stored.petUid) || (pet.petUid && stored.petUid === pet.petUid)) return "A partner cannot be stored twice.";
+      seen.add(stored.petUid);
+    }
+    vault.pets = pets;
+  }
   return null;
 }
 
@@ -158,6 +210,7 @@ export class GameHub {
     this.env = env;
     this.queue = [];
     this.rooms = new Map();
+    this.raids = new Map();
     this.loaded = false;
   }
 
@@ -165,16 +218,19 @@ export class GameHub {
     if (this.loaded) return;
     this.queue = (await this.ctx.storage.get("queue")) || [];
     this.rooms = new Map((await this.ctx.storage.get("rooms")) || []);
+    this.raids = new Map((await this.ctx.storage.get("raids")) || []);
     this.loaded = true;
   }
 
   async save() {
     await this.ctx.storage.put("queue", this.queue);
     await this.ctx.storage.put("rooms", [...this.rooms.entries()]);
+    await this.ctx.storage.put("raids", [...this.raids.entries()]);
   }
 
   async fetch(request) {
     await this.load();
+    await refreshRoster(this.env);
     const url = new URL(request.url);
     if (request.headers.get("Upgrade") === "websocket") {
       const pair = new WebSocketPair();
@@ -211,6 +267,7 @@ export class GameHub {
 
   async webSocketMessage(ws, raw) {
     await this.load();
+    await refreshRoster(this.env);
     let msg;
     try { msg = JSON.parse(typeof raw === "string" ? raw : new TextDecoder().decode(raw)); } catch (err) { return; }
     const info = ws.deserializeAttachment() || {};
@@ -257,6 +314,11 @@ export class GameHub {
       return;
     }
 
+    if (msg.type === "raid_create" || msg.type === "raid_join" || msg.type === "raid_move" || msg.type === "raid_claim" || msg.type === "raid_leave") {
+      await this.handleRaid(ws, info, msg);
+      return;
+    }
+
     if (msg.type === "visit") {
       const target = String(msg.to || "");
       if (!target || target === info.playerId) return;
@@ -283,7 +345,107 @@ export class GameHub {
       if (fighter) fighter.hp = 0;
       this.finishIfNeeded(room, "A partner left the battle.");
     }
+    if (info.raidId && this.raids.has(info.raidId)) {
+      const raid = this.raids.get(info.raidId);
+      const member = raid.players.find((entry) => entry.playerId === info.playerId);
+      if (member) member.connected = false;
+      this.broadcastRaid(raid);
+    }
     await this.save();
+  }
+
+  raidCard(raw) {
+    const card = publicCard(raw) || {};
+    const creatureId = card.creatureId || "agumon";
+    return {
+      creatureId,
+      stage: card.stage || "rookie",
+      power: SPECIES_POWER.get(creatureId) || clampInt(card.power, 1, 80, 12),
+    };
+  }
+
+  publicRaid(raid, playerId) {
+    const you = raid.players.find((entry) => entry.playerId === playerId);
+    return {
+      type: "raid_state",
+      raidId: raid.id,
+      bossHp: raid.bossHp,
+      bossMax: raid.bossMax,
+      yourHp: you ? you.hp : 0,
+      players: raid.players.length,
+      disconnected: raid.players.filter((entry) => !entry.connected).length,
+      status: raid.status,
+    };
+  }
+
+  broadcastRaid(raid) {
+    raid.players.forEach((member) => {
+      this.socketsFor(member.playerId).forEach((socket) => this.send(socket, this.publicRaid(raid, member.playerId)));
+    });
+  }
+
+  async handleRaid(ws, info, msg) {
+    if (msg.type === "raid_create") {
+      const id = randomCode(6);
+      const raid = {
+        id,
+        bossHp: raidConfig.hp,
+        bossMax: raidConfig.hp,
+        status: "open",
+        players: [{ playerId: info.playerId, hp: raidConfig.playerHp, connected: true, damage: 0, card: this.raidCard(msg.card) }],
+      };
+      this.raids.set(id, raid);
+      ws.serializeAttachment({ ...info, raidId: id });
+      await this.save();
+      this.send(ws, this.publicRaid(raid, info.playerId));
+      return;
+    }
+    const raid = this.raids.get(String(msg.raidId || info.raidId || ""));
+    if (!raid) return this.send(ws, { type: "raid_error", error: "Raid not found." });
+    let member = raid.players.find((entry) => entry.playerId === info.playerId);
+    if (msg.type === "raid_join") {
+      if (!member) {
+        if (raid.players.length >= raidConfig.maxPlayers || raid.status !== "open") return this.send(ws, { type: "raid_error", error: "That raid is closed." });
+        member = { playerId: info.playerId, hp: raidConfig.playerHp, connected: true, damage: 0, card: this.raidCard(msg.card) };
+        raid.players.push(member);
+      } else {
+        member.connected = true;
+      }
+      ws.serializeAttachment({ ...info, raidId: raid.id });
+      await this.save();
+      this.broadcastRaid(raid);
+      return;
+    }
+    if (!member) return this.send(ws, { type: "raid_error", error: "Join the raid first." });
+    if (msg.type === "raid_leave") {
+      member.connected = false;
+      ws.serializeAttachment({ ...info, raidId: null });
+      await this.save();
+      this.broadcastRaid(raid);
+      return;
+    }
+    if (msg.type === "raid_move") {
+      if (raid.status !== "open" || member.hp <= 0) return;
+      const dmg = 6 + Math.floor((member.card.power || 12) / 6);
+      raid.bossHp = Math.max(0, raid.bossHp - dmg);
+      member.damage += dmg;
+      if (raid.bossHp <= 0) raid.status = "won";
+      else member.hp = Math.max(0, member.hp - raidConfig.bossRetaliation);
+      if (raid.players.every((entry) => entry.hp <= 0)) raid.status = "lost";
+      await this.save();
+      this.broadcastRaid(raid);
+      return;
+    }
+    if (msg.type === "raid_claim") {
+      if (raid.status !== "won" || member.damage <= 0) return this.send(ws, { type: "raid_error", error: "No reward to claim." });
+      const existing = await this.env.DB.prepare("SELECT raid_id FROM raid_claims WHERE raid_id = ? AND player_id = ?").bind(raid.id, info.playerId).first();
+      if (existing) {
+        this.send(ws, { type: "raid_reward", raidId: raid.id, data: 0, already: true });
+        return;
+      }
+      await this.env.DB.prepare("INSERT INTO raid_claims (raid_id, player_id, claimed_at) VALUES (?, ?, ?)").bind(raid.id, info.playerId, Date.now()).run();
+      this.send(ws, { type: "raid_reward", raidId: raid.id, data: raidConfig.rewardData, already: false });
+    }
   }
 
   startBattle(count) {
@@ -382,7 +544,7 @@ export class GameHub {
 
 async function readBody(request) {
   const text = await request.text();
-  if (text.length > 24000) throw new Error("Body too large");
+  if (text.length > 200000) throw new Error("Body too large");
   return text ? JSON.parse(text) : {};
 }
 
@@ -392,6 +554,7 @@ async function handleApi(request, env) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
 
   await ensureSchema(env);
+  await refreshRoster(env);
   const url = new URL(request.url);
   const ip = request.headers.get("CF-Connecting-IP") || "local";
 

@@ -1,0 +1,25 @@
+{
+  "note": "Local test fixtures only. Not loaded in production.",
+  "species": [
+    { "id": "fixtwin", "name": "Fixture Twin", "stage": "champion", "attribute": "Free", "power": 28, "animation": "greymon", "color": "#88a", "blurb": "Test-only Jogress result." },
+    { "id": "fixfuse", "name": "Fixture Chorus", "stage": "ultimate", "attribute": "Free", "power": 36, "animation": "metalgreymon", "color": "#a86", "blurb": "Test-only Fusion result." },
+    { "id": "fixarmor", "name": "Fixture Plate", "stage": "champion", "attribute": "Vaccine", "power": 30, "animation": "angemon", "color": "#ccc", "blurb": "Test-only armor result." },
+    { "id": "fixmode", "name": "Fixture Stance", "stage": "champion", "attribute": "Vaccine", "power": 34, "animation": "greymon", "color": "#c84", "blurb": "Test-only mode change." },
+    { "id": "fixburst", "name": "Fixture Burst", "stage": "ultimate", "attribute": "Vaccine", "power": 42, "animation": "metalgreymon", "color": "#e62", "blurb": "Test-only burst mode." },
+    { "id": "fixanti", "name": "Fixture Cross", "stage": "champion", "attribute": "Data", "power": 33, "animation": "garurumon", "color": "#68c", "blurb": "Test-only X form." },
+    { "id": "fixwarp", "name": "Fixture Leap", "stage": "ultimate", "attribute": "Vaccine", "power": 40, "animation": "metalgreymon", "color": "#da4", "blurb": "Test-only warp result." },
+    { "id": "fixslide", "name": "Fixture Slide", "stage": "champion", "attribute": "Data", "power": 31, "animation": "garurumon", "color": "#6a8", "blurb": "Test-only slide result." },
+    { "id": "fixspirit", "name": "Fixture Ember", "stage": "champion", "attribute": "Vaccine", "power": 32, "animation": "birdramon", "color": "#e84", "blurb": "Test-only spirit form." }
+  ],
+  "recipes": [
+    { "id": "test-jogress", "type": "jogress", "name": "Test Jogress", "partners": ["agumon", "gabumon"], "to": "fixtwin", "permanent": true, "hint": "Agumon and Gabumon combine." },
+    { "id": "test-fusion", "type": "fusion", "name": "Test Fusion", "materials": 3, "minStage": "rookie", "to": "fixfuse", "permanent": true, "hint": "Three stored partners combine." },
+    { "id": "test-armor", "type": "armor", "name": "Test Armor", "from": ["agumon"], "item": "armor-digimental", "to": "fixarmor", "permanent": true, "hint": "Use a Plate Crest." },
+    { "id": "test-mode", "type": "modeChange", "name": "Test Mode", "from": ["greymon"], "to": "fixmode", "permanent": false, "durationMs": 120000, "hint": "Temporary stance." },
+    { "id": "test-burst", "type": "burstMode", "name": "Test Burst", "from": ["metalgreymon"], "to": "fixburst", "permanent": false, "durationMs": 90000, "powerBonus": 6, "hint": "Temporary burst." },
+    { "id": "test-x", "type": "xAntibody", "name": "Test Antibody", "from": ["garurumon"], "item": "x-antibody", "to": "fixanti", "permanent": true, "hint": "Use Cross Serum." },
+    { "id": "test-warp", "type": "warp", "name": "Test Warp", "from": ["agumon"], "to": "fixwarp", "permanent": true, "minWins": 0, "hint": "Warp ahead." },
+    { "id": "test-slide", "type": "slide", "name": "Test Slide", "from": ["greymon"], "to": "fixslide", "permanent": true, "hint": "Slide to a sibling form." },
+    { "id": "test-spirit", "type": "spirit", "name": "Test Spirit", "from": ["agumon"], "item": "spirit-ember", "to": "fixspirit", "permanent": false, "durationMs": 120000, "hint": "Temporary spirit form." }
+  ]
+}

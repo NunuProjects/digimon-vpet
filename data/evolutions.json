@@ -1,0 +1,99 @@
+{
+  "recipes": [
+    {
+      "id": "jogress-placeholder",
+      "type": "jogress",
+      "name": "Jogress",
+      "partners": ["agumon", "gabumon"],
+      "to": "future-jogress-form",
+      "permanent": true,
+      "hint": "Two specific partners combine into one form."
+    },
+    {
+      "id": "fusion-placeholder",
+      "type": "fusion",
+      "name": "Fusion",
+      "materials": 3,
+      "minStage": "champion",
+      "to": "future-fusion-form",
+      "permanent": true,
+      "hint": "Three stored partners combine into one stored form."
+    },
+    {
+      "id": "armor-placeholder",
+      "type": "armor",
+      "name": "Armor evolution",
+      "from": ["agumon"],
+      "item": "armor-digimental",
+      "to": "future-armor-form",
+      "permanent": true,
+      "hint": "An armor item opens a special form."
+    },
+    {
+      "id": "mode-placeholder",
+      "type": "modeChange",
+      "name": "Mode Change",
+      "from": ["greymon"],
+      "to": "future-mode-form",
+      "permanent": false,
+      "durationMs": 120000,
+      "hint": "A temporary stance that can be released."
+    },
+    {
+      "id": "burst-placeholder",
+      "type": "burstMode",
+      "name": "Burst Mode",
+      "from": ["metalgreymon"],
+      "to": "future-burst-form",
+      "permanent": false,
+      "durationMs": 90000,
+      "powerBonus": 6,
+      "hint": "A short burst of power."
+    },
+    {
+      "id": "x-placeholder",
+      "type": "xAntibody",
+      "name": "X-Antibody",
+      "from": ["garurumon"],
+      "item": "x-antibody",
+      "to": "future-x-form",
+      "permanent": true,
+      "hint": "An antibody item awakens an X form."
+    },
+    {
+      "id": "warp-placeholder",
+      "type": "warp",
+      "name": "Warp evolution",
+      "from": ["agumon"],
+      "to": "future-warp-form",
+      "permanent": true,
+      "minWins": 4,
+      "hint": "Skip ahead when battle wins are high enough."
+    },
+    {
+      "id": "slide-placeholder",
+      "type": "slide",
+      "name": "Slide evolution",
+      "from": ["greymon"],
+      "to": "future-slide-form",
+      "permanent": true,
+      "hint": "Shift into a sibling form of the same stage."
+    },
+    {
+      "id": "spirit-placeholder",
+      "type": "spirit",
+      "name": "Spirit evolution",
+      "from": ["patamon"],
+      "item": "spirit-ember",
+      "to": "future-spirit-form",
+      "permanent": false,
+      "durationMs": 120000,
+      "hint": "A spirit item lends a temporary form."
+    }
+  ],
+  "items": {
+    "armor-digimental": { "id": "armor-digimental", "name": "Plate Crest", "hint": "Used by an armor recipe." },
+    "x-antibody": { "id": "x-antibody", "name": "Cross Serum", "hint": "Used by an X-Antibody recipe." },
+    "spirit-ember": { "id": "spirit-ember", "name": "Spirit Ember", "hint": "Used by a spirit recipe." }
+  }
+}

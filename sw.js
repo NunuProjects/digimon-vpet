@@ -1,4 +1,4 @@
-const CACHE = "vpet-shell-v5";
+const CACHE = "vpet-shell-v6";
 const SHELL = [
   "./",
   "./index.html",
@@ -7,10 +7,13 @@ const SHELL = [
   "./creatures.js",
   "./online.js",
   "./story.js",
+  "./expansion.js",
   "./config.js",
   "./manifest.webmanifest",
   "./data/digimon.json",
   "./data/game-config.json",
+  "./data/expansion.json",
+  "./data/evolutions.json",
   "./data/story/meta.json",
   "./data/story/chapter1.json",
   "./data/story/chapter2.json",

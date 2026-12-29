@@ -131,7 +131,14 @@
     const index = await getIndex();
     let key = normalize(id);
     key = index.aliases[key] || key;
-    return index.species[key] ? key : null;
+    if (index.species[key]) return key;
+    const creature = window.VPET_DATA && window.VPET_DATA.CREATURES && window.VPET_DATA.CREATURES[String(id || "").toLowerCase()];
+    if (creature && creature.animation) {
+      let anim = normalize(creature.animation);
+      anim = index.aliases[anim] || anim;
+      if (index.species[anim]) return anim;
+    }
+    return null;
   }
 
   async function loadManifest(id) {
