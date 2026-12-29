@@ -1,0 +1,159 @@
+{
+  "nodes": {
+    "c4_open": {
+      "chapter": 4,
+      "chapterTitle": "Chapter 4: Orchard of Afternoons",
+      "area": "Orchard",
+      "speaker": "Mira",
+      "text": "The orchard is quiet in the way a library is quiet. Lillymon walks the rows with a basket and a rule.\n\n\"Some fruit is lunch. Some fruit is a day someone lost. You may look at both. You may eat only one kind without asking.\"",
+      "partner": {
+        "picky": "{partner} can smell the difference and does not like that memories have a taste.",
+        "eager": "{partner} wants lunch immediately and says so.",
+        "gentle": "{partner} keeps their hands folded."
+      },
+      "next": "c4_hub"
+    },
+    "c4_hub": {
+      "chapter": 4,
+      "chapterTitle": "Chapter 4: Orchard of Afternoons",
+      "area": "Orchard",
+      "hub": true,
+      "speaker": "Orchard",
+      "text": "Rows of ordinary fruit. Rows of fruit that shine a little wrong. The cellar door is shut.",
+      "choices": [
+        { "label": "Walk the memory rows with Mira", "next": "c4_rows" },
+        { "label": "Packing shed", "next": "side_pack", "require": { "notFlag": "packDone" } },
+        { "label": "Root cellar", "next": "c4_cellar" },
+        { "label": "Taste an ordinary pear", "next": "c4_pear" },
+        { "label": "Ask Mira what she lost", "next": "c4_mira_loss" },
+        { "label": "Cover the fruit at dusk", "next": "c4_nightrows" },
+        { "label": "Read the journal", "next": "journal" },
+        { "label": "Ask the way to the Registry", "next": "c4_leave", "require": { "flag": "cellarDone" }, "locked": "The cellar is still closed to you." },
+        { "label": "Return to care", "next": "leave_story" }
+      ]
+    },
+    "c4_rows": {
+      "chapter": 4,
+      "area": "Memory rows",
+      "speaker": "Mira",
+      "text": "Mira stops at a fruit the color of late sun. \"This one is Nim's afternoon on the ferry. If you eat it, you will know a true thing. You will also spend a day that was not yours.\"",
+      "choices": [
+        { "label": "Leave it and ask Mira what she knows", "next": "c4_ask", "set": { "askedMira": true }, "bond": 1 },
+        { "label": "Eat the fruit", "next": "c4_eat", "set": { "ateMemoryFruit": true } }
+      ]
+    },
+    "c4_ask": {
+      "chapter": 4,
+      "area": "Memory rows",
+      "speaker": "Mira",
+      "text": "\"Nim argued with the clerk. Not loudly. Nim said a name is not safer for being unspoken. The clerk said grief spreads by being repeated. They were both afraid. Only one of them had a stamp.\"",
+      "set": { "knowsNim": true },
+      "next": "c4_hub"
+    },
+    "c4_eat": {
+      "chapter": 4,
+      "area": "Memory rows",
+      "speaker": "The fruit",
+      "text": "For a minute you are on the ferry. Nim laughs at Brin's bad joke, then stops laughing because a white-winged clerk is counting seats. The fruit is gone. Your mouth tastes like someone else's courage.",
+      "set": { "knowsNim": true, "miraWary": true },
+      "partner": "{partner} watches you come back from a day you did not live.",
+      "next": "c4_after_eat"
+    },
+    "c4_after_eat": {
+      "chapter": 4,
+      "area": "Memory rows",
+      "speaker": "Mira",
+      "text": "Mira takes the stem from your hand. \"Now you know. You also owe the orchard a kindness you cannot eat. The cellar will remember.\"",
+      "bond": -1,
+      "next": "c4_hub"
+    },
+    "c4_cellar": {
+      "chapter": 4,
+      "area": "Root cellar",
+      "speaker": "Togemon",
+      "text": "Togemon fills the cellar door. \"Mira said no one without her word. I am the word, standing up.\"",
+      "choices": [
+        { "label": "Show Mira's trust", "next": "c4_cellar_open", "require": { "flag": "askedMira", "notFlag": "miraWary" }, "locked": "Togemon wants Mira's trust, not a story about it." },
+        { "label": "Try to pass anyway", "next": "c4_boss" }
+      ]
+    },
+    "c4_cellar_open": {
+      "chapter": 4,
+      "area": "Root cellar",
+      "speaker": "Togemon",
+      "text": "Togemon steps aside. Inside, crates of blank slips wait like fruit that never ripened. One crate is stamped QUIET REGISTRY.",
+      "set": { "cellarDone": true },
+      "next": "c4_slips"
+    },
+    "c4_slips": {
+      "chapter": 4,
+      "area": "Root cellar",
+      "speaker": "Mira",
+      "text": "\"They store the slips here because cold slows forgetting. Or speeds it. The clerk was vague, which is how you know he was certain.\"",
+      "next": "c4_hub"
+    },
+    "c4_boss": {
+      "chapter": 4,
+      "area": "Root cellar",
+      "speaker": "Togemon",
+      "text": "Togemon does not chase. Togemon simply becomes the whole doorway.",
+      "needCare": true,
+      "battle": {
+        "foeId": "togemon",
+        "name": "Togemon",
+        "hp": 32,
+        "power": 28,
+        "strength": 5,
+        "win": "c4_boss_win",
+        "lose": "c4_boss_lose",
+        "underleveled": "c4_too_small"
+      }
+    },
+    "c4_too_small": {
+      "chapter": 4,
+      "area": "Root cellar",
+      "speaker": "Togemon",
+      "text": "\"Small partner. Big door. Come back grown, or come back trusted.\"",
+      "next": "c4_hub"
+    },
+    "c4_boss_win": {
+      "chapter": 4,
+      "area": "Root cellar",
+      "speaker": "Togemon",
+      "text": "Togemon sits down, spines drooping. \"Door's open. I still think asking was cheaper.\"",
+      "set": { "cellarDone": true },
+      "next": "c4_slips"
+    },
+    "c4_boss_lose": {
+      "chapter": 4,
+      "area": "Orchard",
+      "speaker": "Mira",
+      "text": "Mira brings water and no lecture. The lecture is in the way she looks at the cellar door.",
+      "next": "c4_hub"
+    },
+    "c4_pear": {
+      "chapter": 4,
+      "area": "Orchard",
+      "speaker": "Mira",
+      "text": "The pear is only a pear. Juice, grit, a little sun. Mira watches {partner} eat it as if ordinary sweetness were a skill.\n\n\"Good. If you can still taste lunch, the orchard has not taken the day from you.\"",
+      "reward": { "energy": 1 },
+      "next": "c4_hub"
+    },
+    "c4_mira_loss": {
+      "chapter": 4,
+      "area": "Orchard",
+      "speaker": "Mira",
+      "text": "\"I had a friend who catalogued blossoms. The clerk asked whether the catalogue caused her pain. She said no. He filed the friend anyway, because the catalogue mentioned a winter she did not survive. He called that prevention.\"\n\nMira sets the basket down. \"I grow the afternoons he missed. It is not justice. It is refusal.\"",
+      "set": { "miraLoss": true },
+      "next": "c4_hub"
+    },
+    "c4_leave": {
+      "chapter": 4,
+      "area": "Registry road",
+      "speaker": "Mira",
+      "text": "Mira points past the last row. \"The Registry likes visitors who arrive already convinced. Arrive hungry for a fact instead. And feed {partner}. Conviction is not a meal.\"",
+      "needCare": true,
+      "next": "c5_open"
+    }
+  }
+}

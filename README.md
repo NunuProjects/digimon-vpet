@@ -20,7 +20,15 @@ This repo publishes the playable site, the JSON roster, the animation set in `as
 
 Hatch an egg, care for one partner, and keep the save in this browser.
 
-The handheld screen shows the pet. OK opens a compact menu. Left and Right change the highlighted choice. Back returns. Arrow keys, Enter, and Esc do the same thing. Book opens the collection. On the egg screen, Left and Right choose an unlocked egg.
+The handheld screen shows the pet. OK opens a compact menu. Left and Right change the highlighted choice. Back returns. Arrow keys, Enter, and Esc do the same thing. Book opens the collection. Story opens the Lowtide road. On the egg screen, Left and Right choose an unlocked egg.
+
+## Story
+
+Story is a six-chapter road through Lowtide, Glasswater, the Lantern Road, the Orchard, the Quiet Registry, and the Cloud Shelf. Progress lives with the collection, so it survives a new egg, and it travels with export, import, and cloud save. The partner's personality changes the asides. Care, bond, and growth open or close choices. Story fights use the normal battle screen.
+
+## Install
+
+The game can be added to a phone home screen. Android browsers that support install will offer it. On iPhone, use Share, then Add to Home Screen. After install, shortcuts can open Story or Care. A web app cannot place a live widget on the home screen. Offline play works for the single-player shell after the first visit. Online requests are never stored for offline use.
 
 Care menu:
 

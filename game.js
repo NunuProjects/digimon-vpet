@@ -61,6 +61,17 @@
     menuView: document.getElementById("menu-view"),
     bagView: document.getElementById("bag-view"),
     bookView: document.getElementById("book-view"),
+    storyView: document.getElementById("story-view"),
+    storyChapter: document.getElementById("story-chapter"),
+    storyArea: document.getElementById("story-area"),
+    storySpeaker: document.getElementById("story-speaker"),
+    storyText: document.getElementById("story-text"),
+    storyPartner: document.getElementById("story-partner"),
+    storyChoices: document.getElementById("story-choices"),
+    storyHelp: document.getElementById("story-help"),
+    installView: document.getElementById("install-view"),
+    installStatus: document.getElementById("install-status"),
+    installBtn: document.getElementById("install-btn"),
     bookSprite: document.getElementById("book-sprite"),
     bookProgress: document.getElementById("book-progress"),
     bookName: document.getElementById("book-name"),
@@ -343,6 +354,7 @@
     next.careBonusClaimed = Boolean(next.careBonusClaimed);
     next.dawncrestAwarded = Boolean(next.dawncrestAwarded);
     next.loginBonusPending = Boolean(next.loginBonusPending);
+    if (window.VPET_STORY) next.story = window.VPET_STORY.progressOf(next);
     return next;
   }
 
@@ -923,6 +935,9 @@
   let onlineNote = "Checking the server.";
   let pendingTradeId = "";
   let visitCard = null;
+  let storyBattle = null;
+  let storySignature = "";
+  let deferredInstall = null;
 
   const MENUS = {
     root: [
@@ -931,6 +946,7 @@
       { id: "battle", label: "Battle" },
       { id: "bag", label: "Bag" },
       { id: "book", label: "Book" },
+      { id: "story", label: "Story" },
       { id: "online", label: "Online" },
       { id: "options", label: "Options" },
     ],
@@ -958,6 +974,7 @@
       { id: "pace", label: "Pace" },
       { id: "music", label: "Music" },
       { id: "sfx", label: "Effects" },
+      { id: "install", label: "Install" },
       { id: "export", label: "Export Save" },
       { id: "import", label: "Import Save" },
       { id: "reset", label: "New Egg" },
@@ -980,6 +997,12 @@
       const ids = rosterIds();
       bookIndex = (bookIndex + delta + ids.length) % ids.length;
       render();
+      return;
+    }
+    if (uiScreen === "story") {
+      const count = els.storyChoices.childElementCount;
+      if (count) menuIndex = (menuIndex + delta + count) % count;
+      renderStory();
       return;
     }
     if (uiScreen === "online-panel" && onlineLines.length) {
@@ -1008,6 +1031,9 @@
       uiScreen = "online";
       menuIndex = 0;
       onlinePanel = "";
+    } else if (uiScreen === "story" || uiScreen === "install") {
+      uiScreen = "menu";
+      menuIndex = 0;
     } else {
       uiScreen = "home";
     }
@@ -1031,6 +1057,14 @@
       openMenu();
       return;
     }
+    if (uiScreen === "story") {
+      advanceStory();
+      return;
+    }
+    if (uiScreen === "install") {
+      promptInstall();
+      return;
+    }
     if (uiScreen === "status" || uiScreen === "bag" || uiScreen === "book") return;
     if (uiScreen === "online-panel") {
       const line = onlineLines[menuIndex];
@@ -1042,6 +1076,7 @@
     if (uiScreen === "menu") {
       if (item.id === "status") uiScreen = "status";
       else if (item.id === "bag") uiScreen = "bag";
+      else if (item.id === "story") openStory();
       else if (item.id === "book") {
         uiScreen = "book";
         const ids = rosterIds();
@@ -1072,6 +1107,7 @@
     else if (item.id === "music") toggleMusic();
     else if (item.id === "sfx") toggleSfx();
     else if (item.id === "reset") requestNewEgg();
+    else if (item.id === "install") openInstall();
     else if (item.id === "export") exportSave();
     else if (item.id === "import") importSave();
   }
@@ -1111,6 +1147,238 @@
     if (egg.id === "dawn") els.eggShell.classList.add("dawn");
     else if (egg.id === "spark") els.eggShell.classList.add("spark");
     else if (egg.starter) els.eggShell.classList.add("line");
+  }
+
+  function storyContext() {
+    const creature = state.hatched ? currentCreature() : null;
+    return {
+      partnerName: creature ? creature.name : "your partner",
+      stage: state.stage,
+      stageLabel: stageInfo(state.stage).label,
+      personality: state.personality || "curious",
+      personalityName: personalityInfo().name,
+      happiness: state.happiness,
+      discipline: state.discipline,
+      applyReward: applyStoryReward,
+    };
+  }
+
+  function applyStoryReward(reward) {
+    if (!reward || !state.hatched || state.dead) return;
+    if (reward.happiness) state.happiness = clamp(state.happiness + reward.happiness, 0, 4);
+    if (reward.energy) state.energy = clamp(state.energy + reward.energy, 0, 4);
+    if (reward.item && DATA.ITEMS[reward.item] && !(state.inventory || []).includes(reward.item) && (state.inventory || []).length < 6) {
+      state.inventory.push(reward.item);
+    }
+  }
+
+  function openStory() {
+    if (!window.VPET_STORY || !window.VPET_STORY.isReady()) {
+      setFeedback("The story pages are still loading.");
+      render();
+      return;
+    }
+    const story = window.VPET_STORY.progressOf(collection);
+    if (!story.node) story.node = window.VPET_STORY.startNode();
+    const partnerKey = state.hatched && !state.dead ? `${state.creatureId}:${state.stage}` : "none";
+    if (story.partnerKey && story.partnerKey !== partnerKey && story.seenBridge !== partnerKey) {
+      story.flags.bridge = true;
+      story.seenBridge = partnerKey;
+      story.node = state.dead || !state.hatched ? "bridge_gone" : "bridge_changed";
+    }
+    story.partnerKey = partnerKey;
+    uiScreen = "story";
+    menuIndex = 0;
+    saveState();
+    render();
+  }
+
+  function renderStory() {
+    const api = window.VPET_STORY;
+    if (!api || !api.isReady()) {
+      els.storyText.textContent = "The story pages could not be opened.";
+      return;
+    }
+    const story = api.progressOf(collection);
+    const node = api.currentNode(story);
+    const ctx = storyContext();
+    if (!node) {
+      els.storyChapter.textContent = "Story";
+      els.storyText.textContent = "This page is missing. Back returns to the menu.";
+      els.storyChoices.innerHTML = "";
+      return;
+    }
+    const choices = api.visibleChoices(node, ctx, story);
+    const signature = [story.node, menuIndex, state.creatureId, state.personality, choices.map((choice) => choice.label).join(",")].join("|");
+    els.storyChapter.textContent = node.chapterTitle || `Chapter ${node.chapter || story.chapter}`;
+    els.storyArea.textContent = node.area || "";
+    els.storySpeaker.textContent = node.speaker || "";
+    if (story.node === "journal") {
+      const recent = (story.journal || []).slice(-6);
+      els.storyText.textContent = recent.length ? recent.join("\n\n") : "The journal is still blank.";
+    } else {
+      els.storyText.textContent = api.fill(node.text, ctx);
+    }
+    const aside = api.partnerLine(node, ctx);
+    els.storyPartner.hidden = !aside;
+    els.storyPartner.textContent = aside;
+    els.storyHelp.textContent = node.battle ? "A fight is waiting. OK starts it." : choices.length ? "Left and Right choose. OK confirms." : "OK continues. Back leaves the road for now.";
+    if (signature === storySignature && els.storyChoices.childElementCount === choices.length) return;
+    storySignature = signature;
+    els.storyChoices.innerHTML = "";
+    choices.forEach((choice, index) => {
+      const li = document.createElement("li");
+      const locked = choice.require && !api.meets(choice.require, ctx, story);
+      const label = api.fill(choice.label, ctx);
+      li.textContent = locked ? `${label} (not yet)` : label;
+      if (index === menuIndex) li.classList.add("active");
+      li.addEventListener("click", () => {
+        menuIndex = index;
+        advanceStory();
+      });
+      els.storyChoices.appendChild(li);
+    });
+  }
+
+  function goStory(nextId) {
+    const api = window.VPET_STORY;
+    const story = api.progressOf(collection);
+    const node = api.currentNode(story);
+    const ctx = storyContext();
+    api.remember(story, node, ctx);
+    api.applyEffects(node, ctx, story);
+    let dest = nextId || (node && node.next) || story.node;
+    if (dest === "journal" && node && node.hub) story.flags.journalReturn = story.node;
+    if (dest === "journal_back") dest = story.flags.journalReturn || "c1_hub";
+    if (dest === "leave_story") {
+      story.node = story.node;
+      uiScreen = "home";
+      saveState();
+      render();
+      return;
+    }
+    story.node = dest;
+    const arrived = api.currentNode(story);
+    if (arrived && arrived.chapter) story.chapter = Math.max(story.chapter, arrived.chapter);
+    menuIndex = 0;
+    storySignature = "";
+    saveState();
+    render();
+  }
+
+  function advanceStory() {
+    const api = window.VPET_STORY;
+    if (!api || !api.isReady()) return;
+    const story = api.progressOf(collection);
+    const node = api.currentNode(story);
+    const ctx = storyContext();
+    if (!node) return;
+    if (node.needCare && state.hatched && !state.dead) {
+      if (state.sleeping || state.hunger <= 1 || state.energy <= 0 || state.sick) {
+        renderStory();
+        els.storyHelp.textContent = `${currentCreature().name} needs care before the road continues.`;
+        return;
+      }
+    }
+    if (node.battle) {
+      startStoryBattle(node);
+      return;
+    }
+    const choices = api.visibleChoices(node, ctx, story);
+    if (choices.length) {
+      const choice = choices[menuIndex] || choices[0];
+      if (choice.require && !api.meets(choice.require, ctx, story)) {
+        els.storyHelp.textContent = choice.locked || "That path is not open yet.";
+        return;
+      }
+      if (choice.set) Object.keys(choice.set).forEach((key) => { story.flags[key] = choice.set[key]; });
+      if (choice.bond) story.bond = Math.max(0, Math.min(10, story.bond + choice.bond));
+      goStory(choice.next);
+      return;
+    }
+    goStory(node.next);
+  }
+
+  function startStoryBattle(node) {
+    if (!state.hatched || state.dead) {
+      els.storyHelp.textContent = "A partner has to be here for this fight.";
+      return;
+    }
+    if (!stageInfo(state.stage).canBattle) {
+      goStory(node.battle.underleveled || node.battle.lose);
+      return;
+    }
+    if (state.sleeping || state.sick || state.injured || state.energy <= 0 || state.strengthHearts <= 0) {
+      els.storyHelp.textContent = "Heal, rest, and feed strength before this fight.";
+      return;
+    }
+    const foeCreature = creatureById(node.battle.foeId);
+    const foe = {
+      id: foeCreature.id,
+      name: node.battle.name || foeCreature.name,
+      stage: foeCreature.stage,
+      attribute: foeCreature.attribute || "Free",
+      power: node.battle.power || foeCreature.power || 16,
+      strength: node.battle.strength || 3,
+      hp: node.battle.hp || 22,
+      color: foeCreature.color,
+    };
+    recordMet(foe.id);
+    const stage = stageInfo(state.stage);
+    const playerMax = 16 + stage.order * 4 + state.strength * 2 + Math.floor((collection.story.bond || 0) / 2);
+    mode = "battle";
+    storyBattle = { win: node.battle.win, lose: node.battle.lose };
+    battleSession = {
+      foe,
+      playerMax,
+      enemyMax: foe.hp,
+      playerHp: playerMax,
+      enemyHp: foe.hp,
+      burstsLeft: 2,
+      guarding: false,
+      over: false,
+    };
+    state.energy = clamp(state.energy - 1, 0, 4);
+    els.battleLog.textContent = `${foe.name} stands in the road.`;
+    render();
+    setBattleButtons(false);
+    preloadBattle().then(() => {
+      if (mode === "battle" && battleSession && !battleSession.over) setBattleButtons(true);
+    });
+  }
+
+  function finishStoryBattle(won, done) {
+    if (state.dead) {
+      uiScreen = "home";
+      return;
+    }
+    const story = window.VPET_STORY.progressOf(collection);
+    if (won) story.bond = Math.min(10, story.bond + 1);
+    story.node = won ? done.win : done.lose;
+    storySignature = "";
+    saveState();
+  }
+
+  function openInstall() {
+    uiScreen = "install";
+    render();
+  }
+
+  function renderInstall() {
+    const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+    if (standalone) els.installStatus.textContent = "This copy is already running from the home screen.";
+    else if (deferredInstall) els.installStatus.textContent = "This browser can install the app. OK starts it.";
+    else els.installStatus.textContent = "Use the steps below. The Install button appears when the browser offers it.";
+  }
+
+  function promptInstall() {
+    if (!deferredInstall) {
+      renderInstall();
+      return;
+    }
+    deferredInstall.prompt();
+    deferredInstall = null;
+    renderInstall();
   }
 
   function renderBook() {
@@ -1166,6 +1434,8 @@
       menu: els.menuView,
       bag: els.bagView,
       book: els.bookView,
+      story: els.storyView,
+      install: els.installView,
       online: els.onlineView,
       feed: els.feedView,
       train: els.trainView,
@@ -2164,7 +2434,14 @@
       battleSession = null;
       battleBusy = false;
       mode = "idle";
-      uiScreen = "home";
+      if (storyBattle) {
+        const done = storyBattle;
+        storyBattle = null;
+        uiScreen = "story";
+        finishStoryBattle(won, done);
+      } else {
+        uiScreen = "home";
+      }
       render();
     }, 700);
   }
@@ -2743,6 +3020,12 @@
     } else if (uiScreen === "bag") {
       showView("bag");
       renderBag();
+    } else if (uiScreen === "story") {
+      showView("story");
+      renderStory();
+    } else if (uiScreen === "install") {
+      showView("install");
+      renderInstall();
     } else if (uiScreen === "book") {
       showView("book");
       renderBook();
@@ -2820,6 +3103,16 @@
   els.battleBurstBtn.addEventListener("click", () => playerMove("burst"));
   els.evolveOkBtn.addEventListener("click", closeEvolve);
   els.deathEggBtn.addEventListener("click", resetPet);
+  if (els.installBtn) els.installBtn.addEventListener("click", promptInstall);
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstall = event;
+  });
+  if ("serviceWorker" in navigator) {
+    const registerWorker = () => navigator.serviceWorker.register("sw.js").catch((err) => console.warn(err));
+    if (document.readyState === "complete") registerWorker();
+    else window.addEventListener("load", registerWorker);
+  }
   els.confirmYesBtn.addEventListener("click", resetPet);
   els.confirmNoBtn.addEventListener("click", () => els.confirmModal.classList.add("hidden"));
   if (els.onlineSubmit) els.onlineSubmit.addEventListener("click", submitOnlineForm);
@@ -2890,6 +3183,12 @@
   if (state.hatched && state.creatureId) recordRaised(state.creatureId);
   collection.lifetimeWins = Math.max(collection.lifetimeWins, state.battlesWon || 0);
   refreshEggUnlocks();
+  if (window.VPET_STORY) {
+    window.VPET_STORY.load().then(() => {
+      const open = new URLSearchParams(location.search).get("open");
+      if (open === "story" && state.hatched && !state.dead) openStory();
+    }).catch((err) => console.warn(err));
+  }
   if (window.VPET_ONLINE) window.VPET_ONLINE.detect();
   applyDebugParams();
   catchUp();

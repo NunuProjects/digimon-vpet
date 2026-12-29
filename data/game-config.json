@@ -119,6 +119,11 @@
       "id": "dawncrest",
       "name": "Dawncrest",
       "hint": "Earned from a 3-day visit streak. Unlocks a bright ultimate route."
+    },
+    "tideglass": {
+      "id": "tideglass",
+      "name": "Tideglass",
+      "hint": "A story keepsake from Lowtide. It does not unlock an evolution."
     }
   },
   "eggs": {

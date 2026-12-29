@@ -17,6 +17,7 @@
 body {
   margin: 0;
   min-height: 100vh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
   color: #f4f7fc;
   background: radial-gradient(circle at top, #1d2d4d 0%, var(--bg) 55%);
@@ -330,6 +331,18 @@ button.ghost-ink {
 }
 
 .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.story-area, .story-speaker, .story-text, .story-partner {
+  margin: 3px 0;
+  color: var(--ink);
+}
+.story-area { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.story-speaker { font-weight: 800; }
+.story-text, .story-partner { text-align: left; font-size: 0.92rem; line-height: 1.35; }
+.story-partner { color: var(--ink-soft); font-style: italic; }
+#story-view { max-height: 390px; overflow: auto; -webkit-overflow-scrolling: touch; }
+#story-view .menu-list li { padding: 6px 8px; }
+.screen:has(#story-view:not(.hidden)) { min-height: 420px; }
 
 .note { font-size: 0.88rem; line-height: 1.4; }
 .note a { color: #f4f7fc; }

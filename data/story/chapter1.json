@@ -1,0 +1,281 @@
+{
+  "nodes": {
+    "bridge_changed": {
+      "chapter": 1,
+      "chapterTitle": "The road remembers",
+      "area": "Lowtide",
+      "speaker": "Palmon",
+      "text": "Palmon looks at {partner} for a long moment, then at the ledger. \"Different face. Same road. The names do not care what shape you arrived in. Eat something, then we continue.\"",
+      "partner": {
+        "curious": "{partner} sniffs the ledger as if the old trip might still be written on the cover.",
+        "gentle": "{partner} stays close, quieter than the tide.",
+        "eager": "{partner} is already facing the stairs.",
+        "bold": "{partner} squares up, as if the town might test a new partner.",
+        "picky": "{partner} checks the stall first, then the road.",
+        "sleepy": "{partner} yawns, then nods. The road can wait one breath.",
+        "steady": "{partner} waits for you to choose the next step.",
+        "stubborn": "{partner} does not apologize for being new here."
+      },
+      "next": "c1_hub"
+    },
+    "bridge_gone": {
+      "chapter": 1,
+      "chapterTitle": "The road remembers",
+      "area": "Lowtide",
+      "speaker": "Palmon",
+      "text": "The ledger is still open. Palmon closes it halfway. \"Come back when someone is walking beside you. The tide can keep a secret. It cannot keep a partner.\"",
+      "next": "c1_hub"
+    },
+    "c1_open": {
+      "chapter": 1,
+      "chapterTitle": "Chapter 1: Lowtide Census",
+      "area": "Tide stairs",
+      "speaker": "Lowtide",
+      "text": "The tide came in with its mouth shut. That was the first wrong thing.\n\nLowtide usually argued with the water. This morning the waves laid a glass bead on the stairs and left. Inside it, a voice said a name.",
+      "next": "c1_voice"
+    },
+    "c1_voice": {
+      "chapter": 1,
+      "area": "Tide stairs",
+      "speaker": "The bead",
+      "text": "It said {partner}'s name, carefully, as if the name had been borrowed and might be returned late.",
+      "partner": {
+        "curious": "{partner} leans in until the bead clicks against a claw.",
+        "gentle": "{partner} looks at you before looking at the bead.",
+        "eager": "{partner} wants to crack it open and see if the voice is hiding.",
+        "bold": "{partner} growls once, not at you. At the idea of being named by the sea.",
+        "picky": "{partner} sniffs it and decides it does not smell like food. That is not a compliment.",
+        "sleepy": "{partner} blinks slowly. \"It said me. I was not talking.\"",
+        "steady": "{partner} waits. If the voice has more to say, it can say it properly.",
+        "stubborn": "{partner} turns away, then turns back. Pretending not to hear did not work."
+      },
+      "next": "c1_palmon"
+    },
+    "c1_palmon": {
+      "chapter": 1,
+      "area": "Ledger house",
+      "speaker": "Palmon",
+      "text": "Palmon keeps the census in a book that smells like salt and pencil shavings. She does not look up right away.\n\n\"If you are here to tell me the tide is poetic, take a number. If a name is missing, sit down.\"",
+      "next": "c1_missing"
+    },
+    "c1_missing": {
+      "chapter": 1,
+      "area": "Ledger house",
+      "speaker": "Palmon",
+      "text": "She turns the book around. One line is blank where a Gabumon named Nim should be. The blank is neat. That is what bothers her.\n\n\"Names do not erase themselves. Someone filed this one.\"",
+      "next": "c1_choice_voice"
+    },
+    "c1_choice_voice": {
+      "chapter": 1,
+      "area": "Ledger house",
+      "speaker": "Palmon",
+      "text": "The bead is still in your hand. Palmon has not asked about it. She will, if you make her.",
+      "choices": [
+        { "label": "Tell her the bead said {partner}'s name", "next": "c1_told", "set": { "toldVoice": true }, "bond": 1 },
+        { "label": "Keep the bead quiet for now", "next": "c1_kept", "set": { "keptVoice": true } }
+      ]
+    },
+    "c1_told": {
+      "chapter": 1,
+      "area": "Ledger house",
+      "speaker": "Palmon",
+      "text": "Palmon writes nothing down. \"Good. A stolen name usually practices on the living.\" She finally looks at {partner}. \"Stay where I can see you.\"",
+      "partner": "{partner} does not like being looked at like a missing page. Still, {partner} stays.",
+      "next": "c1_hub"
+    },
+    "c1_kept": {
+      "chapter": 1,
+      "area": "Ledger house",
+      "speaker": "Palmon",
+      "text": "You put the bead away. Palmon notices the shape of your hand and lets it pass.\n\n\"Secrets keep badly in this town. They mildew.\"",
+      "partner": {
+        "curious": "{partner} keeps glancing at your pocket.",
+        "gentle": "{partner} pretends not to have heard the voice either.",
+        "eager": "{partner} whispers, badly, \"Are we telling later?\"",
+        "bold": "{partner} thinks hiding a threat is a waste of a good warning.",
+        "picky": "{partner} dislikes pockets that hold things other than snacks.",
+        "sleepy": "{partner} forgets the secret for a moment, then remembers and frowns.",
+        "steady": "{partner} accepts the choice and watches the door.",
+        "stubborn": "{partner} mutters that the bead was not yours to hide."
+      },
+      "next": "c1_hub"
+    },
+    "c1_hub": {
+      "chapter": 1,
+      "chapterTitle": "Chapter 1: Lowtide Census",
+      "area": "Lowtide",
+      "hub": true,
+      "speaker": "Lowtide",
+      "text": "The town is small enough to cross and large enough to lose a name in. Where do you walk?",
+      "choices": [
+        { "label": "Hobb's stall", "next": "c1_hobb" },
+        { "label": "Tide stairs", "next": "c1_stairs" },
+        { "label": "The empty peg on the ferry wall", "next": "c1_peg" },
+        { "label": "Sit with {partner} by the nets", "next": "c1_nets" },
+        { "label": "Evening at the ledger house", "next": "c1_evening" },
+        { "label": "Hobb's soup", "next": "c1_soup" },
+        { "label": "Ask Palmon about the blank line", "next": "c1_ask" },
+        { "label": "Follow the nervous Agumon", "next": "c1_agumon", "require": { "notFlag": "agumonDone" } },
+        { "label": "Look for Hobb's missing pan", "next": "side_pan", "require": { "flag": "panAsked", "notFlag": "panDone" } },
+        { "label": "Read the journal", "next": "journal" },
+        { "label": "Take the Glasswater road", "next": "c1_leave", "require": { "flag": "agumonDone" }, "locked": "Palmon wants the Agumon matter settled first." },
+        { "label": "Return to care", "next": "leave_story" }
+      ]
+    },
+    "journal": {
+      "area": "Journal",
+      "speaker": "Journal",
+      "text": "You read back what the road has already said. The last lines are the ones that still matter.",
+      "next": "journal_back"
+    },
+    "c1_hobb": {
+      "chapter": 1,
+      "area": "Market stall",
+      "speaker": "Hobb",
+      "text": "Hobb sells grilled fish and other people's business. The Gabumon flips a fillet and does not smile.\n\n\"Nim worked the ferry with Brin. Then Nim's peg was empty and the ledger got polite about it. You want food, or you want that?\"",
+      "next": "c1_hobb2"
+    },
+    "c1_hobb2": {
+      "chapter": 1,
+      "area": "Market stall",
+      "speaker": "Hobb",
+      "text": "He sets a smaller plate near {partner} without asking. \"Also, a Kabuterimon walked off with my pan. Said it was a shield. Shields do not need seasoning. Bring it back and I will tell you who asked about the blank line.\"",
+      "set": { "panAsked": true },
+      "partner": {
+        "picky": "{partner} inspects the plate as if Hobb might be testing standards.",
+        "eager": "{partner} is already eating and nodding at the same time.",
+        "sleepy": "{partner} eats slowly, eyes half closed, listening anyway."
+      },
+      "next": "c1_hub"
+    },
+    "c1_stairs": {
+      "chapter": 1,
+      "area": "Tide stairs",
+      "speaker": "Lowtide",
+      "text": "The stairs are wet in the shape of feet that are not there now. A second bead has arrived. This one is empty. No voice. Just a weight, like a word that decided not to be spoken.",
+      "partner": "{partner} refuses to step on the empty footprints.",
+      "next": "c1_stairs2"
+    },
+    "c1_stairs2": {
+      "chapter": 1,
+      "area": "Tide stairs",
+      "speaker": "Palmon",
+      "text": "Palmon has followed you down, ledger under one arm. \"Empty beads started last week. Before that, the tide only returned lost things. Now it returns the space where a thing was.\"",
+      "next": "c1_hub"
+    },
+    "c1_ask": {
+      "chapter": 1,
+      "area": "Ledger house",
+      "speaker": "Palmon",
+      "text": "\"A clerk came through, \" Palmon says. \"Polite. White wings. Asked who would miss Nim if Nim were kept safe. I told him missing and safe are not the same verb. He thanked me. I hate being thanked for a warning.\"",
+      "set": { "heardClerk": true },
+      "next": "c1_hub"
+    },
+    "c1_agumon": {
+      "chapter": 1,
+      "area": "Net shed",
+      "speaker": "Agumon",
+      "text": "The Agumon is wedged behind the net shed, holding a census slip that is not theirs. Their hands shake.\n\n\"It had my friend's smell. Then the smell went out of it. I only wanted to keep the paper.\"",
+      "partner": {
+        "bold": "{partner} steps forward. Fear looks like a challenge if you squint.",
+        "gentle": "{partner} sits down so the shed does not feel like a trap.",
+        "stubborn": "{partner} wants the slip handed over, not explained."
+      },
+      "choices": [
+        { "label": "Ask {partner} to speak gently", "next": "c1_calm", "require": { "minHappiness": 2 }, "locked": "{partner} is too unsettled to sound gentle. Care first." },
+        { "label": "Stand ready. This may become a fight", "next": "c1_fight" }
+      ]
+    },
+    "c1_calm": {
+      "chapter": 1,
+      "area": "Net shed",
+      "speaker": "Agumon",
+      "text": "{partner} talks until the Agumon's shoulders drop. The slip is blank. The Agumon cries without drama, which is worse.\n\n\"If paper can forget, what am I supposed to hold?\"",
+      "set": { "agumonDone": true, "calmedAgumon": true },
+      "bond": 1,
+      "reward": { "happiness": 1 },
+      "next": "c1_hub"
+    },
+    "c1_fight": {
+      "chapter": 1,
+      "area": "Net shed",
+      "speaker": "Agumon",
+      "text": "The Agumon panics and swings. This is not a duel. It is a scared animal in a small room. You can still get hurt.",
+      "needCare": true,
+      "battle": {
+        "foeId": "agumon",
+        "name": "Frightened Agumon",
+        "hp": 18,
+        "power": 14,
+        "strength": 2,
+        "win": "c1_fight_win",
+        "lose": "c1_fight_lose",
+        "underleveled": "c1_too_small"
+      }
+    },
+    "c1_too_small": {
+      "chapter": 1,
+      "area": "Net shed",
+      "speaker": "Palmon",
+      "text": "Palmon catches your sleeve. \"Not like this. Your partner is still learning their own weight. Walk them, feed them, let them grow. The shed will still be here.\"",
+      "next": "c1_hub"
+    },
+    "c1_fight_win": {
+      "chapter": 1,
+      "area": "Net shed",
+      "speaker": "Agumon",
+      "text": "The Agumon sits down hard, more embarrassed than beaten. \"I know. I know. Take the blank slip to Palmon. I do not want it anymore.\"",
+      "set": { "agumonDone": true },
+      "next": "c1_hub"
+    },
+    "c1_fight_lose": {
+      "chapter": 1,
+      "area": "Net shed",
+      "speaker": "Palmon",
+      "text": "Palmon pulls you both out of the shed. \"Losing is information. Heal, then decide whether you are here to win or to listen.\"",
+      "next": "c1_hub"
+    },
+    "c1_peg": {
+      "chapter": 1,
+      "area": "Ferry wall",
+      "speaker": "Hobb",
+      "text": "Nim's peg still has a knot. Hobb will not untie it. \"If I untie it, the wall agrees Nim is gone. I am not ready to help the wall.\"\n\nHe looks at {partner}. \"You keep your name where people can hear it. Loud is fine. Loud is a kind of rope.\"",
+      "partner": {
+        "curious": "{partner} studies the knot as if it might confess.",
+        "gentle": "{partner} does not touch the peg.",
+        "bold": "{partner} says Nim's name once, clearly, so the wall can hear a living mouth.",
+        "sleepy": "{partner} leans on the wall and listens to the water instead."
+      },
+      "set": { "sawPeg": true },
+      "next": "c1_hub"
+    },
+    "c1_nets": {
+      "chapter": 1,
+      "area": "Net shed",
+      "speaker": "{partner}",
+      "text": "For a minute there is no clerk and no ledger. {partner} picks dried salt off a net and waits to see if you will sit down too.",
+      "partner": {
+        "curious": "\"If the bead said my name, does that mean the sea knows me, or that someone told the sea?\"",
+        "gentle": "\"You do not have to fix the town before lunch. I checked. Lunch is allowed.\"",
+        "eager": "\"We can do the stairs again. I want to see if the bead says it twice.\"",
+        "bold": "\"If a clerk comes back, I want to be standing, not surprised.\"",
+        "picky": "\"Hobb's fish was fine. The salt on this net is not food. I am only saying.\"",
+        "sleepy": "\"I can help after a nap. The nap is part of the help.\"",
+        "steady": "\"Tell me the next true thing. I will keep up.\"",
+        "stubborn": "\"I am not a missing page. If Palmon writes me in the margin, I want ink, not pencil.\""
+      },
+      "bond": 1,
+      "next": "c1_hub"
+    },
+    "c1_leave": {
+      "chapter": 1,
+      "area": "Ferry road",
+      "speaker": "Palmon",
+      "text": "Palmon writes your partner's name in the margin, not the census. \"Margin means still here. Go to Glasswater. Brin ferries what the tide will not explain. And eat before you go. Heroes who faint are just luggage.\"",
+      "needCare": true,
+      "set": { "leftLowtide": true },
+      "reward": { "item": "tideglass" },
+      "next": "c2_open"
+    }
+  }
+}

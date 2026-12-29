@@ -1,0 +1,160 @@
+{
+  "nodes": {
+    "c2_open": {
+      "chapter": 2,
+      "chapterTitle": "Chapter 2: Glasswater",
+      "area": "Ferry",
+      "speaker": "Brin",
+      "text": "Glasswater does not splash. It reflects. Brin poles the ferry as if the lake might overhear a careless stroke.\n\n\"Nim sat there. Then the seat remembered Nim and the lake did not. You can look. Looking is free. Answers cost a favor.\"",
+      "partner": {
+        "curious": "{partner} watches the reflection lag half a second behind the real boat.",
+        "bold": "{partner} dislikes water that behaves like a witness.",
+        "sleepy": "{partner} nearly naps, then sees a missing reflection and stays awake."
+      },
+      "next": "c2_hub"
+    },
+    "c2_hub": {
+      "chapter": 2,
+      "chapterTitle": "Chapter 2: Glasswater",
+      "area": "Glasswater",
+      "hub": true,
+      "speaker": "Glasswater",
+      "text": "The lake holds the ferry, the reeds, and a wreck that was not here last season. Where do you look?",
+      "choices": [
+        { "label": "Talk with Brin", "next": "c2_brin" },
+        { "label": "Reed village", "next": "c2_reeds" },
+        { "label": "The wreck", "next": "c2_wreck" },
+        { "label": "Watch the lake remember a seat", "next": "c2_reflect" },
+        { "label": "Ask Quill what a map is for", "next": "c2_maptalk", "require": { "flag": "metQuill" } },
+        { "label": "Find Brin's buoy", "next": "side_buoy", "require": { "notFlag": "buoyDone" } },
+        { "label": "Zudomon's dam", "next": "side_gauge", "require": { "notFlag": "gaugeDone" } },
+        { "label": "Night on the ferry", "next": "c2_night" },
+        { "label": "Hold Quill's drying map", "next": "c2_reedwork", "require": { "flag": "metQuill" } },
+        { "label": "Read the journal", "next": "journal" },
+        { "label": "Take Orris's notebook onward", "next": "c2_leave", "require": { "flag": "wreckDone" }, "locked": "The wreck still has something to say." },
+        { "label": "Return to care", "next": "leave_story" }
+      ]
+    },
+    "c2_brin": {
+      "chapter": 2,
+      "area": "Ferry",
+      "speaker": "Brin",
+      "text": "\"A clerk asked if the ferry could run with one less name. I said the ferry runs on weight, not names. He smiled like I had agreed.\" Brin spits into water that refuses the ripple. \"I did not agree.\"",
+      "next": "c2_hub"
+    },
+    "c2_reeds": {
+      "chapter": 2,
+      "area": "Reed village",
+      "speaker": "Quill",
+      "text": "Tentomon is repairing a map with thread. \"My apprentice Orris mapped Glasswater. Orris is not missing from the village. Orris is missing from the map. The ink lifted. That is a different crime.\"",
+      "next": "c2_reeds2"
+    },
+    "c2_reeds2": {
+      "chapter": 2,
+      "area": "Reed village",
+      "speaker": "Quill",
+      "text": "\"If you find the notebook, bring it back. If you follow it alone, say so. I can be angry in an organized way.\"",
+      "set": { "metQuill": true },
+      "next": "c2_hub"
+    },
+    "c2_wreck": {
+      "chapter": 2,
+      "area": "Wreck",
+      "speaker": "Ikkakumon",
+      "text": "Ikkakumon stands on the tilted deck. \"Registry said the wreck is unsafe memory. I keep people off. I also keep the notebook on. Nobody explained that part.\"",
+      "choices": [
+        { "label": "Ask to see the notebook", "next": "c2_notebook" },
+        { "label": "Challenge the guard", "next": "c2_boss" }
+      ]
+    },
+    "c2_notebook": {
+      "chapter": 2,
+      "area": "Wreck",
+      "speaker": "Ikkakumon",
+      "text": "The notebook's last page is a route to a lantern road, drawn in a hurry. Ikkakumon watches your hands. \"Reading is not taking. Taking is taking.\"",
+      "choices": [
+        { "label": "Return the notebook to Quill", "next": "c2_return", "set": { "returnedNotebook": true }, "bond": 1 },
+        { "label": "Keep it and follow the route yourself", "next": "c2_keep", "set": { "keptNotebook": true } }
+      ]
+    },
+    "c2_return": {
+      "chapter": 2,
+      "area": "Reed village",
+      "speaker": "Quill",
+      "text": "Quill reads the last page twice, then copies the route for you. \"You brought it back. I will be less organized in my anger, and more useful on the road.\"",
+      "set": { "wreckDone": true, "quillGuide": true },
+      "reward": { "happiness": 1 },
+      "next": "c2_hub"
+    },
+    "c2_keep": {
+      "chapter": 2,
+      "area": "Wreck",
+      "speaker": "Quill",
+      "text": "Quill hears about it before you reach the reeds. \"Then walk it. If the route is wrong, the lake will correct you. I will not.\"",
+      "set": { "wreckDone": true },
+      "partner": "{partner} glances back at the village, then follows anyway.",
+      "next": "c2_hub"
+    },
+    "c2_boss": {
+      "chapter": 2,
+      "area": "Wreck",
+      "speaker": "Ikkakumon",
+      "text": "Ikkakumon lowers their horn. \"Then we do this the wet way. I am not angry. I am employed.\"",
+      "needCare": true,
+      "battle": {
+        "foeId": "ikkakumon",
+        "name": "Ikkakumon",
+        "hp": 30,
+        "power": 26,
+        "strength": 4,
+        "win": "c2_boss_win",
+        "lose": "c2_boss_lose",
+        "underleveled": "c2_too_small"
+      }
+    },
+    "c2_too_small": {
+      "chapter": 2,
+      "area": "Wreck",
+      "speaker": "Ikkakumon",
+      "text": "\"Come back when your partner's shadow is longer. I do not fight hatchlings to prove a clerk's point.\"",
+      "next": "c2_hub"
+    },
+    "c2_boss_win": {
+      "chapter": 2,
+      "area": "Wreck",
+      "speaker": "Ikkakumon",
+      "text": "Ikkakumon sits in the shallow water, breathing hard. \"Fine. Look. If the notebook bites you, that is not my shift.\"",
+      "next": "c2_notebook"
+    },
+    "c2_boss_lose": {
+      "chapter": 2,
+      "area": "Ferry",
+      "speaker": "Brin",
+      "text": "Brin fishes you out with the pole. \"Employed people hit hard. Heal. The wreck is not going anywhere. That is the problem.\"",
+      "next": "c2_hub"
+    },
+    "c2_reflect": {
+      "chapter": 2,
+      "area": "Glasswater",
+      "speaker": "Brin",
+      "text": "The lake shows Nim's seat with a Gabumon in it, laughing at a joke the real ferry cannot hear. Brin poles once, hard, and the picture breaks.\n\n\"Do not apologize to a reflection. It is not lonely. It is stuck.\"",
+      "partner": "{partner} looks away first. Some jokes should not be watched twice.",
+      "next": "c2_hub"
+    },
+    "c2_maptalk": {
+      "chapter": 2,
+      "area": "Reed village",
+      "speaker": "Quill",
+      "text": "\"A map is a promise that the world will stay put long enough to be useful. When ink lifts, the promise was edited by someone who prefers quiet paper.\" Quill threads a needle and misses, then pretends the miss was a measurement.",
+      "next": "c2_hub"
+    },
+    "c2_leave": {
+      "chapter": 2,
+      "area": "Lantern road",
+      "speaker": "Brin",
+      "text": "The ferry noses into a channel that was not on yesterday's water. Brin does not wave. \"Lantern road is ahead. If a light asks your name, make it ask twice.\"",
+      "needCare": true,
+      "next": "c3_open"
+    }
+  }
+}

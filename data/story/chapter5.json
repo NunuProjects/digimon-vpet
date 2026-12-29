@@ -1,0 +1,191 @@
+{
+  "nodes": {
+    "c5_open": {
+      "chapter": 5,
+      "chapterTitle": "Chapter 5: The Quiet Registry",
+      "area": "Registry steps",
+      "speaker": "Rook",
+      "text": "MetalGreymon stands on the steps like a locked gate that learned to breathe. \"State your business. If it is grief, the reading room is open. If it is theft, I am the rest of the sentence.\"",
+      "partner": {
+        "bold": "{partner} does not step back. Rook notices, and does not punish it.",
+        "steady": "{partner} waits for the terms to be finished.",
+        "curious": "{partner} is already looking past Rook at the stacks."
+      },
+      "next": "c5_hub"
+    },
+    "c5_hub": {
+      "chapter": 5,
+      "chapterTitle": "Chapter 5: The Quiet Registry",
+      "area": "Registry",
+      "hub": true,
+      "speaker": "Registry",
+      "text": "The building is clean, cool, and almost kind. Kindness with a stamp on it.",
+      "choices": [
+        { "label": "Reading room", "next": "c5_read" },
+        { "label": "Speak with Rook", "next": "c5_rook" },
+        { "label": "Ask for Aurel", "next": "c5_aurel" },
+        { "label": "The drawer that is warm", "next": "c5_warm", "require": { "flag": "heardAurel" } },
+        { "label": "Tell {partner} the clerk's offer", "next": "c5_offer" },
+        { "label": "Aurel's three rules", "next": "c5_rules", "require": { "flag": "heardAurel" } },
+        { "label": "The stacks", "next": "c5_stacks", "require": { "flag": "heardAurel" }, "locked": "Rook will not open the stacks to a stranger." },
+        { "label": "Read the journal", "next": "journal" },
+        { "label": "Climb toward the Cloud Shelf", "next": "c5_leave", "require": { "flag": "registryChoice" }, "locked": "You have not decided what to do with the names." },
+        { "label": "Return to care", "next": "leave_story" }
+      ]
+    },
+    "c5_read": {
+      "chapter": 5,
+      "area": "Reading room",
+      "speaker": "A letter",
+      "text": "The reading room holds unsent letters. One is addressed to Nim and never sealed. \"If they file me, tell Brin the ferry knot was the left one. He always ties the right and swears he doesn't.\"",
+      "set": { "readLetter": true },
+      "next": "c5_hub"
+    },
+    "c5_rook": {
+      "chapter": 5,
+      "area": "Registry steps",
+      "speaker": "Rook",
+      "text": "\"I guarded the tide road. People got hurt remembering floods. Aurel offered a quiet shelf. Quiet is not the same as kind. It is quieter than a flood. That was enough for me, for a while.\"",
+      "set": { "heardRook": true },
+      "choices": [
+        { "label": "Tell Rook the quiet is costing the living", "next": "c5_rook_listen", "require": { "minBond": 4 }, "locked": "Rook only listens if {partner} clearly trusts you." },
+        { "label": "Say you will settle it by strength", "next": "c5_boss" }
+      ]
+    },
+    "c5_rook_listen": {
+      "chapter": 5,
+      "area": "Registry steps",
+      "speaker": "Rook",
+      "text": "Rook looks at {partner}, then at you. \"Then bring witnesses, or bring a better quiet. I will not be moved by a speech. I might be moved by a town.\"",
+      "set": { "rookDoubt": true },
+      "bond": 1,
+      "next": "c5_hub"
+    },
+    "c5_aurel": {
+      "chapter": 5,
+      "area": "Reading room",
+      "speaker": "Aurel",
+      "text": "MagnaAngemon speaks as if the room were already agreeing. \"A name that hurts is still a name. I do not destroy them. I keep them where repetition cannot sharpen them. Tell me that is cruel. Then tell me what you do with a grief that will not sit down.\"",
+      "set": { "heardAurel": true },
+      "next": "c5_aurel2"
+    },
+    "c5_aurel2": {
+      "chapter": 5,
+      "area": "Reading room",
+      "speaker": "Aurel",
+      "text": "He does not smile. \"Your partner's name was spoken by the tide because the filing is getting hungry. I can file that echo too. You would sleep better. {partner} would not be asked to carry a missing person's fear.\"",
+      "partner": {
+        "gentle": "{partner} shakes their head before you can answer.",
+        "bold": "{partner} says, plainly, no.",
+        "sleepy": "{partner} looks tempted by sleep, then ashamed of the temptation.",
+        "stubborn": "{partner} repeats their own name, just to keep it in the room."
+      },
+      "next": "c5_hub"
+    },
+    "c5_stacks": {
+      "chapter": 5,
+      "area": "Stacks",
+      "speaker": "Aurel",
+      "text": "The stacks are drawers of slips. Some drawers are warm. Aurel waits to see what you will do with your hands.",
+      "choices": [
+        { "label": "Steal Nim's slip", "next": "c5_steal", "set": { "registryChoice": "steal" } },
+        { "label": "Bargain: open the slips slowly, with the town", "next": "c5_bargain", "set": { "registryChoice": "bargain" }, "require": { "minDiscipline": 2 }, "locked": "Aurel only bargains with someone who can keep a promise." },
+        { "label": "Leave and return with witnesses", "next": "c5_witness", "set": { "registryChoice": "witness" }, "require": { "flag": "rookDoubt" }, "locked": "Witnesses need Rook's doubt, and a town that trusts you." }
+      ]
+    },
+    "c5_steal": {
+      "chapter": 5,
+      "area": "Stacks",
+      "speaker": "Rook",
+      "text": "The slip is in your hand for one breath. Rook is in the doorway for the rest of them.",
+      "next": "c5_boss"
+    },
+    "c5_bargain": {
+      "chapter": 5,
+      "area": "Stacks",
+      "speaker": "Aurel",
+      "text": "\"Slow is a word people use when they mean never. If you mean it, bring me a rule the town can keep. I will listen once.\"",
+      "next": "c5_hub"
+    },
+    "c5_witness": {
+      "chapter": 5,
+      "area": "Registry steps",
+      "speaker": "Palmon",
+      "text": "You go back down the road and return with Palmon, and with whoever still trusts you. Aurel looks at the small crowd as if a crowd were a kind of weather.\n\n\"Very well. The Cloud Shelf holds the weather of these names. If you want them back, go where they are kept as sky.\"",
+      "set": { "witnessed": true },
+      "next": "c5_hub"
+    },
+    "c5_boss": {
+      "chapter": 5,
+      "area": "Registry steps",
+      "speaker": "Rook",
+      "text": "Rook steps down one stair. The fight is not theatrical. It is heavy.",
+      "needCare": true,
+      "battle": {
+        "foeId": "metalgreymon",
+        "name": "Rook",
+        "hp": 42,
+        "power": 36,
+        "strength": 6,
+        "win": "c5_boss_win",
+        "lose": "c5_boss_lose",
+        "underleveled": "c5_too_small"
+      }
+    },
+    "c5_too_small": {
+      "chapter": 5,
+      "area": "Registry steps",
+      "speaker": "Rook",
+      "text": "\"Come back when your partner can stand the weight. I will still be the door.\"",
+      "next": "c5_hub"
+    },
+    "c5_boss_win": {
+      "chapter": 5,
+      "area": "Registry steps",
+      "speaker": "Rook",
+      "text": "Rook stays standing, barely. \"Strength is an argument. It is not a plan. The names are still upstairs, in the weather. Go, if you mean to finish this.\"",
+      "set": { "registryChoice": "force", "beatRook": true },
+      "next": "c5_hub"
+    },
+    "c5_boss_lose": {
+      "chapter": 5,
+      "area": "Registry steps",
+      "speaker": "Rook",
+      "text": "\"Heal. I will not chase the injured. That is not order. That is appetite.\"",
+      "next": "c5_hub"
+    },
+    "c5_warm": {
+      "chapter": 5,
+      "area": "Stacks",
+      "speaker": "Aurel",
+      "text": "One drawer is warm as a held hand. Aurel does not open it. \"Warm means the name is still being spoken somewhere. I have not decided whether that is a leak or a mercy. I dislike not deciding.\"",
+      "next": "c5_hub"
+    },
+    "c5_offer": {
+      "chapter": 5,
+      "area": "Registry steps",
+      "speaker": "{partner}",
+      "text": "You tell {partner} that Aurel offered to file the echo of their name, so the tide would stop practicing it.",
+      "partner": {
+        "curious": "\"If he files the echo, do I get quieter, or do I get smaller?\"",
+        "gentle": "\"I would rather be scared with you than calm in a drawer.\"",
+        "eager": "\"No. Next question. Can we open the warm drawer?\"",
+        "bold": "\"He can keep his quiet. I am not lending him my name.\"",
+        "picky": "\"I do not want a safer name. I want this one, even if it is inconvenient.\"",
+        "sleepy": "\"Sleep is good. Being put away is not sleep. I know the difference.\"",
+        "steady": "\"Ask me again after we have heard the town. I already know my answer.\"",
+        "stubborn": "\"Tell him I said my name on purpose. He can file the echo. I will make another.\""
+      },
+      "bond": 1,
+      "next": "c5_hub"
+    },
+    "c5_leave": {
+      "chapter": 5,
+      "area": "Cloud road",
+      "speaker": "Aurel",
+      "text": "Aurel does not block the stair to the sky. \"Whatever you choose, choose it awake. The shelf does not forgive a sleepy mercy.\"",
+      "needCare": true,
+      "next": "c6_open"
+    }
+  }
+}

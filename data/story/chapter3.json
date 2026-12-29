@@ -1,0 +1,164 @@
+{
+  "nodes": {
+    "c3_open": {
+      "chapter": 3,
+      "chapterTitle": "Chapter 3: Lantern Road",
+      "area": "Lantern road",
+      "speaker": "Vesper",
+      "text": "Tailmon keeps the road by counting flames. Tonight three lanterns are lit and giving no light. Vesper does not waste a greeting.\n\n\"If you came to be comforted, the night market sells soup. If you came because names are going dim, stand where I can see your hands.\"",
+      "partner": {
+        "gentle": "{partner} shows empty hands without being asked.",
+        "stubborn": "{partner} shows empty hands, annoyed that it was necessary.",
+        "curious": "{partner} looks at the dark lanterns instead of at Vesper."
+      },
+      "next": "c3_hub"
+    },
+    "c3_hub": {
+      "chapter": 3,
+      "chapterTitle": "Chapter 3: Lantern Road",
+      "area": "Lantern road",
+      "hub": true,
+      "speaker": "Lantern road",
+      "text": "The road runs between dark posts. Some flames remember how to burn. Some are only warm glass.",
+      "choices": [
+        { "label": "Walk the posts with Vesper", "next": "c3_posts" },
+        { "label": "Night market", "next": "c3_market" },
+        { "label": "The closed shrine", "next": "c3_shrine" },
+        { "label": "Carry the small lantern with {partner}", "next": "c3_carry" },
+        { "label": "Walk the road in the rain", "next": "c3_rain" },
+        { "label": "Pell's last letter", "next": "c3_letter" },
+        { "label": "Find Wick's route card", "next": "side_card", "require": { "notFlag": "cardDone" } },
+        { "label": "Piyomon's roost", "next": "side_slate", "require": { "notFlag": "slateSeen" } },
+        { "label": "The scent on the road", "next": "c3_hunt", "require": { "notFlag": "huntDone" } },
+        { "label": "Read the journal", "next": "journal" },
+        { "label": "Take the orchard path", "next": "c3_leave", "require": { "flag": "lanternsDone" }, "locked": "The lanterns are not settled." },
+        { "label": "Return to care", "next": "leave_story" }
+      ]
+    },
+    "c3_posts": {
+      "chapter": 3,
+      "area": "Lantern posts",
+      "speaker": "Vesper",
+      "text": "Each dark lantern has a slip inside, blank as the census line. Vesper holds one to a live flame. The blank does not burn. \"Paper that refuses fire has been filed.\"",
+      "choices": [
+        { "label": "Relight them in Vesper's order", "next": "c3_order_vesper", "set": { "lanternOrder": "vesper" }, "bond": 1 },
+        { "label": "Relight them in the order the voices ask", "next": "c3_order_voices", "set": { "lanternOrder": "voices" } }
+      ]
+    },
+    "c3_order_vesper": {
+      "chapter": 3,
+      "area": "Lantern posts",
+      "speaker": "Vesper",
+      "text": "You follow the old count: road, well, shrine, market. The flames come back small and ordinary. Vesper's shoulders drop a fraction.\n\n\"Ordinary is a kind of mercy. Remember that when someone offers you a grand one.\"",
+      "set": { "lanternsDone": true },
+      "next": "c3_hub"
+    },
+    "c3_order_voices": {
+      "chapter": 3,
+      "area": "Lantern posts",
+      "speaker": "Vesper",
+      "text": "The voices want the shrine first. The shrine flame returns too bright, and for a moment you hear Nim laugh on the ferry. Then the laugh is filed quiet again.\n\nVesper watches you. \"You listened to the missing. That is not nothing. It is also not safe.\"",
+      "set": { "lanternsDone": true, "heardNim": true },
+      "next": "c3_hub"
+    },
+    "c3_market": {
+      "chapter": 3,
+      "area": "Night market",
+      "speaker": "Wick",
+      "text": "Wick lands badly on a soup stall and apologizes to the soup. \"I carried a letter for Pell. Pell is a Patamon too. The letter arrived. Pell's name did not. I keep flying the route anyway. Habit is a kind of hope, or a kind of mistake.\"",
+      "next": "c3_hub"
+    },
+    "c3_hunt": {
+      "chapter": 3,
+      "area": "Ditch",
+      "speaker": "Garurumon",
+      "text": "A Garurumon blocks the ditch, nose full of a scent that stops in midair. \"The trail belongs to someone the road no longer admits. I hunt what is real. This is real and absent. Move, or help.\"",
+      "choices": [
+        { "label": "Help track the broken scent", "next": "c3_track", "require": { "minDiscipline": 1 }, "locked": "{partner} needs a little more discipline to hold a trail." },
+        { "label": "Fight for the road", "next": "c3_fight" }
+      ]
+    },
+    "c3_track": {
+      "chapter": 3,
+      "area": "Ditch",
+      "speaker": "Garurumon",
+      "text": "{partner} holds still while Garurumon works the air. The scent ends at a lantern slip. Garurumon huffs. \"Filed. Not dead. I can work with filed. Tell Vesper the ditch is clear.\"",
+      "set": { "huntDone": true },
+      "bond": 1,
+      "next": "c3_hub"
+    },
+    "c3_fight": {
+      "chapter": 3,
+      "area": "Ditch",
+      "speaker": "Garurumon",
+      "text": "Garurumon does not posture. The road is narrow and the first strike is already decided.",
+      "needCare": true,
+      "battle": {
+        "foeId": "garurumon",
+        "name": "Garurumon",
+        "hp": 28,
+        "power": 28,
+        "strength": 4,
+        "win": "c3_fight_win",
+        "lose": "c3_fight_lose",
+        "underleveled": "c3_too_small"
+      }
+    },
+    "c3_too_small": {
+      "chapter": 3,
+      "area": "Ditch",
+      "speaker": "Garurumon",
+      "text": "\"Grow first. I do not hunt the unfinished.\"",
+      "next": "c3_hub"
+    },
+    "c3_fight_win": {
+      "chapter": 3,
+      "area": "Ditch",
+      "speaker": "Garurumon",
+      "text": "Garurumon yields the ditch. \"Strong enough. The scent still ends at a blank slip. Winning did not put the name back.\"",
+      "set": { "huntDone": true },
+      "next": "c3_hub"
+    },
+    "c3_fight_lose": {
+      "chapter": 3,
+      "area": "Lantern road",
+      "speaker": "Vesper",
+      "text": "Vesper drags the story out of you in pieces. \"Heal. Then decide if you are hunting or being hunted.\"",
+      "next": "c3_hub"
+    },
+    "c3_shrine": {
+      "chapter": 3,
+      "area": "Closed shrine",
+      "speaker": "Vesper",
+      "text": "The shrine door is shut with a blank slip instead of a lock. Vesper does not tear it. \"Locks can be honest. This is a name pretending to be a rule.\"\n\nInside, someone has left shoes in a neat row. None of them are dusty. None of them have owners the road will admit.",
+      "set": { "sawShrine": true },
+      "next": "c3_hub"
+    },
+    "c3_carry": {
+      "chapter": 3,
+      "area": "Lantern road",
+      "speaker": "{partner}",
+      "text": "You let {partner} carry the smallest live lantern. The flame leans toward {partner}'s face and steadies.",
+      "partner": {
+        "curious": "\"If I walk faster, does the light keep my name, or only my shadow?\"",
+        "gentle": "\"I will not swing it. Light gets nervous when you swing it.\"",
+        "eager": "\"Next post. Then the next. I can count if you count with me.\"",
+        "bold": "\"If the dark asks for my name, it can ask the flame first.\"",
+        "picky": "\"This lantern smells like oil and rain. I prefer oil.\"",
+        "sleepy": "\"Warm. I could carry it with my eyes closed. I will not. Probably.\"",
+        "steady": "\"I have it. Tell me when to stop.\"",
+        "stubborn": "\"I am carrying it. That is not the same as agreeing the road is safe.\""
+      },
+      "bond": 1,
+      "next": "c3_hub"
+    },
+    "c3_leave": {
+      "chapter": 3,
+      "area": "Orchard path",
+      "speaker": "Vesper",
+      "text": "Vesper gives you a live lantern, small enough for {partner} to carry. \"Orchard next. Mira grows fruit that remembers. Do not eat a memory to be polite.\"",
+      "needCare": true,
+      "next": "c4_open"
+    }
+  }
+}

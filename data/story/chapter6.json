@@ -1,0 +1,104 @@
+{
+  "nodes": {
+    "c6_open": {
+      "chapter": 6,
+      "chapterTitle": "Chapter 6: Cloud Shelf",
+      "area": "Cloud Shelf",
+      "speaker": "Senn",
+      "text": "Garudamon meets you above the weather. The filed names move here as cloud: Nim is a low grey bank over Glasswater. Pell is a thin wind that cannot find a letter.\n\n\"I deliver mail. I do not deliver endings. That is higher up, and older, and tired.\"",
+      "next": "c6_clouds"
+    },
+    "c6_clouds": {
+      "chapter": 6,
+      "area": "Cloud Shelf",
+      "speaker": "Senn",
+      "text": "Senn names the banks as you pass. \"That low grey is Nim, still trying to be a laugh. That thin wind is Pell, looking for a letter that already arrived. Weather is a bad filing cabinet. It leaks.\"",
+      "next": "c6_vale"
+    },
+    "c6_vale": {
+      "chapter": 6,
+      "area": "High shelf",
+      "speaker": "Vale",
+      "text": "Magnadramon lies along the shelf like a coastline. \"Do not ask me to choose for you. I have been an ending for other people's stories. It is a dull job. Look at the weather. Then decide what the town can survive.\"",
+      "partner": {
+        "curious": "{partner} watches a cloud try to become a laugh and fail.",
+        "gentle": "{partner} stands close enough that the wind has to go around both of you.",
+        "bold": "{partner} wants a fight the sky cannot give.",
+        "steady": "{partner} waits for your choice without decorating it."
+      },
+      "next": "c6_bondgate"
+    },
+    "c6_bondgate": {
+      "chapter": 6,
+      "area": "High shelf",
+      "speaker": "{partner}",
+      "text": "{partner} stops. The last choice is close enough to touch.",
+      "choices": [
+        { "label": "Ask {partner} to stay for the choice", "next": "c6_lastcare", "require": { "minBond": 3 }, "locked": "{partner} is not sure you have been walking together." },
+        { "label": "Go home and care, then return", "next": "c6_walkback" }
+      ]
+    },
+    "c6_walkback": {
+      "chapter": 6,
+      "area": "Lowtide",
+      "speaker": "{partner}",
+      "text": "{partner} wants food, sleep, and a day that is not made of other people's names. The shelf will wait. Partnership is also a kind of filing: you keep showing up.",
+      "bond": 1,
+      "next": "c6_bondgate"
+    },
+    "c6_choice": {
+      "chapter": 6,
+      "area": "High shelf",
+      "speaker": "Vale",
+      "text": "Three weathers wait. None of them is clean.",
+      "choices": [
+        { "label": "Return every name at once", "next": "end_highwater", "require": { "flag": "beatRook" }, "locked": "Forcing the sky open wants the Registry broken first." },
+        { "label": "Return the names slowly, with the town", "next": "end_ledger", "require": { "flag": "toldVoice", "notFlag": "miraWary" }, "locked": "The slow return needs Palmon's trust and Mira's." },
+        { "label": "Keep the Registry, but let names be borrowed", "next": "end_weather", "require": { "flag": "heardAurel" }, "locked": "This bargain needs Aurel's own words." }
+      ]
+    },
+    "end_highwater": {
+      "chapter": 6,
+      "chapterTitle": "Ending: High Water",
+      "area": "Lowtide",
+      "speaker": "Palmon",
+      "ending": "high-water",
+      "text": "The names come back like a tide that forgot the stairs. Nim stands on the ferry and does not know what day it is. Some Digimon leave, because remembering is a flood.\n\nPalmon writes fast. \"You chose speed. We will live in the splash.\" {partner} stays, wet and certain.",
+      "reward": { "item": "sparkchip", "happiness": 1 },
+      "next": "end_stay"
+    },
+    "end_ledger": {
+      "chapter": 6,
+      "chapterTitle": "Ending: Open Ledger",
+      "area": "Ledger house",
+      "speaker": "Palmon",
+      "ending": "open-ledger",
+      "text": "One name a day. Nim first, because the ferry seat was still warm in the mornings. Lowtide complains about the pace and keeps showing up for it.\n\nPalmon adds {partner} to the margin again. \"Still here. That is the whole trick.\"",
+      "reward": { "item": "glowseed", "happiness": 1 },
+      "next": "end_stay"
+    },
+    "end_weather": {
+      "chapter": 6,
+      "chapterTitle": "Ending: Kept Weather",
+      "area": "Registry",
+      "speaker": "Aurel",
+      "ending": "kept-weather",
+      "text": "The Registry stays. Aurel agrees that a name may be borrowed for a day, then returned if the borrower asks. It is not freedom. It is a door with a clerk beside it.\n\n{partner} dislikes the clerk. {partner} also sleeps. Both facts remain true.",
+      "reward": { "item": "calmribbon" },
+      "next": "end_stay"
+    },
+    "end_stay": {
+      "chapter": 6,
+      "chapterTitle": "After the weather",
+      "area": "Lowtide",
+      "hub": true,
+      "speaker": "Lowtide",
+      "text": "The road is still there. Care for {partner}. The journal keeps what you chose.",
+      "choices": [
+        { "label": "Read the journal", "next": "journal" },
+        { "label": "Walk Lowtide again", "next": "c1_hub" },
+        { "label": "Return to care", "next": "leave_story" }
+      ]
+    }
+  }
+}
