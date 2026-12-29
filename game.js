@@ -97,10 +97,13 @@
     menuList: document.getElementById("menu-list"),
     menuHint: document.getElementById("menu-hint"),
     bagList: document.getElementById("bag-list"),
-    leftBtn: document.getElementById("left-btn"),
-    okBtn: document.getElementById("ok-btn"),
-    rightBtn: document.getElementById("right-btn"),
-    backBtn: document.getElementById("back-btn"),
+    bookGrid: document.getElementById("book-grid"),
+    toast: document.getElementById("toast"),
+    bottomNav: document.getElementById("bottom-nav"),
+    hudHunger: document.getElementById("hud-hunger"),
+    hudHappy: document.getElementById("hud-happy"),
+    hudEnergy: document.getElementById("hud-energy"),
+    hudHealth: document.getElementById("hud-health"),
     meterDiscipline: document.getElementById("meter-discipline"),
     feedView: document.getElementById("feed-view"),
     meatBtn: document.getElementById("meat-btn"),
@@ -153,7 +156,6 @@
     confirmModal: document.getElementById("confirm-modal"),
     confirmYesBtn: document.getElementById("confirm-yes-btn"),
     confirmNoBtn: document.getElementById("confirm-no-btn"),
-    mainControls: document.getElementById("main-controls"),
   };
 
   let collection = loadCollection();
@@ -633,7 +635,62 @@
 
   function hearts(value) {
     const filled = clamp(Math.round(value), 0, 4);
-    return "♥".repeat(filled) + "♡".repeat(4 - filled);
+    return `${filled}/4`;
+  }
+
+  function setFill(el, value) {
+    if (!el) return;
+    el.style.setProperty("--fill", `${clamp(Math.round(value), 0, 4) * 25}%`);
+  }
+
+  function showToast() {
+    if (!els.toast) return;
+    const show = Boolean(state.feedback && now() < state.feedbackUntil && !state.dead);
+    els.toast.classList.toggle("hidden", !show);
+    els.toast.textContent = show ? state.feedback : "";
+  }
+
+  function syncChrome() {
+    const hatched = Boolean(state.hatched && !state.dead);
+    const immersive = mode === "train" || mode === "battle" || mode === "evolve" || mode === "feed" || !state.hatched || state.dead;
+    els.screen.classList.toggle("immersive", immersive);
+    if (els.bottomNav) {
+      els.bottomNav.classList.toggle("hidden", !hatched || immersive);
+      const current = uiScreen === "menu" || uiScreen === "options" || uiScreen === "bag" || uiScreen === "online" || uiScreen === "online-panel" || uiScreen === "install" ? "more" : uiScreen === "home" ? "home" : uiScreen;
+      els.bottomNav.querySelectorAll("button").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.nav === current);
+      });
+    }
+    showToast();
+  }
+
+  function goNav(section) {
+    if (!state.hatched || state.dead || busy()) return;
+    menuIndex = 0;
+    if (section === "home") uiScreen = "home";
+    else if (section === "status") uiScreen = "status";
+    else if (section === "story") {
+      openStory();
+      return;
+    } else if (section === "book") {
+      uiScreen = "book";
+      const ids = rosterIds();
+      const current = ids.indexOf(state.creatureId);
+      bookIndex = current >= 0 ? current : 0;
+    } else if (section === "more") uiScreen = "menu";
+    render();
+  }
+
+  function runCare(action) {
+    if (action === "feed") openFeed();
+    else if (action === "train") startTrain();
+    else if (action === "clean") clean();
+    else if (action === "sleep") sleepNow();
+    else if (action === "lights") toggleLights();
+    else if (action === "heal") heal();
+    else if (action === "scold") scold();
+    else if (action === "praise") praise();
+    else if (action === "battle") startBattle();
   }
 
   function formatAge(ms) {
@@ -946,14 +1003,9 @@
 
   const MENUS = {
     root: [
-      { id: "care", label: "Care" },
-      { id: "status", label: "Status" },
-      { id: "battle", label: "Battle" },
       { id: "bag", label: "Bag" },
-      { id: "book", label: "Book" },
-      { id: "story", label: "Story" },
       { id: "online", label: "Online" },
-      { id: "options", label: "Options" },
+      { id: "options", label: "Settings" },
     ],
     online: [
       { id: "account", label: "Account" },
@@ -1015,7 +1067,6 @@
       render();
       return;
     }
-    if (uiScreen === "home" && state.hatched && !state.dead) uiScreen = "menu";
     const items = currentMenu();
     menuIndex = (menuIndex + delta + items.length) % items.length;
     render();
@@ -1029,14 +1080,14 @@
   }
 
   function closeMenu() {
-    if (uiScreen === "care" || uiScreen === "options" || uiScreen === "online") {
+    if (uiScreen === "options" || uiScreen === "bag") {
       uiScreen = "menu";
       menuIndex = 0;
     } else if (uiScreen === "online-panel") {
       uiScreen = "online";
       menuIndex = 0;
       onlinePanel = "";
-    } else if (uiScreen === "story" || uiScreen === "install") {
+    } else if (uiScreen === "online" || uiScreen === "install") {
       uiScreen = "menu";
       menuIndex = 0;
     } else {
@@ -1059,7 +1110,6 @@
       return;
     }
     if (uiScreen === "home") {
-      openMenu();
       return;
     }
     if (uiScreen === "story") {
@@ -1121,7 +1171,7 @@
 
   function renderMenuList() {
     const items = currentMenu();
-    els.menuTitle.textContent = uiScreen === "care" ? "Care" : uiScreen === "options" ? "Options" : uiScreen === "online" ? "Online" : "Menu";
+    els.menuTitle.textContent = uiScreen === "options" ? "Settings" : uiScreen === "online" ? "Online" : "More";
     const signature = [uiScreen, menuIndex, state.frozen, paceId, musicOn, sfxOn, state.lightsOn, items.map((item) => item.id).join(",")].join("|");
     if (signature === menuSignature && els.menuList.childElementCount === items.length) return;
     menuSignature = signature;
@@ -1258,8 +1308,8 @@
     els.storyHelp.textContent = node.battle && api.atLastLine(node, story)
       ? "A fight is waiting. Tap Continue, or press OK."
       : choices.length
-        ? "Left and Right choose. OK confirms. Tap a choice to take it."
-        : "Tap Continue, or press OK. Back leaves the road for now.";
+        ? "Tap a choice to take it."
+        : "Tap Continue to keep reading.";
     if (signature === storySignature && els.storyChoices.childElementCount === choices.length) {
       updateStoryChoiceCue();
       return;
@@ -1427,7 +1477,7 @@
   function renderInstall() {
     const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
     if (standalone) els.installStatus.textContent = "This copy is already running from the home screen.";
-    else if (deferredInstall) els.installStatus.textContent = "This browser can install the app. OK starts it.";
+    else if (deferredInstall) els.installStatus.textContent = "This browser can install the app. Tap Install to start.";
     else els.installStatus.textContent = "Use the steps below. The Install button appears when the browser offers it.";
   }
 
@@ -1448,7 +1498,7 @@
     const raised = Boolean(collection.raised[id]);
     const met = Boolean(collection.met[id]);
     const known = raised || met;
-    els.bookProgress.textContent = `${discoveredCount()} / ${ids.length} · ${bookIndex + 1}/${ids.length}`;
+    els.bookProgress.textContent = `${discoveredCount()} / ${ids.length} found`;
     els.bookSprite.classList.toggle("unknown", !known);
     if (!known) {
       els.bookSprite.classList.remove("anim-ready");
@@ -1457,6 +1507,7 @@
       els.bookStage.textContent = stageInfo(creature.stage).label;
       els.bookFlags.textContent = "Not raised or met yet.";
       els.bookBlurb.textContent = "Raise or battle this Digimon to fill the page.";
+      renderBookGrid();
       return;
     }
     paintSprite(els.bookSprite, creature);
@@ -1466,7 +1517,42 @@
     if (raised) flags.push("Raised");
     if (met) flags.push("Met");
     els.bookFlags.textContent = flags.join(" · ");
-    els.bookBlurb.textContent = creature.blurb || "A partner from this handheld's records.";
+    els.bookBlurb.textContent = creature.blurb || "A partner from this collection.";
+    renderBookGrid();
+  }
+
+  let bookGridSignature = "";
+
+  function renderBookGrid() {
+    if (!els.bookGrid) return;
+    const ids = rosterIds();
+    const signature = [bookIndex, ids.map((id) => `${id}:${collection.raised[id] ? 1 : 0}${collection.met[id] ? 1 : 0}`).join(",")].join("|");
+    if (signature === bookGridSignature && els.bookGrid.childElementCount === ids.length) return;
+    bookGridSignature = signature;
+    els.bookGrid.innerHTML = "";
+    ids.forEach((id, index) => {
+      const creature = creatureById(id);
+      const known = Boolean(collection.raised[id] || collection.met[id]);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "book-cell" + (known ? "" : " unknown") + (index === bookIndex ? " active" : "");
+      btn.setAttribute("aria-label", known ? creature.name : "Unknown partner");
+      const sprite = document.createElement("div");
+      sprite.className = "sprite mini" + (known ? "" : " unknown");
+      if (known) {
+        paintSprite(sprite, creature);
+        ensureSprite("book-" + id, sprite, id, { loop: "idle" });
+      }
+      const label = document.createElement("span");
+      label.textContent = known ? creature.name : "???";
+      btn.appendChild(sprite);
+      btn.appendChild(label);
+      btn.addEventListener("click", () => {
+        bookIndex = index;
+        renderBook();
+      });
+      els.bookGrid.appendChild(btn);
+    });
   }
 
   function renderBag() {
@@ -3059,6 +3145,12 @@
       els.meterDiscipline.textContent = hearts(state.discipline);
       els.meterEnergy.textContent = hearts(state.energy);
       els.meterHealth.textContent = hearts(state.health);
+      setFill(document.querySelector('[data-meter="hunger"]'), state.hunger);
+      setFill(document.querySelector('[data-meter="strength"]'), state.strengthHearts);
+      setFill(document.querySelector('[data-meter="happy"]'), state.happiness);
+      setFill(document.querySelector('[data-meter="discipline"]'), state.discipline);
+      setFill(document.querySelector('[data-meter="energy"]'), state.energy);
+      setFill(document.querySelector('[data-meter="health"]'), state.health);
       els.weight.textContent = weightLabel();
       els.power.textContent = String(currentPower());
       els.effort.textContent = `${Math.floor(state.effort / 4)} / ${state.stageTrain}`;
@@ -3103,12 +3195,14 @@
       els.petStage.textContent = stageInfo(creature.stage).label;
       els.petQuirk.textContent = personalityInfo().name;
       els.petStatus.textContent = conditionStatus();
-      const showFeedback = state.feedback && now() < state.feedbackUntil;
-      els.petFeedback.hidden = !showFeedback;
-      els.petFeedback.textContent = showFeedback ? state.feedback : "";
+      setFill(els.hudHunger, state.hunger);
+      setFill(els.hudHappy, state.happiness);
+      setFill(els.hudEnergy, state.energy);
+      setFill(els.hudHealth, state.health);
+      els.petFeedback.hidden = true;
       els.callBadge.classList.toggle("hidden", !state.calling);
       els.sleepBadge.classList.toggle("hidden", !state.sleeping || state.frozen);
-      els.menuHint.textContent = state.frozen ? "Frozen. Options can thaw." : "OK opens the menu.";
+      if (els.menuHint) els.menuHint.textContent = state.frozen ? "Frozen. Settings can thaw." : "";
       els.messRow.innerHTML = "";
       for (let i = 0; i < state.mess; i += 1) {
         const dot = document.createElement("span");
@@ -3119,7 +3213,8 @@
 
     els.screen.classList.toggle("lights-off", Boolean(hatched && !state.lightsOn && !state.dead));
     els.screen.classList.toggle("frozen", Boolean(state.frozen && !state.dead));
-    els.mainControls.classList.toggle("hidden", mode === "train" || mode === "battle" || mode === "evolve" || mode === "feed");
+    els.screen.classList.toggle("sleeping", Boolean(hatched && state.sleeping && !state.dead));
+    syncChrome();
     syncAnims();
   }
 
@@ -3150,13 +3245,22 @@
   els.meatBtn.addEventListener("click", feedMeat);
   els.proteinBtn.addEventListener("click", feedProtein);
   els.feedCancelBtn.addEventListener("click", closeFeed);
-  els.leftBtn.addEventListener("click", () => moveMenu(-1));
-  els.rightBtn.addEventListener("click", () => moveMenu(1));
-  els.okBtn.addEventListener("click", confirmMenu);
-  els.backBtn.addEventListener("click", () => {
-    if (mode === "feed") closeFeed();
-    else closeMenu();
+  document.querySelectorAll("[data-care]").forEach((btn) => {
+    btn.addEventListener("click", () => runCare(btn.dataset.care));
   });
+  document.querySelectorAll("[data-nav]").forEach((btn) => {
+    btn.addEventListener("click", () => goNav(btn.dataset.nav));
+  });
+  document.querySelectorAll(".page-back").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (mode === "feed") closeFeed();
+      else closeMenu();
+    });
+  });
+  const eggPrev = document.getElementById("egg-prev");
+  const eggNext = document.getElementById("egg-next");
+  if (eggPrev) eggPrev.addEventListener("click", () => cycleEgg(-1));
+  if (eggNext) eggNext.addEventListener("click", () => cycleEgg(1));
   els.trainStopBtn.addEventListener("click", stopTrainMarker);
   els.battleAttackBtn.addEventListener("click", () => playerMove("attack"));
   els.battleGuardBtn.addEventListener("click", () => playerMove("guard"));

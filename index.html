@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#1d2d4d" />
+  <meta name="theme-color" content="#142033" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="V-Pet" />
@@ -14,204 +14,270 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="shell">
-    <header class="top">
-      <p class="eyebrow">Browser V-Pet</p>
-      <h1>Digimon V-Pet</h1>
-      <p class="sub">One partner, a small handheld, and a care loop that keeps going.</p>
-    </header>
-
-    <section class="device" aria-live="polite">
-      <div class="bezel">
-        <div class="screen" id="screen">
-          <div id="egg-view" class="view">
-            <div class="egg" id="egg-shell" aria-hidden="true"></div>
-            <p id="egg-name" class="pet-name">Plain Egg</p>
-            <p id="egg-hint" class="status">A Digi-Egg is waiting.</p>
-            <p id="egg-help" class="menu-hint">Left and Right change the egg. OK hatches.</p>
-            <button id="hatch-btn" type="button">Hatch</button>
-          </div>
-
-          <div id="pet-view" class="view hidden">
-            <div class="pet-top">
-              <span id="call-badge" class="call-badge hidden" aria-label="Calling for attention">CALL</span>
-              <span id="sleep-badge" class="sleep-badge hidden">Zzz</span>
-            </div>
-            <div id="sprite" class="sprite" aria-hidden="true"></div>
-            <div id="mess-row" class="mess-row" aria-hidden="true"></div>
-            <p id="pet-name" class="pet-name">Botamon</p>
-            <p id="pet-stage" class="pet-stage">Baby</p>
-            <p id="pet-quirk" class="pet-quirk">Curious</p>
-            <p id="pet-status" class="status">Just hatched.</p>
-            <p id="pet-feedback" class="feedback" hidden></p>
-            <p id="menu-hint" class="menu-hint">Menu: Care</p>
-          </div>
-
-          <div id="status-view" class="view hidden">
-            <p class="panel-title">Status</p>
-            <div class="meters">
-              <div class="meter"><span>Hunger</span><span id="meter-hunger" class="hearts"></span></div>
-              <div class="meter"><span>Strength</span><span id="meter-strength" class="hearts"></span></div>
-              <div class="meter"><span>Happy</span><span id="meter-happy" class="hearts"></span></div>
-              <div class="meter"><span>Discipline</span><span id="meter-discipline" class="hearts"></span></div>
-              <div class="meter"><span>Energy</span><span id="meter-energy" class="hearts"></span></div>
-              <div class="meter"><span>Health</span><span id="meter-health" class="hearts"></span></div>
-            </div>
-            <dl class="stats">
-              <div><dt>Weight</dt><dd id="stat-weight">0g</dd></div>
-              <div><dt>Power</dt><dd id="stat-power">0</dd></div>
-              <div><dt>Effort</dt><dd id="stat-effort">0</dd></div>
-              <div><dt>Mistakes</dt><dd id="stat-mistakes">0</dd></div>
-              <div><dt>Win %</dt><dd id="stat-battles">0%</dd></div>
-              <div><dt>Age</dt><dd id="stat-age">0m</dd></div>
-            </dl>
-            <p id="condition-line" class="condition-line"></p>
-            <p id="quirk-line" class="condition-line"></p>
-          </div>
-
-          <div id="book-view" class="view hidden">
-            <p class="panel-title">Book</p>
-            <p id="book-progress" class="status">0 / 32</p>
-            <div id="book-sprite" class="sprite mini" aria-hidden="true"></div>
-            <p id="book-name" class="pet-name">???</p>
-            <p id="book-stage" class="pet-stage">Unknown</p>
-            <p id="book-flags" class="status">Not met yet.</p>
-            <p id="book-blurb" class="status">Raise or battle this Digimon to fill the page.</p>
-            <p class="menu-hint">Left and Right browse. Progress stays after a new egg.</p>
-          </div>
-
-          <div id="menu-view" class="view hidden">
-            <p class="panel-title" id="menu-title">Care</p>
-            <ul id="menu-list" class="menu-list"></ul>
-            <p id="menu-help" class="status">Left and Right change the choice. OK confirms.</p>
-          </div>
-
-          <div id="feed-view" class="view hidden">
-            <p class="panel-title">Feed</p>
-            <p class="status">Meat fills hunger. Protein fills strength.</p>
-            <div class="feed-choices">
-              <button id="meat-btn" type="button">Meat</button>
-              <button id="protein-btn" type="button">Protein</button>
-              <button id="feed-cancel-btn" type="button" class="ghost-ink">Back</button>
-            </div>
-          </div>
-
-          <div id="bag-view" class="view hidden">
-            <p class="panel-title">Bag</p>
-            <ul id="bag-list" class="menu-list"></ul>
-            <p id="bag-help" class="status">Items unlock special evolution routes.</p>
-          </div>
-
-          <div id="train-view" class="view hidden">
-            <p class="panel-title">Training</p>
-            <div id="train-sprite" class="sprite" aria-hidden="true"></div>
-            <p id="train-round" class="status">Stop the marker in the green zone.</p>
-            <div class="timing-track" id="timing-track" aria-hidden="true">
-              <div id="timing-zone" class="timing-zone"></div>
-              <div id="timing-marker" class="timing-marker"></div>
-            </div>
-            <p id="train-score" class="status">Hits: 0 / 3</p>
-            <button id="train-stop-btn" type="button">Stop!</button>
-          </div>
-
-          <div id="battle-view" class="view hidden">
-            <p class="panel-title">Battle</p>
-            <div class="battle-row">
-              <div>
-                <div id="battle-player-sprite" class="sprite mini" aria-hidden="true"></div>
-                <p id="battle-player-name" class="mini-name">You</p>
-                <div class="hp-bar"><span id="battle-player-hp"></span></div>
-                <p id="battle-player-hp-text" class="hp-text">0</p>
-              </div>
-              <p class="vs">VS</p>
-              <div>
-                <div id="battle-enemy-sprite" class="sprite mini" aria-hidden="true"></div>
-                <p id="battle-enemy-name" class="mini-name">Foe</p>
-                <div class="hp-bar enemy"><span id="battle-enemy-hp"></span></div>
-                <p id="battle-enemy-hp-text" class="hp-text">0</p>
-              </div>
-            </div>
-            <p id="battle-log" class="status">Choose a move.</p>
-            <div class="battle-moves">
-              <button id="battle-attack-btn" type="button">Attack</button>
-              <button id="battle-guard-btn" type="button">Guard</button>
-              <button id="battle-burst-btn" type="button">Burst</button>
-            </div>
-          </div>
-
-          <div id="evolve-view" class="view hidden">
-            <p class="panel-title">Evolution</p>
-            <div id="evolve-sprite" class="sprite" aria-hidden="true"></div>
-            <p id="evolve-text" class="status">Evolved!</p>
-            <button id="evolve-ok-btn" type="button">Continue</button>
-          </div>
-
-          <div id="online-view" class="view hidden">
-            <p class="panel-title" id="online-title">Online</p>
-            <p id="online-status" class="status">Checking the server.</p>
-            <ul id="online-list" class="menu-list"></ul>
-            <div id="online-form" class="online-form hidden">
-              <input id="online-input" type="text" maxlength="24" autocomplete="off" />
-              <button id="online-submit" type="button">OK</button>
-            </div>
-            <div id="visit-sprite" class="sprite mini hidden" aria-hidden="true"></div>
-            <p id="online-detail" class="status"></p>
-          </div>
-
-          <div id="story-view" class="view hidden">
-            <p class="panel-title" id="story-chapter">Story</p>
-            <p id="story-area" class="story-area">Lowtide</p>
-            <div id="story-sprite" class="sprite story-sprite" aria-hidden="true"></div>
-            <p id="story-cast" class="story-cast" hidden></p>
-            <p id="story-speaker" class="story-speaker" hidden></p>
-            <p id="story-text" class="story-text"></p>
-            <p id="story-partner" class="story-partner" hidden></p>
-            <button id="story-continue" type="button">Continue</button>
-            <ul id="story-choices" class="menu-list"></ul>
-            <p id="story-more" class="story-more hidden">More choices below. Scroll the list.</p>
-            <p id="story-help" class="status">Tap Continue, or press OK. Back leaves the road for now.</p>
-          </div>
-
-          <div id="install-view" class="view hidden">
-            <p class="panel-title">Install</p>
-            <p id="install-status" class="status">Checking this browser.</p>
-            <p class="status">Android: open the browser menu and choose Install app or Add to Home screen.</p>
-            <p class="status">iPhone: tap Share, then Add to Home Screen. Open the icon after that.</p>
-            <p class="status">Home-screen widgets are not available to this web app. Shortcuts can open Story or Care after install.</p>
-            <button id="install-btn" type="button">Install</button>
-          </div>
-
-          <div id="death-view" class="view hidden">
-            <div id="death-sprite" class="sprite" aria-hidden="true"></div>
-            <p class="panel-title">Goodbye</p>
-            <p id="death-text" class="status">Your pet passed away.</p>
-            <button id="death-egg-btn" type="button">New Egg</button>
-          </div>
-        </div>
+  <div class="app" id="screen">
+    <div id="egg-view" class="view egg-view">
+      <div class="habitat habitat-nest" aria-hidden="true">
+        <div class="sky"></div>
+        <div class="sun"></div>
+        <div class="hill hill-back"></div>
+        <div class="hill hill-front"></div>
       </div>
-
-      <div class="controls" id="main-controls">
-        <button id="left-btn" type="button" aria-label="Previous">◀</button>
-        <button id="ok-btn" type="button">OK</button>
-        <button id="right-btn" type="button" aria-label="Next">▶</button>
-        <button id="back-btn" type="button">Back</button>
-      </div>
-      <p class="pad-help">Arrows move, Enter confirms, Esc goes back.</p>
-    </section>
-
-    <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
-      <div class="modal-card">
-        <p id="confirm-title">Start a new egg?</p>
-        <p>This will wipe the current pet and its save.</p>
-        <div class="modal-actions">
-          <button id="confirm-no-btn" type="button" class="ghost">Cancel</button>
-          <button id="confirm-yes-btn" type="button">Wipe pet</button>
+      <div class="egg-stage">
+        <p class="eyebrow">Choose an egg</p>
+        <div class="egg-picker">
+          <button id="egg-prev" type="button" class="icon-btn" aria-label="Previous egg">‹</button>
+          <div class="egg" id="egg-shell" aria-hidden="true"></div>
+          <button id="egg-next" type="button" class="icon-btn" aria-label="Next egg">›</button>
         </div>
+        <p id="egg-name" class="pet-name">Plain Egg</p>
+        <p id="egg-hint" class="status">A Digi-Egg is waiting.</p>
+        <button id="hatch-btn" type="button" class="primary-btn">Hatch</button>
       </div>
     </div>
 
-    <p class="note">Sprites come from the animation set in this repo. <a href="assets/animations/gallery.html">View all animations</a> · <a href="docs/vpet-research.md">Care research</a></p>
-  </main>
+    <div id="pet-view" class="view home-view hidden">
+      <div class="habitat" aria-hidden="true">
+        <div class="sky"></div>
+        <div class="sun"></div>
+        <div class="cloud cloud-a"></div>
+        <div class="cloud cloud-b"></div>
+        <div class="hill hill-back"></div>
+        <div class="hill hill-front"></div>
+        <div class="reeds"></div>
+      </div>
+      <header class="hud">
+        <div>
+          <p id="pet-name" class="pet-name">Botamon</p>
+          <p class="hud-meta"><span id="pet-stage">Baby</span> · <span id="pet-quirk">Curious</span></p>
+        </div>
+        <div class="hud-badges">
+          <span id="call-badge" class="call-badge hidden">Needs you</span>
+          <span id="sleep-badge" class="sleep-badge hidden">Asleep</span>
+        </div>
+      </header>
+      <div class="hud-stats" aria-label="Partner stats">
+        <div class="hud-stat"><span>Hunger</span><i id="hud-hunger"></i></div>
+        <div class="hud-stat"><span>Happy</span><i id="hud-happy"></i></div>
+        <div class="hud-stat"><span>Energy</span><i id="hud-energy"></i></div>
+        <div class="hud-stat"><span>Health</span><i id="hud-health"></i></div>
+      </div>
+      <div class="habitat-pet">
+        <div id="sprite" class="sprite pet-sprite" aria-hidden="true"></div>
+        <div id="mess-row" class="mess-row" aria-hidden="true"></div>
+      </div>
+      <p id="pet-status" class="home-status">Just hatched.</p>
+      <p id="pet-feedback" class="feedback hidden" hidden></p>
+      <p id="menu-hint" class="sr-only">Care actions are on the home screen.</p>
+      <div class="care-dock" aria-label="Care actions">
+        <button type="button" class="care-btn" data-care="feed"><span class="care-icon" aria-hidden="true">🍖</span><span>Feed</span></button>
+        <button type="button" class="care-btn" data-care="train"><span class="care-icon" aria-hidden="true">◎</span><span>Train</span></button>
+        <button type="button" class="care-btn" data-care="clean"><span class="care-icon" aria-hidden="true">✦</span><span>Clean</span></button>
+        <button type="button" class="care-btn" data-care="sleep"><span class="care-icon" aria-hidden="true">☾</span><span>Sleep</span></button>
+        <button type="button" class="care-btn" data-care="heal"><span class="care-icon" aria-hidden="true">✚</span><span>Heal</span></button>
+        <button type="button" class="care-btn" data-care="praise"><span class="care-icon" aria-hidden="true">♡</span><span>Praise</span></button>
+        <button type="button" class="care-btn" data-care="lights"><span class="care-icon" aria-hidden="true">☀</span><span>Lights</span></button>
+        <button type="button" class="care-btn" data-care="battle"><span class="care-icon" aria-hidden="true">⚔</span><span>Battle</span></button>
+      </div>
+    </div>
+
+    <div id="status-view" class="view panel-view hidden">
+      <header class="page-head">
+        <button type="button" class="icon-btn page-back" aria-label="Back to home">‹</button>
+        <h2 class="panel-title">Status</h2>
+      </header>
+      <div class="meters">
+        <div class="meter"><span>Hunger</span><b id="meter-hunger"></b><i data-meter="hunger"></i></div>
+        <div class="meter"><span>Strength</span><b id="meter-strength"></b><i data-meter="strength"></i></div>
+        <div class="meter"><span>Happy</span><b id="meter-happy"></b><i data-meter="happy"></i></div>
+        <div class="meter"><span>Discipline</span><b id="meter-discipline"></b><i data-meter="discipline"></i></div>
+        <div class="meter"><span>Energy</span><b id="meter-energy"></b><i data-meter="energy"></i></div>
+        <div class="meter"><span>Health</span><b id="meter-health"></b><i data-meter="health"></i></div>
+      </div>
+      <dl class="stats">
+        <div><dt>Weight</dt><dd id="stat-weight">0g</dd></div>
+        <div><dt>Power</dt><dd id="stat-power">0</dd></div>
+        <div><dt>Effort</dt><dd id="stat-effort">0</dd></div>
+        <div><dt>Mistakes</dt><dd id="stat-mistakes">0</dd></div>
+        <div><dt>Win %</dt><dd id="stat-battles">0%</dd></div>
+        <div><dt>Age</dt><dd id="stat-age">0m</dd></div>
+      </dl>
+      <p id="condition-line" class="condition-line"></p>
+      <p id="quirk-line" class="condition-line"></p>
+      <button type="button" class="secondary-btn" data-care="scold">Scold a false call</button>
+    </div>
+
+    <div id="book-view" class="view panel-view hidden">
+      <header class="page-head">
+        <button type="button" class="icon-btn page-back" aria-label="Back to home">‹</button>
+        <h2 class="panel-title">Collection</h2>
+      </header>
+      <p id="book-progress" class="status">0 / 32</p>
+      <div class="book-detail">
+        <div id="book-sprite" class="sprite mini" aria-hidden="true"></div>
+        <div>
+          <p id="book-name" class="pet-name">???</p>
+          <p id="book-stage" class="pet-stage">Unknown</p>
+          <p id="book-flags" class="status">Not met yet.</p>
+          <p id="book-blurb" class="status">Raise or battle this Digimon to fill the page.</p>
+        </div>
+      </div>
+      <div id="book-grid" class="book-grid"></div>
+    </div>
+
+    <div id="menu-view" class="view panel-view hidden">
+      <header class="page-head">
+        <button type="button" class="icon-btn page-back" aria-label="Back">‹</button>
+        <h2 class="panel-title" id="menu-title">More</h2>
+      </header>
+      <ul id="menu-list" class="menu-list"></ul>
+      <p id="menu-help" class="sr-only">Tap a row to open it.</p>
+    </div>
+
+    <div id="feed-view" class="view panel-view hidden">
+      <header class="page-head">
+        <button id="feed-cancel-btn" type="button" class="icon-btn" aria-label="Back to home">‹</button>
+        <h2 class="panel-title">Feed</h2>
+      </header>
+      <p class="status">Meat fills hunger. Protein fills strength.</p>
+      <div class="feed-choices">
+        <button id="meat-btn" type="button" class="choice-card"><strong>Meat</strong><span>Hunger and a little happiness</span></button>
+        <button id="protein-btn" type="button" class="choice-card"><strong>Protein</strong><span>Strength and energy</span></button>
+      </div>
+    </div>
+
+    <div id="bag-view" class="view panel-view hidden">
+      <header class="page-head">
+        <button type="button" class="icon-btn page-back" aria-label="Back">‹</button>
+        <h2 class="panel-title">Bag</h2>
+      </header>
+      <ul id="bag-list" class="menu-list"></ul>
+      <p id="bag-help" class="status">Items unlock special evolution routes.</p>
+    </div>
+
+    <div id="train-view" class="view panel-view hidden">
+      <h2 class="panel-title">Training</h2>
+      <div id="train-sprite" class="sprite train-sprite" aria-hidden="true"></div>
+      <p id="train-round" class="status">Stop the marker in the green zone.</p>
+      <div class="timing-track" id="timing-track" aria-hidden="true">
+        <div id="timing-zone" class="timing-zone"></div>
+        <div id="timing-marker" class="timing-marker"></div>
+      </div>
+      <p id="train-score" class="status">Hits: 0 / 3</p>
+      <button id="train-stop-btn" type="button" class="primary-btn">Stop</button>
+    </div>
+
+    <div id="battle-view" class="view battle-view hidden">
+      <div class="battle-sky" aria-hidden="true"></div>
+      <h2 class="panel-title">Battle</h2>
+      <div class="battle-row">
+        <div class="fighter">
+          <div id="battle-player-sprite" class="sprite battle-sprite" aria-hidden="true"></div>
+          <p id="battle-player-name" class="mini-name">You</p>
+          <div class="hp-bar"><span id="battle-player-hp"></span></div>
+          <p id="battle-player-hp-text" class="hp-text">0</p>
+        </div>
+        <p class="vs">VS</p>
+        <div class="fighter">
+          <div id="battle-enemy-sprite" class="sprite battle-sprite" aria-hidden="true"></div>
+          <p id="battle-enemy-name" class="mini-name">Foe</p>
+          <div class="hp-bar enemy"><span id="battle-enemy-hp"></span></div>
+          <p id="battle-enemy-hp-text" class="hp-text">0</p>
+        </div>
+      </div>
+      <p id="battle-log" class="battle-log">Choose a move.</p>
+      <div class="battle-moves">
+        <button id="battle-attack-btn" type="button">Attack</button>
+        <button id="battle-guard-btn" type="button">Guard</button>
+        <button id="battle-burst-btn" type="button">Burst</button>
+      </div>
+    </div>
+
+    <div id="evolve-view" class="view panel-view evolve-view hidden">
+      <h2 class="panel-title">Evolution</h2>
+      <div id="evolve-sprite" class="sprite pet-sprite" aria-hidden="true"></div>
+      <p id="evolve-text" class="status">Evolved!</p>
+      <button id="evolve-ok-btn" type="button" class="primary-btn">Continue</button>
+    </div>
+
+    <div id="online-view" class="view panel-view hidden">
+      <header class="page-head">
+        <button type="button" class="icon-btn page-back" aria-label="Back">‹</button>
+        <h2 class="panel-title" id="online-title">Online</h2>
+      </header>
+      <p id="online-status" class="status">Checking the server.</p>
+      <ul id="online-list" class="menu-list"></ul>
+      <div id="online-form" class="online-form hidden">
+        <input id="online-input" type="text" maxlength="24" autocomplete="off" />
+        <button id="online-submit" type="button" class="primary-btn">Send</button>
+      </div>
+      <div id="visit-sprite" class="sprite mini hidden" aria-hidden="true"></div>
+      <p id="online-detail" class="status"></p>
+    </div>
+
+    <div id="story-view" class="view story-view hidden">
+      <header class="story-head">
+        <button type="button" class="icon-btn page-back" aria-label="Leave the story">‹</button>
+        <div>
+          <p class="panel-title" id="story-chapter">Story</p>
+          <p id="story-area" class="story-area">Lowtide</p>
+        </div>
+      </header>
+      <div class="story-stage">
+        <div id="story-sprite" class="sprite story-sprite" aria-hidden="true"></div>
+      </div>
+      <div class="story-panel">
+        <p id="story-cast" class="story-cast" hidden></p>
+        <p id="story-speaker" class="story-speaker" hidden></p>
+        <p id="story-text" class="story-text"></p>
+        <p id="story-partner" class="story-partner" hidden></p>
+        <button id="story-continue" type="button" class="primary-btn">Continue</button>
+        <ul id="story-choices" class="menu-list"></ul>
+        <p id="story-more" class="story-more hidden">More choices below. Scroll the list.</p>
+        <p id="story-help" class="sr-only">Tap Continue, or tap a choice.</p>
+      </div>
+    </div>
+
+    <div id="install-view" class="view panel-view hidden">
+      <header class="page-head">
+        <button type="button" class="icon-btn page-back" aria-label="Back">‹</button>
+        <h2 class="panel-title">Install</h2>
+      </header>
+      <p id="install-status" class="status">Checking this browser.</p>
+      <p class="status">Android: open the browser menu and choose Install app or Add to Home screen.</p>
+      <p class="status">iPhone: tap Share, then Add to Home Screen. Open the icon after that.</p>
+      <p class="status">Home-screen widgets are not available to this web app. Shortcuts can open Story or Care after install.</p>
+      <button id="install-btn" type="button" class="primary-btn">Install</button>
+    </div>
+
+    <div id="death-view" class="view panel-view hidden">
+      <div id="death-sprite" class="sprite pet-sprite" aria-hidden="true"></div>
+      <h2 class="panel-title">Goodbye</h2>
+      <p id="death-text" class="status">Your pet passed away.</p>
+      <button id="death-egg-btn" type="button" class="primary-btn">New Egg</button>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Main sections">
+      <button type="button" data-nav="home"><span>⌂</span>Home</button>
+      <button type="button" data-nav="status"><span>▣</span>Status</button>
+      <button type="button" data-nav="story"><span>✎</span>Story</button>
+      <button type="button" data-nav="book"><span>▦</span>Book</button>
+      <button type="button" data-nav="more"><span>☰</span>More</button>
+    </nav>
+  </div>
+
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <p id="confirm-title">Start a new egg?</p>
+      <p>This will wipe the current pet and its save.</p>
+      <div class="modal-actions">
+        <button id="confirm-no-btn" type="button" class="secondary-btn">Cancel</button>
+        <button id="confirm-yes-btn" type="button" class="primary-btn">Wipe pet</button>
+      </div>
+    </div>
+  </div>
+
   <script src="config.js"></script>
   <script>
     (function () {
@@ -232,8 +298,7 @@
       script.src = "game.js";
       document.body.appendChild(script);
     }).catch(function () {
-      var note = document.querySelector(".note");
-      if (note) note.textContent = "Could not load Digimon data. Serve this folder over HTTP and reload.";
+      document.body.insertAdjacentHTML("beforeend", "<p class='boot-error'>Could not load Digimon data. Serve this folder over HTTP and reload.</p>");
     });
   </script>
 </body>

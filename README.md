@@ -20,11 +20,11 @@ This repo publishes the playable site, the JSON roster, the animation set in `as
 
 Hatch an egg, care for one partner, and keep the save in this browser.
 
-The handheld screen shows the pet. OK opens a compact menu. Left and Right change the highlighted choice. Back returns. Arrow keys, Enter, and Esc do the same thing. Book opens the collection. Story opens the Lowtide road. On the egg screen, Left and Right choose an unlocked egg.
+The home screen shows the partner in a habitat. Care buttons sit under the pet. The bottom bar opens Status, Story, Collection, and More. Arrow keys, Enter, and Esc still work. On the egg screen, the side buttons change the egg and Hatch starts the partner.
 
 ## Story
 
-Story is a six-chapter road through Lowtide, Glasswater, the Lantern Road, the Orchard, the Quiet Registry, and the Cloud Shelf. Scenes are stored in `data/story/`. The handheld shows the speaking character, keeps narration unlabeled, and lets you tap Continue. Progress lives with the collection, so it survives a new egg, and it travels with export, import, and cloud save. The partner's personality changes what they say and want. Care, bond, and growth open or close choices. Story fights use the normal battle screen. The road has three endings.
+Story is a six-chapter road through Lowtide, Glasswater, the Lantern Road, the Orchard, the Quiet Registry, and the Cloud Shelf. Scenes are stored in `data/story/`. The story view shows the speaking character, keeps narration unlabeled, and lets you tap Continue. Progress lives with the collection, so it survives a new egg, and it travels with export, import, and cloud save. The partner's personality changes what they say and want. Care, bond, and growth open or close choices. Story fights use the normal battle screen. The road has three endings.
 
 ## Install
 
@@ -141,7 +141,7 @@ These are built and need the optional server:
 - Leaderboards / rankings, scored from the uploaded cloud save.
 - Shared or asynchronous care events: snack, cheer, and clean gifts.
 
-Open Online on the handheld. The first visit creates a device account, a friend code, and a recovery code. There is no password. Rankings, trades, and visits use the cloud save. There is no free-text public chat.
+Open More, then Online. The first visit creates a device account, a friend code, and a recovery code. There is no password. Rankings, trades, and visits use the cloud save. There is no free-text public chat.
 
 ## Run the server locally
 
