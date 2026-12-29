@@ -131,8 +131,36 @@ body {
     0 0 0 3px rgba(240, 180, 41, 0.45);
 }
 
-.sprite[data-stage="baby1"] { width: 68px; height: 74px; }
-.sprite.mini[data-stage="baby1"] { width: 48px; height: 52px; }
+.sprite[data-stage="baby"] { width: 68px; height: 74px; }
+.sprite.mini[data-stage="baby"] { width: 48px; height: 52px; }
+
+.sprite.anim-ready,
+.sprite.anim-ready[data-shape],
+.sprite.anim-ready[data-stage] {
+  width: 160px;
+  height: 140px;
+  background: none !important;
+  box-shadow: none;
+  border-radius: 0;
+  outline: none;
+  transform: none;
+}
+
+.sprite.mini.anim-ready,
+.sprite.mini.anim-ready[data-shape],
+.sprite.mini.anim-ready[data-stage] {
+  width: 96px;
+  height: 84px;
+}
+
+.sprite.anim-ready::before,
+.sprite.anim-ready::after {
+  display: none;
+}
+
+.note a {
+  color: #d7e3f7;
+}
 
 .sprite:not(.has-sprite)::before,
 .sprite:not(.has-sprite)::after {
@@ -161,10 +189,15 @@ body {
   border-radius: 0 0 12px 12px;
 }
 
-.sprite[data-shape="crest"]:not(.has-sprite),
-.sprite[data-shape="crown"]:not(.has-sprite) {
+.sprite[data-shape="crest"]:not(.has-sprite):not(.anim-ready),
+.sprite[data-shape="crown"]:not(.has-sprite):not(.anim-ready) {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+
+.sprite.anim-ready:not(.has-sprite)::before,
+.sprite.anim-ready:not(.has-sprite)::after {
+  display: none;
 }
 
 .pet-top {
@@ -434,6 +467,18 @@ button.ghost {
   .top h1 { font-size: 1.85rem; }
   .sprite { width: 84px; height: 94px; }
   .egg { width: 84px; height: 96px; }
+  .sprite.anim-ready,
+  .sprite.anim-ready[data-shape],
+  .sprite.anim-ready[data-stage] {
+    width: 192px;
+    height: 168px;
+  }
+  .sprite.mini.anim-ready,
+  .sprite.mini.anim-ready[data-shape],
+  .sprite.mini.anim-ready[data-stage] {
+    width: 112px;
+    height: 98px;
+  }
 }
 
 @media (max-width: 380px) {

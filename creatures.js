@@ -1,15 +1,19 @@
 /**
  * Creature roster and evolution tree.
  *
- * Edit this file to change names, colors, placeholder shapes, evolution rules,
- * stage timing, or battle opponents. Game logic reads from window.VPET_DATA.
+ * Edit this file to change names, evolution rules, stage timing, or battle
+ * opponents. Game logic reads from window.VPET_DATA.
  *
- * Each creature can later point at a sprite image:
- *   sprite: "sprites/example.png"
- * Leave sprite as "" to keep the CSS geometric placeholder.
+ * Species ids match assets/animations/index.json so the player can load
+ * the matching sheets. If a sheet fails, the game falls back to the CSS
+ * placeholder using `color` and `shape`.
+ *
+ * Stages follow the animation set: baby, rookie, champion, ultimate.
+ * Each starter has one usual line.
  *
  * Evolution rules are checked in order. The first matching rule wins.
- * Always end a list with a fallback rule that has only `to`.
+ * Always end a list with a fallback rule that has only `to`, or `to` plus
+ * `minAgeMs` if a neglected pet should wait longer before growing.
  *
  * Rule fields (all optional except `to`):
  *   maxCareMistakes, minCareMistakes
@@ -18,423 +22,132 @@
  *   minWinRate         0-1, ignored until at least one battle
  *   minBattles         total battles fought
  *   maxWeight, minWeight
+ *   minAgeMs           extra stage time before this rule can match
  */
 (function (root) {
   const STAGES = {
     egg: { id: "egg", label: "Egg", order: 0, durationMs: 0, canBattle: false },
-    baby1: { id: "baby1", label: "Baby I", order: 1, durationMs: 90 * 1000, canBattle: false },
-    baby2: { id: "baby2", label: "Baby II", order: 2, durationMs: 3 * 60 * 1000, canBattle: false },
-    child: { id: "child", label: "Child", order: 3, durationMs: 8 * 60 * 1000, canBattle: true },
-    adult: { id: "adult", label: "Adult", order: 4, durationMs: 12 * 60 * 1000, canBattle: true },
-    perfect: { id: "perfect", label: "Perfect", order: 5, durationMs: 15 * 60 * 1000, canBattle: true },
-    ultimate: { id: "ultimate", label: "Ultimate", order: 6, durationMs: 0, canBattle: true },
+    baby: { id: "baby", label: "Baby", order: 1, durationMs: 90 * 1000, canBattle: false },
+    rookie: { id: "rookie", label: "Rookie", order: 2, durationMs: 6 * 60 * 1000, canBattle: true },
+    champion: { id: "champion", label: "Champion", order: 3, durationMs: 8 * 60 * 1000, canBattle: true },
+    ultimate: { id: "ultimate", label: "Ultimate", order: 4, durationMs: 0, canBattle: true },
   };
 
   const IDEAL_WEIGHT = {
-    baby1: { min: 5, max: 14 },
-    baby2: { min: 8, max: 18 },
-    child: { min: 14, max: 28 },
-    adult: { min: 20, max: 36 },
-    perfect: { min: 24, max: 42 },
+    baby: { min: 5, max: 14 },
+    rookie: { min: 14, max: 28 },
+    champion: { min: 20, max: 36 },
     ultimate: { min: 28, max: 48 },
   };
 
+  function form(id, name, stage, color, accent, shape, evolves) {
+    return { id, name, stage, color, accent, shape, sprite: "", evolves: evolves || [] };
+  }
+
   const CREATURES = {
-    // --- Existing Baby I starters (do not rename ids) ---
-    botamon: {
-      id: "botamon",
-      name: "Botamon",
-      stage: "baby1",
-      color: "#2b2b2b",
-      accent: "#6b6b6b",
-      shape: "blob",
-      sprite: "",
-      evolves: [{ to: "baby2-a" }],
-    },
-    yukimibotamon: {
-      id: "yukimibotamon",
-      name: "YukimiBotamon",
-      stage: "baby1",
-      color: "#eef4ff",
-      accent: "#9bb4d8",
-      shape: "blob",
-      sprite: "",
-      evolves: [{ to: "baby2-a" }],
-    },
-    punimon: {
-      id: "punimon",
-      name: "Punimon",
-      stage: "baby1",
-      color: "#f08aa8",
-      accent: "#c45d7c",
-      shape: "round",
-      sprite: "",
-      evolves: [{ to: "baby2-b" }],
-    },
-    pabumon: {
-      id: "pabumon",
-      name: "Pabumon",
-      stage: "baby1",
-      color: "#f0a0c8",
-      accent: "#c46a96",
-      shape: "round",
-      sprite: "",
-      evolves: [{ to: "baby2-b" }],
-    },
-    poyomon: {
-      id: "poyomon",
-      name: "Poyomon",
-      stage: "baby1",
-      color: "#f4f0ea",
-      accent: "#c8c0b4",
-      shape: "puff",
-      sprite: "",
-      evolves: [{ to: "baby2-c" }],
-    },
-    pichimon: {
-      id: "pichimon",
-      name: "Pichimon",
-      stage: "baby1",
-      color: "#7ec8ff",
-      accent: "#3d8ec4",
-      shape: "puff",
-      sprite: "",
-      evolves: [{ to: "baby2-c" }],
-    },
-    yuramon: {
-      id: "yuramon",
-      name: "Yuramon",
-      stage: "baby1",
-      color: "#7dce6a",
-      accent: "#4a9a3c",
-      shape: "seed",
-      sprite: "",
-      evolves: [{ to: "baby2-d" }],
-    },
-    nyokimon: {
-      id: "nyokimon",
-      name: "Nyokimon",
-      stage: "baby1",
-      color: "#f3d36a",
-      accent: "#c4a03a",
-      shape: "seed",
-      sprite: "",
-      evolves: [{ to: "baby2-d" }],
-    },
+    botamon: form("botamon", "Botamon", "baby", "#2b2b2b", "#6b6b6b", "blob", [{ to: "agumon" }]),
+    agumon: form("agumon", "Agumon", "rookie", "#f0a030", "#ffe0a0", "tall", [
+      { to: "greymon", maxCareMistakes: 3 },
+      { to: "greymon", minEffort: 2 },
+      { to: "greymon", minWins: 1 },
+      { to: "greymon", minAgeMs: 9 * 60 * 1000 },
+    ]),
+    greymon: form("greymon", "Greymon", "champion", "#d47820", "#ffd0a0", "crest", [
+      { to: "metalgreymon", minWins: 2, minEffort: 2 },
+      { to: "metalgreymon", minAgeMs: 12 * 60 * 1000 },
+    ]),
+    metalgreymon: form("metalgreymon", "MetalGreymon", "ultimate", "#c45c26", "#f0d0b0", "crown"),
 
-    // --- Baby II placeholders ---
-    "baby2-a": {
-      id: "baby2-a",
-      name: "Baby II Form A",
-      stage: "baby2",
-      color: "#4a4a4a",
-      accent: "#d0d0d0",
-      shape: "blob",
-      sprite: "",
-      evolves: [
-        { to: "child-a", maxCareMistakes: 1 },
-        { to: "child-e" },
-      ],
-    },
-    "baby2-b": {
-      id: "baby2-b",
-      name: "Baby II Form B",
-      stage: "baby2",
-      color: "#e87898",
-      accent: "#ffd0de",
-      shape: "round",
-      sprite: "",
-      evolves: [
-        { to: "child-b", maxCareMistakes: 1 },
-        { to: "child-f" },
-      ],
-    },
-    "baby2-c": {
-      id: "baby2-c",
-      name: "Baby II Form C",
-      stage: "baby2",
-      color: "#6eb8f0",
-      accent: "#e8f6ff",
-      shape: "puff",
-      sprite: "",
-      evolves: [
-        { to: "child-c", maxCareMistakes: 1 },
-        { to: "child-g" },
-      ],
-    },
-    "baby2-d": {
-      id: "baby2-d",
-      name: "Baby II Form D",
-      stage: "baby2",
-      color: "#8fd15a",
-      accent: "#e8f8c8",
-      shape: "seed",
-      sprite: "",
-      evolves: [
-        { to: "child-d", maxCareMistakes: 1 },
-        { to: "child-h" },
-      ],
-    },
+    punimon: form("punimon", "Punimon", "baby", "#f08aa8", "#c45d7c", "round", [{ to: "gabumon" }]),
+    gabumon: form("gabumon", "Gabumon", "rookie", "#f0d060", "#fff0b0", "tall", [
+      { to: "garurumon", maxCareMistakes: 3 },
+      { to: "garurumon", minEffort: 2 },
+      { to: "garurumon", minWins: 1 },
+      { to: "garurumon", minAgeMs: 9 * 60 * 1000 },
+    ]),
+    garurumon: form("garurumon", "Garurumon", "champion", "#d8c070", "#fff4d0", "crest", [
+      { to: "weregarurumon", minWins: 2, minEffort: 2 },
+      { to: "weregarurumon", minAgeMs: 12 * 60 * 1000 },
+    ]),
+    weregarurumon: form("weregarurumon", "WereGarurumon", "ultimate", "#c8b060", "#f8ecc0", "crown"),
 
-    // --- Child placeholders ---
-    "child-a": {
-      id: "child-a",
-      name: "Child Form A",
-      stage: "child",
-      color: "#3a3a3a",
-      accent: "#f0b429",
-      shape: "tall",
-      sprite: "",
-      evolves: [
-        { to: "adult-a", minEffort: 3, maxCareMistakes: 3 },
-        { to: "adult-e" },
-      ],
-    },
-    "child-b": {
-      id: "child-b",
-      name: "Child Form B",
-      stage: "child",
-      color: "#e06088",
-      accent: "#ffe0ea",
-      shape: "tall",
-      sprite: "",
-      evolves: [
-        { to: "adult-b", minEffort: 3, maxCareMistakes: 3 },
-        { to: "adult-f" },
-      ],
-    },
-    "child-c": {
-      id: "child-c",
-      name: "Child Form C",
-      stage: "child",
-      color: "#3d9ad4",
-      accent: "#d8f0ff",
-      shape: "tall",
-      sprite: "",
-      evolves: [
-        { to: "adult-c", minEffort: 3, maxCareMistakes: 3 },
-        { to: "adult-g" },
-      ],
-    },
-    "child-d": {
-      id: "child-d",
-      name: "Child Form D",
-      stage: "child",
-      color: "#5aaa38",
-      accent: "#e4f8c4",
-      shape: "tall",
-      sprite: "",
-      evolves: [
-        { to: "adult-d", minEffort: 3, maxCareMistakes: 3 },
-        { to: "adult-h" },
-      ],
-    },
-    "child-e": {
-      id: "child-e",
-      name: "Child Form E",
-      stage: "child",
-      color: "#6a5a4a",
-      accent: "#c4b49a",
-      shape: "wide",
-      sprite: "",
-      evolves: [
-        { to: "adult-a", minEffort: 5, maxCareMistakes: 6 },
-        { to: "adult-e" },
-      ],
-    },
-    "child-f": {
-      id: "child-f",
-      name: "Child Form F",
-      stage: "child",
-      color: "#b86878",
-      accent: "#f0d0d4",
-      shape: "wide",
-      sprite: "",
-      evolves: [
-        { to: "adult-b", minEffort: 5, maxCareMistakes: 6 },
-        { to: "adult-f" },
-      ],
-    },
-    "child-g": {
-      id: "child-g",
-      name: "Child Form G",
-      stage: "child",
-      color: "#4a7a98",
-      accent: "#c8dce8",
-      shape: "wide",
-      sprite: "",
-      evolves: [
-        { to: "adult-c", minEffort: 5, maxCareMistakes: 6 },
-        { to: "adult-g" },
-      ],
-    },
-    "child-h": {
-      id: "child-h",
-      name: "Child Form H",
-      stage: "child",
-      color: "#6a8a40",
-      accent: "#d8e8b0",
-      shape: "wide",
-      sprite: "",
-      evolves: [
-        { to: "adult-d", minEffort: 5, maxCareMistakes: 6 },
-        { to: "adult-h" },
-      ],
-    },
+    poyomon: form("poyomon", "Poyomon", "baby", "#f4f0ea", "#c8c0b4", "puff", [{ to: "patamon" }]),
+    patamon: form("patamon", "Patamon", "rookie", "#f0c070", "#ffe8c0", "puff", [
+      { to: "angemon", maxCareMistakes: 3 },
+      { to: "angemon", minEffort: 2 },
+      { to: "angemon", minWins: 1 },
+      { to: "angemon", minAgeMs: 9 * 60 * 1000 },
+    ]),
+    angemon: form("angemon", "Angemon", "champion", "#f0e8d0", "#ffffff", "crest", [
+      { to: "magnaangemon", minWins: 2, minEffort: 2 },
+      { to: "magnaangemon", minAgeMs: 12 * 60 * 1000 },
+    ]),
+    magnaangemon: form("magnaangemon", "MagnaAngemon", "ultimate", "#e8d8a0", "#fff8e0", "crown"),
 
-    // --- Adult placeholders ---
-    "adult-a": {
-      id: "adult-a",
-      name: "Adult Form A",
-      stage: "adult",
-      color: "#2a2a2a",
-      accent: "#f0b429",
-      shape: "crest",
-      sprite: "",
-      evolves: [
-        { to: "perfect-a", minWins: 2, maxCareMistakes: 5, minBattles: 2 },
-        { to: "perfect-b" },
-      ],
-    },
-    "adult-b": {
-      id: "adult-b",
-      name: "Adult Form B",
-      stage: "adult",
-      color: "#d44870",
-      accent: "#ffd0dc",
-      shape: "crest",
-      sprite: "",
-      evolves: [
-        { to: "perfect-a", minWins: 2, maxCareMistakes: 5, minBattles: 2 },
-        { to: "perfect-b" },
-      ],
-    },
-    "adult-c": {
-      id: "adult-c",
-      name: "Adult Form C",
-      stage: "adult",
-      color: "#2a7ab0",
-      accent: "#c8ecff",
-      shape: "crest",
-      sprite: "",
-      evolves: [
-        { to: "perfect-a", minWins: 2, maxCareMistakes: 5, minBattles: 2 },
-        { to: "perfect-b" },
-      ],
-    },
-    "adult-d": {
-      id: "adult-d",
-      name: "Adult Form D",
-      stage: "adult",
-      color: "#3d8a28",
-      accent: "#d8f8a8",
-      shape: "crest",
-      sprite: "",
-      evolves: [
-        { to: "perfect-a", minWins: 2, maxCareMistakes: 5, minBattles: 2 },
-        { to: "perfect-b" },
-      ],
-    },
-    "adult-e": {
-      id: "adult-e",
-      name: "Adult Form E",
-      stage: "adult",
-      color: "#5a4a3a",
-      accent: "#d8c8a8",
-      shape: "bulk",
-      sprite: "",
-      evolves: [
-        { to: "perfect-a", minWins: 3, minEffort: 6, maxCareMistakes: 6 },
-        { to: "perfect-b" },
-      ],
-    },
-    "adult-f": {
-      id: "adult-f",
-      name: "Adult Form F",
-      stage: "adult",
-      color: "#8a4858",
-      accent: "#e8c8d0",
-      shape: "bulk",
-      sprite: "",
-      evolves: [
-        { to: "perfect-a", minWins: 3, minEffort: 6, maxCareMistakes: 6 },
-        { to: "perfect-b" },
-      ],
-    },
-    "adult-g": {
-      id: "adult-g",
-      name: "Adult Form G",
-      stage: "adult",
-      color: "#3a5a70",
-      accent: "#b8d0e0",
-      shape: "bulk",
-      sprite: "",
-      evolves: [
-        { to: "perfect-a", minWins: 3, minEffort: 6, maxCareMistakes: 6 },
-        { to: "perfect-b" },
-      ],
-    },
-    "adult-h": {
-      id: "adult-h",
-      name: "Adult Form H",
-      stage: "adult",
-      color: "#4a6830",
-      accent: "#c8d8a0",
-      shape: "bulk",
-      sprite: "",
-      evolves: [
-        { to: "perfect-a", minWins: 3, minEffort: 6, maxCareMistakes: 6 },
-        { to: "perfect-b" },
-      ],
-    },
+    yuramon: form("yuramon", "Yuramon", "baby", "#7dce6a", "#4a9a3c", "seed", [{ to: "palmon" }]),
+    palmon: form("palmon", "Palmon", "rookie", "#6fbf4a", "#d8f0b0", "seed", [
+      { to: "togemon", maxCareMistakes: 3 },
+      { to: "togemon", minEffort: 2 },
+      { to: "togemon", minWins: 1 },
+      { to: "togemon", minAgeMs: 9 * 60 * 1000 },
+    ]),
+    togemon: form("togemon", "Togemon", "champion", "#3d8a38", "#c8e8a0", "bulk", [
+      { to: "lillymon", minWins: 2, minEffort: 2 },
+      { to: "lillymon", minAgeMs: 12 * 60 * 1000 },
+    ]),
+    lillymon: form("lillymon", "Lillymon", "ultimate", "#e070a0", "#ffd0e4", "crown"),
 
-    // --- Perfect / Ultimate placeholders ---
-    "perfect-a": {
-      id: "perfect-a",
-      name: "Perfect Form A",
-      stage: "perfect",
-      color: "#c9a227",
-      accent: "#fff1b0",
-      shape: "diamond",
-      sprite: "",
-      evolves: [
-        { to: "ultimate-a", minWins: 4, minEffort: 6, maxCareMistakes: 7, minWinRate: 0.5 },
-        { to: "ultimate-b" },
-      ],
-    },
-    "perfect-b": {
-      id: "perfect-b",
-      name: "Perfect Form B",
-      stage: "perfect",
-      color: "#7a6a90",
-      accent: "#e0d4f0",
-      shape: "diamond",
-      sprite: "",
-      evolves: [
-        { to: "ultimate-a", minWins: 5, minEffort: 8, maxCareMistakes: 6, minWinRate: 0.6 },
-        { to: "ultimate-b" },
-      ],
-    },
-    "ultimate-a": {
-      id: "ultimate-a",
-      name: "Ultimate Form A",
-      stage: "ultimate",
-      color: "#f0d060",
-      accent: "#fff8d0",
-      shape: "crown",
-      sprite: "",
-      evolves: [],
-    },
-    "ultimate-b": {
-      id: "ultimate-b",
-      name: "Ultimate Form B",
-      stage: "ultimate",
-      color: "#8a80a8",
-      accent: "#ece8f8",
-      shape: "crown",
-      sprite: "",
-      evolves: [],
-    },
+    nyokimon: form("nyokimon", "Nyokimon", "baby", "#f3d36a", "#c4a03a", "seed", [{ to: "piyomon" }]),
+    piyomon: form("piyomon", "Piyomon", "rookie", "#f08ab0", "#ffd0e0", "round", [
+      { to: "birdramon", maxCareMistakes: 3 },
+      { to: "birdramon", minEffort: 2 },
+      { to: "birdramon", minWins: 1 },
+      { to: "birdramon", minAgeMs: 9 * 60 * 1000 },
+    ]),
+    birdramon: form("birdramon", "Birdramon", "champion", "#e06040", "#ffd0c0", "crest", [
+      { to: "garudamon", minWins: 2, minEffort: 2 },
+      { to: "garudamon", minAgeMs: 12 * 60 * 1000 },
+    ]),
+    garudamon: form("garudamon", "Garudamon", "ultimate", "#d05038", "#f0c0b0", "crown"),
+
+    pabumon: form("pabumon", "Pabumon", "baby", "#f0a0c8", "#c46a96", "round", [{ to: "tentomon" }]),
+    tentomon: form("tentomon", "Tentomon", "rookie", "#d05050", "#f0c0c0", "wide", [
+      { to: "kabuterimon", maxCareMistakes: 3 },
+      { to: "kabuterimon", minEffort: 2 },
+      { to: "kabuterimon", minWins: 1 },
+      { to: "kabuterimon", minAgeMs: 9 * 60 * 1000 },
+    ]),
+    kabuterimon: form("kabuterimon", "Kabuterimon", "champion", "#3a6ad0", "#c0d4f8", "bulk", [
+      { to: "megakabuterimon", minWins: 2, minEffort: 2 },
+      { to: "megakabuterimon", minAgeMs: 12 * 60 * 1000 },
+    ]),
+    megakabuterimon: form("megakabuterimon", "MegaKabuterimon", "ultimate", "#c04040", "#f0c0c0", "crown"),
+
+    pichimon: form("pichimon", "Pichimon", "baby", "#7ec8ff", "#3d8ec4", "puff", [{ to: "gomamon" }]),
+    gomamon: form("gomamon", "Gomamon", "rookie", "#f0f0f0", "#d0d8e0", "wide", [
+      { to: "ikkakumon", maxCareMistakes: 3 },
+      { to: "ikkakumon", minEffort: 2 },
+      { to: "ikkakumon", minWins: 1 },
+      { to: "ikkakumon", minAgeMs: 9 * 60 * 1000 },
+    ]),
+    ikkakumon: form("ikkakumon", "Ikkakumon", "champion", "#e8eef4", "#ffffff", "bulk", [
+      { to: "zudomon", minWins: 2, minEffort: 2 },
+      { to: "zudomon", minAgeMs: 12 * 60 * 1000 },
+    ]),
+    zudomon: form("zudomon", "Zudomon", "ultimate", "#d0d8e0", "#ffffff", "crown"),
+
+    yukimibotamon: form("yukimibotamon", "YukimiBotamon", "baby", "#eef4ff", "#9bb4d8", "blob", [{ to: "tailmon" }]),
+    tailmon: form("tailmon", "Tailmon", "rookie", "#f4f0ea", "#ffffff", "tall", [
+      { to: "angewomon", maxCareMistakes: 3 },
+      { to: "angewomon", minEffort: 2 },
+      { to: "angewomon", minWins: 1 },
+      { to: "angewomon", minAgeMs: 9 * 60 * 1000 },
+    ]),
+    angewomon: form("angewomon", "Angewomon", "champion", "#f0e8f4", "#ffffff", "crest", [
+      { to: "magnadramon", minWins: 2, minEffort: 2 },
+      { to: "magnadramon", minAgeMs: 12 * 60 * 1000 },
+    ]),
+    magnadramon: form("magnadramon", "Magnadramon", "ultimate", "#e8c0d8", "#fff0f8", "crown"),
   };
 
   const STARTER_IDS = [
@@ -448,32 +161,71 @@
     "yukimibotamon",
   ];
 
+  function opponent(id, strength, hp) {
+    const creature = CREATURES[id];
+    return {
+      id: creature.id,
+      name: creature.name,
+      stage: creature.stage,
+      color: creature.color,
+      accent: creature.accent,
+      shape: creature.shape,
+      strength,
+      hp,
+    };
+  }
+
   const OPPONENTS = {
-    child: [
-      { id: "opp-child-a", name: "Wild Child A", color: "#c45c26", accent: "#ffd2b0", shape: "tall", strength: 3, hp: 22 },
-      { id: "opp-child-b", name: "Wild Child B", color: "#3d6b8a", accent: "#c5e4f5", shape: "wide", strength: 4, hp: 24 },
-    ],
-    adult: [
-      { id: "opp-adult-a", name: "Wild Adult A", color: "#8a3d2a", accent: "#f0c2b0", shape: "crest", strength: 6, hp: 30 },
-      { id: "opp-adult-b", name: "Wild Adult B", color: "#2a5a4a", accent: "#b8e0d0", shape: "bulk", strength: 7, hp: 32 },
-    ],
-    perfect: [
-      { id: "opp-perfect-a", name: "Wild Perfect A", color: "#6a3d8a", accent: "#e0c8f0", shape: "diamond", strength: 9, hp: 38 },
-      { id: "opp-perfect-b", name: "Wild Perfect B", color: "#8a6a2a", accent: "#f0e0b0", shape: "diamond", strength: 10, hp: 40 },
-    ],
-    ultimate: [
-      { id: "opp-ultimate-a", name: "Wild Ultimate A", color: "#8a2a3d", accent: "#f0c0c8", shape: "crown", strength: 12, hp: 46 },
-      { id: "opp-ultimate-b", name: "Wild Ultimate B", color: "#2a3d8a", accent: "#c0c8f0", shape: "crown", strength: 13, hp: 48 },
-    ],
+    rookie: [opponent("gabumon", 3, 22), opponent("patamon", 4, 24), opponent("tentomon", 3, 23)],
+    champion: [opponent("garurumon", 6, 30), opponent("angemon", 7, 32), opponent("kabuterimon", 6, 31)],
+    ultimate: [opponent("weregarurumon", 12, 46), opponent("magnaangemon", 13, 48), opponent("zudomon", 12, 47)],
   };
 
   const TEST_STAGE_FORMS = {
+    baby: "botamon",
     baby1: "botamon",
-    baby2: "baby2-a",
-    child: "child-a",
-    adult: "adult-a",
-    perfect: "perfect-a",
-    ultimate: "ultimate-a",
+    rookie: "agumon",
+    child: "agumon",
+    champion: "greymon",
+    adult: "greymon",
+    ultimate: "metalgreymon",
+    perfect: "metalgreymon",
+  };
+
+  // Old placeholder ids from the first gameplay expansion.
+  const LEGACY_IDS = {
+    "baby2-a": "agumon",
+    "baby2-b": "gabumon",
+    "baby2-c": "patamon",
+    "baby2-d": "palmon",
+    "child-a": "agumon",
+    "child-b": "gabumon",
+    "child-c": "patamon",
+    "child-d": "palmon",
+    "child-e": "agumon",
+    "child-f": "gabumon",
+    "child-g": "patamon",
+    "child-h": "palmon",
+    "adult-a": "greymon",
+    "adult-b": "garurumon",
+    "adult-c": "angemon",
+    "adult-d": "togemon",
+    "adult-e": "greymon",
+    "adult-f": "garurumon",
+    "adult-g": "angemon",
+    "adult-h": "togemon",
+    "perfect-a": "metalgreymon",
+    "perfect-b": "weregarurumon",
+    "ultimate-a": "metalgreymon",
+    "ultimate-b": "weregarurumon",
+  };
+
+  const LEGACY_STAGES = {
+    baby1: "baby",
+    baby2: "rookie",
+    child: "rookie",
+    adult: "champion",
+    perfect: "ultimate",
   };
 
   root.VPET_DATA = {
@@ -483,5 +235,7 @@
     STARTER_IDS,
     OPPONENTS,
     TEST_STAGE_FORMS,
+    LEGACY_IDS,
+    LEGACY_STAGES,
   };
 })(window);

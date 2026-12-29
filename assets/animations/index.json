@@ -1,0 +1,144 @@
+{
+ "species": {
+  "botamon": {
+   "stage": "baby",
+   "path": "baby/botamon/"
+  },
+  "nyokimon": {
+   "stage": "baby",
+   "path": "baby/nyokimon/"
+  },
+  "pabumon": {
+   "stage": "baby",
+   "path": "baby/pabumon/"
+  },
+  "pichimon": {
+   "stage": "baby",
+   "path": "baby/pichimon/"
+  },
+  "poyomon": {
+   "stage": "baby",
+   "path": "baby/poyomon/"
+  },
+  "punimon": {
+   "stage": "baby",
+   "path": "baby/punimon/"
+  },
+  "yukimibotamon": {
+   "stage": "baby",
+   "path": "baby/yukimibotamon/"
+  },
+  "yuramon": {
+   "stage": "baby",
+   "path": "baby/yuramon/"
+  },
+  "angemon": {
+   "stage": "champion",
+   "path": "champion/angemon/"
+  },
+  "angewomon": {
+   "stage": "champion",
+   "path": "champion/angewomon/"
+  },
+  "birdramon": {
+   "stage": "champion",
+   "path": "champion/birdramon/"
+  },
+  "garurumon": {
+   "stage": "champion",
+   "path": "champion/garurumon/"
+  },
+  "greymon": {
+   "stage": "champion",
+   "path": "champion/greymon/"
+  },
+  "ikkakumon": {
+   "stage": "champion",
+   "path": "champion/ikkakumon/"
+  },
+  "kabuterimon": {
+   "stage": "champion",
+   "path": "champion/kabuterimon/"
+  },
+  "togemon": {
+   "stage": "champion",
+   "path": "champion/togemon/"
+  },
+  "agumon": {
+   "stage": "rookie",
+   "path": "rookie/agumon/"
+  },
+  "gabumon": {
+   "stage": "rookie",
+   "path": "rookie/gabumon/"
+  },
+  "gomamon": {
+   "stage": "rookie",
+   "path": "rookie/gomamon/"
+  },
+  "palmon": {
+   "stage": "rookie",
+   "path": "rookie/palmon/"
+  },
+  "patamon": {
+   "stage": "rookie",
+   "path": "rookie/patamon/"
+  },
+  "piyomon": {
+   "stage": "rookie",
+   "path": "rookie/piyomon/"
+  },
+  "tailmon": {
+   "stage": "rookie",
+   "path": "rookie/tailmon/"
+  },
+  "tentomon": {
+   "stage": "rookie",
+   "path": "rookie/tentomon/"
+  },
+  "garudamon": {
+   "stage": "ultimate",
+   "path": "ultimate/garudamon/"
+  },
+  "lillymon": {
+   "stage": "ultimate",
+   "path": "ultimate/lillymon/"
+  },
+  "magnaangemon": {
+   "stage": "ultimate",
+   "path": "ultimate/magnaangemon/"
+  },
+  "magnadramon": {
+   "stage": "ultimate",
+   "path": "ultimate/magnadramon/"
+  },
+  "megakabuterimon": {
+   "stage": "ultimate",
+   "path": "ultimate/megakabuterimon/"
+  },
+  "metalgreymon": {
+   "stage": "ultimate",
+   "path": "ultimate/metalgreymon/"
+  },
+  "weregarurumon": {
+   "stage": "ultimate",
+   "path": "ultimate/weregarurumon/"
+  },
+  "zudomon": {
+   "stage": "ultimate",
+   "path": "ultimate/zudomon/"
+  }
+ },
+ "aliases": {
+  "biyomon": "piyomon",
+  "gatomon": "tailmon",
+  "weregarrumon": "weregarurumon",
+  "atlurkabuterimon": "megakabuterimon",
+  "lilimon": "lillymon",
+  "lilymon": "lillymon",
+  "holyangemon": "magnaangemon",
+  "holydramon": "magnadramon",
+  "bubbmon": "pabumon",
+  "pitchmon": "pichimon"
+ }
+}

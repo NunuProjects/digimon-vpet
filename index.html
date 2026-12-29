@@ -30,7 +30,7 @@
           <div id="sprite" class="sprite" aria-hidden="true"></div>
           <div id="mess-row" class="mess-row" aria-hidden="true"></div>
           <p id="pet-name" class="pet-name">Botamon</p>
-          <p id="pet-stage" class="pet-stage">Baby I</p>
+          <p id="pet-stage" class="pet-stage">Baby</p>
           <p id="pet-status" class="status">Just hatched.</p>
           <p id="pet-feedback" class="feedback" hidden></p>
 
@@ -66,6 +66,7 @@
 
         <div id="train-view" class="view hidden">
           <p class="panel-title">Training</p>
+          <div id="train-sprite" class="sprite" aria-hidden="true"></div>
           <p id="train-round" class="status">Stop the marker in the green zone.</p>
           <div class="timing-track" id="timing-track" aria-hidden="true">
             <div id="timing-zone" class="timing-zone"></div>
@@ -108,7 +109,7 @@
         </div>
 
         <div id="death-view" class="view hidden">
-          <div class="egg faded" aria-hidden="true"></div>
+          <div id="death-sprite" class="sprite" aria-hidden="true"></div>
           <p class="panel-title">Goodbye</p>
           <p id="death-text" class="status">Your pet passed away.</p>
           <button id="death-egg-btn" type="button">New Egg</button>
@@ -138,9 +139,10 @@
       </div>
     </div>
 
-    <p class="note">Creatures are simple colored placeholders. Official artwork is not used or published here.</p>
+    <p class="note">Sprites come from the animation set in this repo. <a href="assets/animations/gallery.html">View all animations</a></p>
   </main>
   <script src="creatures.js"></script>
+  <script src="assets/animations/player.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

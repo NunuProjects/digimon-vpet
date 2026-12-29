@@ -4,11 +4,11 @@ Static browser V-pet hosted on GitHub Pages from the repo root at `/digimon-vpet
 
 No build step is required. Open `index.html` through any static server, or use the published Pages site. Paths are relative.
 
-This repo publishes only the playable site. Local reference dumps and unapproved sprite candidates stay out of the public files.
+This repo publishes the playable site and the animation set in `assets/animations/`.
 
 ## Play
 
-Hatch an egg, care for the Baby I, and keep the save in this browser.
+Hatch an egg, care for the Baby, and keep the save in this browser.
 
 The core loop:
 
@@ -20,16 +20,19 @@ The core loop:
 - Rest puts the pet to sleep so energy can recover.
 - Heal cures sickness or battle injuries.
 - Train is a short timing minigame. Strength only rises on a good result, and energy is spent either way.
-- Battles unlock at Child. Wins and losses are recorded and affect later evolution.
+- Battles unlock at Rookie. Wins and losses are recorded and affect later evolution.
 - Prolonged neglect can end the pet's life and return you to an egg.
 - New Egg asks for confirmation before wiping a living pet.
 - Sound is generated in the browser, muted by default, and can be toggled.
+- Sprites use the animation player in `assets/animations/player.js`. If a sheet fails to load, the CSS placeholder is shown instead.
 
-Early stages are short so a new player can see Baby II in about a minute and a half, and Child a few minutes after that.
+Stages are Baby, Rookie, Champion, and Ultimate. Each starter follows one usual line, for example Botamon to Agumon to Greymon to MetalGreymon.
+
+Early stages are short so a new player can see a Rookie in about a minute and a half. Champion and Ultimate arrive sooner if care, training, and battles go well, and still arrive later if the pet is neglected.
 
 If the tab was closed, the game catches up on return, capped at 8 hours.
 
-Existing `digimon-vpet-save-v1` saves are migrated to the new format. A migrated pet keeps its starter identity, age, weight, and strength, and growth continues from Baby I so the new stages can play out.
+Existing `digimon-vpet-save-v1` saves are migrated to the new format. Saves from the earlier placeholder roster are also remapped onto the matching species. A migrated starter keeps its identity, age, weight, and strength, and growth continues from Baby.
 
 ## Edit the creature roster
 
@@ -41,23 +44,22 @@ Each creature looks like this:
 botamon: {
   id: "botamon",
   name: "Botamon",
-  stage: "baby1",
+  stage: "baby",
   color: "#2b2b2b",
   accent: "#6b6b6b",
   shape: "blob",
   sprite: "",
-  evolves: [{ to: "baby2-a" }],
+  evolves: [{ to: "agumon" }],
 }
 ```
 
-- Keep the existing Baby I ids if you want old saves to keep matching.
-- Later forms currently use placeholder names such as `Child Form A`.
-- Set `sprite` to a relative path such as `"sprites/botamon.png"` when art is ready. An empty string keeps the CSS placeholder.
-- `sprites/` is gitignored so local art dumps are not published by accident.
-- Evolution rules are checked in order. The first match wins, so put the strict rule first and a fallback `{ to: "next-id" }` last.
+- Keep species ids matching `assets/animations/index.json` if you want the animated sprites.
+- Evolution rules are checked in order. The first match wins.
+- `minAgeMs` can delay a fallback evolution so care, training, and battles still matter.
 - Stage lengths are `durationMs` in `STAGES`.
+- `LEGACY_IDS` maps old placeholder save ids onto the current species.
 
-Do not add official artwork, traced sprites, logos, or franchise audio.
+Open `assets/animations/gallery.html` to preview every animation.
 
 ## Try later stages quickly
 
@@ -66,18 +68,19 @@ Add query parameters to the page URL. These overwrite the current save, so use t
 | URL | Effect |
 | --- | --- |
 | `?speed=20` | 20x faster clocks, including evolution timers |
-| `?stage=child` | Jump to Child Form A |
-| `?stage=adult` | Jump to Adult Form A |
-| `?stage=perfect` | Jump to Perfect Form A |
-| `?stage=ultimate` | Jump to Ultimate Form A |
-| `?stage=child&wins=3&effort=4` | Child with a battle and training record |
+| `?stage=rookie` | Jump to Agumon |
+| `?stage=champion` | Jump to Greymon |
+| `?stage=ultimate` | Jump to MetalGreymon |
+| `?stage=rookie&wins=3&effort=4` | Rookie with a battle and training record |
 | `?mistakes=4` | Set care mistakes |
 | `?sick=1` | Start sick |
 | `?mess=3` | Start with mess |
 | `?hungry=1` | Empty hunger |
 | `?debug=1` | Expose `window.__vpet` helpers in the console |
 
-Example: `index.html?stage=child&speed=10`
+Older aliases still work: `child` jumps to Rookie, `adult` to Champion, and `perfect` to Ultimate.
+
+Example: `index.html?stage=rookie&speed=10`
 
 `window.__vpet.forceEvolve()` jumps the current stage timer forward when debug mode is on.
 
