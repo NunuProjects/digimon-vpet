@@ -1,0 +1,29 @@
+name = "digimon-vpet"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+
+# The Worker runs first only for API and WebSocket routes.
+# Every other path is served as a static file from this folder.
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "digimon-vpet"
+# Replace this placeholder after `wrangler d1 create digimon-vpet`.
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "GameHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GameHub"]
+
+[vars]
+# Comma-separated browser origins allowed to call the API.
+# GitHub Pages and local testing are included. Add the Workers URL after deploy.
+ALLOWED_ORIGINS = "https://nunuprojects.github.io,http://localhost:8765,http://127.0.0.1:8765,http://localhost:8787,http://127.0.0.1:8787"

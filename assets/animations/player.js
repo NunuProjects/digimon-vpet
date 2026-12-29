@@ -14,7 +14,10 @@
  */
 (function () {
   const script = document.currentScript;
-  const BASE = new URL(".", script ? script.src : location.href).href;
+  const configuredBase = typeof window !== "undefined" && window.VPET_ASSET_BASE ? String(window.VPET_ASSET_BASE) : "";
+  const BASE = configuredBase
+    ? configuredBase.replace(/\/?$/, "/")
+    : new URL(".", script ? script.src : location.href).href;
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let indexPromise = null;

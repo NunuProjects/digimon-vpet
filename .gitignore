@@ -2,3 +2,6 @@ sprites/
 _tmp_preview/
 *.b64
 *.txt
+node_modules/
+.wrangler/
+.dev.vars

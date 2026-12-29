@@ -139,6 +139,18 @@
             <button id="evolve-ok-btn" type="button">Continue</button>
           </div>
 
+          <div id="online-view" class="view hidden">
+            <p class="panel-title" id="online-title">Online</p>
+            <p id="online-status" class="status">Checking the server.</p>
+            <ul id="online-list" class="menu-list"></ul>
+            <div id="online-form" class="online-form hidden">
+              <input id="online-input" type="text" maxlength="24" autocomplete="off" />
+              <button id="online-submit" type="button">OK</button>
+            </div>
+            <div id="visit-sprite" class="sprite mini hidden" aria-hidden="true"></div>
+            <p id="online-detail" class="status"></p>
+          </div>
+
           <div id="death-view" class="view hidden">
             <div id="death-sprite" class="sprite" aria-hidden="true"></div>
             <p class="panel-title">Goodbye</p>
@@ -170,8 +182,18 @@
 
     <p class="note">Sprites come from the animation set in this repo. <a href="assets/animations/gallery.html">View all animations</a> · <a href="docs/vpet-research.md">Care research</a></p>
   </main>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var cfg = window.VPET_CONFIG || {};
+      var assetBase = params.get("assets") || cfg.assetBase || "";
+      if (assetBase) window.VPET_ASSET_BASE = assetBase;
+    })();
+  </script>
   <script src="creatures.js"></script>
   <script src="assets/animations/player.js"></script>
+  <script src="online.js"></script>
   <script>
     window.VPET_DATA_READY.then(function () {
       var script = document.createElement("script");

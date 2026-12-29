@@ -66,6 +66,15 @@
     bookStage: document.getElementById("book-stage"),
     bookFlags: document.getElementById("book-flags"),
     bookBlurb: document.getElementById("book-blurb"),
+    onlineView: document.getElementById("online-view"),
+    onlineTitle: document.getElementById("online-title"),
+    onlineStatus: document.getElementById("online-status"),
+    onlineList: document.getElementById("online-list"),
+    onlineForm: document.getElementById("online-form"),
+    onlineInput: document.getElementById("online-input"),
+    onlineSubmit: document.getElementById("online-submit"),
+    onlineDetail: document.getElementById("online-detail"),
+    visitSprite: document.getElementById("visit-sprite"),
     petQuirk: document.getElementById("pet-quirk"),
     quirkLine: document.getElementById("quirk-line"),
     menuTitle: document.getElementById("menu-title"),
@@ -156,6 +165,7 @@
     battlePlayer: null,
     battleEnemy: null,
     book: null,
+    visit: null,
   };
   const spriteLoads = {};
   const BATTLE_ANIMS = ["battle_idle", "attack", "special", "guard", "dodge", "hit", "ko", "victory", "defeat"];
@@ -881,6 +891,10 @@
       playEvolveSequence();
       return;
     }
+    if (uiScreen === "online-panel" && visitCard && visitCard.pet && onlinePanel === "Visit") {
+      await ensureSprite("visit", els.visitSprite, visitCard.pet.creatureId, { loop: "greet" });
+      return;
+    }
     if (uiScreen === "book") {
       const id = rosterIds()[bookIndex];
       const known = Boolean(collection.raised[id] || collection.met[id]);
@@ -903,6 +917,11 @@
   let uiScreen = "home";
   let menuIndex = 0;
   let bookIndex = 0;
+  let onlinePanel = "";
+  let onlineLines = [];
+  let onlineNote = "Checking the server.";
+  let pendingTradeId = "";
+  let visitCard = null;
 
   const MENUS = {
     root: [
@@ -911,7 +930,17 @@
       { id: "battle", label: "Battle" },
       { id: "bag", label: "Bag" },
       { id: "book", label: "Book" },
+      { id: "online", label: "Online" },
       { id: "options", label: "Options" },
+    ],
+    online: [
+      { id: "account", label: "Account" },
+      { id: "cloud", label: "Cloud Save" },
+      { id: "obattle", label: "Online Battle" },
+      { id: "trade", label: "Trade" },
+      { id: "visit", label: "Visit" },
+      { id: "ranks", label: "Rankings" },
+      { id: "gifts", label: "Care Gifts" },
     ],
     care: [
       { id: "feed", label: "Feed" },
@@ -928,6 +957,8 @@
       { id: "pace", label: "Pace" },
       { id: "music", label: "Music" },
       { id: "sfx", label: "Effects" },
+      { id: "export", label: "Export Save" },
+      { id: "import", label: "Import Save" },
       { id: "reset", label: "New Egg" },
     ],
   };
@@ -935,6 +966,7 @@
   function currentMenu() {
     if (uiScreen === "care") return MENUS.care;
     if (uiScreen === "options") return MENUS.options;
+    if (uiScreen === "online") return MENUS.online;
     return MENUS.root;
   }
 
@@ -946,6 +978,11 @@
     if (uiScreen === "book") {
       const ids = rosterIds();
       bookIndex = (bookIndex + delta + ids.length) % ids.length;
+      render();
+      return;
+    }
+    if (uiScreen === "online-panel" && onlineLines.length) {
+      menuIndex = (menuIndex + delta + onlineLines.length) % onlineLines.length;
       render();
       return;
     }
@@ -963,9 +1000,13 @@
   }
 
   function closeMenu() {
-    if (uiScreen === "care" || uiScreen === "options") {
+    if (uiScreen === "care" || uiScreen === "options" || uiScreen === "online") {
       uiScreen = "menu";
       menuIndex = 0;
+    } else if (uiScreen === "online-panel") {
+      uiScreen = "online";
+      menuIndex = 0;
+      onlinePanel = "";
     } else {
       uiScreen = "home";
     }
@@ -990,6 +1031,11 @@
       return;
     }
     if (uiScreen === "status" || uiScreen === "bag" || uiScreen === "book") return;
+    if (uiScreen === "online-panel") {
+      const line = onlineLines[menuIndex];
+      if (line && line.action) line.action();
+      return;
+    }
     const item = currentMenu()[menuIndex];
     if (!item) return;
     if (uiScreen === "menu") {
@@ -1004,7 +1050,12 @@
       else if (item.id === "battle") startBattle();
       else if (item.id === "care") { uiScreen = "care"; menuIndex = 0; }
       else if (item.id === "options") { uiScreen = "options"; menuIndex = 0; }
+      else if (item.id === "online") { uiScreen = "online"; menuIndex = 0; openOnline(); }
       render();
+      return;
+    }
+    if (uiScreen === "online") {
+      openOnlinePanel(item.id);
       return;
     }
     if (item.id === "feed") openFeed();
@@ -1020,13 +1071,15 @@
     else if (item.id === "music") toggleMusic();
     else if (item.id === "sfx") toggleSfx();
     else if (item.id === "reset") requestNewEgg();
+    else if (item.id === "export") exportSave();
+    else if (item.id === "import") importSave();
   }
 
   let menuSignature = "";
 
   function renderMenuList() {
     const items = currentMenu();
-    els.menuTitle.textContent = uiScreen === "care" ? "Care" : uiScreen === "options" ? "Options" : "Menu";
+    els.menuTitle.textContent = uiScreen === "care" ? "Care" : uiScreen === "options" ? "Options" : uiScreen === "online" ? "Online" : "Menu";
     const signature = [uiScreen, menuIndex, state.frozen, paceId, musicOn, sfxOn, state.lightsOn, items.map((item) => item.id).join(",")].join("|");
     if (signature === menuSignature && els.menuList.childElementCount === items.length) return;
     menuSignature = signature;
@@ -1112,6 +1165,7 @@
       menu: els.menuView,
       bag: els.bagView,
       book: els.bookView,
+      online: els.onlineView,
       feed: els.feedView,
       train: els.trainView,
       battle: els.battleView,
@@ -2271,6 +2325,333 @@
     render();
   }
 
+  function cloudPayload() {
+    const creature = state.hatched ? currentCreature() : null;
+    return {
+      pet: state,
+      collection,
+      cardName: creature ? creature.name : "",
+      attribute: creature ? creature.attribute : "Free",
+      power: state.hatched ? currentPower() : 0,
+    };
+  }
+
+  function battleCard() {
+    if (!state.hatched || state.dead) return null;
+    const creature = currentCreature();
+    const stage = stageInfo(state.stage);
+    if (!stage.canBattle) return null;
+    return {
+      creatureId: creature.id,
+      name: creature.name,
+      stage: creature.stage,
+      attribute: creature.attribute || "Free",
+      power: currentPower(),
+      hp: 16 + stage.order * 4 + state.strength * 2,
+      personality: state.personality || "curious",
+    };
+  }
+
+  function applyCloudSave(save) {
+    if (!save || !save.pet) return;
+    state = normalizeState(save.pet);
+    if (save.collection) collection = normalizeCollection(save.collection);
+    pendingEvolve = null;
+    mode = "idle";
+    uiScreen = "home";
+    saveState();
+    render();
+  }
+
+  function applyGift(kind) {
+    if (!state.hatched || state.dead) return;
+    if (kind === "snack") state.hunger = clamp(state.hunger + 1, 0, 4);
+    if (kind === "cheer") state.happiness = clamp(state.happiness + 1, 0, 4);
+    if (kind === "clean") state.mess = 0;
+    setFeedback(`A friend sent a ${kind}.`);
+    saveState();
+    render();
+  }
+
+  function exportSave() {
+    const blob = new Blob([JSON.stringify({ version: 2, pet: state, collection, exportedAt: now() }, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "digimon-vpet-save.json";
+    link.click();
+    URL.revokeObjectURL(link.href);
+    setFeedback("Save exported.");
+    uiScreen = "home";
+    render();
+  }
+
+  function importSave() {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "application/json";
+    input.addEventListener("change", async () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (!data || !data.pet) throw new Error("Not a V-pet save");
+        applyCloudSave(data);
+        setFeedback("Save imported.");
+        render();
+      } catch (err) {
+        setFeedback("That file is not a V-pet save.");
+        uiScreen = "home";
+        render();
+      }
+    });
+    input.click();
+  }
+
+  async function openOnline() {
+    const net = window.VPET_ONLINE;
+    if (!net) {
+      onlineNote = "Online code did not load.";
+      return;
+    }
+    if (!net.state.ready) await net.detect();
+    if (!net.isOnline()) {
+      onlineNote = "Server offline. Single-player still works.";
+      uiScreen = "online-panel";
+      onlinePanel = "offline";
+      onlineLines = [];
+      render();
+      return;
+    }
+    try {
+      await net.ensureAccount();
+      net.connect();
+      onlineNote = `Friend code ${net.state.friendCode}`;
+    } catch (err) {
+      onlineNote = err.message;
+    }
+    render();
+  }
+
+  function setOnlineLines(title, note, lines) {
+    uiScreen = "online-panel";
+    onlinePanel = title;
+    onlineNote = note;
+    onlineLines = lines || [];
+    menuIndex = 0;
+    render();
+  }
+
+  async function openOnlinePanel(id) {
+    const net = window.VPET_ONLINE;
+    if (!net || !net.isOnline()) {
+      setOnlineLines("Offline", "Server offline. Single-player still works.", []);
+      return;
+    }
+    try {
+      await net.ensureAccount();
+      net.connect();
+      if (id === "account") {
+        const recovery = net.state.recoveryCode ? ` Recovery: ${net.state.recoveryCode}` : "";
+        setOnlineLines("Account", `Friend code ${net.state.friendCode}.${recovery}`, [
+          { label: "Recover account", action: () => promptOnline("recover") },
+        ]);
+      } else if (id === "cloud") {
+        setOnlineLines("Cloud Save", "Local save stays on this device.", [
+          { label: "Upload save", action: uploadCloud },
+          { label: "Download save", action: downloadCloud },
+        ]);
+      } else if (id === "obattle") {
+        setOnlineLines("Online Battle", "Needs Rookie or later. The server resolves each round.", [
+          { label: "Find a match", action: queueBattle },
+          { label: "Attack", action: () => net.send({ type: "move", move: "attack" }) },
+          { label: "Guard", action: () => net.send({ type: "move", move: "guard" }) },
+          { label: "Burst", action: () => net.send({ type: "move", move: "burst" }) },
+          { label: "Cheer", action: () => net.send({ type: "react", reaction: "cheer" }) },
+        ]);
+      } else if (id === "trade") {
+        const open = await net.api("/api/trades");
+        const lines = [{ label: "Offer to friend", action: () => promptOnline("trade") }];
+        (open.trades || []).forEach((trade) => {
+          lines.push({
+            label: `Confirm ${trade.id.slice(0, 6)}`,
+            action: () => confirmTrade(trade.id),
+          });
+        });
+        setOnlineLines("Trade", "Both sides confirm. The swap is atomic.", lines);
+      } else if (id === "visit") {
+        setOnlineLines("Visit", "Enter a friend code to see their partner.", [
+          { label: "Visit friend", action: () => promptOnline("visit") },
+          { label: "Say hi", action: () => reactVisit("hi") },
+          { label: "Nice", action: () => reactVisit("nice") },
+        ]);
+      } else if (id === "ranks") {
+        const board = await net.api("/api/leaderboard");
+        const lines = (board.rows || []).map((row) => ({ label: `${row.name} · ${row.wins} wins · ${row.raised} raised` }));
+        lines.unshift({ label: "Submit my rank", action: submitRank });
+        setOnlineLines("Rankings", "Scores come from the cloud save.", lines);
+      } else if (id === "gifts") {
+        const inbox = await net.api("/api/gifts");
+        const lines = [
+          { label: "Send snack", action: () => promptOnline("snack") },
+          { label: "Send cheer", action: () => promptOnline("cheer") },
+          { label: "Send clean", action: () => promptOnline("clean") },
+        ];
+        (inbox.gifts || []).forEach((gift) => {
+          lines.push({ label: `Claim ${gift.kind} from ${gift.name}`, action: () => claimGift(gift.id) });
+        });
+        setOnlineLines("Care Gifts", "Preset gifts only. No free-text chat.", lines);
+      }
+    } catch (err) {
+      setOnlineLines("Online", err.message, []);
+    }
+  }
+
+  function promptOnline(kind) {
+    onlinePanel = kind;
+    els.onlineForm.classList.remove("hidden");
+    els.onlineInput.value = "";
+    els.onlineInput.placeholder = kind === "recover" ? "Recovery code" : "Friend code";
+    els.onlineInput.focus();
+  }
+
+  async function submitOnlineForm() {
+    const net = window.VPET_ONLINE;
+    const value = (els.onlineInput.value || "").trim();
+    els.onlineForm.classList.add("hidden");
+    try {
+      if (onlinePanel === "recover") {
+        await net.recover(value);
+        setOnlineLines("Account", `Recovered. Friend code ${net.state.friendCode}`, []);
+      } else if (onlinePanel === "trade") {
+        await uploadCloud(true);
+        const result = await net.api("/api/trade", { method: "POST", body: JSON.stringify({ friendCode: value, offer: battleCard() || visitOffer() }) });
+        pendingTradeId = result.tradeId;
+        setOnlineLines("Trade", "Offer sent. Confirm after your friend accepts.", [
+          { label: "Confirm trade", action: () => confirmTrade(result.tradeId) },
+        ]);
+      } else if (onlinePanel === "visit") {
+        const seen = await net.api(`/api/visit?code=${encodeURIComponent(value)}`);
+        visitCard = seen;
+        if (seen.pet) recordMet(seen.pet.creatureId);
+        net.send({ type: "visit", to: seen.playerId, card: battleCard() || visitOffer() });
+        setOnlineLines("Visit", seen.pet ? `${seen.name} is with ${seen.pet.name}.` : `${seen.name} has no cloud partner yet.`, [
+          { label: "Say hi", action: () => reactVisit("hi") },
+        ]);
+      } else if (GIFTS_LOCAL.has(onlinePanel)) {
+        await net.api("/api/gift", { method: "POST", body: JSON.stringify({ friendCode: value, kind: onlinePanel }) });
+        setOnlineLines("Care Gifts", "Gift sent.", []);
+      }
+    } catch (err) {
+      setOnlineLines("Online", err.message, []);
+    }
+  }
+
+  const GIFTS_LOCAL = new Set(["snack", "cheer", "clean"]);
+
+  function visitOffer() {
+    if (!state.hatched) return null;
+    const creature = currentCreature();
+    return {
+      creatureId: creature.id,
+      name: creature.name,
+      stage: creature.stage,
+      attribute: creature.attribute || "Free",
+      power: Math.max(1, currentPower()),
+      hp: 28,
+      personality: state.personality || "curious",
+    };
+  }
+
+  function reactVisit(reaction) {
+    if (!visitCard) return;
+    window.VPET_ONLINE.send({ type: "react", reaction, to: visitCard.playerId });
+    onlineNote = "Reaction sent.";
+    render();
+  }
+
+  async function uploadCloud(quiet) {
+    const net = window.VPET_ONLINE;
+    await net.ensureAccount();
+    await net.api("/api/save", { method: "POST", body: JSON.stringify({ save: cloudPayload() }) });
+    if (!quiet) setOnlineLines("Cloud Save", "Save uploaded.", [
+      { label: "Upload save", action: uploadCloud },
+      { label: "Download save", action: downloadCloud },
+    ]);
+  }
+
+  async function downloadCloud() {
+    const net = window.VPET_ONLINE;
+    const body = await net.api("/api/save");
+    if (!body.save) {
+      setOnlineLines("Cloud Save", "No cloud save yet.", []);
+      return;
+    }
+    applyCloudSave(body.save);
+    setFeedback("Cloud save downloaded.");
+  }
+
+  async function confirmTrade(tradeId) {
+    const net = window.VPET_ONLINE;
+    await uploadCloud(true);
+    const result = await net.api("/api/trade", {
+      method: "POST",
+      body: JSON.stringify({ tradeId, offer: battleCard() || visitOffer() }),
+    });
+    if (result.status === "done") {
+      await downloadCloud();
+      setOnlineLines("Trade", "Trade complete. Your partner changed.", []);
+    } else {
+      setOnlineLines("Trade", "Confirmed. Waiting for the other side.", []);
+    }
+  }
+
+  async function submitRank() {
+    await uploadCloud(true);
+    const result = await window.VPET_ONLINE.api("/api/leaderboard", { method: "POST", body: "{}" });
+    setOnlineLines("Rankings", `Submitted ${result.wins} wins.`, []);
+  }
+
+  async function claimGift(id) {
+    const result = await window.VPET_ONLINE.api("/api/gift/claim", { method: "POST", body: JSON.stringify({ id }) });
+    applyGift(result.kind);
+    setOnlineLines("Care Gifts", `Claimed ${result.kind}.`, []);
+  }
+
+  function queueBattle() {
+    const card = battleCard();
+    if (!card) {
+      onlineNote = "Online battles need a Rookie or later.";
+      render();
+      return;
+    }
+    window.VPET_ONLINE.connect();
+    window.VPET_ONLINE.send({ type: "queue", card });
+    onlineNote = "Looking for a match.";
+    render();
+  }
+
+  function renderOnline() {
+    els.onlineTitle.textContent = onlinePanel || "Online";
+    els.onlineStatus.textContent = onlineNote;
+    els.onlineDetail.textContent = "";
+    els.onlineList.innerHTML = "";
+    const lines = uiScreen === "online" ? MENUS.online.map((item) => ({ label: item.label, action: () => openOnlinePanel(item.id) })) : onlineLines;
+    lines.forEach((line, index) => {
+      const li = document.createElement("li");
+      li.textContent = line.label;
+      if (index === menuIndex) li.classList.add("active");
+      li.addEventListener("click", () => {
+        menuIndex = index;
+        if (line.action) line.action();
+        else if (uiScreen === "online") openOnlinePanel(MENUS.online[index].id);
+      });
+      els.onlineList.appendChild(li);
+    });
+    const showVisit = Boolean(visitCard && visitCard.pet && onlinePanel === "Visit");
+    els.visitSprite.classList.toggle("hidden", !showVisit);
+    if (showVisit) paintSprite(els.visitSprite, creatureById(visitCard.pet.creatureId));
+  }
+
   function applyDebugParams() {
     const stage = params.get("stage");
     if (stage && DATA.TEST_STAGE_FORMS[stage]) {
@@ -2362,6 +2743,9 @@
     } else if (uiScreen === "book") {
       showView("book");
       renderBook();
+    } else if (uiScreen === "online" || uiScreen === "online-panel") {
+      showView("online");
+      renderOnline();
     } else if (uiScreen === "menu" || uiScreen === "care" || uiScreen === "options") {
       showView("menu");
       renderMenuList();
@@ -2435,6 +2819,29 @@
   els.deathEggBtn.addEventListener("click", resetPet);
   els.confirmYesBtn.addEventListener("click", resetPet);
   els.confirmNoBtn.addEventListener("click", () => els.confirmModal.classList.add("hidden"));
+  if (els.onlineSubmit) els.onlineSubmit.addEventListener("click", submitOnlineForm);
+
+  window.addEventListener("vpet-online", (event) => {
+    const msg = event.detail || {};
+    if (msg.type === "queued") onlineNote = `Waiting for a match (${msg.waiting}).`;
+    else if (msg.type === "battle_start") {
+      (msg.room.fighters || []).forEach((fighter) => recordMet(fighter.creatureId));
+      onlineNote = "Battle started. Choose a move.";
+      playMaybe("battle");
+    } else if (msg.type === "round") onlineNote = msg.log || "Round resolved.";
+    else if (msg.type === "battle_end") {
+      onlineNote = msg.reason || "Battle over.";
+      if (msg.winnerId && window.VPET_ONLINE && msg.winnerId !== undefined) {
+        /* result is decided by the server */
+      }
+    } else if (msg.type === "reaction") onlineNote = `Friend reaction: ${msg.reaction}`;
+    else if (msg.type === "trade_offer") onlineNote = `Trade offer ${msg.tradeId}. Open Trade to confirm.`;
+    else if (msg.type === "visit" && msg.card) onlineNote = "A friend is visiting.";
+    else if (msg.type === "error") onlineNote = msg.error;
+    if (uiScreen === "online" || uiScreen === "online-panel") render();
+  });
+
+  function playMaybe() {}
 
   document.addEventListener("keydown", (event) => {
     if (event.code === "Space" && mode === "train") {
@@ -2442,6 +2849,7 @@
       stopTrainMarker();
       return;
     }
+    if (event.target && event.target.id === "online-input") return;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       moveMenu(-1);
@@ -2475,6 +2883,7 @@
   if (state.hatched && state.creatureId) recordRaised(state.creatureId);
   collection.lifetimeWins = Math.max(collection.lifetimeWins, state.battlesWon || 0);
   refreshEggUnlocks();
+  if (window.VPET_ONLINE) window.VPET_ONLINE.detect();
   applyDebugParams();
   catchUp();
   updatePersonality();

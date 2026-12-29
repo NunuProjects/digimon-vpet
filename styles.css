@@ -211,6 +211,23 @@ body {
   color: var(--ink);
 }
 
+.online-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.online-form input {
+  min-height: 44px;
+  border: 1px solid #142016;
+  border-radius: 8px;
+  padding: 8px;
+  font: inherit;
+  color: var(--ink);
+  background: #f4ffe8;
+}
+
 .menu-list li.active {
   background: #1f4d28;
   color: #f4ffe8;

@@ -1,0 +1,12 @@
+{
+  "name": "digimon-vpet",
+  "private": true,
+  "description": "Static Digimon V-pet with an optional Cloudflare Worker backend.",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "db:local": "wrangler d1 execute digimon-vpet --local --file worker/schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

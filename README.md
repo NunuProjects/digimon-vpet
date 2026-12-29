@@ -1,10 +1,10 @@
 # Digimon V-Pet
 
-Static browser V-pet hosted on GitHub Pages from the repo root at `/digimon-vpet/`.
+Static browser V-pet. GitHub Pages can still host the single-player game from the repo root at `/digimon-vpet/`. The same folder can also be served by the optional Cloudflare Worker in `worker/`.
 
-No build step is required. Serve the folder over HTTP so the browser can load the JSON data files. Paths are relative.
+No build step is required for the game itself. Serve the folder over HTTP so the browser can load the JSON data files. Paths are relative.
 
-This repo publishes the playable site, the JSON roster, and the animation set in `assets/animations/`.
+This repo publishes the playable site, the JSON roster, the animation set in `assets/animations/`, and the optional online server.
 
 ## Core V-pet Systems
 
@@ -49,6 +49,7 @@ Other rules:
 - Battles unlock at Rookie and use attributes, power, and win rate.
 - Prolonged neglect can end the pet's life and return you to an egg.
 - New Egg asks for confirmation before wiping a living pet.
+- Options can export or import a save file, so a pet can move from GitHub Pages to another host.
 - Music and effects are generated in the browser, muted by default, and have separate Options toggles.
 - Fast pace is the default. Classic pace uses longer clocks.
 - Sprites use `assets/animations/player.js`. If a sheet fails, the CSS placeholder is shown.
@@ -64,7 +65,19 @@ Existing saves are migrated. Old starter ids and placeholder ids still map onto 
 - Web-based (runs in browser)
 - WebSocket multiplayer
 
-Cloud save and WebSocket multiplayer are planned and are not implemented. The current game saves in this browser only.
+Local save always works in this browser. Cloud save and WebSocket multiplayer are optional. If `config.js` has an empty `serverUrl` and the page is not served by the Worker, the game stays in single-player.
+
+`config.js` is the one place to set the server and the sprite host:
+
+```js
+window.VPET_CONFIG = {
+  serverUrl: "",
+  assetBase: "",
+};
+```
+
+- Leave `serverUrl` empty to auto-detect. The Worker answers `/api/health` on the same origin. GitHub Pages has no API, so it stays offline unless you set `serverUrl` to the Worker URL.
+- Leave `assetBase` empty to load sprites from `assets/animations`. Set it to an R2 public URL when the sprite library no longer fits in the repo or on Workers static assets.
 
 Every Digimon is a JSON entry in `data/digimon.json`. Shared clocks, items, and opponents live in `data/game-config.json`. `creatures.js` loads those files at runtime.
 
@@ -110,17 +123,44 @@ Care history shapes a personality such as Gentle, Eager, Bold, Picky, Sleepy, St
 
 The Book records Digimon you have raised or met. It uses the existing animation sprites and original notes. Book progress stays after death or New Egg.
 
-## Planned features
+## Multiplayer
 
-### Multiplayer
+These are built and need the optional server:
 
-These are planned and are not in the current game:
+- Online battles (1v1 or more, up to 4). The server resolves each round.
+- Trading Digimon. Both sides confirm, then the cloud saves swap together.
+- Friend visits (see someone else's Digimon) with preset reactions only.
+- Leaderboards / rankings, scored from the uploaded cloud save.
+- Shared or asynchronous care events: snack, cheer, and clean gifts.
 
-- Online battles (1v1 or more)
-- Trading Digimon
-- Friend visits (see someone else's Digimon)
-- Leaderboards / rankings
-- Shared or asynchronous care events
+Open Online on the handheld. The first visit creates a device account, a friend code, and a recovery code. There is no password. Rankings, trades, and visits use the cloud save. There is no free-text public chat.
+
+## Run the server locally
+
+```bash
+npm install
+npx wrangler d1 execute digimon-vpet --local --file worker/schema.sql
+npx wrangler dev --local --port 8787
+```
+
+Then open `http://127.0.0.1:8787/`. Use two browser profiles to try a battle, visit, or trade. `python3 -m http.server 8765` still runs single-player with no server.
+
+## Deploy
+
+Do not deploy from this repo until the owner is ready. Nothing here creates a Cloudflare account.
+
+1. Create a Cloudflare account and install Node.
+2. From this folder, run `npm install` and `npx wrangler login`.
+3. Run `npx wrangler d1 create digimon-vpet` and paste the returned `database_id` into `wrangler.toml`.
+4. Run `npx wrangler d1 execute digimon-vpet --remote --file worker/schema.sql`.
+5. Add the final site origin to `ALLOWED_ORIGINS` in `wrangler.toml`. Keep `https://nunuprojects.github.io` if GitHub Pages should call the Worker.
+6. Run `npx wrangler deploy`.
+7. If the game stays on GitHub Pages, set `serverUrl` in `config.js` to the Worker URL, for example `https://digimon-vpet.<account>.workers.dev`.
+8. Optional large sprite library: enable R2, create a public bucket, upload `assets/animations`, allow the site origin in the bucket CORS rules, and set `assetBase` in `config.js` to that public URL.
+
+Workers, D1, and SQLite Durable Objects can run on the Workers free plan. R2 has a free monthly allowance, but enabling R2 asks for a payment method. Stay inside the free limits or Cloudflare can bill the overage.
+
+The owner needs to provide the Cloudflare account, Wrangler login, the D1 database id, the allowed origins, and, only if sprites move to R2, an R2 subscription with a payment method.
 
 ## Try later stages quickly
 
@@ -149,4 +189,4 @@ Example: `index.html?stage=rookie&speed=10`
 python3 -m http.server 8765
 ```
 
-Then open `http://localhost:8765/`.
+Then open `http://localhost:8765/`. This is single-player only. Use the Worker steps above for online play.
