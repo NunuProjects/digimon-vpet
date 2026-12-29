@@ -1,13 +1,5 @@
 {
   "nodes": {
-    "c4_nightrows": {
-      "chapter": 4,
-      "area": "Orchard",
-      "speaker": "Mira",
-      "text": "At dusk the memory fruit gives off a faint sound, like a room after someone has left it. Mira covers the ripest ones with cloth.\n\n\"They are louder when the town is lonely. I do not blame the fruit. I blame the habit of putting pain where no one can answer it.\"\n\nShe offers {partner} a cloth corner to hold. It is a small job. Small jobs are how trust practices.",
-      "bond": 1,
-      "next": "c4_hub"
-    },
     "c5_rules": {
       "chapter": 5,
       "area": "Reading room",
