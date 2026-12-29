@@ -77,6 +77,10 @@
     onlineDetail: document.getElementById("online-detail"),
     visitSprite: document.getElementById("visit-sprite"),
     petQuirk: document.getElementById("pet-quirk"),
+    pipHunger: document.getElementById("pip-hunger"),
+    pipStrength: document.getElementById("pip-strength"),
+    pipHappy: document.getElementById("pip-happy"),
+    iconRail: document.getElementById("icon-rail"),
     quirkLine: document.getElementById("quirk-line"),
     menuTitle: document.getElementById("menu-title"),
     menuList: document.getElementById("menu-list"),
@@ -1074,13 +1078,83 @@
     else if (item.id === "sfx") toggleSfx();
     else if (item.id === "reset") requestNewEgg();
     else if (item.id === "look") {
-      const picker = document.querySelector(".theme-picker");
-      if (picker) picker.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (window.VPET_THEME && window.VPET_THEME.open) window.VPET_THEME.open();
       uiScreen = "home";
       render();
     }
     else if (item.id === "export") exportSave();
     else if (item.id === "import") importSave();
+  }
+
+  const MENU_ICONS = {
+    care: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 7h10v2H9v5H7V9H3z"/><circle cx="8" cy="4" r="2.2" fill="currentColor"/></svg>',
+    status: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="5" fill="currentColor"/><rect x="6.5" y="5" width="3" height="9" fill="currentColor"/><rect x="11" y="2" width="3" height="12" fill="currentColor"/></svg>',
+    battle: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 13 L8 2 L10 4 L5 13 Z"/><path fill="currentColor" d="M14 13 L8 2 L6 4 L11 13 Z"/></svg>',
+    bag: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 6h10l-1 8H4L3 6zm3-3h4l1 3H5l1-3z"/></svg>',
+    book: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 3h5v11H3a1 1 0 0 1-1-1V3zm7 0h5v10a1 1 0 0 1-1 1H9V3z"/></svg>',
+    online: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 8a4 4 0 0 1 8 0M2.2 8a5.8 5.8 0 0 1 11.6 0"/></svg>',
+    options: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="currentColor"/><path fill="currentColor" d="M7 1h2l.4 2.1 1.6.7 1.8-1.1 1.4 1.4-1.1 1.8.7 1.6L16 8v2l-2.1.4-.7 1.6 1.1 1.8-1.4 1.4-1.8-1.1-1.6.7L9 16H7l-.4-2.1-1.6-.7-1.8 1.1-1.4-1.4 1.1-1.8-.7-1.6L0 9V7l2.1-.4.7-1.6L1.7 3.2 3.1 1.8l1.8 1.1 1.6-.7z"/></svg>',
+    feed: '<svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="9" rx="5" ry="4" fill="currentColor"/><path fill="currentColor" d="M6 3h4l1 3H5z"/></svg>',
+    train: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 7h3v2H2zm9 0h3v2h-3zM5 6h6v4H5z"/></svg>',
+    clean: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 2h2v6l3 5H4l3-5V2z"/></svg>',
+    sleep: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M9 2a6 6 0 1 0 5 9 5 5 0 1 1-5-9z"/></svg>',
+    lights: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="7" r="3" fill="currentColor"/><rect x="7" y="11" width="2" height="3" fill="currentColor"/></svg>',
+    heal: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4z"/></svg>',
+    scold: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3h10v7H8l-3 3v-3H3z"/></svg>',
+    praise: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 2l1.6 3.4L13 6l-2.6 2.3.7 3.7L8 10.4 4.9 12l.7-3.7L3 6l3.4-.6z"/></svg>',
+    freeze: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v14H7zM2 7h12v2H2z"/></svg>',
+    pace: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M8 4v4l3 2"/></svg>',
+    music: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M6 3h7v2H8v6.2A2.2 2.2 0 1 1 6 9.2V3z"/></svg>',
+    sfx: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 6h3l3-3v10L5 10H2z"/><path fill="none" stroke="currentColor" d="M11 6c1 .8 1 3.2 0 4"/></svg>',
+    look: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>',
+    export: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 2h2v7H7zm-3 6h8v2H4zm1 3h6v2H5z"/></svg>',
+    import: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 7h2V2H7zm-3 3h8v2H4zm1 3h6v2H5z"/></svg>',
+    reset: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 8a4 4 0 1 0 1.2-2.8"/><path fill="currentColor" d="M3 3h4v4z"/></svg>',
+    account: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="2.4" fill="currentColor"/><path fill="currentColor" d="M3 14c.6-3 2.4-4.5 5-4.5S12.4 11 13 14z"/></svg>',
+    cloud: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 12h7a3 3 0 0 0 0-6 4 4 0 0 0-7.6 1.2A2.6 2.6 0 0 0 5 12z"/></svg>',
+  };
+
+  function iconMarkup(id) {
+    return MENU_ICONS[id] || MENU_ICONS.options;
+  }
+
+  function paintPips(el, value) {
+    if (!el) return;
+    const filled = clamp(Math.round(value), 0, 4);
+    el.innerHTML = "";
+    for (let i = 0; i < 4; i += 1) {
+      const pip = document.createElement("i");
+      if (i < filled) pip.className = "on";
+      el.appendChild(pip);
+    }
+  }
+
+  let railSignature = "";
+
+  function renderIconRail() {
+    if (!els.iconRail) return;
+    const show = Boolean(state.hatched && !state.dead && !busy() && uiScreen === "home");
+    els.iconRail.classList.toggle("hidden", !show);
+    if (!show) return;
+    const activeId = uiScreen === "home" ? "" : (uiScreen === "care" || uiScreen === "options" || uiScreen === "online" || uiScreen === "online-panel" ? (uiScreen === "online-panel" ? "online" : uiScreen) : uiScreen === "menu" ? (MENUS.root[menuIndex] && MENUS.root[menuIndex].id) : uiScreen);
+    const signature = [activeId, uiScreen].join("|");
+    if (signature === railSignature && els.iconRail.childElementCount === MENUS.root.length) return;
+    railSignature = signature;
+    els.iconRail.innerHTML = "";
+    MENUS.root.forEach((item) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.id = item.id;
+      button.setAttribute("aria-label", item.label);
+      button.innerHTML = iconMarkup(item.id);
+      if (item.id === activeId) button.classList.add("active");
+      button.addEventListener("click", () => {
+        uiScreen = "menu";
+        menuIndex = MENUS.root.findIndex((entry) => entry.id === item.id);
+        confirmMenu();
+      });
+      els.iconRail.appendChild(button);
+    });
   }
 
   let menuSignature = "";
@@ -1102,8 +1176,7 @@
       if (item.id === "lights") label = state.lightsOn ? "Lights Off" : "Lights On";
       const icon = document.createElement("span");
       icon.className = "menu-icon";
-      icon.dataset.icon = item.id;
-      icon.setAttribute("aria-hidden", "true");
+      icon.innerHTML = iconMarkup(item.id);
       const text = document.createElement("span");
       text.textContent = label;
       li.appendChild(icon);
@@ -2773,13 +2846,16 @@
       els.petName.textContent = creature.name;
       els.petStage.textContent = stageInfo(creature.stage).label;
       els.petQuirk.textContent = personalityInfo().name;
+      paintPips(els.pipHunger, state.hunger);
+      paintPips(els.pipStrength, state.strengthHearts);
+      paintPips(els.pipHappy, state.happiness);
       els.petStatus.textContent = conditionStatus();
       const showFeedback = state.feedback && now() < state.feedbackUntil;
       els.petFeedback.hidden = !showFeedback;
       els.petFeedback.textContent = showFeedback ? state.feedback : "";
       els.callBadge.classList.toggle("hidden", !state.calling);
       els.sleepBadge.classList.toggle("hidden", !state.sleeping || state.frozen);
-      els.menuHint.textContent = state.frozen ? "Frozen. Options can thaw." : "OK opens the menu.";
+      if (els.menuHint) els.menuHint.textContent = state.frozen ? "Frozen. Options can thaw." : "OK opens the menu.";
       els.messRow.innerHTML = "";
       for (let i = 0; i < state.mess; i += 1) {
         const dot = document.createElement("span");
@@ -2790,7 +2866,11 @@
 
     els.screen.classList.toggle("lights-off", Boolean(hatched && !state.lightsOn && !state.dead));
     els.screen.classList.toggle("frozen", Boolean(state.frozen && !state.dead));
-    els.mainControls.classList.toggle("hidden", mode === "train" || mode === "battle" || mode === "evolve" || mode === "feed");
+    els.mainControls.classList.toggle("dimmed", busy());
+    els.mainControls.querySelectorAll("button").forEach((button) => {
+      button.disabled = busy();
+    });
+    renderIconRail();
     syncAnims();
   }
 

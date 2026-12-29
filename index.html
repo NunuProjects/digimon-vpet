@@ -9,169 +9,399 @@
 <body>
   <main class="shell">
     <header class="top">
-      <p class="eyebrow">Browser V-Pet</p>
-      <h1>Digimon V-Pet</h1>
-      <p class="sub">One partner, a small handheld, and a care loop that keeps going.</p>
+      <div>
+        <p class="eyebrow">Browser V-Pet</p>
+        <h1>Digimon V-Pet</h1>
+      </div>
+      <button id="look-btn" class="look-btn" type="button" aria-expanded="false" aria-controls="theme-panel">Look</button>
     </header>
 
-    <section class="theme-picker" aria-label="Device look">
-      <p class="theme-label">Device look</p>
+    <section id="theme-panel" class="theme-panel hidden" aria-label="Device look">
       <div id="theme-list" class="theme-list"></div>
     </section>
 
     <section class="device" id="device" aria-live="polite">
-      <div class="device-mark" aria-hidden="true"></div>
-      <div class="bezel">
-        <div class="screen" id="screen">
-          <div class="screen-scene" aria-hidden="true"></div>
-          <div id="egg-view" class="view">
-            <div class="egg" id="egg-shell" aria-hidden="true"></div>
-            <p id="egg-name" class="pet-name">Plain Egg</p>
-            <p id="egg-hint" class="status">A Digi-Egg is waiting.</p>
-            <p id="egg-help" class="menu-hint">Left and Right change the egg. OK hatches.</p>
-            <button id="hatch-btn" type="button">Hatch</button>
-          </div>
+      <div class="housing" aria-hidden="true">
+        <svg class="housing-art housing-pipkin" viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pk-body" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffd089"/>
+              <stop offset="0.45" stop-color="#e8892e"/>
+              <stop offset="1" stop-color="#b45316"/>
+            </linearGradient>
+            <linearGradient id="pk-face" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff4d8"/>
+              <stop offset="1" stop-color="#f0c27a"/>
+            </linearGradient>
+            <linearGradient id="pk-metal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f4f0e6"/>
+              <stop offset="1" stop-color="#8d8474"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="180" cy="28" rx="16" ry="18" fill="none" stroke="url(#pk-metal)" stroke-width="7"/>
+          <rect x="172" y="42" width="16" height="18" rx="4" fill="#c9b89a"/>
+          <path d="M180 62 C78 62 42 150 42 292 C42 470 86 612 180 612 C274 612 318 470 318 292 C318 150 282 62 180 62 Z" fill="url(#pk-body)" stroke="#7a3b10" stroke-width="4"/>
+          <path d="M180 78 C96 78 64 156 64 286 C64 430 104 574 180 574 C256 574 296 430 296 286 C296 156 264 78 180 78 Z" fill="url(#pk-face)"/>
+          <path d="M92 120 C120 96 168 90 196 104" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="8" stroke-linecap="round"/>
+          <rect x="58" y="118" width="244" height="268" rx="28" fill="#6a3a16"/>
+          <rect x="68" y="128" width="224" height="248" rx="20" fill="#1d3a1c"/>
+          <circle cx="78" cy="96" r="7" fill="#5c2c10"/>
+          <circle cx="282" cy="96" r="7" fill="#5c2c10"/>
+          <circle cx="78" cy="96" r="3" fill="#d7c4a4"/>
+          <circle cx="282" cy="96" r="3" fill="#d7c4a4"/>
+          <circle cx="78" cy="548" r="7" fill="#5c2c10"/>
+          <circle cx="282" cy="548" r="7" fill="#5c2c10"/>
+          <circle cx="78" cy="548" r="3" fill="#d7c4a4"/>
+          <circle cx="282" cy="548" r="3" fill="#d7c4a4"/>
+          <circle cx="292" cy="168" r="6" fill="#3d8f3a"/>
+          <circle cx="292" cy="168" r="3" fill="#b6f0a4"/>
+          <g fill="#7a3b10" opacity="0.45">
+            <circle cx="150" cy="404" r="2.2"/><circle cx="162" cy="404" r="2.2"/><circle cx="174" cy="404" r="2.2"/>
+            <circle cx="186" cy="404" r="2.2"/><circle cx="198" cy="404" r="2.2"/><circle cx="210" cy="404" r="2.2"/>
+            <circle cx="156" cy="414" r="2.2"/><circle cx="168" cy="414" r="2.2"/><circle cx="180" cy="414" r="2.2"/>
+            <circle cx="192" cy="414" r="2.2"/><circle cx="204" cy="414" r="2.2"/>
+          </g>
+          <circle cx="92" cy="468" r="30" fill="#8a4514"/>
+          <circle cx="180" cy="486" r="34" fill="#8a4514"/>
+          <circle cx="268" cy="468" r="30" fill="#8a4514"/>
+          <circle cx="180" cy="548" r="22" fill="#8a4514"/>
+        </svg>
 
-          <div id="pet-view" class="view hidden">
-            <div class="pet-top">
-              <span id="call-badge" class="call-badge hidden" aria-label="Calling for attention">CALL</span>
-              <span id="sleep-badge" class="sleep-badge hidden">Zzz</span>
+        <svg class="housing-art housing-orbit" viewBox="0 0 390 520" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ob-body" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2f7d86"/>
+              <stop offset="1" stop-color="#0d3340"/>
+            </linearGradient>
+            <radialGradient id="ob-ring" cx="50%" cy="42%" r="50%">
+              <stop offset="0" stop-color="#9ff0dc"/>
+              <stop offset="1" stop-color="#1c5c62"/>
+            </radialGradient>
+          </defs>
+          <rect x="176" y="8" width="38" height="28" rx="8" fill="#d7fff4"/>
+          <rect x="188" y="0" width="14" height="16" rx="4" fill="#7ddec8"/>
+          <ellipse cx="195" cy="278" rx="186" ry="230" fill="url(#ob-body)" stroke="#7ddec8" stroke-width="4"/>
+          <ellipse cx="195" cy="268" rx="164" ry="206" fill="#123844"/>
+          <circle cx="195" cy="214" r="132" fill="url(#ob-ring)"/>
+          <circle cx="195" cy="214" r="118" fill="#041c18"/>
+          <circle cx="52" cy="214" r="28" fill="#0a242c"/>
+          <circle cx="338" cy="214" r="28" fill="#0a242c"/>
+          <circle cx="195" cy="408" r="32" fill="#0a242c"/>
+          <circle cx="292" cy="430" r="20" fill="#0a242c"/>
+          <circle cx="70" cy="430" r="6" fill="#7ddec8"/>
+          <circle cx="92" cy="446" r="4" fill="#3d8f7c"/>
+          <path d="M120 86 C160 62 230 62 270 86" fill="none" stroke="rgba(180,255,236,0.35)" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+
+        <svg class="housing-art housing-slate" viewBox="0 0 360 660" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sl-body" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f4f7fb"/>
+              <stop offset="0.5" stop-color="#c5d0de"/>
+              <stop offset="1" stop-color="#8b99ad"/>
+            </linearGradient>
+            <linearGradient id="sl-card" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#f7e7b0"/>
+              <stop offset="1" stop-color="#d7b15a"/>
+            </linearGradient>
+          </defs>
+          <path d="M28 36 L292 18 L318 86 L318 628 L36 646 L18 580 Z" fill="url(#sl-body)" stroke="#4d5d72" stroke-width="3"/>
+          <path d="M48 58 L276 44 L294 96 L294 600 L54 614 L40 560 Z" fill="#e7eef6"/>
+          <rect x="300" y="340" width="48" height="150" rx="6" fill="url(#sl-card)" stroke="#8a6a28" stroke-width="2"/>
+          <rect x="310" y="356" width="28" height="16" rx="2" fill="#fff6d8"/>
+          <rect x="310" y="382" width="28" height="8" rx="2" fill="#c9a24a"/>
+          <rect x="310" y="398" width="22" height="8" rx="2" fill="#c9a24a"/>
+          <rect x="292" y="348" width="14" height="134" rx="3" fill="#2c3848"/>
+          <rect x="42" y="70" width="220" height="360" rx="10" fill="#1a2838"/>
+          <rect x="50" y="78" width="204" height="344" rx="6" fill="#0e1a28"/>
+          <rect x="264" y="92" width="32" height="48" rx="6" fill="#31465c"/>
+          <rect x="264" y="154" width="32" height="48" rx="6" fill="#31465c"/>
+          <rect x="264" y="216" width="32" height="48" rx="6" fill="#1d4f78"/>
+          <rect x="264" y="278" width="32" height="48" rx="6" fill="#31465c"/>
+          <circle cx="64" cy="430" r="5" fill="#3d8f3a"/>
+          <rect x="78" y="424" width="70" height="8" rx="4" fill="#9aabbe"/>
+          <path d="M60 70 L150 62" stroke="rgba(255,255,255,0.7)" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+
+        <svg class="housing-art housing-deck" viewBox="0 0 400 580" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="dk-body" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5a4328"/>
+              <stop offset="1" stop-color="#24180c"/>
+            </linearGradient>
+          </defs>
+          <path d="M28 78 C28 36 70 28 108 48 L292 48 C330 28 372 36 372 78 L384 150 L384 530 C384 556 360 568 330 568 L70 568 C40 568 16 556 16 530 L16 150 Z" fill="url(#dk-body)" stroke="#e0a24a" stroke-width="3"/>
+          <path d="M48 70 C70 48 96 52 112 68 L288 68 C304 52 330 48 352 70" fill="none" stroke="#f0c27a" stroke-width="4"/>
+          <rect x="64" y="78" width="272" height="260" rx="8" fill="#120c06"/>
+          <rect x="74" y="88" width="252" height="240" rx="4" fill="#2a1a08"/>
+          <rect x="36" y="40" width="54" height="22" rx="8" fill="#c9842a"/>
+          <rect x="310" y="40" width="54" height="22" rx="8" fill="#c9842a"/>
+          <circle cx="200" cy="64" r="5" fill="#ffbf62"/>
+          <g fill="#1a1208">
+            <rect x="62" y="372" width="36" height="92" rx="6"/>
+            <rect x="34" y="400" width="92" height="36" rx="6"/>
+            <circle cx="80" cy="418" r="8" fill="#3a2a16"/>
+          </g>
+          <circle cx="318" cy="400" r="36" fill="#1a1208"/>
+          <rect x="292" y="470" width="52" height="28" rx="6" fill="#1a1208"/>
+          <g fill="#8a6230" opacity="0.7">
+            <rect x="150" y="500" width="8" height="28" rx="2"/>
+            <rect x="166" y="500" width="8" height="28" rx="2"/>
+            <rect x="182" y="500" width="8" height="28" rx="2"/>
+            <rect x="198" y="500" width="8" height="28" rx="2"/>
+            <rect x="214" y="500" width="8" height="28" rx="2"/>
+            <rect x="230" y="500" width="8" height="28" rx="2"/>
+          </g>
+          <path d="M40 120 L40 300" stroke="rgba(255,210,140,0.18)" stroke-width="6"/>
+        </svg>
+
+        <svg class="housing-art housing-cuff" viewBox="0 0 360 700" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cf-strap" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#3a2044"/>
+              <stop offset="0.5" stop-color="#6d3d78"/>
+              <stop offset="1" stop-color="#3a2044"/>
+            </linearGradient>
+            <linearGradient id="cf-case" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f0c2d8"/>
+              <stop offset="1" stop-color="#8a4d86"/>
+            </linearGradient>
+          </defs>
+          <path d="M108 0 H252 L268 150 H92 Z" fill="url(#cf-strap)"/>
+          <path d="M96 548 H264 L248 700 H112 Z" fill="url(#cf-strap)"/>
+          <g fill="#2a1830">
+            <circle cx="180" cy="36" r="7"/><circle cx="180" cy="68" r="7"/><circle cx="180" cy="100" r="7"/>
+            <circle cx="180" cy="600" r="7"/><circle cx="180" cy="632" r="7"/><circle cx="180" cy="664" r="7"/>
+          </g>
+          <rect x="148" y="668" width="64" height="22" rx="4" fill="#d7b7c8" stroke="#6d3d78" stroke-width="2"/>
+          <rect x="168" y="674" width="24" height="10" rx="2" fill="#6d3d78"/>
+          <rect x="48" y="148" width="264" height="404" rx="48" fill="url(#cf-case)" stroke="#f7d7e6" stroke-width="3"/>
+          <rect x="64" y="168" width="232" height="268" rx="28" fill="#3d2148"/>
+          <rect x="74" y="178" width="212" height="248" rx="22" fill="#f8eef6"/>
+          <rect x="300" y="214" width="36" height="40" rx="10" fill="#f4d7e6"/>
+          <rect x="300" y="266" width="36" height="40" rx="10" fill="#f4d7e6"/>
+          <rect x="300" y="318" width="36" height="40" rx="10" fill="#fff7fb"/>
+          <rect x="300" y="370" width="36" height="40" rx="10" fill="#f4d7e6"/>
+          <path d="M86 168 C120 156 180 154 230 168" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="screen" id="screen">
+        <div class="screen-scene" aria-hidden="true">
+          <svg class="scene scene-pipkin" viewBox="0 0 240 260" preserveAspectRatio="xMidYMid slice">
+            <rect width="240" height="260" fill="#b7e08a"/>
+            <circle cx="196" cy="36" r="18" fill="#ffe08a"/>
+            <ellipse cx="48" cy="42" rx="28" ry="12" fill="#f4ffe0"/>
+            <ellipse cx="78" cy="48" rx="20" ry="10" fill="#f7ffe8"/>
+            <path d="M0 150 C40 120 80 146 120 128 C160 110 200 140 240 122 L240 260 L0 260 Z" fill="#6faf4e"/>
+            <path d="M0 186 C50 164 90 196 140 176 C180 160 210 188 240 174 L240 260 L0 260 Z" fill="#4e8a38"/>
+            <rect x="28" y="168" width="6" height="22" fill="#3d6a28"/>
+            <circle cx="31" cy="164" r="10" fill="#2f7a32"/>
+            <rect x="198" y="176" width="6" height="20" fill="#3d6a28"/>
+            <circle cx="201" cy="172" r="9" fill="#2f7a32"/>
+          </svg>
+          <svg class="scene scene-orbit" viewBox="0 0 240 260" preserveAspectRatio="xMidYMid slice">
+            <rect width="240" height="260" fill="#06241c"/>
+            <circle cx="120" cy="120" r="86" fill="none" stroke="#1f6a52" stroke-width="1.5"/>
+            <circle cx="120" cy="120" r="54" fill="none" stroke="#1f6a52" stroke-width="1.5"/>
+            <circle cx="120" cy="120" r="24" fill="none" stroke="#2f8a68" stroke-width="1.5"/>
+            <path d="M120 20 V220 M20 120 H220" stroke="#1a5a46" stroke-width="1"/>
+            <circle cx="46" cy="40" r="1.6" fill="#d7ffe8"/>
+            <circle cx="190" cy="58" r="1.4" fill="#d7ffe8"/>
+            <circle cx="168" cy="188" r="1.5" fill="#b7e6cf"/>
+            <circle cx="70" cy="200" r="1.2" fill="#d7ffe8"/>
+            <path d="M120 120 L196 64" stroke="#7ddec8" stroke-width="2" opacity="0.7"/>
+          </svg>
+          <svg class="scene scene-slate" viewBox="0 0 240 260" preserveAspectRatio="xMidYMid slice">
+            <rect width="240" height="260" fill="#d7ecff"/>
+            <rect y="168" width="240" height="92" fill="#9eb6cc"/>
+            <rect x="16" y="118" width="36" height="70" fill="#7f97b0"/>
+            <rect x="60" y="96" width="28" height="92" fill="#6d87a2"/>
+            <rect x="98" y="128" width="44" height="60" fill="#88a0b8"/>
+            <rect x="154" y="108" width="32" height="80" fill="#7390aa"/>
+            <rect x="196" y="136" width="28" height="52" fill="#8098b0"/>
+            <rect x="24" y="130" width="8" height="8" fill="#e7f4ff"/>
+            <rect x="68" y="112" width="8" height="8" fill="#e7f4ff"/>
+            <rect x="110" y="142" width="8" height="8" fill="#fff6c8"/>
+            <rect x="164" y="124" width="8" height="8" fill="#e7f4ff"/>
+            <circle cx="200" cy="40" r="14" fill="#fff4c8"/>
+          </svg>
+          <svg class="scene scene-deck" viewBox="0 0 240 260" preserveAspectRatio="xMidYMid slice">
+            <rect width="240" height="260" fill="#2a1a08"/>
+            <path d="M0 150 L40 118 L78 146 L120 96 L168 140 L210 110 L240 138 L240 260 L0 260 Z" fill="#3d2810"/>
+            <path d="M0 186 L60 160 L110 190 L170 154 L240 184 L240 260 L0 260 Z" fill="#4a3014"/>
+            <g stroke="#6a4a1c" stroke-width="1" opacity="0.7">
+              <path d="M0 40 H240 M0 80 H240 M0 120 H240 M0 160 H240 M0 200 H240"/>
+              <path d="M40 0 V260 M80 0 V260 M120 0 V260 M160 0 V260 M200 0 V260"/>
+            </g>
+            <rect x="0" y="0" width="240" height="10" fill="#ffbf62" opacity="0.35"/>
+          </svg>
+          <svg class="scene scene-cuff" viewBox="0 0 240 260" preserveAspectRatio="xMidYMid slice">
+            <rect width="240" height="260" fill="#f7d7ea"/>
+            <circle cx="186" cy="48" r="22" fill="#ffe7a8"/>
+            <ellipse cx="60" cy="70" rx="34" ry="14" fill="#fff7fb"/>
+            <ellipse cx="96" cy="78" rx="24" ry="12" fill="#fff"/>
+            <path d="M0 190 C50 160 100 200 150 176 C190 158 220 186 240 170 L240 260 L0 260 Z" fill="#e7b7d0"/>
+            <path d="M0 220 C70 200 130 236 240 210 L240 260 L0 260 Z" fill="#d49ab8"/>
+          </svg>
+        </div>
+
+        <div id="egg-view" class="view">
+          <div class="egg" id="egg-shell" aria-hidden="true"></div>
+          <p id="egg-name" class="pet-name">Plain Egg</p>
+          <p id="egg-hint" class="status">A Digi-Egg is waiting.</p>
+          <p id="egg-help" class="menu-hint">Left and Right change the egg. OK hatches.</p>
+          <button id="hatch-btn" type="button">Hatch</button>
+        </div>
+
+        <div id="pet-view" class="view hidden">
+          <div class="hud">
+            <div class="hud-id">
+              <p id="pet-name" class="pet-name">Botamon</p>
+              <span id="pet-stage" class="stage-badge">Baby</span>
             </div>
-            <div class="sprite-frame"><div id="sprite" class="sprite" aria-hidden="true"></div></div>
-            <div id="mess-row" class="mess-row" aria-hidden="true"></div>
-            <p id="pet-name" class="pet-name">Botamon</p>
-            <p id="pet-stage" class="pet-stage">Baby</p>
-            <p id="pet-quirk" class="pet-quirk">Curious</p>
-            <p id="pet-status" class="status">Just hatched.</p>
-            <p id="pet-feedback" class="feedback" hidden></p>
-            <p id="menu-hint" class="menu-hint">Menu: Care</p>
-          </div>
-
-          <div id="status-view" class="view hidden">
-            <p class="panel-title">Status</p>
-            <div class="meters">
-              <div class="meter"><span>Hunger</span><span id="meter-hunger" class="hearts"></span></div>
-              <div class="meter"><span>Strength</span><span id="meter-strength" class="hearts"></span></div>
-              <div class="meter"><span>Happy</span><span id="meter-happy" class="hearts"></span></div>
-              <div class="meter"><span>Discipline</span><span id="meter-discipline" class="hearts"></span></div>
-              <div class="meter"><span>Energy</span><span id="meter-energy" class="hearts"></span></div>
-              <div class="meter"><span>Health</span><span id="meter-health" class="hearts"></span></div>
-            </div>
-            <dl class="stats">
-              <div><dt>Weight</dt><dd id="stat-weight">0g</dd></div>
-              <div><dt>Power</dt><dd id="stat-power">0</dd></div>
-              <div><dt>Effort</dt><dd id="stat-effort">0</dd></div>
-              <div><dt>Mistakes</dt><dd id="stat-mistakes">0</dd></div>
-              <div><dt>Win %</dt><dd id="stat-battles">0%</dd></div>
-              <div><dt>Age</dt><dd id="stat-age">0m</dd></div>
-            </dl>
-            <p id="condition-line" class="condition-line"></p>
-            <p id="quirk-line" class="condition-line"></p>
-          </div>
-
-          <div id="book-view" class="view hidden">
-            <p class="panel-title">Book</p>
-            <p id="book-progress" class="status">0 / 32</p>
-            <div id="book-sprite" class="sprite mini" aria-hidden="true"></div>
-            <p id="book-name" class="pet-name">???</p>
-            <p id="book-stage" class="pet-stage">Unknown</p>
-            <p id="book-flags" class="status">Not met yet.</p>
-            <p id="book-blurb" class="status">Raise or battle this Digimon to fill the page.</p>
-            <p class="menu-hint">Left and Right browse. Progress stays after a new egg.</p>
-          </div>
-
-          <div id="menu-view" class="view hidden">
-            <p class="panel-title" id="menu-title">Care</p>
-            <ul id="menu-list" class="menu-list"></ul>
-            <p id="menu-help" class="status">Left and Right change the choice. OK confirms.</p>
-          </div>
-
-          <div id="feed-view" class="view hidden">
-            <p class="panel-title">Feed</p>
-            <p class="status">Meat fills hunger. Protein fills strength.</p>
-            <div class="feed-choices">
-              <button id="meat-btn" type="button">Meat</button>
-              <button id="protein-btn" type="button">Protein</button>
-              <button id="feed-cancel-btn" type="button" class="ghost-ink">Back</button>
+            <div class="hud-pips" aria-hidden="true">
+              <span id="pip-hunger" class="pips" title="Hunger"></span>
+              <span id="pip-strength" class="pips" title="Strength"></span>
+              <span id="pip-happy" class="pips" title="Happy"></span>
             </div>
           </div>
-
-          <div id="bag-view" class="view hidden">
-            <p class="panel-title">Bag</p>
-            <ul id="bag-list" class="menu-list"></ul>
-            <p id="bag-help" class="status">Items unlock special evolution routes.</p>
+          <div class="pet-top">
+            <span id="call-badge" class="call-badge hidden" aria-label="Calling for attention">CALL</span>
+            <span id="sleep-badge" class="sleep-badge hidden">Zzz</span>
           </div>
+          <div id="sprite" class="sprite" aria-hidden="true"></div>
+          <div id="mess-row" class="mess-row" aria-hidden="true"></div>
+          <p id="pet-quirk" class="pet-quirk hidden">Curious</p>
+          <p id="pet-status" class="status">Just hatched.</p>
+          <p id="pet-feedback" class="feedback" hidden></p>
+          <p id="menu-hint" class="menu-hint hidden">OK opens the menu.</p>
+        </div>
 
-          <div id="train-view" class="view hidden">
-            <p class="panel-title">Training</p>
-            <div id="train-sprite" class="sprite" aria-hidden="true"></div>
-            <p id="train-round" class="status">Stop the marker in the green zone.</p>
-            <div class="timing-track" id="timing-track" aria-hidden="true">
-              <div id="timing-zone" class="timing-zone"></div>
-              <div id="timing-marker" class="timing-marker"></div>
+        <div id="status-view" class="view hidden">
+          <p class="panel-title">Status</p>
+          <div class="meters">
+            <div class="meter"><span>Hunger</span><span id="meter-hunger" class="hearts"></span></div>
+            <div class="meter"><span>Strength</span><span id="meter-strength" class="hearts"></span></div>
+            <div class="meter"><span>Happy</span><span id="meter-happy" class="hearts"></span></div>
+            <div class="meter"><span>Discipline</span><span id="meter-discipline" class="hearts"></span></div>
+            <div class="meter"><span>Energy</span><span id="meter-energy" class="hearts"></span></div>
+            <div class="meter"><span>Health</span><span id="meter-health" class="hearts"></span></div>
+          </div>
+          <dl class="stats">
+            <div><dt>Weight</dt><dd id="stat-weight">0g</dd></div>
+            <div><dt>Power</dt><dd id="stat-power">0</dd></div>
+            <div><dt>Effort</dt><dd id="stat-effort">0</dd></div>
+            <div><dt>Mistakes</dt><dd id="stat-mistakes">0</dd></div>
+            <div><dt>Win %</dt><dd id="stat-battles">0%</dd></div>
+            <div><dt>Age</dt><dd id="stat-age">0m</dd></div>
+          </dl>
+          <p id="condition-line" class="condition-line"></p>
+          <p id="quirk-line" class="condition-line"></p>
+        </div>
+
+        <div id="book-view" class="view hidden">
+          <p class="panel-title">Book</p>
+          <p id="book-progress" class="status">0 / 32</p>
+          <div id="book-sprite" class="sprite mini" aria-hidden="true"></div>
+          <p id="book-name" class="pet-name">???</p>
+          <p id="book-stage" class="pet-stage">Unknown</p>
+          <p id="book-flags" class="status">Not met yet.</p>
+          <p id="book-blurb" class="status">Raise or battle this Digimon to fill the page.</p>
+        </div>
+
+        <div id="menu-view" class="view hidden">
+          <p class="panel-title" id="menu-title">Care</p>
+          <ul id="menu-list" class="menu-list"></ul>
+          <p id="menu-help" class="status">Left and Right change the choice. OK confirms.</p>
+        </div>
+
+        <div id="feed-view" class="view hidden">
+          <p class="panel-title">Feed</p>
+          <p class="status">Meat fills hunger. Protein fills strength.</p>
+          <div class="feed-choices">
+            <button id="meat-btn" type="button">Meat</button>
+            <button id="protein-btn" type="button">Protein</button>
+            <button id="feed-cancel-btn" type="button" class="ghost-ink">Back</button>
+          </div>
+        </div>
+
+        <div id="bag-view" class="view hidden">
+          <p class="panel-title">Bag</p>
+          <ul id="bag-list" class="menu-list"></ul>
+          <p id="bag-help" class="status">Items unlock special evolution routes.</p>
+        </div>
+
+        <div id="train-view" class="view hidden">
+          <p class="panel-title">Training</p>
+          <div id="train-sprite" class="sprite" aria-hidden="true"></div>
+          <p id="train-round" class="status">Stop the marker in the green zone.</p>
+          <div class="timing-track" id="timing-track" aria-hidden="true">
+            <div id="timing-zone" class="timing-zone"></div>
+            <div id="timing-marker" class="timing-marker"></div>
+          </div>
+          <p id="train-score" class="status">Hits: 0 / 3</p>
+          <button id="train-stop-btn" type="button">Stop!</button>
+        </div>
+
+        <div id="battle-view" class="view hidden">
+          <div class="battle-row">
+            <div class="fighter">
+              <div id="battle-player-sprite" class="sprite battle-sprite" aria-hidden="true"></div>
+              <p id="battle-player-name" class="mini-name">You</p>
+              <div class="hp-bar"><span id="battle-player-hp"></span></div>
+              <p id="battle-player-hp-text" class="hp-text">0</p>
             </div>
-            <p id="train-score" class="status">Hits: 0 / 3</p>
-            <button id="train-stop-btn" type="button">Stop!</button>
-          </div>
-
-          <div id="battle-view" class="view hidden">
-            <p class="panel-title">Battle</p>
-            <div class="battle-row">
-              <div>
-                <div id="battle-player-sprite" class="sprite mini" aria-hidden="true"></div>
-                <p id="battle-player-name" class="mini-name">You</p>
-                <div class="hp-bar"><span id="battle-player-hp"></span></div>
-                <p id="battle-player-hp-text" class="hp-text">0</p>
-              </div>
-              <p class="vs">VS</p>
-              <div>
-                <div id="battle-enemy-sprite" class="sprite mini" aria-hidden="true"></div>
-                <p id="battle-enemy-name" class="mini-name">Foe</p>
-                <div class="hp-bar enemy"><span id="battle-enemy-hp"></span></div>
-                <p id="battle-enemy-hp-text" class="hp-text">0</p>
-              </div>
-            </div>
-            <p id="battle-log" class="status">Choose a move.</p>
-            <div class="battle-moves">
-              <button id="battle-attack-btn" type="button">Attack</button>
-              <button id="battle-guard-btn" type="button">Guard</button>
-              <button id="battle-burst-btn" type="button">Burst</button>
+            <p class="vs">VS</p>
+            <div class="fighter">
+              <div id="battle-enemy-sprite" class="sprite battle-sprite" aria-hidden="true"></div>
+              <p id="battle-enemy-name" class="mini-name">Foe</p>
+              <div class="hp-bar enemy"><span id="battle-enemy-hp"></span></div>
+              <p id="battle-enemy-hp-text" class="hp-text">0</p>
             </div>
           </div>
-
-          <div id="evolve-view" class="view hidden">
-            <p class="panel-title">Evolution</p>
-            <div id="evolve-sprite" class="sprite" aria-hidden="true"></div>
-            <p id="evolve-text" class="status">Evolved!</p>
-            <button id="evolve-ok-btn" type="button">Continue</button>
+          <p id="battle-log" class="status">Choose a move.</p>
+          <div class="battle-moves">
+            <button id="battle-attack-btn" type="button">Attack</button>
+            <button id="battle-guard-btn" type="button">Guard</button>
+            <button id="battle-burst-btn" type="button">Burst</button>
           </div>
+        </div>
 
-          <div id="online-view" class="view hidden">
-            <p class="panel-title" id="online-title">Online</p>
-            <p id="online-status" class="status">Checking the server.</p>
-            <ul id="online-list" class="menu-list"></ul>
-            <div id="online-form" class="online-form hidden">
-              <input id="online-input" type="text" maxlength="24" autocomplete="off" />
-              <button id="online-submit" type="button">OK</button>
-            </div>
-            <div id="visit-sprite" class="sprite mini hidden" aria-hidden="true"></div>
-            <p id="online-detail" class="status"></p>
-          </div>
+        <div id="evolve-view" class="view hidden">
+          <p class="panel-title">Evolution</p>
+          <div id="evolve-sprite" class="sprite" aria-hidden="true"></div>
+          <p id="evolve-text" class="status">Evolved!</p>
+          <button id="evolve-ok-btn" type="button">Continue</button>
+        </div>
 
-          <div id="death-view" class="view hidden">
-            <div id="death-sprite" class="sprite" aria-hidden="true"></div>
-            <p class="panel-title">Goodbye</p>
-            <p id="death-text" class="status">Your pet passed away.</p>
-            <button id="death-egg-btn" type="button">New Egg</button>
+        <div id="online-view" class="view hidden">
+          <p class="panel-title" id="online-title">Online</p>
+          <p id="online-status" class="status">Checking the server.</p>
+          <ul id="online-list" class="menu-list"></ul>
+          <div id="online-form" class="online-form hidden">
+            <input id="online-input" type="text" maxlength="24" autocomplete="off" />
+            <button id="online-submit" type="button">OK</button>
           </div>
+          <div id="visit-sprite" class="sprite mini hidden" aria-hidden="true"></div>
+          <p id="online-detail" class="status"></p>
+        </div>
+
+        <div id="death-view" class="view hidden">
+          <div id="death-sprite" class="sprite" aria-hidden="true"></div>
+          <p class="panel-title">Goodbye</p>
+          <p id="death-text" class="status">Your pet passed away.</p>
+          <button id="death-egg-btn" type="button">New Egg</button>
         </div>
       </div>
 
+      <nav id="icon-rail" class="icon-rail" aria-label="Handheld menu"></nav>
+
       <div class="controls" id="main-controls">
         <button id="left-btn" type="button" aria-label="Previous"><span>◀</span></button>
-        <button id="ok-btn" type="button"><span>OK</span></button>
+        <button id="ok-btn" type="button" aria-label="Confirm"><span>OK</span></button>
         <button id="right-btn" type="button" aria-label="Next"><span>▶</span></button>
-        <button id="back-btn" type="button"><span>Back</span></button>
+        <button id="back-btn" type="button" aria-label="Back"><span>Back</span></button>
       </div>
       <p class="pad-help">Arrows move, Enter confirms, Esc goes back.</p>
     </section>
@@ -186,8 +416,7 @@
         </div>
       </div>
     </div>
-
-    <p class="note">Sprites come from the animation set in this repo. <a href="assets/animations/gallery.html">View all animations</a> · <a href="docs/vpet-research.md">Care research</a></p>
+    <p id="load-error" class="note hidden"></p>
   </main>
   <script src="theme.js"></script>
   <script src="config.js"></script>
@@ -209,8 +438,12 @@
       script.src = "game.js";
       document.body.appendChild(script);
     }).catch(function () {
-      var note = document.querySelector(".note");
-      if (note) note.textContent = "Could not load Digimon data. Serve this folder over HTTP and reload.";
+      var note = document.getElementById("load-error");
+      if (note) {
+        note.hidden = false;
+        note.classList.remove("hidden");
+        note.textContent = "Could not load Digimon data. Serve this folder over HTTP and reload.";
+      }
     });
   </script>
 </body>

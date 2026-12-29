@@ -20,7 +20,7 @@ This repo publishes the playable site, the JSON roster, the animation set in `as
 
 Hatch an egg, care for one partner, and keep the save in this browser.
 
-The handheld screen shows the pet. OK opens a compact menu. Left and Right change the highlighted choice. Back returns. Arrow keys, Enter, and Esc do the same thing. Book opens the collection. On the egg screen, Left and Right choose an unlocked egg.
+The handheld screen shows the pet. OK opens a compact menu. Left and Right change the highlighted choice. Back returns. Arrow keys, Enter, and Esc do the same thing. Menu icons and the Look button can also be tapped. Book opens the collection. On the egg screen, Left and Right choose an unlocked egg. Look switches among five device housings, and that choice stays after a reload or a new egg.
 
 Care menu:
 
