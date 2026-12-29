@@ -1,46 +1,5 @@
 {
   "nodes": {
-    "side_buoy": {
-      "chapter": 2,
-      "area": "Glasswater",
-      "speaker": "Brin",
-      "text": "Brin's buoy has drifted into the reeds. Without it, the ferry guesses. Gomamon pretends this is funny. The guessing is not funny.",
-      "choices": [
-        {
-          "label": "Wade in with {partner}",
-          "next": "side_buoy_get",
-          "require": {
-            "minStage": "rookie"
-          },
-          "locked": "{partner} is still too small for the reeds."
-        },
-        {
-          "label": "Ask the reed village",
-          "next": "side_buoy_ask"
-        }
-      ]
-    },
-    "side_buoy_get": {
-      "chapter": 2,
-      "area": "Reeds",
-      "speaker": "Brin",
-      "text": "{partner} comes back wet and proud, buoy rope in tow. Brin checks the knot twice and says thank you once, which for Brin is a speech.",
-      "set": {
-        "buoyDone": true
-      },
-      "bond": 1,
-      "reward": {
-        "energy": 1
-      },
-      "next": "c2_hub"
-    },
-    "side_buoy_ask": {
-      "chapter": 2,
-      "area": "Reed village",
-      "speaker": "Gomamon",
-      "text": "A reed-cutter points with a knife that is only for reeds. \"Buoy's caught on Nim's old peg. Nobody wanted to touch the peg.\"",
-      "next": "side_buoy_get"
-    },
     "side_card": {
       "chapter": 3,
       "area": "Lantern road",
@@ -102,49 +61,6 @@
       },
       "bond": -1,
       "next": "c4_hub"
-    },
-    "side_gauge": {
-      "chapter": 2,
-      "area": "Dam",
-      "speaker": "Zudomon",
-      "text": "Zudomon taps a cracked gauge. \"Water is honest. Gauges lie when they break. If this one lies high, I open the gate too soon. If it lies low, Lowtide floods polite and sudden.\"",
-      "choices": [
-        {
-          "label": "Hold the gauge while {partner} braces the pipe",
-          "next": "side_gauge_fix",
-          "require": {
-            "minStage": "champion"
-          },
-          "locked": "This repair wants a champion's weight."
-        },
-        {
-          "label": "Mark the true waterline on the stone",
-          "next": "side_gauge_mark"
-        }
-      ]
-    },
-    "side_gauge_fix": {
-      "chapter": 2,
-      "area": "Dam",
-      "speaker": "Zudomon",
-      "text": "The gauge needle settles. Zudomon nods once. \"Tell Palmon the dam will not invent a flood.\"",
-      "set": {
-        "gaugeDone": true
-      },
-      "reward": {
-        "item": "sparkchip"
-      },
-      "next": "c2_hub"
-    },
-    "side_gauge_mark": {
-      "chapter": 2,
-      "area": "Dam",
-      "speaker": "Zudomon",
-      "text": "You scratch the true line into the stone. It is not a repair. It is a promise to look again. Zudomon accepts promises that come with marks.",
-      "set": {
-        "gaugeDone": true
-      },
-      "next": "c2_hub"
     },
     "side_slate": {
       "chapter": 3,

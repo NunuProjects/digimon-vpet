@@ -1,20 +1,5 @@
 {
   "nodes": {
-    "c2_night": {
-      "chapter": 2,
-      "area": "Ferry",
-      "speaker": "Brin",
-      "text": "At night Glasswater stops reflecting the sky and starts reflecting the ferry as it was. Brin does not light a lamp.\n\n\"Lamp makes two boats. I only have patience for one. If you hear Nim call from the water, answer as yourself. Do not answer as the person the lake wants. Lakes are sentimental and bad at names.\"",
-      "partner": "{partner} watches the dark water and does not call back.",
-      "next": "c2_hub"
-    },
-    "c2_reedwork": {
-      "chapter": 2,
-      "area": "Reed village",
-      "speaker": "Quill",
-      "text": "Quill lets you hold the map while the thread dries. The blank where Orris's route should be is not torn. It is smooth, as if the paper had never agreed to be written on.\n\n\"I keep correcting my own labels,\" Quill says. \"Today I wrote Glasswater, crossed it out, and wrote it again. The second time felt less like surrender. You may borrow that method.\"",
-      "next": "c2_hub"
-    },
     "c3_rain": {
       "chapter": 3,
       "area": "Lantern road",
