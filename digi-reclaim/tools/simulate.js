@@ -43,12 +43,12 @@ async function run(maxHours, seed) {
   };
   ctx.window = ctx;
   vm.createContext(ctx);
-  for (const f of ["numbers", "content", "catalog", "save"]) vm.runInContext(read(`js/${f}.js`), ctx);
+  for (const f of ["numbers", "content", "story", "catalog", "save"]) vm.runInContext(read(`js/${f}.js`), ctx);
   const src = read("js/game.js").replace(/\n  boot\(\);\n\}\)\(\);\s*$/, `
   renderResources = renderGoals = renderMap = renderStage = renderSide = mountSprites = refreshCombatUi = toast = floatGain = updateTip = refreshLive = refreshDock = () => {};
   openModal = closeModal = () => {};
   render = () => { checkGoals(); if (!fight) spawnFoe(); };
-  globalThis.G = { init: async () => { catalog = await DigiCatalog.loadCatalog(); state = defaultState(); normalizeState(); state.settings.skipScenes = true; hatch(); },
+  globalThis.G = { init: async () => { catalog = await DigiCatalog.loadCatalog(); state = defaultState(); normalizeState(); state.settings.skipScenes = true; state.settings.story = false; hatch(); },
     step(dt) { lastTick = Date.now() - dt * 1000; tick(); },
     get s() { return state; }, get f() { return fight; },
     act: { train, canEvolve, applyEvolve: (i) => { tryEvolve(); return applyEvolve(i); }, convert, readyScans, autoEquip, travel, buyBuilding, buySlot, slotCost, clean, toFront, teamPower, bossNeed, dataRate, evolveCost, nextTier, movePartner, partnerPower, catalog: () => catalog, BUILDINGS, ZONES } };

@@ -883,7 +883,7 @@
     addLicense(2);
     saveNow();
     render();
-    if (!state.story[0]) { state.story[0] = true; openModal("Chapter 1", storyHtml(0) + `<button type="button" class="primary" data-act="close">Continue</button>`); }
+    checkStory();
   }
 
   function floatGain(text, kind) {
@@ -1640,7 +1640,7 @@
   }
 
   function combatTick(dt) {
-    if (state.egg || evolving) return;
+    if (state.egg || evolving || scene) return;
     if (!fight) { spawnFoe(); return; }
     const f = fight;
     if (f.dead) {
@@ -1952,7 +1952,6 @@
     if (first) state.crests += 1;
     // Clearing a zone completes the scan of one local Digimon, so teams keep growing.
     const zi = ZONES.indexOf(zone);
-    state.story[zi + 1] = true;
     const gift = [...levelPool(zi * LEVELS), ...levelPool(zi * LEVELS + 1)].find((id) => !dupeOf(id) && (state.scans[id] || 0) < 100);
     if (gift) { state.scans[gift] = 100; state.guide[gift] = true; }
     const slot = state.slots < 6;
@@ -1969,7 +1968,7 @@
       state.run.depth = state.run.best;
     }
     openModal(next ? "Zone reclaimed!" : "Digital World reclaimed!", `<div class="mon-head">${portrait(zone.boss)}<p>${catalog.species[zone.boss].name} has fallen. ${next ? `${next.name} is now open.` : "You freed every zone. The endless Rift is now open in Kernel Depths."}</p></div>
-      ${storyHtml(zi + 1)}<p class="muted">+25% Data income${slot ? " · +1 party slot" : ""}${first ? " · +1 Legacy Crest" : ""} · bonus Code, Energy, and a chip</p>${gift ? `<p class="good">${catalog.species[gift].name} scan filled to 100%. Convert it to add it to your team.</p>` : ""}
+      <p class="muted">+25% Data income${slot ? " · +1 party slot" : ""}${first ? " · +1 Legacy Crest" : ""} · bonus Code, Energy, and a chip</p>${gift ? `<p class="good">${catalog.species[gift].name} scan filled to 100%. Convert it to add it to your team.</p>` : ""}
       ${next ? `<button type="button" class="primary" data-travel="${next.id}">Travel to ${next.name}</button>` : `<button type="button" class="primary" data-act="close">Enter the Rift</button>`}`);
     saveNow();
     render();
@@ -2355,6 +2354,7 @@
       checkGoals();
       if (state.started) checkAchievements();
       runAutos();
+      checkStory();
       renderGoals();
       refreshLive();
       refreshDock();
@@ -2957,7 +2957,7 @@
   }
 
   function updateTip() {
-    const blocked = state.egg || evolving || !$("modal").classList.contains("hidden") || !$("drawer").classList.contains("hidden");
+    const blocked = state.egg || evolving || !!scene || !$("modal").classList.contains("hidden") || !$("drawer").classList.contains("hidden");
     if (blocked) { clearTip(false); return; }
     if (tipShown) {
       const tip = TIPS.find((t) => t[0] === tipShown);
@@ -3144,15 +3144,6 @@
     freeze: { name: "Freeze", icon: "❄", info: "Can't attack for 3s." },
     stun: { name: "Stun", icon: "⚡", info: "Can't attack and the clock stops for 2s." },
   };
-  const STORY = [
-    ["A rival appears", "So you're the new Tamer. I'm Rook. Devimon's been eating this island's data for weeks, and I'm the one who's going to stop it. Try to keep up."],
-    ["Smoke over File Island", "You beat Devimon? Lucky. It dropped a fragment of something older. I'm taking the coast road. Don't follow me."],
-    ["Static on the tide", "Dragomon was guarding another fragment. These things are keys, and somebody scattered them on purpose. ...Fine. We can compare notes."],
-    ["The machine wakes", "Machinedramon wasn't corrupted. It was following orders. My partner got hurt pulling that fragment loose. I could use a hand next time."],
-    ["Cut strings", "Piedmon knew my name. It said the Virus came from the Kernel, from something that wants to be whole again. Two fragments left."],
-    ["Into the dark", "Every fragment is humming now. Whatever waits below has been calling us both. Whatever happens, I'm glad you followed me."],
-    ["Dawn in the Kernel", "It's over. The sky is actually blue. Same time next world? I'll be ahead of you by then."],
-  ];
   const filters = { guide: { q: "", stage: "", attr: "", role: "" }, bank: { q: "", stage: "", attr: "", role: "" } };
   let parents = null;
   const breedPick = {};
@@ -3490,13 +3481,138 @@
   }
 
   // ---- Story ----
-  function storyHtml(i) {
-    return `<div class="story"><span class="rook" aria-hidden="true">R</span><div><b>Rook · ${STORY[i][0]}</b><p>“${STORY[i][1]}”</p></div></div>`;
+  let scene = null;
+
+  function storyOn() {
+    return state.settings.story !== false;
+  }
+
+  function castMon(sc, who, override) {
+    if (override) return override;
+    const c = DigiStory.CAST[who];
+    if (c.mon === "me") { const l = livePartners()[0] || state.bank[0]; return l ? l.species : "agumon"; }
+    if (c.mon === "boss") return bossAt(sc.at);
+    if (c.mon === "vex") return DigiStory.VEX.filter(([at]) => at <= sc.at).pop()[1];
+    return c.mon || null;
+  }
+
+  function storyText(sc, t) {
+    const me = catalog.species[castMon(sc, "me")];
+    const boss = catalog.species[bossAt(sc.at)];
+    return t.replace(/\{me\}/g, me.name).replace(/\{boss\}/g, boss.name);
+  }
+
+  function playScene(sc, done) {
+    if (scene) return;
+    clearTip(false);
+    const el = document.createElement("div");
+    el.className = "cine z" + depthInfo(Math.min(sc.at, 40)).zi;
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", sc.title);
+    el.innerHTML = `<div class="cine-bg"></div><div class="cine-fx"></div>
+      <div class="cine-actor left"></div><div class="cine-actor right"></div>
+      <div class="cine-title"><small>${sc.kicker}</small><h2>${sc.title}</h2></div>
+      <div class="cine-box hidden"><div class="cine-face"></div><div class="cine-copy"><b></b><p aria-live="polite"></p></div><i>▼</i></div>
+      <button type="button" class="cine-skip">Skip »</button>`;
+    document.body.appendChild(el);
+    scene = { sc, el, i: -1, actors: {}, typing: 0, full: "", done };
+    sfx("boss");
+    el.onclick = (e) => { if (e.target.closest(".cine-skip")) endScene(); else nextBeat(); };
+    scene.timer = setTimeout(() => { if (scene && scene.i < 0) nextBeat(); }, state.settings.calm ? 900 : 1800);
+  }
+
+  function setActor(side, who, mon) {
+    const host = scene.el.querySelector(".cine-actor." + side);
+    const cur = scene.actors[side];
+    if (cur && cur.mon === mon) return cur;
+    if (cur && cur.sprite) cur.sprite.destroy();
+    host.innerHTML = "";
+    const actor = { mon, who, sprite: null };
+    scene.actors[side] = actor;
+    if (mon && window.DigimonAnimations) {
+      const sc = scene;
+      DigimonAnimations.create(host, mon, { loop: "idle", facing: side === "left" ? "right" : "left" }).then((s) => {
+        if (scene !== sc || sc.actors[side] !== actor) s.destroy();
+        else actor.sprite = s;
+      }).catch(() => {});
+    }
+    return actor;
+  }
+
+  function nextBeat() {
+    const sc = scene;
+    const line = sc.el.querySelector(".cine-copy p");
+    if (sc.typing) { clearInterval(sc.typing); sc.typing = 0; line.textContent = sc.full; return; }
+    sc.i += 1;
+    if (sc.i >= sc.sc.beats.length) return endScene();
+    const [who, text, fx, override] = sc.sc.beats[sc.i];
+    const c = DigiStory.CAST[who];
+    sc.el.classList.add("rolling");
+    const box = sc.el.querySelector(".cine-box");
+    box.classList.remove("hidden");
+    box.classList.toggle("narr", who === "n");
+    box.style.setProperty("--who", c.color || "#dfe");
+    sc.el.querySelector(".cine-copy b").textContent = storyText(sc.sc, c.name);
+    const face = sc.el.querySelector(".cine-face");
+    face.textContent = c.face || "";
+    face.classList.toggle("hidden", !c.face);
+    const mon = castMon(sc.sc, who, override);
+    const side = ["me", "huck", "leo", "gankoo", "alpha", "omni", "gallant", "jes", "imp", "susa", "jiji"].includes(who) ? "left" : "right";
+    if (mon && catalog.species[mon]) {
+      const actor = setActor(side, who, mon);
+      if (actor.sprite) actor.sprite.play(fx === "boom" || fx === "rise" ? "special" : fx === "shake" ? "attack" : fx === "gold" ? "happy" : "idle_fidget");
+    }
+    ["left", "right"].forEach((s) => sc.el.querySelector(".cine-actor." + s).classList.toggle("dim", !!mon && s !== side));
+    const layer = sc.el.querySelector(".cine-fx");
+    sc.el.classList.remove("fx-shake", "fx-glitch");
+    layer.className = "cine-fx";
+    if (fx) {
+      void layer.offsetWidth;
+      layer.className = "cine-fx fx-" + fx;
+      if (fx === "shake" || fx === "boom" || fx === "glitch") sc.el.classList.add(fx === "glitch" ? "fx-glitch" : "fx-shake");
+      sfx({ shake: "crit", boom: "boom", flash: "rare", red: "lose", glitch: "glitch", dark: "ko", gold: "boss", rise: "special" }[fx]);
+    } else sfx("click");
+    sc.full = storyText(sc.sc, text);
+    if (state.settings.calm) { line.textContent = sc.full; return; }
+    let n = 0;
+    line.textContent = "";
+    sc.typing = setInterval(() => {
+      n += 2;
+      line.textContent = sc.full.slice(0, n);
+      if (n >= sc.full.length) { clearInterval(sc.typing); sc.typing = 0; }
+    }, 28);
+  }
+
+  function endScene() {
+    const sc = scene;
+    if (!sc) return;
+    scene = null;
+    clearTimeout(sc.timer);
+    clearInterval(sc.typing);
+    Object.values(sc.actors).forEach((a) => a.sprite && a.sprite.destroy());
+    sc.el.remove();
+    state.story[sc.sc.id] = true;
+    saveNow();
+    if (sc.done) sc.done();
+  }
+
+  // Plays the newest unseen scene. Older missed scenes go straight to the log.
+  function checkStory() {
+    if (scene || state.egg || evolving || !storyOn()) return;
+    if (!$("modal").classList.contains("hidden") || !$("drawer").classList.contains("hidden")) return;
+    const best = state.run.best;
+    const due = DigiStory.SCENES.filter((s) => !s.pre && s.at <= best && !state.story[s.id]);
+    let next = due.pop();
+    due.forEach((s) => { state.story[s.id] = true; });
+    if (!next && fight && fight.boss && fight.final && !fight.dead) next = DigiStory.SCENES.find((s) => s.pre && s.at === state.run.depth && !state.story[s.id]);
+    if (next) playScene(next);
   }
 
   function storyLog() {
-    const seen = STORY.map((s, i) => i).filter((i) => state.story[i]);
-    return `<h4 class="side-title">Story ${seen.length}/${STORY.length}</h4>${seen.map(storyHtml).join("") || `<p class="muted small">Hatch an egg to begin.</p>`}`;
+    const all = DigiStory.SCENES;
+    const seen = all.filter((s) => state.story[s.id]);
+    return `<h4 class="side-title">Story ${seen.length}/${all.length}</h4>
+      <div class="row">${seen.map((s) => `<button type="button" class="chapter" data-y="scene:${s.id}">▶ ${s.title}</button>`).join("") || `<p class="muted small">Hatch an egg to begin.</p>`}</div>`;
   }
 
   // ---- Accessibility and install ----
@@ -3512,6 +3628,7 @@
     return `<label class="slide">Music <input type="range" id="set-music" min="0" max="100" value="${st.music}"></label>
       <label class="slide">Effects <input type="range" id="set-sfx" min="0" max="100" value="${st.sfx}"></label>
       <label>Menu text <select id="set-text"><option value="100">Normal</option><option value="115">Large</option><option value="130">Larger</option></select></label><br>
+      <label><input type="checkbox" id="set-story" ${storyOn() ? "checked" : ""}/> Play story scenes</label><br>
       <label><input type="checkbox" id="set-calm" ${st.calm ? "checked" : ""}/> Reduce motion and flashes</label><br>
       ${installPrompt ? `<p><button type="button" data-y="install">Install app</button></p>` : ""}`;
   }
@@ -3524,6 +3641,7 @@
     on("set-sfx", "oninput", (t) => { st.sfx = Number(t.value); });
     on("set-text", "onchange", (t) => { st.text = Number(t.value); });
     on("set-calm", "onchange", (t) => { st.calm = t.checked; });
+    on("set-story", "onchange", (t) => { st.story = t.checked; });
   }
 
   function setupInstall() {
@@ -3695,6 +3813,7 @@
     const [a, b] = cmd.split(":");
     if (a === "auto") { state.auto[b] = !state.auto[b]; saveNow(); renderSide(); }
     else if (a === "info") openInfo(b);
+    else if (a === "scene") { const sc = DigiStory.SCENES.find((x) => x.id === b); if (sc) { setDrawer(false); playScene(sc); } }
     else if (a === "row") { const p = owned().find((x) => x.uid === b); if (p) { p.row = rowOf(p) === "front" ? "back" : "front"; saveNow(); render(); } }
     else if (a === "breed") startBreed();
     else if (a === "hatch") hatchBred();
@@ -3794,6 +3913,11 @@
     };
     $("modal-close").onclick = closeModal;
     document.body.addEventListener("input", onFilter);
+    document.addEventListener("keydown", (e) => {
+      if (!scene) return;
+      if (e.key === "Escape") endScene();
+      else if (e.key === " " || e.key === "Enter") { e.preventDefault(); nextBeat(); }
+    });
     document.body.addEventListener("click", (event) => {
       const partnerHit = event.target.closest("[data-partner], #foe");
       if (partnerHit && !event.target.closest("button")) {

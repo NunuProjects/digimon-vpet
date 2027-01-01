@@ -1,6 +1,6 @@
-const CACHE = "digi-reclaim-v1";
-const CORE = ["./", "styles.css", "manifest.webmanifest", "icon-192.png", "js/content.js", "js/audio.js", "js/numbers.js", "js/catalog.js", "js/save.js", "js/field.js", "js/game.js",
-  "data/digimon.json", "assets/animations/player.js", "assets/animations/player.js?v=63", "assets/animations/runtime.js?v=63", "assets/animations/index.json", "assets/animations/index.json?v=63", "assets/animations/motions.json?v=63"];
+const CACHE = "digi-reclaim-v2";
+const CORE = ["./", "styles.css", "manifest.webmanifest", "icon-192.png", "js/content.js", "js/story.js", "js/audio.js", "js/numbers.js", "js/catalog.js", "js/save.js", "js/field.js", "js/game.js",
+  "data/digimon.json", "assets/animations/player.js", "assets/animations/player.js?v=64", "assets/animations/runtime.js?v=64", "assets/animations/index.json", "assets/animations/index.json?v=64", "assets/animations/motions.json?v=64"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
