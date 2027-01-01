@@ -1203,6 +1203,7 @@
     const foeId = held && catalog.species[held] ? held : boss ? bossAt(run.depth) : foeAt(run.depth);
     const gained = held ? 0 : addScan(foeId, scanRate(foeId));
     run.pending[slotKey] = foeId;
+    if (!held) DigiSave.save(state);
     fight = { id: foeId, slotKey, gained, boss, final, hp, max: hp, time: 0, limit: boss ? BOSS_TIME : FOE_TIME, swing: 0.6, dead: 0 };
     const host = $("foe-sprite");
     const token = foeToken;
