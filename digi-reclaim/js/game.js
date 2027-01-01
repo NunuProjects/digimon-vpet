@@ -241,7 +241,7 @@
       const z = state.zones[zone.id];
       return `<button type="button" class="zone ${state.zoneId === zone.id ? "active" : ""} ${z.unlocked ? "" : "locked"}" data-zone="${zone.id}">
         <strong>${zone.name}</strong>
-        <span class="muted">${z.unlocked ? zone.bias + " zone" : "Locked"}</span>
+        <span class="muted">${z.unlocked ? zone.bias + " field" : "Sealed"}</span>
         <span class="virus"><i style="width:${Math.min(100, z.virus)}%"></i></span>
       </button>`;
     }).join("");
@@ -251,35 +251,53 @@
     $("zone-detail").innerHTML = `
       <h3>${zone.name}</h3>
       <p>Virus ${Math.round(z.virus)} · ${forecast}</p>
-      <p class="muted">${z.spire ? "A Control Spire blocks normal Digivolution here." : "Native scans available."}</p>
+      <p class="muted">${z.spire ? "A Control Spire blocks normal Digivolution here." : "The field is open for scans."}</p>
       <div class="row">
         <button type="button" data-act="scan" ${z.unlocked ? "" : "disabled"}>Scan</button>
         <button type="button" data-act="talk" ${z.unlocked ? "" : "disabled"}>Talk</button>
         <button type="button" data-act="clean" class="${z.virus > 55 ? "hint" : ""}" ${z.unlocked ? "" : "disabled"}>Clean</button>
         <button type="button" data-act="clean-all">Clean all</button>
-        <button type="button" data-act="rival" ${z.unlocked && !z.rivalDown ? "" : "disabled"}>Challenge rival</button>
+        <button type="button" data-act="rival" ${z.unlocked && !z.rivalDown ? "" : "disabled"}>Rival</button>
       </div>`;
+    const haze = $("virus-haze");
+    if (haze) haze.classList.toggle("hot", z.virus > 55);
   }
 
   function renderStage() {
     $("egg-stage").classList.toggle("hidden", !state.egg);
     $("partner-stage").classList.toggle("hidden", state.egg);
-    if (state.egg) return;
+    $("arena-hint").classList.toggle("hidden", state.egg);
+    $("arena-hint").textContent = state.egg ? "" : "Tap your partner to gather Data";
+    if ($("party-rail")) {
+      $("party-rail").innerHTML = livePartners().map((p) => `
+        <div class="party-chip">
+          <div class="sprite-box" data-sprite="${p.species}" data-personality="${p.personality}" data-loop="idle"></div>
+          <div><strong>${partnerName(p)}</strong><span>${catalog.gameStage[p.stage] || p.stage}</span></div>
+        </div>`).join("") || `<p class="muted">No partner yet.</p>`;
+    }
+    if (state.egg) {
+      $("stage-actions").innerHTML = `<button type="button" class="primary" id="command-hatch">Hatch Egg</button>`;
+      const hatchCmd = $("command-hatch");
+      if (hatchCmd) hatchCmd.onclick = hatch;
+      return;
+    }
     $("partner-stage").innerHTML = `<div class="partner-row">${livePartners().map((p, i) => `
-      <article class="partner-card ${i === 0 ? "active" : ""}" data-partner="${p.uid}">
+      <article class="partner-card ${i === 0 ? "lead" : ""}" data-partner="${p.uid}">
         <div class="sprite-box" data-sprite="${p.species}" data-personality="${p.personality}" data-loop="${state.zones[p.zoneId].virus > 60 ? "dirty" : "idle"}"></div>
-        <h3>${partnerName(p)}</h3>
-        <p>${(catalog.gameStage[p.stage] || p.stage)} · ${p.attribute}</p>
-        <p>${p.job} · Sync ${Math.round(p.sync)} · ABI ${Math.round(p.aptitude)}</p>
+        <div class="plate">
+          <h3>${partnerName(p)}</h3>
+          <p>${(catalog.gameStage[p.stage] || p.stage)} · ${p.attribute}</p>
+          <p>${p.job} · Sync ${Math.round(p.sync)}</p>
+        </div>
       </article>`).join("")}</div>`;
     const lead = livePartners()[0];
     const canEvolve = lead && NEXT_STAGE[lead.stage] && state.data >= evolveCost(lead);
     $("stage-actions").innerHTML = `
-      <button type="button" class="primary" data-act="click">Click partner</button>
+      <button type="button" class="primary" data-act="click">Gather</button>
       <button type="button" data-act="evolve" class="${canEvolve ? "hint" : ""}" ${lead ? "" : "disabled"}>Digivolve</button>
       <button type="button" data-act="reset-path" ${lead && lead.stage !== "baby" ? "" : "disabled"}>Path Reset</button>
-      <button type="button" data-act="buy-slot">Unlock slot (${state.slots}/6)</button>
-      <button type="button" data-act="burst" ${state.energy >= 8 ? "" : "disabled"}>Burst Mode</button>
+      <button type="button" data-act="buy-slot">Slot ${state.slots}/6</button>
+      <button type="button" data-act="burst" ${state.energy >= 8 ? "" : "disabled"}>Burst</button>
     `;
   }
 
@@ -362,6 +380,16 @@
     render();
   }
 
+  function floatGain(text) {
+    const layer = $("float-layer");
+    if (!layer) return;
+    const node = document.createElement("div");
+    node.className = "float-num";
+    node.textContent = text;
+    layer.appendChild(node);
+    setTimeout(() => node.remove(), 800);
+  }
+
   function clickPartner() {
     const now = Date.now();
     combo = now < comboUntil ? combo + 1 : 1;
@@ -372,7 +400,19 @@
     if (combo >= 5) state.goals.combo = true;
     const lead = sprites[0];
     if (lead) lead.play("petted");
+    floatGain("+" + fmt(gain));
     renderResources();
+  }
+
+  function setDrawer(open, tab) {
+    const drawer = $("drawer");
+    if (!drawer) return;
+    if (tab) activeTab = tab;
+    drawer.classList.toggle("hidden", !open);
+    drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    const backdrop = $("drawer-backdrop");
+    if (backdrop) backdrop.classList.toggle("hidden", !open);
+    if (open) renderSide();
   }
 
   function tryEvolve() {
@@ -495,7 +535,10 @@
       const z = state.zones[id];
       if (!z.unlocked) return;
       const cost = 12 + z.virus * 0.2;
-      if (state.code < cost) return;
+      if (state.code < cost) {
+        if (!all) openModal("Clean", `<p>Need ${fmt(cost)} Code. You have ${fmt(state.code)}.</p>`);
+        return;
+      }
       state.code -= cost;
       z.virus = Math.max(0, z.virus - 22);
       z.cleaned += 1;
@@ -619,6 +662,9 @@
 
   function bind() {
     $("hatch-btn").onclick = hatch;
+    $("egg-visual").onclick = hatch;
+    $("drawer-close").onclick = () => setDrawer(false);
+    $("drawer-backdrop").onclick = () => setDrawer(false);
     $("settings-btn").onclick = () => {
       openModal("Settings", `
         <label><input type="checkbox" id="set-mute" ${state.settings.mute ? "checked" : ""}/> Mute</label><br>
@@ -647,10 +693,16 @@
     };
     $("modal-close").onclick = closeModal;
     document.body.addEventListener("click", (event) => {
+      const partnerHit = event.target.closest("[data-partner]");
+      if (partnerHit && !event.target.closest("button")) {
+        clickPartner();
+        return;
+      }
       const t = event.target.closest("button");
       if (!t) return;
       if (t.dataset.inspect) inspect(t.dataset.inspect);
       if (t.dataset.zone && state.zones[t.dataset.zone].unlocked) { state.zoneId = t.dataset.zone; render(); }
+      if (t.dataset.drawer) setDrawer(true, t.dataset.drawer);
       if (t.dataset.tab) { activeTab = t.dataset.tab; renderSide(); }
       if (t.dataset.act === "click") clickPartner();
       if (t.dataset.act === "evolve") tryEvolve();
