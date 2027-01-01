@@ -487,7 +487,7 @@
   }
 
   function frame(now) {
-    const t = now / 1000;
+    const t = document.body.classList.contains("calm") ? 0 : now / 1000;
     const p = palettes[zoneId] || palettes.file;
     drawSky(p, t);
     drawHills(p);

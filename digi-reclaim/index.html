@@ -12,6 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="theme-color" content="#061018" />
 </head>
 <body>
   <canvas id="field-canvas" aria-hidden="true"></canvas>
@@ -52,6 +55,7 @@
           <button type="button" class="egg" id="egg-visual" aria-label="Hatch Digi-Egg"></button>
           <button type="button" id="hatch-btn" class="primary hatch-btn">Hatch</button>
         </div>
+        <div id="base" class="base" aria-hidden="true"></div>
         <aside class="party-slots">
           <div id="party-rail" class="party-rail-list"></div>
         </aside>
@@ -73,6 +77,7 @@
             <div class="foe-clock"><i id="foe-clock"></i></div>
             <div id="foe-scan"></div>
             <div id="foe-mech"></div>
+            <div id="foe-status"></div>
           </div>
           <div id="foe-sprite" class="sprite-box"></div>
         </div>
@@ -91,6 +96,7 @@
             <button type="button" data-drawer="build">Build</button>
             <button type="button" data-drawer="prestige">Prestige</button>
             <button type="button" data-drawer="events">Events</button>
+            <button type="button" data-drawer="online">Online</button>
           </div>
         </div>
       </footer>
@@ -106,6 +112,7 @@
         <button type="button" data-tab="build">Build</button>
         <button type="button" data-tab="events">Events</button>
         <button type="button" data-tab="records">Records</button>
+        <button type="button" data-tab="online">Online</button>
         <button type="button" data-tab="prestige">Prestige</button>
       </div>
       <button type="button" id="drawer-close">Close</button>

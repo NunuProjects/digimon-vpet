@@ -284,6 +284,7 @@
     state.run.depth = Math.min(state.run.depth, state.run.best);
     if (state.hunt && !catalog.species[state.hunt]) state.hunt = null;
     initExtras();
+    initExtras2();
     if (state.goals.recruit) state.stats.recruits = Math.max(1, state.stats.recruits);
     [...state.partners, ...state.bank].forEach((p) => { state.stats.peak = Math.max(state.stats.peak, tierRank(tierOf(p))); });
     if (state.egg && state.partners.length) {
@@ -373,7 +374,7 @@
 
   function partnerPower(p) {
     let v = (STAGE_POWER[tierOf(p)] || 10) * (1 + p.sync / 100) * (1 + p.aptitude / 100) * (1 + (p.talent || 0) / 100);
-    v *= (1 + chipVal(p, "power") / 100) * ROLE_DMG[roleOf(p)];
+    v *= (1 + chipVal(p, "power") / 100) * ROLE_DMG[roleOf(p)] * rowMult(p);
     if (p.job === "guard") v *= 1.25;
     if (p.job === "striker") v *= 1.15;
     return v;
@@ -627,7 +628,7 @@
       const partners = livePartners();
       document.body.classList.toggle("has-party", partners.length > 1 && !state.egg);
       $("party-rail").innerHTML = state.egg ? "" : partners.slice(1).map((p, i) => `
-        <div class="party-chip ally ally-${i}" data-drawer="party" title="${partnerName(p)} · open party">
+        <div class="party-chip ally ally-${i} ${rowOf(p)}" data-drawer="party" title="${partnerName(p)} · open party">
           <div class="sprite-box" data-sprite="${p.species}" data-personality="${p.personality}" data-loop="battle_idle"></div><span class="hp"><i></i></span>
         </div>`).join("");
     }
@@ -736,7 +737,7 @@
 
   function partnerCard(p, i, banked) {
     const gate = GATES[nextTier(p)];
-    const head = `<div class="mon-head">${portrait(p.species)}<div>
+    const head = `<div class="mon-head"><button type="button" class="linkish" data-y="info:${p.species}" aria-label="${partnerName(p)} details">${portrait(p.species)}</button><div>
       <h3>${partnerName(p)} ${!banked && i === 0 ? `<span class="tag">Lead</span>` : ""}</h3>
       <p class="muted">${tierName(tierOf(p))} · ${p.attribute} · Power ${fmt(partnerPower(p))}${p.talent ? ` · <span class="good">+${p.talent}% scan bonus</span>` : ""}</p>
       <p class="muted">Sync ${Math.floor(p.sync)} · Wins ${p.wins}${gate && gate.wins ? "/" + gate.wins : ""} · Mistakes ${p.mistakes}</p>
@@ -751,9 +752,10 @@
     const bond = bestBond(p);
     return `<div class="card">${head}
       <div class="row jobs">${JOBS.map((job) => `<button type="button" class="${p.job === job ? "active" : ""}" data-job="${job}" data-uid="${p.uid}" title="${JOB_INFO[job]}">${job}</button>`).join("")}</div>
-      <p class="muted small">${JOB_INFO[p.job]} · Special: ${specialName(p)}</p>
+      <p class="muted small">${JOB_INFO[p.job]} · Special: ${specialName(p)} ${STATUS[statusOf(p.species)].icon}</p>
       ${bond ? `<p class="small ${bond.v >= BOND_AT ? "good" : "muted"}">Bond with ${partnerName(bond.o)}: ${bond.v >= BOND_AT ? `combo unlocked (${bond.v}/${BOND_MAX})` : `${bond.v}/${BOND_AT} wins to combo`}</p>` : ""}
       <div class="row">
+        <button type="button" data-y="row:${p.uid}" title="Front: +10% damage, targeted more. Back: -10% damage, targeted less.">${rowOf(p) === "front" ? "Front row" : "Back row"}</button>
         <button type="button" data-x="chips:${p.uid}">${chip ? chipName(chip) : "Equip chip"}</button>
         ${i > 0 ? `<button type="button" data-lead="${p.uid}">Make lead</button>` : ""}
         ${livePartners().length > 1 ? `<button type="button" data-store="${p.uid}">Send to DigiBank</button>` : ""}
@@ -761,8 +763,16 @@
   }
 
   function renderSide() {
+    renderSideBody();
+    document.querySelectorAll('input[data-filter]').forEach((el) => { el.value = filters[el.dataset.filter.split(":")[0]].q; });
+    const msg = $("social-msg");
+    if (msg) msg.textContent = social.msg;
+  }
+
+  function renderSideBody() {
     document.querySelectorAll("#side-tabs button").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === activeTab));
     if ($("drawer").classList.contains("hidden")) return;
+    if (activeTab === "online") { $("side-body").innerHTML = onlineHtml(); return; }
     if (renderExtraTab()) return;
     if (activeTab === "party") {
       const goals = goalList().filter((g) => !g.done).slice(0, 3);
@@ -771,7 +781,7 @@
         ${livePartners().map((p, i) => partnerCard(p, i, false)).join("") || `<p class="muted">Hatch your egg first.</p>`}
         ${presetsHtml()}
         <h4 class="side-title">DigiBank · ${state.bank.length}</h4>
-        ${state.bank.map((p, i) => partnerCard(p, i, true)).join("") || `<p class="muted">Recruits wait here when your party is full.</p>`}
+        ${state.bank.length > 3 || filtering(filters.bank) ? filterHtml("bank") : ""}<div id="results-bank" class="results">${bankResults()}</div>
         <div class="card"><h3>Next objectives</h3>
           ${goals.map((g) => `<p>${g.text}${g.need > 1 ? ` <span class="muted">(${g.have}/${g.need})</span>` : ""}</p>`).join("") || "<p>All objectives complete. Keep climbing the Rift.</p>"}
           <p class="muted small">Team power ${fmt(teamPower())} · Training ${state.run.train}/${trainCap()} · Income bonus x${globalMult().toFixed(2)}</p>
@@ -782,21 +792,10 @@
 `;
     } else if (activeTab === "guide") {
       const all = Object.keys(catalog.species);
-      const found = all.filter((id) => state.guide[id]).sort((a, b) => (state.scans[b] || 0) - (state.scans[a] || 0));
-      const items = [...found, ...all.filter((id) => !state.guide[id]).slice(0, Math.max(0, 80 - found.length))];
-      $("side-body").innerHTML = `<p class="muted small">Discovered ${found.length} of ${all.length}. Every 10 discoveries add 5% Data income, up to 100%.</p>
-        <p class="muted small">Each encounter adds scan data: Baby 5%, Rookie 4%, Champion 3%, Ultimate 2%, Mega 1%. Convert from 100%. Waiting up to 200% gives up to +50% power and income.</p>
-        <p class="muted small">Boss wins give 10x scan data, rematches 4x. Hunt sends your team after one Digimon.</p>
-        <div class="guide-grid">${items.map((id) => {
-          if (!state.guide[id]) return `<div class="guide-item unknown">??????<br>0%</div>`;
-          const spec = catalog.species[id];
-          const scan = Math.floor(state.scans[id] || 0);
-          return `<div class="guide-item ${scan >= 100 ? "ready" : ""}">${portrait(id)}<strong>${spec.name}</strong>
-            <span class="scan-bar"><i style="width:${Math.min(100, scan)}%"></i><b style="width:${Math.max(0, scan - 100)}%"></b></span>
-            <span>${scan}% scan</span>
-            ${scan >= 100 ? `<button type="button" data-convert="${id}" ${state.egg ? "disabled" : ""}>Convert${convertBonus(scan) ? ` +${convertBonus(scan)}%` : ""}</button>` : ""}
-            ${!state.egg && scan < SCAN_MAX && huntSpot(id) ? `<button type="button" class="hunt-btn" data-hunt="${id}">${state.hunt === id ? "Stop hunt" : "Hunt"}</button>` : ""}</div>`;
-        }).join("")}</div>`;
+      const found = all.filter((id) => state.guide[id]);
+      $("side-body").innerHTML = `<p class="muted small">Discovered ${found.length} of ${all.length}. Every 10 discoveries add 5% Data income, up to 100%. Tap a Digimon for details.</p>
+        <p class="muted small">Each encounter adds scan data: Baby 5%, Rookie 4%, Champion 3%, Ultimate 2%, Mega 1%. Convert from 100%. Waiting up to 200% gives up to +50% power and income. Boss wins give 10x, rematches 4x.</p>
+        ${filterHtml("guide")}<div id="results-guide">${guideResults()}</div>`;
     } else if (activeTab === "build") {
       $("side-body").innerHTML = BUILDINGS.map((b) => {
         const count = built(b.id);
@@ -806,7 +805,7 @@
           <p class="muted small">${b.info}</p>
           ${maxed ? `<p class="muted">Maxed</p>` : `<div class="row"><button type="button" data-build="${b.id}">Build · ${cost.data ? fmt(cost.data) + " Data" : fmt(cost.code) + " Code"}</button>
           <button type="button" data-build-max="${b.id}">Buy max</button></div>`}</div>`;
-      }).join("");
+      }).join("") + autosHtml();
     } else {
       const payout = transferPayout();
       const ready = bossesDown() >= 2;
@@ -836,6 +835,7 @@
     if (state.egg) clearFoe();
     else if (!fight) spawnFoe();
     refreshVitals();
+    renderBase();
     refreshCombatUi();
     if (window.DigiField && window.DigiField.layout) window.DigiField.layout();
     requestAnimationFrame(placeLeadPlate);
@@ -892,6 +892,7 @@
     addLicense(2);
     saveNow();
     render();
+    if (!state.story[0]) { state.story[0] = true; openModal("Chapter 1", storyHtml(0) + `<button type="button" class="primary" data-act="close">Continue</button>`); }
   }
 
   function floatGain(text, kind) {
@@ -1368,7 +1369,9 @@
     if (state.egg || !livePartners().length) return;
     const run = state.run;
     let f;
-    if (daily && daily.raid) {
+    if (daily && daily.duel) {
+      f = duelFoe();
+    } else if (daily && daily.raid) {
       const hp = daily.power * RAID_HP;
       f = { id: daily.boss, boss: true, daily: true, raid: true, mech: daily.mech, hp, limit: BOSS_TIME, gained: 0, par: daily.power };
     } else if (daily) {
@@ -1397,15 +1400,15 @@
       if (rare && !held) toast(rare === "gold" ? `A golden ${catalog.species[id].name} appeared!` : `A glitched ${catalog.species[id].name} appeared!`);
     }
     fight = { ...f, max: f.hp, time: 0, swing: 0.6, dead: 0, shield: 0, shieldMax: 0, phase: 0, broken: 0, dps: powerVs(f.id, f.daily ? daily.rule : null) };
-    startFightVitals(fight);
-    fight.dps = powerVs(f.id, f.daily ? daily.rule : null);
+    if (f.duel) { if (daily.wave === 0) startFightVitals(fight); else healTeam(0.2); fight.dps = f.fixed; }
+    else { startFightVitals(fight); fight.dps = powerVs(f.id, f.daily ? daily.rule : null); }
     if (f.raid) fight.hp = fight.max * (1 - raidState().done);
     const el = $("foe");
     el.classList.toggle("boss", f.boss);
     el.classList.toggle("gold", f.rare === "gold");
     el.classList.toggle("glitch", f.rare === "glitch");
     el.classList.remove("down", "shielded");
-    const prefix = f.boss ? "Boss · " : f.rare === "gold" ? "Golden " : f.rare === "glitch" ? "Glitched " : "";
+    const prefix = f.duel ? `${daily.duel.name}'s ` : f.boss ? "Boss · " : f.rare === "gold" ? "Golden " : f.rare === "glitch" ? "Glitched " : "";
     $("foe-name").textContent = prefix + catalog.species[f.id].name;
     const lead = livePartners()[0];
     const adv = advantage(lead.attribute, catalog.species[f.id].attribute);
@@ -1426,6 +1429,7 @@
     const f = fight;
     if (!f || f.dead) return;
     if (f.broken > 0) amount *= 1.5;
+    if (f.poison > 0) amount *= 1.2;
     if (f.mech && f.mech.id === "regen" && kind === "special") f.sealed = 6;
     if (f.shield > 0) {
       const mult = kind === "special" ? 3 : kind === "tap" ? 2 : 0.5;
@@ -1483,10 +1487,15 @@
     endEncounter(f);
     sfx(f.boss ? "boss" : "win");
     growBonds();
-    if (f.boss) bump("bosses");
-    if (f.rare) bump(f.rare);
     $("foe").classList.add("down");
     if (foeSprite) foeSprite.play("ko");
+    if (f.duel) {
+      daily.wave += 1;
+      if (daily.wave >= daily.duel.foes.length) endDuel(true);
+      return;
+    }
+    if (f.boss) bump("bosses");
+    if (f.rare) bump(f.rare);
     const rate = Math.max(1, dataRate());
     const behind = Math.max(0.2, 1 - (run.best - run.depth) * 0.15);
     let secs = f.boss ? (f.rematch ? 10 * behind : 60) : 3 * behind;
@@ -1554,6 +1563,7 @@
     const f = fight;
     endEncounter(f);
     if (f.raid) { bankRaid(); spawnFoe(); return; }
+    if (f.duel) { sfx("lose"); endDuel(false); spawnFoe(); return; }
     state.stats.losses += 1;
     vitals = {};
     sfx("lose");
@@ -1626,16 +1636,19 @@
     // Hold the boss clock while a menu covers the fight.
     const covered = !$("modal").classList.contains("hidden");
     if (covered && f.boss) return;
-    f.time += dt;
+    if (!(f.stun > 0)) f.time += dt;
     f.swing += dt;
     mechTick(f, dt);
+    statusTick(f, dt);
+    if (f.dead) { refreshCombatUi(); return; }
     supportTick(f, dt);
     if (!standing().length) { loseFight(); refreshCombatUi(); return; }
     charge = Math.min(1, charge + (dt / (12 - perk("charge") * 1.5)) * (1 + Math.min(100, teamChip("charge")) / 100));
     if (charge >= 1 && state.settings.autoSpecial && !(f.shield <= 0 && f.mech && f.mech.id === "shield" && f.phase === 0 && f.hp / f.max < 0.8)) useSpecial();
     if (f.swing >= 1 && !f.dead) {
       f.swing -= 1;
-      f.dps = powerVs(f.id, f.daily && daily ? daily.rule : null);
+      f.dps = f.duel ? f.fixed * (standing().length / livePartners().length) : powerVs(f.id, f.daily && daily ? daily.rule : null);
+      if (!f.duel && Math.random() < 0.06) { const t = standing(); if (t.length) applyStatus(f, statusOf(t[Math.floor(Math.random() * t.length)].species), 0.6); }
       const crit = Math.random() < 0.1 + 0.1 * Math.min(3, livePartners().filter((p) => p.job === "scout").length) + Math.min(40, teamChip("crit")) / 100;
       const dmg = f.dps * damageMult() * (0.9 + Math.random() * 0.2) * (crit ? 1.8 : 0.91);
       if (!covered) {
@@ -1673,6 +1686,7 @@
     sfx("special");
     bump("specials");
     const rule = fight.daily && daily ? daily.rule : null;
+    applyStatus(fight, statusOf(lead.species));
     hitFoe(fight.dps * damageMult() * (rule && rule.special ? 10 : 5) * boost, "special");
     refreshCombatUi();
   }
@@ -1681,6 +1695,7 @@
     const run = state.run;
     if (state.egg) return;
     if (daily && daily.raid) { bankRaid(); spawnFoe(); return; }
+    if (daily && daily.duel) { endDuel(false); spawnFoe(); return; }
     if (daily) {
       daily = null;
       toast("Left the Daily Rift.");
@@ -1839,9 +1854,9 @@
     const info = depthInfo(run.depth);
     const front = run.depth === run.best;
     const inDaily = !!daily;
-    const need = inDaily ? (daily.raid ? 0 : 3) : killsNeeded();
+    const need = inDaily ? (daily.raid || daily.duel ? 0 : 3) : killsNeeded();
     const have = inDaily ? daily.wave : run.kills;
-    setText($("track-level"), inDaily ? (daily.raid ? "Weekly Raid" : "Daily Rift") : info.rift ? depthName(run.depth) : `Level ${depthName(run.depth)}`);
+    setText($("track-level"), inDaily ? (daily.duel ? "Duel" : daily.raid ? "Weekly Raid" : "Daily Rift") : info.rift ? depthName(run.depth) : `Level ${depthName(run.depth)}`);
     [...$("track-pips").children].forEach((pip, i) => {
       const isBoss = i === KILLS;
       pip.classList.toggle("hidden", !isBoss && i >= need);
@@ -1855,7 +1870,7 @@
     let status = `${run.farm || !front ? "Farming · " : ""}Power ${fmt(power)} · Boss needs ~${fmt(req)}`;
     const blocked = front && tierBlocked(run.depth);
     if (blocked && run.kills >= need) status = `Boss needs a ${tierName(blocked)} partner`;
-    if (inDaily) status = daily.raid ? `${((1 - f.hp / f.max) * 100).toFixed(1)}% defeated` : daily.rule.name;
+    if (inDaily) status = daily.duel ? `vs ${daily.duel.name} · ${Math.min(daily.wave + 1, daily.duel.foes.length)}/${daily.duel.foes.length}` : daily.raid ? `${((1 - f.hp / f.max) * 100).toFixed(1)}% defeated` : daily.rule.name;
     else if (state.hunt) status = `Hunting ${catalog.species[state.hunt].name} · ${Math.floor(state.scans[state.hunt] || 0)}/${state.huntGoal || 100}%`;
     setText($("track-info"), status);
     $("track-prev").disabled = inDaily || run.depth <= info.zi * LEVELS;
@@ -1871,6 +1886,8 @@
     let mech = "";
     if (f.mech) mech = f.broken > 0 ? "Broken! +50% damage" : f.sealed > 0 ? "Healing sealed" : f.mech.id === "enrage" && f.phase ? "Enraged: clock runs 2x" : `${f.mech.name}: ${f.mech.info}`;
     setText($("foe-mech"), mech);
+    setText($("foe-status"), statusText(f));
+    $("foe").classList.toggle("frozen", f.frozen > 0 || f.stun > 0);
     setText($("foe-scan"), `Scan ${Math.floor(state.scans[f.id] || 0)}%${f.gained ? ` (+${f.gained}%)` : ""}`);
     $("foe-scan").classList.toggle("good", (state.scans[f.id] || 0) >= 100);
     const cb = $("convert-btn");
@@ -1912,6 +1929,7 @@
     if (first) state.crests += 1;
     // Clearing a zone completes the scan of one local Digimon, so teams keep growing.
     const zi = ZONES.indexOf(zone);
+    state.story[zi + 1] = true;
     const gift = [...levelPool(zi * LEVELS), ...levelPool(zi * LEVELS + 1)].find((id) => !dupeOf(id) && (state.scans[id] || 0) < 100);
     if (gift) { state.scans[gift] = 100; state.guide[gift] = true; }
     const slot = state.slots < 6;
@@ -1928,7 +1946,7 @@
       state.run.depth = state.run.best;
     }
     openModal(next ? "Zone reclaimed!" : "Digital World reclaimed!", `<div class="mon-head">${portrait(zone.boss)}<p>${catalog.species[zone.boss].name} has fallen. ${next ? `${next.name} is now open.` : "You freed every zone. The endless Rift is now open in Kernel Depths."}</p></div>
-      <p class="muted">+25% Data income${slot ? " · +1 party slot" : ""}${first ? " · +1 Legacy Crest" : ""} · bonus Code, Energy, and a chip</p>${gift ? `<p class="good">${catalog.species[gift].name} scan filled to 100%. Convert it to add it to your team.</p>` : ""}
+      ${storyHtml(zi + 1)}<p class="muted">+25% Data income${slot ? " · +1 party slot" : ""}${first ? " · +1 Legacy Crest" : ""} · bonus Code, Energy, and a chip</p>${gift ? `<p class="good">${catalog.species[gift].name} scan filled to 100%. Convert it to add it to your team.</p>` : ""}
       ${next ? `<button type="button" class="primary" data-travel="${next.id}">Travel to ${next.name}</button>` : `<button type="button" class="primary" data-act="close">Enter the Rift</button>`}`);
     saveNow();
     render();
@@ -2248,10 +2266,14 @@
     const away = Math.floor(elapsed / 30);
     livePartners().forEach((p) => { addSync(p, syncRate(p) * elapsed * 0.5); p.age += elapsed; p.wins += away; });
     state.stats.wins += away;
+    const off = offlineProgress(elapsed);
+    const top = Object.entries(off.scans).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 5);
     const z = state.zones[state.zoneId];
     z.virus = Math.min(100, z.virus + elapsed * 0.01);
     if (elapsed < 60) return;
-    openModal("Return report", `<p>You were away ${Math.round(elapsed / 60)} min.</p><p>Data +${fmt(dataGain)} · Code +${fmt(codeGain)}</p><p>Your team won ${away} practice battles. Virus kept spreading while you were gone.</p>`);
+    openModal("Return report", `<p>You were away ${Math.round(elapsed / 60)} min.</p><p>Data +${fmt(dataGain)} · Code +${fmt(codeGain)}</p><p>Your team won ${away} battles while you were away.</p>
+      ${off.levels ? `<p class="good">Cleared ${off.levels} level${off.levels > 1 ? "s" : ""} and reached ${depthName(state.run.best)}.</p>` : ""}
+      ${top.length ? `<ul class="checks near">${top.map(([id, v]) => `<li><span>${catalog.species[id].name}</span><span>+${v}% scan</span></li>`).join("")}</ul>` : ""}`);
   }
 
   function refreshLive() {
@@ -2306,11 +2328,12 @@
       tick.last = now;
       checkGoals();
       if (state.started) checkAchievements();
+      runAutos();
       renderGoals();
       refreshLive();
       refreshDock();
       updateTip();
-      if (activeTab === "events" && !$("drawer").classList.contains("hidden") && Math.floor(now / 1000) % 10 === 0) renderSide();
+      if (activeTab === "events" && !$("drawer").classList.contains("hidden") && Math.floor(now / 1000) % 10 === 0 && !(document.activeElement && document.activeElement.tagName === "SELECT")) renderSide();
       if (now - (tick.cloud || (tick.cloud = now)) > 300000) { tick.cloud = now; cloudUpload(false, true); }
     }
     if (now - (state.lastSeen || 0) >= 4000) saveNow();
@@ -2473,7 +2496,9 @@
   function foeStrike(f) {
     const up = standing();
     if (!up.length) return;
-    const ratio = Math.max(0.3, Math.min(3, (f.par || f.dps || 1) / Math.max(0.001, teamPower())));
+    if (f.frozen > 0 || f.stun > 0) return;
+    const mine = f.duel ? daily.duel.myPower : teamPower();
+    const ratio = Math.max(0.3, Math.min(3, (f.par || f.dps || 1) / Math.max(0.001, mine)));
     let dmg = (f.boss ? 7 : 9) * ratio * (1 + (up.length - 1) * 0.35);
     if (f.mech && f.mech.id === "enrage" && f.phase) dmg *= 1.5;
     if (teamShield > 0) {
@@ -2484,7 +2509,8 @@
     if (dmg <= 0) return;
     const tanks = up.filter((p) => roleOf(p) === "tank");
     const pool = tanks.length && Math.random() < 0.7 ? tanks : up;
-    const target = pool[Math.floor(Math.random() * pool.length)];
+    const target = pickTarget(pool);
+    if (rowOf(target) === "back") dmg *= 0.8;
     vitals[target.uid] = Math.max(0, hpOf(target) - dmg);
     if (vitals[target.uid] <= 0) {
       sfx("ko");
@@ -2665,7 +2691,7 @@
     renderSide();
   }
 
-  function claimTrip(id) {
+  function claimTrip(id, quiet) {
     const t = state.trips.find((x) => x.uid === id);
     if (!t || Date.now() < t.end) return;
     const def = TRIPS.find((d) => d.id === t.kind);
@@ -2678,6 +2704,7 @@
     const got = addScan(target, scanGain(target) * def.scan);
     const chips = Array.from({ length: def.chip }, () => rollChip(def.chip - 1));
     bump("trips");
+    if (quiet) { toast(`${def.name} auto-claimed: +${fmt(data)} Data.`); return; }
     sfx("rare");
     openModal(`${def.name} complete`, `<p>+${fmt(data)} Data</p><p>+${got}% ${catalog.species[target].name} scan</p>${chips.map((c) => `<p>${chipName(c)}</p>`).join("")}`);
     saveNow();
@@ -2738,6 +2765,7 @@
       }
     }
     if (lines.length) sfx("boss");
+    if (profile()) syncProfile().catch(() => {});
     openModal(r.done >= 1 ? "Raid boss defeated!" : "Raid attempt over", `<p>${catalog.species[fight.id].name} is ${Math.floor(r.done * 100)}% down. Damage carries over all week.</p>${lines.map((l) => `<p>${l}</p>`).join("")}`);
     daily = null;
     saveNow();
@@ -2801,6 +2829,7 @@
         <div class="card"><h3>Weekly Raid</h3><div class="mon-head">${portrait(raidBoss())}<p class="small"><strong>${catalog.species[raidBoss()].name}</strong><br>Damage carries over between 30s attempts. Rewards at every 25%.</p></div>
           ${bar(r.done)}<p class="muted small">${Math.floor(r.done * 100)}% defeated</p>
           <button type="button" data-x="raid" ${state.egg || r.done >= 1 || wait ? "disabled" : ""}>${r.done >= 1 ? "Defeated this week" : wait ? `Next attempt in ${minsLeft(r.next)}` : "Attack"}</button></div>
+        ${breedHtml()}
         <h4 class="side-title">Expeditions ${state.trips.length}/3</h4>
         ${state.trips.map((t) => {
           const p = owned().find((x) => x.uid === t.uid);
@@ -2829,7 +2858,7 @@
           const n = ids.filter((id) => state.guide[id]).length;
           return `<div class="card"><h3>${set.name} · ${n}/${ids.length}</h3><p class="${n === ids.length ? "good" : "muted"} small">+${set.bonus}% ${set.kind}</p>
             <div class="preset-mons">${ids.map((id) => (state.guide[id] ? `<span title="${catalog.species[id].name}">${portrait(id)}</span>` : `<span class="unknown-mon">?</span>`)).join("")}</div></div>`;
-        }).join("")}`;
+        }).join("")}${storyLog()}`;
       return true;
     }
     return false;
@@ -2875,7 +2904,7 @@
 
   // ---- Evolution scene ----
   function evolveScene(fromId, toId, fromName) {
-    if (state.settings.skipScenes) return Promise.resolve();
+    if (state.settings.skipScenes || state.settings.calm) return Promise.resolve();
     return new Promise((resolve) => {
       const el = document.createElement("div");
       el.className = "evo-scene";
@@ -3037,6 +3066,7 @@
 
   function syncAudio() {
     if (window.DigiAudio) DigiAudio.setMuted(state.settings.mute);
+    applyPrefs();
     const b = $("sound-btn");
     if (b) { b.textContent = state.settings.mute ? "🔇" : "🔊"; b.setAttribute("aria-label", state.settings.mute ? "Turn sound on" : "Turn sound off"); }
   }
@@ -3075,9 +3105,623 @@
     else if (a === "cloud-off") { setCloudLink(null); openCloud("Unlinked. The cloud copy is kept."); }
   }
 
+  // ---- Automation, search, details ----
+  const AUTOS = [
+    { id: "train", name: "Auto-train", need: "Clear File Island", ok: () => !!state.trophies.file, info: "Buys training up to the soft cap." },
+    { id: "convert", name: "Auto-convert", need: "Convert 5 Digimon", ok: () => state.stats.recruits >= 5, info: "Converts at 200% scan. Duplicates are fed to your copy." },
+    { id: "trips", name: "Auto-expedition", need: "Finish 3 expeditions", ok: () => stat("trips") >= 3, info: "Claims finished expeditions and sends them out again." },
+    { id: "clean", name: "Auto-clean", need: "Clear Folder Coast", ok: () => !!state.trophies.coast, info: "Cleans the zone when Virus passes 50." },
+  ];
+  const STATUS = {
+    burn: { name: "Burn", icon: "🔥", info: "Takes damage over 5s." },
+    poison: { name: "Poison", icon: "☠", info: "Takes 20% more damage for 6s." },
+    freeze: { name: "Freeze", icon: "❄", info: "Can't attack for 3s." },
+    stun: { name: "Stun", icon: "⚡", info: "Can't attack and the clock stops for 2s." },
+  };
+  const STORY = [
+    ["A rival appears", "So you're the new Tamer. I'm Rook. Devimon's been eating this island's data for weeks, and I'm the one who's going to stop it. Try to keep up."],
+    ["Smoke over File Island", "You beat Devimon? Lucky. It dropped a fragment of something older. I'm taking the coast road. Don't follow me."],
+    ["Static on the tide", "Dragomon was guarding another fragment. These things are keys, and somebody scattered them on purpose. ...Fine. We can compare notes."],
+    ["The machine wakes", "Machinedramon wasn't corrupted. It was following orders. My partner got hurt pulling that fragment loose. I could use a hand next time."],
+    ["Cut strings", "Piedmon knew my name. It said the Virus came from the Kernel, from something that wants to be whole again. Two fragments left."],
+    ["Into the dark", "Every fragment is humming now. Whatever waits below has been calling us both. Whatever happens, I'm glad you followed me."],
+    ["Dawn in the Kernel", "It's over. The sky is actually blue. Same time next world? I'll be ahead of you by then."],
+  ];
+  const filters = { guide: { q: "", stage: "", attr: "", role: "" }, bank: { q: "", stage: "", attr: "", role: "" } };
+  let parents = null;
+  const breedPick = {};
+  let installPrompt = null;
+  let social = { board: null, rivals: null, trades: null, offer: null, msg: "" };
+
+  function initExtras2() {
+    ["auto", "story"].forEach((k) => { if (!state[k] || typeof state[k] !== "object") state[k] = {}; });
+    if (state.breed && !(catalog.species[state.breed.species] && Number(state.breed.end))) state.breed = null;
+    const st = state.settings;
+    st.music = st.music === undefined ? 60 : Math.max(0, Math.min(100, Number(st.music) || 0));
+    st.sfx = st.sfx === undefined ? 80 : Math.max(0, Math.min(100, Number(st.sfx) || 0));
+    st.text = [100, 115, 130].includes(Number(st.text)) ? Number(st.text) : 100;
+    st.calm = !!st.calm;
+    if (!state.duels || typeof state.duels !== "object") state.duels = { day: "", n: 0 };
+  }
+
+  function autoOn(id) {
+    const a = AUTOS.find((x) => x.id === id);
+    return !!state.auto[id] && a.ok();
+  }
+
+  function runAutos() {
+    if (!state.started || state.egg || evolving) return;
+    if (autoOn("train") && state.run.challenge !== "notrain") {
+      let n = 0;
+      while (state.run.train < trainCap() && state.data >= trainCost() && n < 10) { state.data -= trainCost(); state.run.train += 1; n += 1; }
+    }
+    if (autoOn("convert")) {
+      readyScans().filter((id) => state.scans[id] >= SCAN_MAX).forEach((id) => {
+        const dupe = dupeOf(id);
+        const scan = state.scans[id];
+        state.scans[id] = 0;
+        if (dupe) { dupe.talent = Math.min(150, (dupe.talent || 0) + feedGain(scan)); state.stats.recruits += 1; toast(`Auto-fed ${partnerName(dupe)}.`); }
+        else { stash(makePartner(id, { talent: convertBonus(scan), sync: 28 })); state.stats.recruits += 1; toast(`Auto-converted ${catalog.species[id].name}.`); render(); }
+      });
+    }
+    if (autoOn("trips")) {
+      state.trips.filter((t) => Date.now() >= t.end).forEach((t) => {
+        claimTrip(t.uid, true);
+        if (state.bank.some((p) => p.uid === t.uid)) {
+          const def = TRIPS.find((d) => d.id === t.kind);
+          state.trips.push({ uid: t.uid, kind: t.kind, end: Date.now() + def.mins * 60000, depth: state.run.best });
+        }
+      });
+    }
+    if (autoOn("clean")) {
+      const z = state.zones[state.zoneId];
+      const cost = 12 + z.virus * 0.2;
+      if (z.virus > 50 && state.code >= cost) { state.code -= cost; z.virus = Math.max(0, z.virus - 30); }
+    }
+  }
+
+  function stash(p) {
+    markGuide(p.species);
+    if (!state.egg && livePartners().length < partyCap()) { p.zoneId = state.zoneId; state.partners.push(p); }
+    else state.bank.push(p);
+    return p;
+  }
+
+  function autosHtml() {
+    return `<h4 class="side-title">Automation</h4>${AUTOS.map((a) => `<div class="card"><h3>${a.name}</h3><p class="muted small">${a.info}</p>
+      ${a.ok() ? `<button type="button" data-y="auto:${a.id}" class="${state.auto[a.id] ? "hint" : ""}">${state.auto[a.id] ? "On" : "Off"}</button>` : `<p class="muted small">🔒 ${a.need}</p>`}</div>`).join("")}`;
+  }
+
+  function matches(id, f) {
+    const s = catalog.species[id];
+    if (!s) return false;
+    if (f.q && !s.name.toLowerCase().includes(f.q.toLowerCase())) return false;
+    if (f.stage && s.stage !== f.stage) return false;
+    if (f.attr && s.attribute !== f.attr) return false;
+    if (f.role && s.role !== f.role) return false;
+    return true;
+  }
+
+  function filtering(f) {
+    return !!(f.q || f.stage || f.attr || f.role);
+  }
+
+  function filterHtml(scope) {
+    const f = filters[scope];
+    const sel = (k, label, opts) => `<select data-filter="${scope}:${k}" aria-label="${label}"><option value="">${label}</option>${opts.map(([v, t]) => `<option value="${v}" ${f[k] === v ? "selected" : ""}>${t}</option>`).join("")}</select>`;
+    return `<div class="filters"><input type="search" data-filter="${scope}:q" placeholder="Search by name" aria-label="Search by name" maxlength="30">
+      ${sel("stage", "Any stage", LINE.slice(0, 6).map((s) => [s, tierName(s)]))}
+      ${sel("attr", "Any attribute", ["Vaccine", "Virus", "Data", "Free"].map((s) => [s, s]))}
+      ${sel("role", "Any role", Object.keys(ROLES).map((r) => [r, ROLES[r].name]))}</div>`;
+  }
+
+  function onFilter(e) {
+    if (e.target.id === "breed-a" || e.target.id === "breed-b") { breedPick[e.target.id] = e.target.value; return; }
+    const key = e.target.dataset && e.target.dataset.filter;
+    if (!key) return;
+    const [scope, k] = key.split(":");
+    filters[scope][k] = e.target.value;
+    const box = $("results-" + scope);
+    if (box) box.innerHTML = scope === "guide" ? guideResults() : bankResults();
+  }
+
+  function bankResults() {
+    const list = state.bank.filter((p) => matches(p.species, filters.bank));
+    return list.map((p, i) => partnerCard(p, i, true)).join("") || `<p class="muted">${state.bank.length ? "No Digimon match." : "Recruits wait here when your party is full."}</p>`;
+  }
+
+  function guideResults() {
+    const f = filters.guide;
+    const all = Object.keys(catalog.species);
+    const found = all.filter((id) => state.guide[id] && matches(id, f)).sort((a, b) => (state.scans[b] || 0) - (state.scans[a] || 0));
+    const items = filtering(f) ? found.slice(0, 120) : [...found, ...all.filter((id) => !state.guide[id]).slice(0, Math.max(0, 80 - found.length))];
+    if (!items.length) return `<p class="muted">No discovered Digimon match.</p>`;
+    return `<div class="guide-grid">${items.map((id) => {
+      if (!state.guide[id]) return `<div class="guide-item unknown">??????<br>0%</div>`;
+      const spec = catalog.species[id];
+      const scan = Math.floor(state.scans[id] || 0);
+      return `<div class="guide-item ${scan >= 100 ? "ready" : ""}"><button type="button" class="linkish" data-y="info:${id}">${portrait(id)}<strong>${spec.name}</strong></button>
+        <span class="scan-bar"><i style="width:${Math.min(100, scan)}%"></i><b style="width:${Math.max(0, scan - 100)}%"></b></span>
+        <span>${scan}% scan</span>
+        ${scan >= 100 ? `<button type="button" data-convert="${id}" ${state.egg ? "disabled" : ""}>Convert${convertBonus(scan) ? ` +${convertBonus(scan)}%` : ""}</button>` : ""}
+        ${!state.egg && scan < SCAN_MAX && huntSpot(id) ? `<button type="button" class="hunt-btn" data-hunt="${id}">${state.hunt === id ? "Stop hunt" : "Hunt"}</button>` : ""}</div>`;
+    }).join("")}</div>`;
+  }
+
+  function parentsOf(id) {
+    if (!parents) {
+      parents = {};
+      Object.keys(catalog.species).forEach((from) => catalog.branchesFor(from).forEach((to) => { (parents[to] = parents[to] || []).push(from); }));
+    }
+    return parents[id] || [];
+  }
+
+  function monLink(id) {
+    return hasEncountered(id) ? `<button type="button" class="monlink" data-y="info:${id}">${portrait(id)}<span>${catalog.species[id].name}</span></button>` : `<span class="monlink"><span class="unknown-mon">?</span><span>???</span></span>`;
+  }
+
+  function openInfo(id) {
+    const s = catalog.species[id];
+    if (!s) return;
+    const homes = [];
+    for (let d = 0; d < 30; d += 1) {
+      if (levelPool(d).includes(id)) homes.push(depthName(d));
+      else if (bossAt(d) === id) homes.push(depthName(d) + " boss");
+    }
+    const next = catalog.branchesFor(id);
+    const prev = parentsOf(id);
+    const knownPrev = prev.filter(hasEncountered);
+    const fx = STATUS[statusOf(id)];
+    const scan = Math.floor(state.scans[id] || 0);
+    const weak = Object.keys(BEATS).find((k) => BEATS[k] === s.attribute);
+    openModal(s.name, `<div class="info-art" data-portrait="${id}" data-fit="center" aria-hidden="true"></div>
+      <ul class="checks near">
+        <li><span>Stage</span><span>${s.gameStage}</span></li>
+        <li><span>Attribute</span><span>${s.attribute}${weak ? ` · weak to ${weak}` : ""}</span></li>
+        ${s.type ? `<li><span>Type</span><span>${s.type}</span></li>` : ""}
+        <li><span>Role</span><span>${ROLES[s.role].name}</span></li>
+        <li><span>Base power · income</span><span>${fmt(STAGE_POWER[s.stage] || 10)} · ${fmt(STAGE_MULT[s.stage] || 1)}/s</span></li>
+        <li><span>Special</span><span>${specialName({ species: id, attribute: s.attribute })} ${fx.icon}</span></li>
+        <li><span>Scan</span><span>${scan}% (+${scanGain(id)}% each)</span></li>
+      </ul>
+      <p class="small muted">${fx.name}: ${fx.info} ${ROLES[s.role].info}</p>
+      <p class="small"><b>Found in:</b> ${homes.length ? homes.slice(0, 8).join(", ") : "No fixed habitat"}</p>
+      ${prev.length ? `<p class="small"><b>Evolves from</b></p><div class="monlinks">${knownPrev.slice(0, 8).map(monLink).join("")}${knownPrev.length < prev.length ? monLink("") : ""}</div>` : ""}
+      <p class="small"><b>Evolves into</b></p><div class="monlinks">${next.map(monLink).join("") || `<span class="muted small">Final form</span>`}</div>
+      <div class="row">${scan >= 100 && !state.egg ? `<button type="button" class="primary" data-convert="${id}">Convert</button>` : ""}
+      ${!state.egg && scan < SCAN_MAX && huntSpot(id) ? `<button type="button" data-hunt="${id}">${state.hunt === id ? "Stop hunt" : "Hunt"}</button>` : ""}</div>`);
+  }
+
+  // ---- Offline progress ----
+  function offlineProgress(elapsed) {
+    const run = state.run;
+    const out = { levels: 0, scans: {} };
+    if (elapsed < 60 || state.egg || !livePartners().length) return out;
+    let budget = Math.floor(elapsed / 20);
+    const farm = (d, n) => {
+      const pool = levelPool(d);
+      for (let i = 0; i < n; i += 1) {
+        const id = state.hunt && pool.includes(state.hunt) && Math.random() < 0.7 ? state.hunt : pool[i % pool.length];
+        const before = state.scans[id] || 0;
+        state.scans[id] = Math.min(SCAN_MAX, before + scanGain(id));
+        state.guide[id] = true;
+        out.scans[id] = (out.scans[id] || 0) + state.scans[id] - before;
+      }
+    };
+    // Offline pushing stops at zone bosses and at anything close to a fair fight.
+    while (!run.farm && !state.hunt && run.depth === run.best && out.levels < 5 && budget > 10) {
+      const d = run.best;
+      if (isFinal(d) || powerVs(bossAt(d)) < bossNeed(d) * 1.5) break;
+      farm(d, killsNeeded());
+      budget -= 10;
+      markGuide(bossAt(d));
+      rollChip(0);
+      bump("bosses");
+      run.best += 1;
+      run.depth = run.best;
+      run.kills = 0;
+      out.levels += 1;
+      if (run.best > 30) { state.stats.rift = run.best - 30; state.stats.bestRift = Math.max(state.stats.bestRift, state.stats.rift); }
+    }
+    if (powerVs(levelPool(run.depth)[0]) * FOE_TIME >= parPower(run.depth) * FOE_SECONDS) farm(run.depth, Math.min(budget, 300));
+    return out;
+  }
+
+  // ---- Status and formation ----
+  function statusOf(id) {
+    const move = (DigiContent.MOVES[id] || "").toLowerCase();
+    if (/flame|fire|burn|blaze|blast|inferno|pyro|pepper|flare|volcan|meteor|solar|nova/.test(move) && !/blue|ice/.test(move)) return "burn";
+    if (/ice|frost|freez|arctic|blizzard|blue|wolf|tidal|cold|sorrow/.test(move)) return "freeze";
+    if (/poison|venom|dark|needle|sting|thorn|abyss|corrupt|sticky|party|ivy/.test(move)) return "poison";
+    if (/shock|thunder|electric|lightning|volt|spark|stun/.test(move)) return "stun";
+    let h = 0;
+    for (const ch of id) h = (h * 33 + ch.charCodeAt(0)) >>> 0;
+    return ["burn", "freeze", "poison", "stun"][h % 4];
+  }
+
+  function applyStatus(f, kind, scale = 1) {
+    if (!f || f.dead) return;
+    const k = f.boss ? 0.6 * scale : scale;
+    if (kind === "burn") f.burn = 5;
+    if (kind === "poison") f.poison = 6;
+    if (kind === "freeze") f.frozen = 3 * k;
+    if (kind === "stun") f.stun = 2 * k;
+  }
+
+  function statusTick(f, dt) {
+    ["poison", "frozen", "stun"].forEach((k) => { if (f[k] > 0) f[k] = Math.max(0, f[k] - dt); });
+    if (f.burn > 0) {
+      f.burn = Math.max(0, f.burn - dt);
+      if (f.shield <= 0) {
+        f.hp = Math.max(0, f.hp - f.dps * 0.4 * dt);
+        if (f.hp <= 0) winFight();
+      }
+    }
+  }
+
+  function statusText(f) {
+    return [["burn", "burn"], ["poison", "poison"], ["frozen", "freeze"], ["stun", "stun"]].filter(([k]) => f[k] > 0).map(([, s]) => `${STATUS[s].icon} ${STATUS[s].name}`).join("  ");
+  }
+
+  function rowOf(p) {
+    if (p.row === "front" || p.row === "back") return p.row;
+    const r = roleOf(p);
+    return r === "healer" || r === "buffer" ? "back" : "front";
+  }
+
+  function rowMult(p) {
+    return rowOf(p) === "front" ? 1.1 : 0.9;
+  }
+
+  function pickTarget(up) {
+    const front = up.filter((p) => rowOf(p) === "front");
+    const back = up.filter((p) => rowOf(p) === "back");
+    const pool = !back.length || (front.length && Math.random() < 0.75) ? front : back;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  // ---- Breeding ----
+  function rootOf(p) {
+    const first = (p.path || [])[0];
+    let id = first && catalog.species[first.species] ? first.species : p.species;
+    for (let i = 0; i < 8; i += 1) {
+      const idx = LINE.indexOf(catalog.species[id].stage);
+      if (idx <= 0) break;
+      const up = catalog.previousFor(id, LINE[idx - 1]);
+      if (!up) break;
+      id = up;
+    }
+    return id;
+  }
+
+  function breedHtml() {
+    const b = state.breed;
+    if (b) {
+      const ready = Date.now() >= b.end;
+      return `<div class="card"><h3>Nursery</h3><p class="small">An egg is incubating. It will hatch with +${Math.round(b.talent)}% bonus and ${Math.round(b.aptitude)} aptitude.</p>
+        <button type="button" class="${ready ? "primary" : ""}" data-y="hatch" ${ready ? "" : "disabled"}>${ready ? "Hatch egg" : `Ready in ${minsLeft(b.end)}`}</button></div>`;
+    }
+    const list = owned().filter((p) => tierRank(p.stage) >= 2);
+    const opts = (sel, k) => { const cur = list.some((p) => p.uid === breedPick[k]) ? breedPick[k] : list[sel].uid; return list.map((p) => `<option value="${p.uid}" ${p.uid === cur ? "selected" : ""}>${partnerName(p)} (+${Math.round(p.talent || 0)}%, ${Math.round(p.aptitude)} apt)</option>`).join(""); };
+    return `<div class="card"><h3>Nursery</h3><p class="muted small">Pair two Rookie-or-higher Digimon. After 10 minutes an egg hatches from the first parent's line with inherited bonuses. You keep both parents.</p>
+      ${list.length < 2 ? `<p class="muted small">You need two eligible Digimon.</p>` : `<div class="row"><select id="breed-a" aria-label="First parent">${opts(0, "breed-a")}</select><select id="breed-b" aria-label="Second parent">${opts(1, "breed-b")}</select><button type="button" data-y="breed">Breed</button></div>`}</div>`;
+  }
+
+  function startBreed() {
+    const a = owned().find((p) => p.uid === $("breed-a").value);
+    const b = owned().find((p) => p.uid === $("breed-b").value);
+    if (!a || !b || state.breed) return;
+    if (a === b) return toast("Pick two different Digimon.");
+    state.breed = {
+      species: rootOf(a), end: Date.now() + 600000,
+      talent: Math.min(150, Math.round(((a.talent || 0) + (b.talent || 0)) / 2 + 10)),
+      aptitude: Math.min(100, Math.round((a.aptitude + b.aptitude) / 2 + 5)),
+    };
+    saveNow();
+    renderSide();
+  }
+
+  function hatchBred() {
+    const b = state.breed;
+    if (!b || Date.now() < b.end) return;
+    state.breed = null;
+    bump("bred");
+    recruit(makePartner(b.species, { talent: Math.min(150, Number(b.talent) || 0), aptitude: Math.min(100, Number(b.aptitude) || 0), sync: 20 }));
+  }
+
+  // ---- Island base ----
+  const BASE_ART = {
+    farm: ["#7aa7ff", "M4 28V8h16v20zM7 12h10M7 17h10M7 22h10"],
+    chamber: ["#c79bff", "M12 2l9 10v16H3V12zM12 10v10"],
+    scanner: ["#6cc8ff", "M12 28V12M4 6a10 10 0 0 0 16 0zM8 28h8"],
+    node: ["#5dffc2", "M12 28V6M6 28l6-18 6 18M12 4v0M7 20h10"],
+    firewall: ["#ff9a6a", "M2 28V14h20v14zM2 21h20M8 14v7M16 14v7M12 21v7"],
+    hatchery: ["#ffe08a", "M12 4c6 0 9 12 9 16a9 8 0 0 1-18 0c0-4 3-16 9-16z"],
+    bank: ["#ffd27a", "M2 12L12 4l10 8zM5 12v14M12 12v14M19 12v14M2 28h20"],
+    digifarm: ["#8dffa0", "M3 28V14l9-8 9 8v14zM9 28v-8h6v8"],
+    arena: ["#ff7a8a", "M2 28V12h20v16zM2 12V8h4v4M10 12V8h4v4M18 12V8h4v4M9 28v-8h6v8"],
+  };
+
+  function renderBase() {
+    const el = $("base");
+    if (!el) return;
+    const built_ = BUILDINGS.filter((b) => built(b.id));
+    const roam = state.egg ? [] : freeBank().slice(0, 5);
+    const key = built_.map((b) => b.id + Math.min(3, built(b.id))).join() + roam.map((p) => p.species).join();
+    if (el.dataset.key === key) return;
+    el.dataset.key = key;
+    el.innerHTML = built_.map((b) => {
+      const i = BUILDINGS.indexOf(b);
+      const [color, d] = BASE_ART[b.id];
+      const x = 8 + i * 10.5;
+      const y = 30 + Math.abs(i - 4) * 9;
+      const size = 34 + Math.min(3, built(b.id)) * 7;
+      return `<svg class="bldg" style="left:${x}%;top:${y}px;width:${size}px;height:${size * 1.25}px;color:${color}" viewBox="0 0 24 30"><title>${b.name}</title><path d="${d}"/></svg>`;
+    }).join("") + roam.map((p, i) => `<span class="roamer" style="left:${10 + i * 18}%;animation-delay:-${i * 3.1}s;animation-duration:${12 + i * 2}s">${portrait(p.species)}</span>`).join("");
+  }
+
+  // ---- Story ----
+  function storyHtml(i) {
+    return `<div class="story"><span class="rook" aria-hidden="true">R</span><div><b>Rook · ${STORY[i][0]}</b><p>“${STORY[i][1]}”</p></div></div>`;
+  }
+
+  function storyLog() {
+    const seen = STORY.map((s, i) => i).filter((i) => state.story[i]);
+    return `<h4 class="side-title">Story ${seen.length}/${STORY.length}</h4>${seen.map(storyHtml).join("") || `<p class="muted small">Hatch an egg to begin.</p>`}`;
+  }
+
+  // ---- Accessibility and install ----
+  function applyPrefs() {
+    const st = state.settings;
+    if (window.DigiAudio) DigiAudio.setVolume(st.music / 100, st.sfx / 100);
+    document.body.classList.toggle("calm", !!st.calm);
+    document.documentElement.style.setProperty("--zoom", st.text / 100);
+  }
+
+  function prefsHtml() {
+    const st = state.settings;
+    return `<label class="slide">Music <input type="range" id="set-music" min="0" max="100" value="${st.music}"></label>
+      <label class="slide">Effects <input type="range" id="set-sfx" min="0" max="100" value="${st.sfx}"></label>
+      <label>Menu text <select id="set-text"><option value="100">Normal</option><option value="115">Large</option><option value="130">Larger</option></select></label><br>
+      <label><input type="checkbox" id="set-calm" ${st.calm ? "checked" : ""}/> Reduce motion and flashes</label><br>
+      ${installPrompt ? `<p><button type="button" data-y="install">Install app</button></p>` : ""}`;
+  }
+
+  function bindPrefs() {
+    const st = state.settings;
+    const on = (id, ev, fn) => { $(id)[ev] = (e) => { fn(e.target); applyPrefs(); saveNow(); }; };
+    $("set-text").value = String(st.text);
+    on("set-music", "oninput", (t) => { st.music = Number(t.value); });
+    on("set-sfx", "oninput", (t) => { st.sfx = Number(t.value); });
+    on("set-text", "onchange", (t) => { st.text = Number(t.value); });
+    on("set-calm", "onchange", (t) => { st.calm = t.checked; });
+  }
+
+  function setupInstall() {
+    if (navigator.serviceWorker && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; });
+  }
+
+  // ---- Social ----
+  function profile() {
+    try { return JSON.parse(localStorage.getItem("digi-reclaim-player") || "null"); } catch (e) { return null; }
+  }
+
+  function esc(t) {
+    return String(t).replace(/[^A-Za-z0-9 _-]/g, "");
+  }
+
+  async function api(route, body, key) {
+    const k = key || (profile() || {}).key;
+    let res;
+    let data;
+    try {
+      res = await fetch("/api/social/" + route, { method: body ? "POST" : "GET", headers: { "X-Player-Key": k, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+      data = await res.json();
+    } catch (e) { throw new Error("Online features need a connection to the live site."); }
+    if (!res.ok) throw new Error(data.error || "Something went wrong.");
+    return data;
+  }
+
+  function packMon(p) {
+    return { species: p.species, stage: p.stage, talent: Math.round(p.talent || 0), aptitude: Math.round(p.aptitude || 0), sync: Math.round(p.sync || 0) };
+  }
+
+  function validMon(m) {
+    const s = m && catalog.species[m.species];
+    return !!s && s.stage === m.stage && LINE.includes(s.stage);
+  }
+
+  function unpackMon(m) {
+    const c = (v, hi) => Math.max(0, Math.min(hi, Number(v) || 0));
+    return makePartner(m.species, { talent: c(m.talent, 150), aptitude: c(m.aptitude, 100), sync: Math.max(8, c(m.sync, 100)) });
+  }
+
+  function tradable() {
+    return freeBank().filter((p) => LINE.includes(p.stage));
+  }
+
+  function syncProfile(name, key) {
+    return api("profile", { name, team: livePartners().map(packMon).filter(validMon), rift: state.stats.bestRift, raid: raidState().done }, key);
+  }
+
+  async function socialDo(fn) {
+    if (social.busy) return;
+    social.busy = true;
+    social.msg = "";
+    try { await fn(); } catch (e) { social.msg = e.message; }
+    social.busy = false;
+    if (activeTab === "online") renderSide();
+  }
+
+  function refreshSocial() {
+    if (!profile()) return;
+    return socialDo(async () => {
+      await syncProfile();
+      const [b, r, t] = await Promise.all([api("board"), api("rivals"), api("trades")]);
+      Object.assign(social, { board: b, rivals: r.rivals, trades: t.trades });
+    });
+  }
+
+  function boardHtml(title, rows, show) {
+    return `<div class="card"><h3>${title}</h3>${rows.length ? `<ol class="board">${rows.map((r) => `<li class="${r.tag === social.board.me ? "good" : ""}"><span>${esc(r.name)}</span><b>${show(Number(r.score) || 0)}</b></li>`).join("")}</ol>` : `<p class="muted small">No scores yet.</p>`}</div>`;
+  }
+
+  function monOptions(list) {
+    return list.map((p) => `<option value="${p.uid}">${partnerName(p)} · ${tierName(p.stage)}</option>`).join("");
+  }
+
+  function onlineHtml() {
+    const me = profile();
+    const msg = `<p class="small bad" id="social-msg" role="status"></p>`;
+    if (!me) return `<div class="card"><h3>Join online</h3><p class="muted small">Pick a public name for leaderboards, duels, and trading. Your team and scores will be visible to other players.</p>
+      <div class="row"><input id="social-name" maxlength="16" placeholder="Tamer name" aria-label="Tamer name"><button type="button" class="primary" data-y="join">Join</button></div>${msg}</div>`;
+    const b = social.board;
+    const mine = tradable();
+    const o = social.offer;
+    return `<div class="row spread"><span><b>${esc(me.name)}</b> <span class="muted small">#${esc(me.tag)}</span></span><button type="button" data-y="refresh">Refresh</button></div>${msg}
+      ${!b && !social.msg ? `<p class="muted">Loading…</p>` : ""}
+      ${b ? boardHtml("Weekly raid", b.raid, (v) => Math.round(v * 100) + "%") + boardHtml("Deepest Rift", b.rift, (v) => "Floor " + v) + boardHtml("Duel wins", b.duel, (v) => v) : ""}
+      <h4 class="side-title">Duels</h4>
+      <p class="muted small">Fight a copy of another player's team. Your first 3 wins each day pay a chip and bonus Data.</p>
+      <div class="row"><input id="duel-tag" maxlength="6" placeholder="Friend's tag" aria-label="Friend's tag"><button type="button" data-y="find">Find</button></div>
+      ${(social.rivals || []).map((r, i) => `<div class="card"><h3>${esc(r.name)} <span class="muted small">#${esc(r.tag)}</span></h3>
+        <div class="preset-mons">${r.team.filter(validMon).map((m) => portrait(m.species)).join("")}</div>
+        <div class="row"><span class="small">Power ${fmt(duelPower(r.team))} vs your ${fmt(duelPower(livePartners().map(packMon)))}</span><button type="button" data-y="duel:${i}" ${state.egg ? "disabled" : ""}>Duel</button></div></div>`).join("") || (social.rivals ? `<p class="muted small">No opponents found yet.</p>` : "")}
+      <h4 class="side-title">Trading</h4>
+      <div class="card"><h3>Offer a Digimon</h3>${mine.length ? `<p class="muted small">It leaves your DigiBank until the trade completes or you cancel.</p>
+        <div class="row"><select id="trade-give" aria-label="Digimon to give">${monOptions(mine)}</select><input id="trade-want" maxlength="40" placeholder="Want (optional name)" aria-label="Digimon wanted"><button type="button" data-y="offer">Create code</button></div>` : `<p class="muted small">Put a Digimon in the DigiBank to offer it.</p>`}</div>
+      ${(social.trades || []).filter((t) => validMon(t.mon)).map((t) => `<div class="card"><div class="mon-head">${portrait(t.mon.species)}<p>${catalog.species[t.mon.species].name} · <b class="code">${esc(t.code)}</b><br>
+        <span class="muted small">${t.state === "done" && validMon(t.back) ? `Traded for ${catalog.species[t.back.species].name}` : catalog.species[t.want] ? `Asking for ${catalog.species[t.want].name}` : "Open to any offer"}</span></p></div>
+        <button type="button" class="${t.state === "done" ? "primary" : ""}" data-y="close:${esc(t.code)}">${t.state === "done" ? "Collect" : "Cancel"}</button></div>`).join("")}
+      <div class="card"><h3>Accept a trade</h3><div class="row"><input id="trade-code" maxlength="8" placeholder="Trade code" aria-label="Trade code"><button type="button" data-y="look">Look up</button></div>
+        ${o ? `<div class="mon-head">${portrait(o.mon.species)}<p>You get <b>${catalog.species[o.mon.species].name}</b> <span class="muted small">+${Number(o.mon.talent) || 0}% · ${Number(o.mon.aptitude) || 0} apt</span></p></div>
+          ${(() => { const ok = mine.filter((p) => !o.want || p.species === o.want); return o.mine ? `<p class="muted small">This is your own trade.</p>` : ok.length ? `<div class="row"><select id="trade-back" aria-label="Digimon to give">${monOptions(ok)}</select><button type="button" class="primary" data-y="accept">Trade</button></div>` : `<p class="muted small">${catalog.species[o.want] ? `You need ${catalog.species[o.want].name} in your DigiBank.` : "You need a Digimon in your DigiBank."}</p>`; })()}` : ""}</div>`;
+  }
+
+  function duelPower(team) {
+    return team.filter(validMon).reduce((s, m) => s + partnerPower({ ...unpackMon(m), job: "none" }), 0);
+  }
+
+  function startDuel(i) {
+    const r = social.rivals && social.rivals[i];
+    if (!r || state.egg) return;
+    const foes = r.team.filter(validMon).map((m) => ({ ...unpackMon(m), job: "none" }));
+    const mine = livePartners().map((p) => ({ ...p, chip: null, job: "none" }));
+    const myPower = mine.reduce((s, p) => s + partnerPower(p), 0);
+    const theirPower = foes.reduce((s, p) => s + partnerPower(p), 0);
+    if (!foes.length || !myPower) return;
+    leaveModes();
+    state.hunt = null;
+    // Both sides use unscaled stats, so training and buildings don't decide duels.
+    daily = { duel: { tag: r.tag, name: esc(r.name), foes, mine, myPower, theirPower }, wave: 0, rule: { name: "Duel" }, power: myPower };
+    closeModal();
+    setDrawer(false);
+    spawnFoe();
+  }
+
+  function duelFoe() {
+    const d = daily.duel;
+    const foe = d.foes[daily.wave];
+    const share = partnerPower(foe) / d.theirPower;
+    const adv = d.mine.reduce((s, p) => s + partnerPower(p) * advantage(p.attribute, foe.attribute), 0) / d.myPower;
+    return { id: foe.species, boss: true, daily: true, duel: true, mech: null, hp: d.theirPower * share * 20, limit: 30, gained: 0, par: d.theirPower, fixed: d.myPower * adv };
+  }
+
+  async function endDuel(won) {
+    const d = daily.duel;
+    daily = null;
+    vitals = {};
+    let prize = "";
+    if (won) {
+      if (state.duels.day !== today()) state.duels = { day: today(), n: 0 };
+      if (state.duels.n < 3) {
+        state.duels.n += 1;
+        const data = Math.max(100, dataRate() * 300);
+        state.data += data;
+        prize = `<p>+${fmt(data)} Data · ${chipName(rollChip(1))}</p>`;
+      }
+      bump("duels");
+    }
+    openModal(won ? "Duel won!" : "Duel lost", `<p>${won ? `You beat ${d.name}'s team.` : `${d.name}'s team held firm.`}</p>${prize}`);
+    saveNow();
+    try { await api("duel", { tag: d.tag, won }); } catch (e) { /* The result still counts locally. */ }
+  }
+
+  function takeFromBank(id) {
+    const i = state.bank.findIndex((p) => p.uid === id);
+    return i < 0 ? null : state.bank.splice(i, 1)[0];
+  }
+
+  function receive(m) {
+    if (!validMon(m)) throw new Error("Received an unknown Digimon.");
+    const p = unpackMon(m);
+    markGuide(p.species);
+    state.bank.unshift(p);
+    saveNow();
+    return p;
+  }
+
+  function extraAction2(cmd) {
+    const [a, b] = cmd.split(":");
+    if (a === "auto") { state.auto[b] = !state.auto[b]; saveNow(); renderSide(); }
+    else if (a === "info") openInfo(b);
+    else if (a === "row") { const p = owned().find((x) => x.uid === b); if (p) { p.row = rowOf(p) === "front" ? "back" : "front"; saveNow(); render(); } }
+    else if (a === "breed") startBreed();
+    else if (a === "hatch") hatchBred();
+    else if (a === "install" && installPrompt) { installPrompt.prompt(); installPrompt = null; closeModal(); }
+    else if (a === "join") {
+      const name = $("social-name").value.trim();
+      const key = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, "0")).join("");
+      socialDo(async () => { const r = await api("profile", { name, team: [] }, key); localStorage.setItem("digi-reclaim-player", JSON.stringify({ key, tag: r.tag, name: r.name })); }).then(refreshSocial);
+    }
+    else if (a === "refresh") refreshSocial();
+    else if (a === "find") { const tag = esc($("duel-tag").value.trim()); socialDo(async () => { social.rivals = (await api("rivals" + (tag ? "?tag=" + encodeURIComponent(tag) : ""))).rivals; }); }
+    else if (a === "duel") startDuel(Number(b));
+    else if (a === "offer") {
+      const p = tradable().find((x) => x.uid === $("trade-give").value);
+      const wantText = $("trade-want").value.trim().toLowerCase();
+      socialDo(async () => {
+        if (!p) return;
+        let want = "";
+        if (wantText) {
+          want = Object.keys(catalog.species).find((id) => catalog.species[id].name.toLowerCase() === wantText) || catalog.resolve(wantText);
+          if (!want) throw new Error("No Digimon has that name.");
+        }
+        takeFromBank(p.uid);
+        try { const r = await api("trade/new", { mon: packMon(p), want }); toast(`Trade code ${esc(r.code)} created.`); }
+        catch (e) { state.bank.push(p); throw e; }
+        saveNow();
+        social.trades = (await api("trades")).trades;
+      });
+    }
+    else if (a === "look") {
+      const code = $("trade-code").value.trim();
+      social.offer = null;
+      socialDo(async () => { const o = await api("trade/view", { code }); if (!validMon(o.mon)) throw new Error("That trade has an unknown Digimon."); social.offer = o; });
+    }
+    else if (a === "accept" && social.offer) {
+      const p = tradable().find((x) => x.uid === $("trade-back").value);
+      const code = social.offer.code;
+      socialDo(async () => {
+        if (!p) return;
+        takeFromBank(p.uid);
+        let r;
+        try { r = await api("trade/accept", { code, mon: packMon(p) }); } catch (e) { state.bank.push(p); throw e; }
+        social.offer = null;
+        toast(`${partnerName(receive(r.mon))} arrived in your DigiBank.`);
+      });
+    }
+    else if (a === "close") socialDo(async () => {
+      const r = await api("trade/close", { code: b });
+      toast(`${partnerName(receive(r.mon))} is in your DigiBank.`);
+      social.trades = (await api("trades")).trades;
+    });
+  }
+
   function refreshDock() {
     const b = document.querySelector('.dock [data-drawer="events"]');
-    if (b) b.classList.toggle("hint", (!state.egg && state.dailyDone !== today()) || state.trips.some((t) => Date.now() >= t.end));
+    if (b) b.classList.toggle("hint", (!state.egg && state.dailyDone !== today()) || state.trips.some((t) => Date.now() >= t.end) || !!(state.breed && Date.now() >= state.breed.end));
   }
 
   function bind() {
@@ -3094,6 +3738,7 @@
         <label><input type="checkbox" id="set-retry" ${state.settings.autoRetry ? "checked" : ""}/> Auto-retry bosses</label><br>
         <label><input type="checkbox" id="set-special" ${state.settings.autoSpecial ? "checked" : ""}/> Auto Special</label><br>
         <label><input type="checkbox" id="set-scenes" ${state.settings.skipScenes ? "checked" : ""}/> Skip digivolution scenes</label>
+<br>${prefsHtml()}
         <p><button type="button" class="primary" data-x="cloud">Cloud save</button></p>
         <p><button type="button" id="export-save">Export save</button> <button type="button" id="import-save">Import save</button></p>
         <textarea id="save-box" style="width:100%;height:80px"></textarea>
@@ -3101,6 +3746,7 @@
         <button type="button" class="danger" data-act="new-game">New game</button>
       `);
       $("set-num").value = state.settings.numbers;
+      bindPrefs();
       $("set-retry").onchange = (e) => { state.settings.autoRetry = e.target.checked; saveNow(); };
       $("set-special").onchange = (e) => { state.settings.autoSpecial = e.target.checked; saveNow(); };
       $("set-mute").onchange = (e) => { state.settings.mute = e.target.checked; syncAudio(); saveNow(); };
@@ -3118,6 +3764,7 @@
       };
     };
     $("modal-close").onclick = closeModal;
+    document.body.addEventListener("input", onFilter);
     document.body.addEventListener("click", (event) => {
       const partnerHit = event.target.closest("[data-partner], #foe");
       if (partnerHit && !event.target.closest("button")) {
@@ -3132,6 +3779,8 @@
       if (tipShown && t.classList.contains("tip-target") && tipShown !== "attack") clearTip(true);
       if (d.act !== "click") sfx("click");
       if (d.x) extraAction(d.x);
+      if (d.y) extraAction2(d.y);
+      if (d.tab === "online" || d.drawer === "online") refreshSocial();
       if (d.equip) equipChip(d.uid, d.equip);
       if (d.inspect) inspect(d.inspect);
       if (d.zone) travel(d.zone);
@@ -3212,6 +3861,7 @@
     }, 280);
     bind();
     syncAudio();
+    setupInstall();
     if (!state.seenOpening) {
       state.seenOpening = true;
       openModal("Digi Reclaim", "<p>You arrive as a Tamer. File Island is drowning in Virus, and one Digi-Egg is left in the static. Hatch it and your partner will fight on its own. Tap to attack, train, and digivolve. Each zone has 5 levels, and each level ends in a boss.</p>");

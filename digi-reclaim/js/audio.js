@@ -25,6 +25,9 @@
 
   let ctx = null;
   let master = null;
+  let musicBus = null;
+  let sfxBus = null;
+  let vols = [0.6, 0.8];
   let muted = true;
   let track = "file";
   let timer = null;
@@ -34,7 +37,7 @@
 
   const hz = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
-  function tone(freq, at, dur, type, vol, slide) {
+  function tone(freq, at, dur, type, vol, slide, bus = musicBus) {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = type;
@@ -43,7 +46,7 @@
     gain.gain.setValueAtTime(0.0001, at);
     gain.gain.exponentialRampToValueAtTime(vol, at + 0.01);
     gain.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-    osc.connect(gain).connect(master);
+    osc.connect(gain).connect(bus);
     osc.start(at);
     osc.stop(at + dur + 0.02);
   }
@@ -75,6 +78,11 @@
       master = ctx.createGain();
       master.gain.value = 0.8;
       master.connect(ctx.destination);
+      musicBus = ctx.createGain();
+      sfxBus = ctx.createGain();
+      musicBus.connect(master);
+      sfxBus.connect(master);
+      setVolume(vols[0], vols[1]);
       nextAt = ctx.currentTime + 0.05;
       timer = setInterval(schedule, 100);
     }
@@ -92,10 +100,15 @@
     const now = ctx.currentTime;
     if (now - (last[name] || 0) < 0.08) return;
     last[name] = now;
-    SFX[name].forEach(([f, d, dur, type, vol, slide]) => tone(f, now + d, dur, type, vol, slide));
+    SFX[name].forEach(([f, d, dur, type, vol, slide]) => tone(f, now + d, dur, type, vol, slide, sfxBus));
+  }
+
+  function setVolume(music, sfx) {
+    vols = [music, sfx];
+    if (musicBus) { musicBus.gain.value = music * 1.5; sfxBus.gain.value = sfx * 1.25; }
   }
 
   global.addEventListener("pointerdown", unlock);
   global.addEventListener("keydown", unlock);
-  global.DigiAudio = { setMuted, play, setTrack: (id) => { track = id; }, running: () => !!timer && !muted };
+  global.DigiAudio = { setMuted, setVolume, play, setTrack: (id) => { track = id; }, running: () => !!timer && !muted };
 })(window);
