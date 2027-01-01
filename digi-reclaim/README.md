@@ -27,3 +27,5 @@ Then open `http://localhost:8777/`.
 ## Cloudflare
 
 This game deploys as its own Worker, `digi-reclaim`, with static assets. It does not replace the V-pet Worker.
+
+Live site: https://digi-reclaim.nunuprojects.workers.dev/
