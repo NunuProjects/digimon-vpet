@@ -35,3 +35,9 @@ Live site: https://digi-reclaim.nunuprojects.workers.dev/
 ## Balance
 
 `node tools/simulate.js 5 5` plays full runs headlessly and prints when each milestone lands.
+
+## Story and online play
+
+`js/story.js` holds the 28 cinematic scenes of the campaign. Scenes can be replayed from Records or turned off in Settings.
+
+`worker/online.js` serves the online hub under `/api/social/o/`: leaderboards, the ranked arena, weekly cups, the World Boss, friends, guilds, and the market. `worker/ai.js` simulates a cohort of AI tamers that start alongside each player and progress at a realistic pace. After changing evolution lines, run `node tools/build-lines.js` to refresh `worker/lines.js`.

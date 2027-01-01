@@ -212,7 +212,7 @@ export async function handleOnline(ctx) {
     const hour = Math.floor(now / 3600000);
     m.filter((r) => r.ai).forEach((r) => { for (let h = 0; h < 6; h += 1) if (hash(r.tag + (hour - h)) < 0.12) chat.push({ src: r.name, ai: true, msg: Math.floor(hash(r.tag + "m" + (hour - h)) * CHEERS.length), at: (hour - h) * 3600000 }); });
     chat.sort((a, b) => b.at - a.at);
-    const goal = 300 + m.length * 150;
+    const goal = 1500 + m.length * 900;
     return json({ list, mine: { ...list.find((g) => g.id === t.guild), goal, members: m.sort((a, b) => b.cup - a.cup).slice(0, 20).map((r) => ({ name: r.name, ai: r.ai, tag: r.tag, cup: r.cup, online: r.online })), chat: chat.slice(0, 12) } });
   }
   if (route === "guild/join" && post) {
@@ -251,11 +251,16 @@ export async function handleOnline(ctx) {
       const back = { species: pool[Math.floor(hash(s.id) * pool.length)], stage: s.stage, sync: 20, aptitude: tier * 2, talent: 10 };
       await db.prepare("UPDATE market SET state = 'done', back = ? WHERE id = ? AND state = 'open'").bind(JSON.stringify(back), s.id).run();
     }
-    const taken = new Set((await db.prepare("SELECT k FROM taken WHERE k LIKE ?").bind(`mk:${me.id}:%`).all()).results.map((r) => r.k.split(":").pop()));
+    const offers = botMarket(w.bots, now);
+    const taken = new Set();
+    if (offers.length) {
+      const keys = offers.map((o) => `mk:${me.id}:${o.id}`);
+      (await db.prepare(`SELECT k FROM taken WHERE k IN (${keys.map(() => "?").join(",")})`).bind(...keys).all()).results.forEach((r) => taken.add(r.k.split(":").pop()));
+    }
     const open = (await db.prepare("SELECT m.*, p.name FROM market m JOIN players p ON p.id = m.owner WHERE m.state = 'open' AND m.owner != ? ORDER BY m.at DESC LIMIT 12").bind(me.id).all()).results;
     const mine = (await db.prepare("SELECT * FROM market WHERE owner = ? AND state IN ('open','done')").bind(me.id).all()).results;
     return json({
-      offers: [...open.map((o) => ({ id: o.id, by: o.name, ai: false, give: JSON.parse(o.mon), stage: o.stage })), ...botMarket(w.bots, now).filter((o) => !taken.has(o.id))],
+      offers: [...open.map((o) => ({ id: o.id, by: o.name, ai: false, give: JSON.parse(o.mon), stage: o.stage })), ...offers.filter((o) => !taken.has(o.id))],
       mine: mine.map((o) => ({ id: o.id, give: JSON.parse(o.mon), back: o.back ? JSON.parse(o.back) : null, state: o.state })),
     });
   }

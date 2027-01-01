@@ -1152,3 +1152,5 @@ body.calm .cine-fx { display: none; }
 .feed { display: flex; align-items: center; gap: 8px; margin: 0; }
 .feed .thumb { flex: 0 0 26px; width: 26px; height: 26px; }
 .chat { max-height: 180px; overflow-y: auto; }
+.cine-bg::after { inset: 60% -100% -60%; mask-image: linear-gradient(transparent, #000 40%); -webkit-mask-image: linear-gradient(transparent, #000 40%); }
+.ranks, .rank { min-width: 0; } .rank { margin: 0 2px; }

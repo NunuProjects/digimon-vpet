@@ -58,7 +58,7 @@ function persona(cohort, i) {
     name: A[Math.floor(r("a") * A.length)] + B[(i * 7 + Math.floor(r("b") * 3)) % B.length] + (r("n") < 0.5 ? Math.floor(r("nn") * 90 + 10) : ""),
     perDay,
     skill: 0.45 + r("s") * 0.6,
-    start: i < 12 ? -Math.floor(r("pre") * 12) * 60000 * (i % 3) : Math.floor(r("start") * 6 * 24) * HOUR * (i < 28 ? 0.3 : 1),
+    start: i < 12 ? -Math.floor(2 + r("pre") * 14) * 60000 : Math.floor(r("start") * 6 * 24) * HOUR * (i < 28 ? 0.3 : 1),
     hour: r("h") * 24,
     sessions: 2 + Math.floor(r("ss") * 4),
     quits: r("q") < 0.2 ? (3 + r("qd") * 20) * DAY : Infinity,
@@ -77,7 +77,7 @@ function played(p, from, to) {
   const first = 10 + p.r("first") * Math.min(40, p.perDay);
   const overlap = (s, e) => Math.max(0, Math.min(b, e) - Math.max(a, s)) / 60000;
   total += overlap(p.start, p.start + first * 60000);
-  const d0 = Math.max(0, Math.floor(a / DAY) - 1);
+  const d0 = Math.floor(a / DAY) - 1;
   const d1 = Math.floor(b / DAY);
   // Days past the third week use the daily average so this stays cheap.
   if (d1 > 21) total += overlap(p.start + 22 * DAY, Infinity) / 1440 * p.perDay * 0.85;
@@ -100,7 +100,7 @@ export function bot(cohort, born, i, now) {
   const p = persona(cohort, i);
   const t = Math.max(0, now - born);
   if (t < p.start) return null;
-  const minutes = played(p, 0, t);
+  const minutes = played(p, p.start, t);
   const eff = minutes * p.skill;
   // Campaign progress, then prestige cycles that each reach a little further.
   let depth = depthAt(eff);
@@ -133,7 +133,7 @@ export function bot(cohort, born, i, now) {
   const power = team.reduce((s, m) => s + monPower(m, STAGES.indexOf(m.stage)), 0);
   const wk = weekOf(now);
   const weekStart = (wk * 7 - 3) * DAY - born;
-  const weekMin = played(p, Math.max(0, weekStart), t);
+  const weekMin = played(p, weekStart, t);
   const raid = Math.min(1, (weekMin / 60) * (0.08 + p.r("raid") * 0.3));
   const dayStart = Math.floor(now / DAY) * DAY - born;
   const dayMin = played(p, Math.max(0, dayStart), t);
@@ -142,7 +142,7 @@ export function bot(cohort, born, i, now) {
     ai: true, name: p.name, guild: p.guild, online: isOnline(p, t),
     depth, best, rift: Math.max(0, best - 30), gen, team, power,
     raid, week: Math.round(weekMin * (8 + p.skill * 6)),
-    cup: Math.round((weekMin / 10) * p.skill * (0.6 + p.r("cup" + wk) * 0.8)),
+    cup: Math.round((weekMin / 1.5) * p.skill * (0.6 + p.r("cup" + wk) * 0.8)),
     rating: Math.round(1000 + (p.skill - 0.75) * 500 + Math.min(300, minutes / 10) + (p.r("elo") - 0.5) * 120),
     found: Math.min(1300, Math.round(10 + 28 * Math.sqrt(minutes) * p.skill)),
     today: Math.round(dayMin),
@@ -152,14 +152,17 @@ export function bot(cohort, born, i, now) {
 export function cohortBots(cohort, born, now) {
   const out = [];
   for (let i = 0; i < COHORT; i += 1) { const b = bot(cohort, born, i, now); if (b) out.push(b); }
+  // Pace the cohort so AI alone deals about 85% of the World Boss's health in a week.
+  const scale = 0.12 * (COHORT / Math.max(12, out.length));
+  for (const b of out) b.week = Math.round(b.week * scale);
   return out;
 }
 
 // Offers AI tamers post to the market, rotating every two hours.
 export function botMarket(bots, now) {
   const slot = Math.floor(now / (2 * HOUR));
-  return bots.filter((b) => hash(b.tag + slot) < 0.3).slice(0, 8).map((b) => {
-    const tier = Math.max(1, Math.min(5, tierAt(b.best) - 1));
+  return bots.slice().sort((a, b) => hash(a.tag + slot) - hash(b.tag + slot)).slice(0, 8).map((b) => {
+    const tier = Math.max(0, Math.min(5, tierAt(b.best) - Math.floor(hash(b.tag + "d" + slot) * 2)));
     const give = LINES[Math.floor(hash(b.tag + "g" + slot) * LINES.length)][tier];
     const want = LINES[Math.floor(hash(b.tag + "w" + slot) * LINES.length)][tier];
     return { id: `${b.tag}-${slot}`, by: b.name, ai: true, give: { species: give, stage: STAGES[tier], sync: 20, aptitude: tier * 2, talent: Math.round(hash(b.tag + slot + "t") * 30) }, want: want === give ? "" : want, stage: STAGES[tier] };

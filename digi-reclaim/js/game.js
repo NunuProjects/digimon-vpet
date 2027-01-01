@@ -3518,6 +3518,7 @@
       <button type="button" class="cine-skip">Skip »</button>`;
     document.body.appendChild(el);
     scene = { sc, el, i: -1, actors: {}, typing: 0, full: "", done };
+    setActor("left", "me", castMon(sc, "me"));
     sfx("boss");
     el.onclick = (e) => { if (e.target.closest(".cine-skip")) endScene(); else nextBeat(); };
     scene.timer = setTimeout(() => { if (scene && scene.i < 0) nextBeat(); }, state.settings.calm ? 900 : 1800);
@@ -3885,7 +3886,7 @@
         <div class="card"><h3>${esc(c.name)}</h3><p class="small">${esc(c.goal)} for points. Ends in ${Math.ceil((c.ends - Date.now()) / 3600000)}h. Top 3 win the most Crests.</p>${rankRows(c.rows, "cup")}</div>
         <div class="card"><h3>World Boss</h3><div class="mon-head">${portrait(RAID_BOSSES[(bs.wk + 3) % RAID_BOSSES.length])}<p class="small">Every tamer chips away at one shared health bar. Strike every 10 minutes.</p></div>
           ${bar(1 - bs.dmg / bs.hp)}<p class="muted small">${fmt(bs.hp - bs.dmg)} HP left · your damage ${fmt(bs.mine)}</p>
-          <div class="row"><button type="button" class="primary" data-y="strike" ${bs.ready && bs.dmg < bs.hp ? "" : "disabled"}>${bs.ready ? "Strike" : "Recharging"}</button>
+          <div class="row"><button type="button" class="primary" data-y="strike" ${bs.ready && (bs.dmg < bs.hp || !bs.mine) ? "" : "disabled"}>${bs.dmg >= bs.hp ? (bs.mine ? "Defeated" : "Join in") : bs.ready ? "Strike" : "Recharging"}</button>
           ${marks > got && bs.mine > 0 ? `<button type="button" class="hint" data-y="wbclaim">Claim ${marks * 25}% reward</button>` : ""}</div></div>`;
     } else if (hub.tab === "guild" && hub.guild) {
       const g = hub.guild.mine;
