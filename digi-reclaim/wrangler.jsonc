@@ -1,0 +1,14 @@
+{
+  "name": "digi-reclaim",
+  "compatibility_date": "2027-01-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}
