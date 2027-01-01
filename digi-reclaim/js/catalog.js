@@ -108,6 +108,13 @@
       return pickPool.map((s) => s.id);
     }
 
+    function previousFor(id, stage) {
+      const pool = byStage[stage] || [];
+      const parent = pool.find((s) => s.evolves.some((next) => resolve(next) === id))
+        || pool.find((s) => branchesFor(s.id).includes(id));
+      return parent ? parent.id : null;
+    }
+
     function starterEgg() {
       const babies = byStage.baby || [];
       if (!babies.length) return Object.keys(species)[0];
@@ -121,6 +128,7 @@
       byStage,
       resolve,
       branchesFor,
+      previousFor,
       starterEgg,
       stageOrder: STAGE_ORDER,
       gameStage: GAME_STAGE,

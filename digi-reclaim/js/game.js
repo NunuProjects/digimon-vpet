@@ -34,6 +34,10 @@
   let combo = 0;
   let comboUntil = 0;
   let activeTab = "party";
+  let modalSprites = [];
+  let modalToken = 0;
+  let evolveOptions = [];
+  let evolving = false;
 
   function uid() {
     return "p" + Math.random().toString(36).slice(2, 9);
@@ -155,6 +159,18 @@
     state.scans[key] = Math.max(state.scans[key] || 0, 100);
   }
 
+  function hasEncountered(id) {
+    const key = catalog.resolve(id) || id;
+    return !!state.guide[key] || (state.scans[key] || 0) > 0;
+  }
+
+  function rememberOwned() {
+    if (state.egg) return;
+    [...livePartners(), ...(state.bank || [])].forEach((p) => {
+      if (p && catalog.species[p.species]) state.guide[p.species] = true;
+    });
+  }
+
   function addScan(id, amount) {
     const key = catalog.resolve(id);
     if (!key) return;
@@ -172,14 +188,37 @@
     $("save-pip").textContent = "Saved";
   }
 
+  function clearModalSprites() {
+    modalToken += 1;
+    modalSprites.forEach((s) => s.destroy());
+    modalSprites = [];
+  }
+
+  function mountModalSprites() {
+    const token = modalToken;
+    if (!window.DigimonAnimations) return;
+    document.querySelectorAll("#modal-body [data-portrait]").forEach(async (host) => {
+      try {
+        const sprite = await DigimonAnimations.create(host, host.dataset.portrait, { loop: "idle", facing: "left" });
+        if (token === modalToken) modalSprites.push(sprite);
+        else sprite.destroy();
+      } catch (err) {
+        host.textContent = "";
+      }
+    });
+  }
+
   function openModal(title, html) {
+    clearModalSprites();
     $("modal-title").textContent = title;
     $("modal-body").innerHTML = html;
     $("modal").classList.remove("hidden");
     document.body.classList.add("modal-open");
+    mountModalSprites();
   }
 
   function closeModal() {
+    clearModalSprites();
     $("modal").classList.add("hidden");
     document.body.classList.remove("modal-open");
   }
@@ -350,8 +389,10 @@
         </div>`).join("") + `<button type="button" data-act="assign-all">Assign all to current zone</button>
         <div class="card"><h3>DigiBank</h3><p>${state.bank.length} stored</p></div>`;
     } else if (activeTab === "guide") {
-      const items = Object.keys(catalog.species).slice(0, 80);
-      $("side-body").innerHTML = `<p class="muted">Showing the first page of the packed roster. Scans fill the rest.</p>
+      const all = Object.keys(catalog.species);
+      const found = all.filter((id) => state.guide[id]);
+      const items = [...found, ...all.filter((id) => !state.guide[id]).slice(0, Math.max(0, 80 - found.length))];
+      $("side-body").innerHTML = `<p class="muted">Discovered ${found.length} of ${all.length}. Scan and digivolve to find more.</p>
         <div class="guide-grid">${items.map((id) => {
           const known = state.guide[id];
           const spec = catalog.species[id];
@@ -498,21 +539,40 @@
       openModal("Digivolve", `<p>Need ${fmt(cost)} Data. You have ${fmt(state.data)}.</p>`);
       return;
     }
+    if (evolving) return;
     const options = catalog.branchesFor(lead.species);
     if (!options.length) return;
-    openModal("Digivolve " + partnerName(lead), options.map((id) => {
+    evolveOptions = options;
+    const hidden = options.some((id) => !hasEncountered(id));
+    openModal("Digivolve " + partnerName(lead), `<div class="evo-list">${options.map((id, i) => {
+      if (!hasEncountered(id)) {
+        return `<button type="button" class="choice evo-choice mystery" data-evolve-index="${i}" aria-label="Unknown Digimon, path ${i + 1}">
+          <span class="evo-art" aria-hidden="true">?</span>
+          <span class="evo-copy"><strong>???</strong><span class="muted">Path ${i + 1} · Never encountered</span></span>
+        </button>`;
+      }
       const spec = catalog.species[id];
-      return `<button type="button" class="choice" data-evolve-to="${id}">${spec.name} · ${spec.gameStage} · ${spec.attribute}<br><span class="muted">${fmt(STAGE_MULT[spec.stage] || 1)} Data/s base</span></button>`;
-    }).join("") + `<p class="muted">Cost ${fmt(cost)} Data</p>`);
+      return `<button type="button" class="choice evo-choice" data-evolve-index="${i}">
+        <span class="evo-art" data-portrait="${id}" data-fit="center" aria-hidden="true"></span>
+        <span class="evo-copy"><strong>${spec.name}</strong><span class="muted">${spec.gameStage} · ${spec.attribute} · ${fmt(STAGE_MULT[spec.stage] || 1)} Data/s base</span></span>
+      </button>`;
+    }).join("")}</div>${hidden ? `<p class="muted evo-note">Digimon you have never met stay hidden until you digivolve into them or find them in the wild.</p>` : ""}<p class="muted">Cost ${fmt(cost)} Data</p>`);
   }
 
   async function applyEvolve(to) {
     const lead = livePartners()[0];
+    if (!lead || !to || evolving) return;
     const cost = evolveCost(lead);
-    if (!lead || state.data < cost) return;
+    if (state.data < cost) return;
+    evolving = true;
     state.data -= cost;
     const spec = catalog.species[to];
-    if (sprites[0]) await sprites[0].play("evolve_out");
+    const discovered = !hasEncountered(to);
+    const fromName = partnerName(lead);
+    closeModal();
+    if (sprites[0]) await Promise.race([sprites[0].play("evolve_out"), new Promise((done) => setTimeout(done, 3000))]);
+    evolving = false;
+    lead.path = [...(lead.path || []), { species: lead.species, stage: lead.stage }];
     lead.species = spec.id;
     lead.stage = spec.stage;
     lead.attribute = spec.attribute;
@@ -520,10 +580,17 @@
     state.aptitudePeak = Math.max(state.aptitudePeak, lead.aptitude);
     markGuide(spec.id);
     addLicense(3);
-    closeModal();
     saveNow();
     render();
     if (sprites[0]) sprites[0].play("evolve_in");
+    if (discovered) {
+      openModal("New discovery!", `<div class="evo-reveal">
+        <div class="evo-reveal-art" data-portrait="${spec.id}" data-fit="center" aria-hidden="true"></div>
+        <p>${fromName} digivolved into</p>
+        <h3>${spec.name}</h3>
+        <p class="muted">${spec.gameStage} · ${spec.attribute} · ${fmt(STAGE_MULT[spec.stage] || 1)} Data/s base</p>
+      </div>`);
+    }
   }
 
   function pathReset() {
@@ -532,7 +599,15 @@
     const order = catalog.stageOrder;
     const idx = order.indexOf(lead.stage);
     if (idx <= 0) return;
-    lead.stage = order[idx - 1];
+    const path = lead.path || [];
+    const prev = path.pop() || { species: catalog.previousFor(lead.species, order[idx - 1]), stage: order[idx - 1] };
+    const spec = catalog.species[prev.species];
+    if (spec) {
+      lead.species = spec.id;
+      lead.attribute = spec.attribute;
+      state.guide[spec.id] = true;
+    }
+    lead.stage = prev.stage;
     lead.aptitude += 4;
     state.data += evolveCost(lead) * 0.25;
     addLicense(1);
@@ -666,7 +741,7 @@
       state.energy = 12;
       state.egg = true;
       state.started = false;
-      state.partners = kept ? [{ ...kept, stage: "baby", species: catalog.starterEgg(), sync: kept.sync * 0.5 }] : [];
+      state.partners = kept ? [{ ...kept, stage: "baby", species: catalog.starterEgg(), sync: kept.sync * 0.5, path: [] }] : [];
       state.slots = Math.min(6, 1 + Math.floor(state.generation / 2));
       addLicense(8);
       closeModal();
@@ -754,6 +829,7 @@
       $("import-save").onclick = () => {
         try {
           state = { ...defaultState(), ...DigiSave.importSave($("save-box").value) };
+          rememberOwned();
           saveNow();
           closeModal();
           render();
@@ -777,7 +853,7 @@
       if (t.dataset.tab) { activeTab = t.dataset.tab; renderSide(); }
       if (t.dataset.act === "click") clickPartner();
       if (t.dataset.act === "evolve") tryEvolve();
-      if (t.dataset.evolveTo) applyEvolve(t.dataset.evolveTo);
+      if (t.dataset.evolveIndex) applyEvolve(evolveOptions[Number(t.dataset.evolveIndex)]);
       if (t.dataset.act === "reset-path") pathReset();
       if (t.dataset.act === "scan") scanZone();
       if (t.dataset.convert) convert(t.dataset.convert);
@@ -834,6 +910,7 @@
       state.egg = true;
       state.started = false;
     }
+    rememberOwned();
     window.addEventListener("resize", () => requestAnimationFrame(placeLeadPlate));
     window.addEventListener("digi-field-layout", () => placeLeadPlate());
     setInterval(() => {

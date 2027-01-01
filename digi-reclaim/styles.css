@@ -579,6 +579,52 @@ body.has-party .party-slots {
 .modal-card h2 { margin: 0; font-family: "Oxanium", sans-serif; }
 .modal-card p { line-height: 1.45; }
 .choice { display: block; width: 100%; text-align: left; margin: 6px 0; }
+.evo-list { display: grid; gap: 8px; margin-top: 12px; max-height: 46vh; overflow-y: auto; }
+.evo-choice { display: flex; align-items: center; gap: 12px; margin: 0; padding: 8px 12px 8px 8px; }
+.evo-art {
+  position: relative;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(93, 255, 194, 0.1);
+  overflow: hidden;
+}
+.evo-copy { display: grid; gap: 2px; min-width: 0; }
+.evo-copy strong { font-family: "Oxanium", sans-serif; font-size: 17px; }
+.evo-copy .muted { font-size: 13px; }
+.evo-choice.mystery {
+  border-color: rgba(178, 140, 255, 0.5);
+  background: linear-gradient(100deg, rgba(74, 46, 130, 0.6), rgba(14, 18, 40, 0.85));
+}
+.evo-choice.mystery:hover { border-color: #c9b0ff; }
+.evo-choice.mystery .evo-art {
+  font: 800 30px "Oxanium", sans-serif;
+  color: #e6d9ff;
+  background: radial-gradient(circle, rgba(178, 140, 255, 0.55), rgba(40, 24, 80, 0.9) 72%);
+  text-shadow: 0 0 12px #b28cff;
+  animation: mystery-pulse 2.4s ease-in-out infinite;
+}
+.evo-choice.mystery strong { letter-spacing: 0.2em; color: #e6d9ff; }
+.evo-note { font-size: 13px; margin-bottom: 0; }
+.evo-reveal { text-align: center; }
+.evo-reveal p { margin: 6px 0; }
+.evo-reveal h3 { margin: 0; font: 800 28px "Oxanium", sans-serif; color: var(--gold); }
+.evo-reveal-art {
+  position: relative;
+  width: 180px;
+  height: 160px;
+  margin: 10px auto;
+  background: radial-gradient(closest-side, rgba(255, 210, 122, 0.45), rgba(255, 210, 122, 0));
+  animation: evo-reveal 0.9s ease-out both;
+}
+@keyframes mystery-pulse { 50% { box-shadow: inset 0 0 16px rgba(201, 176, 255, 0.8); } }
+@keyframes evo-reveal { from { filter: brightness(4); transform: scale(0.7); opacity: 0; } to { filter: none; transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .evo-choice.mystery .evo-art, .evo-reveal-art { animation: none; }
+}
 label { display: inline-block; margin: 4px 0; }
 
 @media (max-width: 980px) {
