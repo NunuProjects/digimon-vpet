@@ -1,4 +1,4 @@
-const CACHE = "digi-reclaim-v2";
+const CACHE = "digi-reclaim-v3";
 const CORE = ["./", "styles.css", "manifest.webmanifest", "icon-192.png", "js/content.js", "js/story.js", "js/audio.js", "js/numbers.js", "js/catalog.js", "js/save.js", "js/field.js", "js/game.js",
   "data/digimon.json", "assets/animations/player.js", "assets/animations/player.js?v=64", "assets/animations/runtime.js?v=64", "assets/animations/index.json", "assets/animations/index.json?v=64", "assets/animations/motions.json?v=64"];
 
@@ -21,4 +21,8 @@ self.addEventListener("fetch", (e) => {
   } else {
     e.respondWith(fetch(e.request).then(store).catch(() => caches.match(e.request).then((hit) => hit || (e.request.mode === "navigate" ? caches.match("./") : Response.error()))));
   }
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: "window" }).then((list) => (list[0] ? list[0].focus() : self.clients.openWindow("./"))));
 });

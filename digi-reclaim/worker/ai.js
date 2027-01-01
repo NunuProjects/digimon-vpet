@@ -5,6 +5,8 @@ import { LINES } from "./lines.js";
 const HOUR = 3600000;
 const DAY = 24 * HOUR;
 export const COHORT = 40;
+export const seasonOf = (now) => { const d = new Date(now); return d.getUTCFullYear() * 12 + d.getUTCMonth(); };
+export const seasonStart = (s) => Date.UTC(Math.floor(s / 12), s % 12, 1);
 export const weekOf = (now) => Math.floor((now / DAY + 3) / 7);
 
 const A = ["Pixel", "Nova", "Byte", "Echo", "Rusty", "Mochi", "Kairo", "Lumen", "Static", "Juno", "Orbit", "Sable", "Tofu", "Vex", "Wisp", "Zen", "Maple", "Comet", "Drift", "Ember", "Fable", "Glitch", "Hazel", "Indie", "Kiwi", "Miso", "Onyx", "Pebble", "Quill", "Rook", "Sora", "Taro", "Yuki", "Biscuit", "Clover", "Dusk"];
@@ -27,7 +29,7 @@ export function hash(str) {
 
 // Minutes of active play to reach each depth, measured from simulated runs.
 const PACE = [[0, 0], [5, 10], [10, 18], [15, 32], [20, 62], [25, 70], [30, 110]];
-function depthAt(min) {
+export function depthAt(min) {
   for (let i = 1; i < PACE.length; i += 1) {
     const [d1, m1] = PACE[i];
     const [d0, m0] = PACE[i - 1];
@@ -35,12 +37,12 @@ function depthAt(min) {
   }
   return 30 + 9 * Math.log2(1 + (min - 110) / 60);
 }
-function minutesFor(depth) {
+export function minutesFor(depth) {
   if (depth >= 30) return 110 + 60 * (Math.pow(2, (depth - 30) / 9) - 1);
   for (let i = 1; i < PACE.length; i += 1) if (depth <= PACE[i][0]) return PACE[i - 1][1] + ((PACE[i][1] - PACE[i - 1][1]) * (depth - PACE[i - 1][0])) / (PACE[i][0] - PACE[i - 1][0]);
   return 110;
 }
-function tierAt(depth) {
+export function tierAt(depth) {
   return depth < 1 ? 0 : depth < 4 ? 1 : depth < 8 ? 2 : depth < 13 ? 3 : depth < 18 ? 4 : 5;
 }
 const BASE = [10, 30, 100, 300, 1000, 3000];
@@ -137,13 +139,18 @@ export function bot(cohort, born, i, now) {
   const raid = Math.min(1, (weekMin / 60) * (0.08 + p.r("raid") * 0.3));
   const dayStart = Math.floor(now / DAY) * DAY - born;
   const dayMin = played(p, Math.max(0, dayStart), t);
+  // Each season pulls ratings halfway back, and AI tamers climb again over the first weeks.
+  const season = seasonOf(now);
+  const climb = 0.5 + 0.5 * Math.min(1, (now - seasonStart(season)) / (14 * DAY));
   return {
     tag: "AI" + String(i).padStart(2, "0") + cohort.slice(0, 2).toUpperCase(),
     ai: true, name: p.name, guild: p.guild, online: isOnline(p, t),
     depth, best, rift: Math.max(0, best - 30), gen, team, power,
     raid, week: Math.round(weekMin * (8 + p.skill * 6)),
     cup: Math.round((weekMin / 1.5) * p.skill * (0.6 + p.r("cup" + wk) * 0.8)),
-    rating: Math.round(1000 + (p.skill - 0.75) * 500 + Math.min(300, minutes / 10) + (p.r("elo") - 0.5) * 120),
+    rating: Math.round(1000 + ((p.skill - 0.75) * 500 + Math.min(300, minutes / 10) + (p.r("elo") - 0.5) * 120 + (p.r("s" + season) - 0.5) * 80) * climb),
+    lastRating: Math.round(1000 + (p.skill - 0.75) * 500 + Math.min(300, minutes / 10) + (p.r("elo") - 0.5) * 120),
+    minutes: Math.round(minutes),
     found: Math.min(1300, Math.round(10 + 28 * Math.sqrt(minutes) * p.skill)),
     today: Math.round(dayMin),
   };

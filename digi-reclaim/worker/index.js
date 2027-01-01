@@ -1,4 +1,4 @@
-import { handleOnline, realMon } from "./online.js";
+import { handleOnline, realMon, teamPower } from "./online.js";
 
 const MAX_BYTES = 512 * 1024;
 const MAX_SAVES = 5000;
@@ -90,7 +90,6 @@ async function handleSave(request, env) {
 const NAME = /^[A-Za-z0-9 _-]{3,16}$/;
 const SPECIES = /^[a-z0-9]{2,60}$/;
 const STAGES = ["baby", "baby2", "rookie", "champion", "ultimate", "mega"];
-const STAGE_CAP = [10, 30, 100, 300, 1000, 8000];
 const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const week = (now) => Math.floor((now / 86400000 + 3) / 7);
 const num = (v, lo, hi) => Math.max(lo, Math.min(hi, Number(v) || 0));
@@ -142,7 +141,7 @@ async function handleSocial(request, env, route) {
     if (!NAME.test(name)) return json({ error: "Names need 3 to 16 letters, numbers, spaces, - or _." }, 400);
     const team = (Array.isArray(body.team) ? body.team : []).slice(0, 6).map(cleanMon).filter(Boolean);
     // Power is recomputed from the team so a client can't post an arbitrary number.
-    const power = team.reduce((s, m) => s + STAGE_CAP[STAGES.indexOf(m.stage)] * (1 + m.sync / 100) * (1 + m.aptitude / 100) * (1 + m.talent / 100), 0);
+    const power = teamPower(team);
     if (!me) {
       const ip = await sha("ip:" + (request.headers.get("CF-Connecting-IP") || "local"));
       const { n } = await db.prepare("SELECT COUNT(*) AS n FROM players").first();
@@ -153,14 +152,17 @@ async function handleSocial(request, env, route) {
       return json({ tag, name }, 201);
     }
     // Scores may only climb at a pace a real player could reach.
+    // The allowance only refills with time, so repeated calls can't stack it.
     const mins = Math.max(0, (now - me.at) / 60000);
-    const rift = Math.max(me.rift, Math.min(Math.floor(num(body.rift, 0, 500)), me.rift + 10 + Math.floor(mins / 2)));
+    const ask = Math.floor(num(body.rift, 0, 500));
+    const rift = ask > me.rift && mins >= 1 ? Math.min(ask, me.rift + 5 + Math.floor(mins / 2)) : me.rift;
+    const at = rift > me.rift ? now : me.at;
     let raid = me.wk === wk ? me.raid : 0;
     let raidAt = me.wk === wk ? me.raid_at : 0;
     const claim = num(body.raid, 0, 1);
     if (claim > raid && now - raidAt >= 4 * 60000) { raid = Math.min(claim, raid + 0.35); raidAt = now; }
     await db.prepare("UPDATE players SET name = ?, rift = ?, wk = ?, raid = ?, raid_at = ?, team = ?, power = ?, at = ? WHERE id = ?")
-      .bind(name, rift, wk, raid, raidAt, JSON.stringify(team), power, now, id).run();
+      .bind(name, rift, wk, raid, raidAt, JSON.stringify(team), power, at, id).run();
     return json({ tag: me.tag, name, rift, raid, wins: me.wins });
   }
   if (!me) return json({ error: "Create a profile first." }, 401);
@@ -182,12 +184,8 @@ async function handleSocial(request, env, route) {
   }
 
   if (route === "duel" && post) {
-    const foe = await db.prepare("SELECT id FROM players WHERE tag = ? AND id != ?").bind(String(body.tag), id).first();
-    if (!foe) return json({ error: "That player wasn't found." }, 404);
-    if (!body.won) return json({ counted: false });
-    if (!(await allow(db, `duel:${id}:${foe.id}`, 1, now)) || !(await allow(db, "duel:" + id, 10, now))) return json({ counted: false });
-    await db.prepare("UPDATE players SET wins = wins + 1 WHERE id = ?").bind(id).run();
-    return json({ counted: true });
+    // Wins only count through ticketed ranked duels.
+    return json({ counted: false });
   }
 
   const view = (t) => ({ code: t.code, mon: JSON.parse(t.mon), want: t.want, back: t.back ? JSON.parse(t.back) : null, state: t.state, mine: t.owner === id });

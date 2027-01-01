@@ -1,5 +1,7 @@
 import { cohortBots, botMarket, GUILDS, CHEERS, hash, weekOf } from "./ai.js";
 import { VALID } from "./lines.js";
+import { PLUS_TABLES, loadPlus, saveSync, seasonInfo, territory, handlePlus } from "./plus.js";
+export { teamPower } from "./plus.js";
 
 const STAGES = ["baby", "baby2", "rookie", "champion", "ultimate", "mega"];
 const DAY = 86400000;
@@ -30,6 +32,7 @@ export async function onlineTables(db) {
     "CREATE TABLE IF NOT EXISTS chat (n INTEGER PRIMARY KEY AUTOINCREMENT, guild TEXT NOT NULL, src TEXT NOT NULL, msg INTEGER NOT NULL, at INTEGER NOT NULL)",
     "CREATE TABLE IF NOT EXISTS market (id TEXT PRIMARY KEY, owner TEXT NOT NULL, mon TEXT NOT NULL, stage TEXT NOT NULL, state TEXT NOT NULL, back TEXT, at INTEGER NOT NULL)",
     "CREATE TABLE IF NOT EXISTS taken (k TEXT PRIMARY KEY, at INTEGER NOT NULL)",
+    ...PLUS_TABLES,
   ].map((q) => db.prepare(q)));
 }
 
@@ -94,21 +97,18 @@ export async function handleOnline(ctx) {
     t = await tamer(db, me.id, now);
   }
 
-  if (route === "sync" && post) {
-    const mins = Math.max(0, (now - t.sync_at) / 60000);
-    const first = t.best === 0 && t.found === 0;
-    const best = Math.max(t.best, Math.min(Math.floor(num(body.best, 0, 530)), first ? 80 : t.best + 5 + Math.floor(mins / 2)));
-    const found = Math.max(t.found, Math.min(Math.floor(num(body.found, 0, 1400)), first ? 600 : t.found + 20 + Math.floor(mins * 2)));
-    const cup = Math.max(t.cup, Math.min(Math.floor(num(body.cup, 0, 100000)), t.cup + 60 + Math.floor(mins * 15)));
-    await db.prepare("UPDATE tamers SET best = ?, depth = ?, found = ?, cup = ?, seen = ?, sync_at = ? WHERE id = ?").bind(best, Math.min(best, Math.floor(num(body.depth, 0, 530))), found, cup, now, now, me.id).run();
-    return json({ ok: true });
-  }
+  const x = await loadPlus(db, me, t, now);
+  const cupId = CUPS[wk % CUPS.length].id;
+  if (route === "sync" && post) return json(await saveSync(db, me, t, x, body, now, cupId));
 
   const w = await world(db, me, t, now);
   const find = (tag) => w.all.find((r) => r.tag === String(tag || "").toUpperCase());
   const idOf = async (tag) => (await db.prepare("SELECT id FROM players WHERE tag = ?").bind(tag).first() || {}).id;
   const friendTags = async () => (await db.prepare("SELECT b FROM friends WHERE a = ?").bind(me.id).all()).results.map((r) => r.b);
   const card = (r) => ({ tag: r.tag, name: r.name, ai: r.ai, online: r.online, best: r.best, rating: r.rating, power: r.power, team: r.team, guild: r.guild });
+
+  const plus = await handlePlus({ db, me, t, x, w, route, post, body, url, now, json, allow, find, idOf, friendTags, send, card, cupId });
+  if (plus) return plus;
 
   if (route === "home") {
     const key = BOARDS[url.searchParams.get("board")] || "best";
@@ -125,7 +125,9 @@ export async function handleOnline(ctx) {
     const cup = CUPS[wk % CUPS.length];
     const bossDmg = w.all.reduce((s, r) => s + r.week, 0);
     return json({
-      me: { ...card(w.self), cup: w.self.cup },
+      me: { ...card(w.self), cup: w.self.cup, card: x.card },
+      season: seasonInfo(x),
+      held: t.guild ? (await territory(db, w, t, now)).held : [],
       board: { key, ...board(w.all, key, me.tag) },
       ranks: Object.fromEntries(Object.keys(BOARDS).map((k) => [k, board(w.all, k, me.tag).rank])),
       cup: { ...cup, ends: (wk * 7 + 4) * DAY, rows: league(w.all, w.self) },
@@ -153,20 +155,6 @@ export async function handleOnline(ctx) {
     const r = find(url.searchParams.get("tag"));
     return r && r.tag !== me.tag ? json(card(r)) : json({ error: "No tamer has that tag." }, 404);
   }
-  if (route === "ranked" && post) {
-    const foe = find(body.tag);
-    if (!foe || foe.tag === me.tag) return json({ error: "That tamer wasn't found." }, 404);
-    if (!(await allow(db, `rk:${me.id}:${foe.tag}`, 2, now)) || !(await allow(db, "rk:" + me.id, 15, now))) return json({ delta: 0, rating: t.rating, capped: true });
-    const expect = 1 / (1 + Math.pow(10, (foe.rating - t.rating) / 400));
-    // A win far above your own team power isn't believable.
-    const won = !!body.won && w.self.power * 4 >= foe.power;
-    const delta = Math.round(32 * ((won ? 1 : 0) - expect));
-    await db.prepare("UPDATE tamers SET rating = MAX(100, rating + ?) WHERE id = ?").bind(delta, me.id).run();
-    if (won) await db.prepare("UPDATE players SET wins = wins + 1 WHERE id = ?").bind(me.id).run();
-    if (!foe.ai) await send(db, await idOf(foe.tag), me.name, "duel", { won: !won }, now);
-    return json({ delta, rating: Math.max(100, t.rating + delta) });
-  }
-
   if (route === "strike" && post) {
     if (now - t.hit_at < 600000) return json({ error: "Your strike is recharging." }, 429);
     const dmg = Math.round(100 + Math.min(200, t.best * 5) + num(body.effort, 0, 1) * 100);
@@ -197,7 +185,7 @@ export async function handleOnline(ctx) {
   }
   if (route === "mail" && post) {
     const rows = (await db.prepare("DELETE FROM mail WHERE dest = ? RETURNING kind").bind(me.id).all()).results;
-    return json({ gifts: Math.min(10, rows.filter((r) => r.kind === "gift").length) });
+    return json({ gifts: Math.min(10, rows.filter((r) => r.kind === "gift").length), lent: Math.min(10, rows.filter((r) => r.kind === "lent").length) });
   }
 
   // Guilds
