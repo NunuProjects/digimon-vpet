@@ -1197,7 +1197,7 @@
     if (window.DigimonAnimations) {
       DigimonAnimations.create(host, fight.id, { loop: "battle_idle", facing: "left" }).then((s) => {
         if (token !== foeToken) s.destroy();
-        else { foeSprite = s; s.play("spawn"); }
+        else foeSprite = s;
       }).catch(() => {});
     }
     refreshCombatUi();

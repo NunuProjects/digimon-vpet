@@ -796,12 +796,12 @@ body.modal-open #toast { top: auto; bottom: 16px; }
 }
 
 /* Combat */
-body.in-combat .partner-stage { right: 34%; }
+body.in-combat .partner-stage { right: 28%; }
 body.in-combat .partner-card.lead { width: min(30vw, 340px); }
 body.in-combat .partner-card.lead .sprite-box { width: min(24vw, 270px); height: min(30vh, 240px); }
 .foe {
   position: absolute;
-  left: 67%;
+  left: 64%;
   top: var(--stand-local, 58vh);
   transform: translate(-50%, -100%);
   display: flex;
@@ -847,9 +847,9 @@ body.in-combat .partner-card.lead .sprite-box { width: min(24vw, 270px); height:
 .field-panel button.dim { opacity: 0.6; }
 #train-btn { min-width: 92px; }
 #push-btn { min-width: 76px; }
-.float-num.hit { left: 67%; top: calc(var(--stand-local, 58vh) - 150px); font-size: 22px; color: #fff; text-shadow: 0 2px 0 #7a1020, 0 0 8px #000; white-space: nowrap; }
+.float-num.hit { left: 64%; top: calc(var(--stand-local, 58vh) - 150px); font-size: 22px; color: #fff; text-shadow: 0 2px 0 #7a1020, 0 0 8px #000; white-space: nowrap; }
 .float-num.hit.big { font-size: 30px; color: var(--gold); }
-.float-num.loot { left: 67%; top: calc(var(--stand-local, 58vh) - 60px); font-size: 20px; color: var(--accent); }
+.float-num.loot { left: 64%; top: calc(var(--stand-local, 58vh) - 60px); font-size: 20px; color: var(--accent); }
 .float-num.buff { left: 33%; top: calc(var(--stand-local, 58vh) - 120px); font-size: 20px; color: var(--gold); white-space: nowrap; }
 #toast { top: 210px; }
 body.modal-open #toast { top: auto; }
@@ -869,4 +869,7 @@ body.modal-open #toast { top: auto; }
   .float-num.hit { top: calc(var(--stand-local, 58vh) - 100px); font-size: 18px; }
   .float-num.buff { left: 27%; }
   #toast { top: 160px; }
+}
+@media (min-width: 981px) {
+  body:not(.modal-open) #toast { left: 18px; top: 90px; max-width: 260px; transform: none; }
 }
