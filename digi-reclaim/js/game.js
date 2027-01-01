@@ -43,6 +43,7 @@
 
   let catalog = null;
   let sprites = [];
+  let mountToken = 0;
   let state = null;
   let lastTick = Date.now();
   let combo = 0;
@@ -363,14 +364,16 @@
   }
 
   async function mountSprites() {
+    const token = ++mountToken;
     sprites.forEach((s) => s.destroy && s.destroy());
     sprites = [];
-    const hosts = [...document.querySelectorAll("[data-sprite]")];
+    const hosts = [...document.querySelectorAll("#partner-stage [data-sprite]"), ...document.querySelectorAll("#party-rail [data-sprite]")];
     const mounted = await Promise.all(hosts.map(async (host) => {
       const id = host.getAttribute("data-sprite");
       if (!id || !window.DigimonAnimations) return null;
       try {
         const sprite = await DigimonAnimations.create(host, id, { loop: host.getAttribute("data-loop") || "idle", facing: "left" });
+        if (token !== mountToken) { sprite.destroy(); return null; }
         const personality = host.getAttribute("data-personality");
         if (personality && sprite.setPersonality) sprite.setPersonality(personality);
         return sprite;
@@ -379,6 +382,7 @@
         return null;
       }
     }));
+    if (token !== mountToken) { mounted.forEach((s) => s && s.destroy()); return; }
     sprites = mounted.filter(Boolean);
     placeLeadPlate.tries = 0;
     watchLeadPlate();
@@ -401,7 +405,7 @@
     const boss = (i) => [`Defeat ${catalog.species[ZONES[i].boss].name} in ${ZONES[i].name}`, state.zones[ZONES[i].id].rivalDown ? 1 : 0, 1];
     return [
       ["hatch", "Hatch the Digi-Egg", state.started ? 1 : 0, 1],
-      ["combo", "Land a 5-click combo", state.goals.combo ? 1 : 0, 1],
+      ["combo", "Land a 5-click combo", state.goals.combo || st.peak >= 1 ? 1 : 0, 1],
       ["baby2", "Digivolve to In-Training", st.peak, 1],
       ["win3", "Win 3 battles", st.wins, 3],
       ["recruit", "Recruit a Digimon with Talk or Scan", st.recruits, 1],
@@ -648,16 +652,17 @@
     if (activeTab === "party") {
       const goals = goalList().filter((g) => !g.done).slice(0, 3);
       $("side-body").innerHTML = `
+        <h4 class="side-title">Party ${livePartners().length}/${state.slots}</h4>
+        ${livePartners().map((p, i) => partnerCard(p, i, false)).join("") || `<p class="muted">Hatch your egg first.</p>`}
+        <h4 class="side-title">DigiBank · ${state.bank.length}</h4>
+        ${state.bank.map((p, i) => partnerCard(p, i, true)).join("") || `<p class="muted">Recruits wait here when your party is full.</p>`}
         <div class="card"><h3>Next objectives</h3>
           ${goals.map((g) => `<p>${g.text}${g.need > 1 ? ` <span class="muted">(${g.have}/${g.need})</span>` : ""}</p>`).join("") || "<p>All objectives complete. Keep climbing the Rift.</p>"}
           <p class="muted small">Team power ${fmt(teamPower())} · Income bonus x${globalMult().toFixed(2)}</p>
           ${state.slots < 6 ? `<button type="button" data-act="buy-slot">Buy slot · ${fmt(slotCost())} Data</button>` : ""}
           <button type="button" data-act="clean-all">Clean all zones</button>
         </div>
-        <h4 class="side-title">Party ${livePartners().length}/${state.slots}</h4>
-        ${livePartners().map((p, i) => partnerCard(p, i, false)).join("") || `<p class="muted">Hatch your egg first.</p>`}
-        <h4 class="side-title">DigiBank · ${state.bank.length}</h4>
-        ${state.bank.map((p, i) => partnerCard(p, i, true)).join("") || `<p class="muted">Recruits wait here when your party is full.</p>`}`;
+`;
     } else if (activeTab === "guide") {
       const all = Object.keys(catalog.species);
       const found = all.filter((id) => state.guide[id]);
@@ -699,6 +704,7 @@
   }
 
   function render() {
+    checkGoals();
     renderResources();
     renderGoals();
     renderMap();
@@ -1094,7 +1100,7 @@
     openModal(won ? "Victory" : "Defeat", `<div class="mon-head">${portrait(foe)}<div><strong>Wild ${catalog.species[foe].name}</strong>
       <p class="muted small">Your power ${fmt(mine)} · Theirs ${fmt(theirs)}</p></div></div>
       <p>${text}</p>
-      <p class="muted small">${partnerName(lead)}: ${lead.wins}${gate && gate.wins ? "/" + gate.wins : ""} wins · ${Math.floor(lead.sync)} Sync · ${Math.floor(state.energy)} Energy</p>
+      <p class="muted small">${partnerName(lead)}: ${lead.wins}${gate && gate.wins ? "/" + gate.wins : ""} ${lead.wins === 1 && !(gate && gate.wins) ? "win" : "wins"} · ${Math.floor(lead.sync)} Sync · ${Math.floor(state.energy)} Energy</p>
       <div class="row"><button type="button" class="primary" data-act="battle" ${state.energy >= BATTLE_COST ? "" : "disabled"}>Fight again (${BATTLE_COST} Energy)</button>
       ${canEvolve(lead) ? `<button type="button" data-act="evolve">Digivolve</button>` : ""}</div>`);
     if (sprites[0]) sprites[0].play(won ? "attack" : "hit");
@@ -1379,12 +1385,13 @@
       }
     }
     renderResources();
-    if (Math.floor(now / 1000) !== Math.floor((now - dt * 1000) / 1000)) {
+    if (now - (tick.last || 0) >= 1000) {
+      tick.last = now;
       checkGoals();
       renderGoals();
       refreshLive();
     }
-    if (Math.floor(now / 4000) !== Math.floor((now - dt * 1000) / 4000)) saveNow();
+    if (now - (state.lastSeen || 0) >= 4000) saveNow();
   }
 
   function bind() {

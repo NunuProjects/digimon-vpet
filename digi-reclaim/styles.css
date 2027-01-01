@@ -762,6 +762,7 @@ label { display: inline-block; margin: 4px 0; }
 .card button:disabled, .modal-card button:disabled { opacity: 0.55; }
 .jobs button { text-transform: capitalize; }
 .jobs button.active { border-color: var(--accent); color: var(--accent); background: rgba(93, 255, 194, 0.12); }
+.side-title:first-child { margin-top: 0; }
 .side-title { margin: 10px 0 0; font-family: "Oxanium", sans-serif; color: var(--gold); }
 .mon-head { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
 .card .mon-head { margin: 0; }
@@ -785,6 +786,7 @@ label { display: inline-block; margin: 4px 0; }
   background: rgba(8, 24, 34, 0.95); border: 1px solid var(--gold); color: #fff; font-size: 13px; text-align: center;
   opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
 }
+body.modal-open #toast { top: auto; bottom: 16px; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 980px) {
   .zone.cleared .zone-short::after { content: ""; }
