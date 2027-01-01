@@ -40,114 +40,84 @@
     return { x, y, w: right - x, h: bottom - y };
   }
 
-  function measureImage(img, fw, fh, frames) {
-    if (!measureCanvas) {
-      measureCanvas = document.createElement("canvas");
-      measureCtx = measureCanvas.getContext("2d", { willReadFrequently: true });
-    }
-    measureCanvas.width = fw;
-    measureCanvas.height = fh;
-    const frameBoxes = [];
-    let union = null;
-    for (let f = 0; f < frames; f += 1) {
-      measureCtx.clearRect(0, 0, fw, fh);
-      measureCtx.drawImage(img, f * fw, 0, fw, fh, 0, 0, fw, fh);
-      const data = measureCtx.getImageData(0, 0, fw, fh).data;
-      let minX = fw;
-      let minY = fh;
-      let maxX = -1;
-      let maxY = -1;
-      for (let y = 0; y < fh; y += 1) {
-        for (let x = 0; x < fw; x += 1) {
-          if (data[(y * fw + x) * 4 + 3] > 16) {
-            if (x < minX) minX = x;
-            if (y < minY) minY = y;
-            if (x > maxX) maxX = x;
-            if (y > maxY) maxY = y;
-          }
-        }
+  function alphaBox(data, w, h, ox) {
+    let minX = w, minY = h, maxX = -1, maxY = -1;
+    for (let y = 0; y < h; y += 1) {
+      const row = y * w;
+      for (let x = 0; x < w; x += 1) {
+        if (data[(row + x) * 4 + 3] > 16) { if (x < minX) minX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; break; }
       }
-      const box = maxX >= 0 ? { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 } : null;
-      frameBoxes.push(box);
-      union = unionBox(union, box);
+      for (let x = w - 1; x > maxX; x -= 1) {
+        if (data[(row + x) * 4 + 3] > 16) { maxX = x; break; }
+      }
     }
-    return { frames: frameBoxes, union };
+    return maxX >= 0 ? { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 } : null;
   }
 
-  function measureCanvasFrames(sourceFor, fw, fh, frames) {
+  function measure(draw, fw, fh) {
     if (!measureCanvas) {
       measureCanvas = document.createElement("canvas");
       measureCtx = measureCanvas.getContext("2d", { willReadFrequently: true });
     }
-    measureCanvas.width = fw;
-    measureCanvas.height = fh;
-    const frameBoxes = [];
-    let union = null;
-    for (let f = 0; f < frames; f += 1) {
-      measureCtx.clearRect(0, 0, fw, fh);
-      measureCtx.drawImage(sourceFor(f), 0, 0, fw, fh, 0, 0, fw, fh);
-      const data = measureCtx.getImageData(0, 0, fw, fh).data;
-      let minX = fw;
-      let minY = fh;
-      let maxX = -1;
-      let maxY = -1;
-      for (let y = 0; y < fh; y += 1) {
-        for (let x = 0; x < fw; x += 1) {
-          if (data[(y * fw + x) * 4 + 3] > 16) {
-            if (x < minX) minX = x;
-            if (y < minY) minY = y;
-            if (x > maxX) maxX = x;
-            if (y > maxY) maxY = y;
-          }
-        }
-      }
-      const box = maxX >= 0 ? { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 } : null;
-      frameBoxes.push(box);
-      union = unionBox(union, box);
+    if (measureCanvas.width !== fw || measureCanvas.height !== fh) {
+      measureCanvas.width = fw;
+      measureCanvas.height = fh;
     }
-    return { frames: frameBoxes, union };
+    measureCtx.clearRect(0, 0, fw, fh);
+    draw(measureCtx);
+    return alphaBox(measureCtx.getImageData(0, 0, fw, fh).data, fw, fh);
+  }
+
+  // Runtime sprites share one stable box per species, taken from the body plus a
+  // little headroom. Measuring every frame of every animation froze the page.
+  function runtimeBounds(manifest) {
+    let box = speciesBounds.get(manifest.species);
+    if (!box) {
+      const body = manifest.runtime.body;
+      const seen = measure((g) => g.drawImage(manifest.runtime.frame("idle", 0), 0, 0), manifest.frameWidth, manifest.frameHeight) || body;
+      const padX = seen.w * 0.12;
+      const padY = seen.h * 0.1;
+      box = { x: seen.x - padX, y: seen.y - padY, w: seen.w + padX * 2, h: seen.h + padY, foot: seen };
+      speciesBounds.set(manifest.species, box);
+    }
+    return box;
   }
 
   async function boundsFor(manifest, name) {
     const anim = manifest && manifest.animations[name];
     if (!anim) return null;
-    const src = manifest.runtime ? `${manifest.species}:${name}` : manifest.dir + anim.file;
+    if (manifest.runtime) {
+      const box = runtimeBounds(manifest);
+      return { frames: null, union: box, foot: box.foot };
+    }
+    const src = manifest.dir + anim.file;
     if (!boundsCache.has(src)) {
-      if (manifest.runtime) {
-        boundsCache.set(src, measureCanvasFrames((f) => manifest.runtime.frame(name, f), manifest.frameWidth, manifest.frameHeight, anim.frames));
-      } else {
-        const img = await loadImage(src);
-        boundsCache.set(src, measureImage(img, manifest.frameWidth, manifest.frameHeight, anim.frames));
+      const img = await loadImage(src);
+      const fw = manifest.frameWidth;
+      const fh = manifest.frameHeight;
+      const frames = [];
+      let union = null;
+      for (let f = 0; f < anim.frames; f += 1) {
+        const box = measure((g) => g.drawImage(img, f * fw, 0, fw, fh, 0, 0, fw, fh), fw, fh);
+        frames.push(box);
+        union = unionBox(union, box);
       }
+      boundsCache.set(src, { frames, union });
     }
     return boundsCache.get(src);
   }
 
-  function warmSpeciesBounds(manifest) {
-    if (!manifest) return Promise.resolve(null);
-    if (speciesBounds.has(manifest.species)) {
-      const cached = speciesBounds.get(manifest.species);
-      return cached && typeof cached.then === "function" ? cached : Promise.resolve(cached || null);
+  // Keep only recently used species so long sessions don't pile up frame caches.
+  function touchManifest(key) {
+    const m = manifests.get(key);
+    manifests.delete(key);
+    manifests.set(key, m);
+    if (manifests.size <= 24) return;
+    const live = new Set([...players].map((p) => p.species));
+    for (const old of manifests.keys()) {
+      if (manifests.size <= 24) break;
+      if (old !== key && !live.has(old)) { manifests.delete(old); speciesBounds.delete(old); }
     }
-    const pending = (async () => {
-      let union = null;
-      const area = manifest.frameWidth * manifest.frameHeight;
-      for (const name of Object.keys(manifest.animations)) {
-        const measured = await boundsFor(manifest, name);
-        if (!measured || !measured.union) continue;
-        const cover = (measured.union.w * measured.union.h) / area;
-        if (cover > 0.86) continue;
-        union = unionBox(union, measured.union);
-      }
-      speciesBounds.set(manifest.species, union);
-      for (const player of players) {
-        if (player.manifest === manifest) player.layout();
-      }
-      return union;
-    })();
-    speciesBounds.set(manifest.species, pending);
-    pending.catch(() => speciesBounds.delete(manifest.species));
-    return pending;
   }
 
   function orientBox(box, frameWidth, flipped) {
@@ -157,7 +127,7 @@
   }
 
   function getIndex() {
-    if (!indexPromise) indexPromise = fetch(BASE + "index.json?v=63").then((r) => r.json());
+    if (!indexPromise) indexPromise = fetch(BASE + "index.json?v=64").then((r) => r.json());
     return indexPromise;
   }
 
@@ -184,12 +154,12 @@
     if (!runtimePromise) {
       const script = new Promise((done, fail) => {
         const s = document.createElement("script");
-        s.src = BASE + "runtime.js?v=63";
+        s.src = BASE + "runtime.js?v=64";
         s.onload = done;
         s.onerror = () => fail(new Error("Could not load runtime.js"));
         document.head.appendChild(s);
       });
-      const motions = fetch(BASE + "motions.json?v=63").then((r) => r.json());
+      const motions = fetch(BASE + "motions.json?v=64").then((r) => r.json());
       runtimePromise = Promise.all([script, motions]).then(([, m]) => m);
     }
     return runtimePromise;
@@ -212,6 +182,7 @@
         manifests.set(key, fetch(dir + "animations.json").then((r) => r.json()).then((m) => ({ ...m, dir })));
       }
     }
+    touchManifest(key);
     return manifests.get(key);
   }
 
@@ -288,7 +259,6 @@
       this.frameBox = null;
       this.animBox = null;
       if (m.runtime) m.runtime.personality = this.personality;
-      warmSpeciesBounds(m);
       await this.start(this.loopName in m.animations ? this.loopName : "idle");
       return this;
     }
@@ -320,6 +290,7 @@
       if (token !== this.token || m !== this.manifest) return false;
       if (this.current && this.current.done) this.current.done(false);
       this.animBox = measured ? measured.union : null;
+      this.footBox = measured && measured.foot ? measured.foot : null;
       this.frameBoxes = measured ? measured.frames : null;
       this.current = { name, a, img, time: 0, last: performance.now(), frame: -1, done: opts.done || null };
       this.draw(0);
@@ -422,7 +393,7 @@
       if (cw < 8 || ch < 8) return;
       const flipped = this.facing !== m.facing;
       const centered = el.dataset.fit === "center";
-      const cachedBounds = speciesBounds.get(m.species);
+      const cachedBounds = m.runtime ? null : speciesBounds.get(m.species);
       const speciesBox = cachedBounds && cachedBounds.w ? cachedBounds : null;
       const fitSource = centered ? (this.animBox || this.frameBox || speciesBox) : (unionBox(speciesBox, this.animBox) || this.frameBox);
       const fitBox = orientBox(fitSource, m.frameWidth, flipped);
@@ -439,6 +410,9 @@
       const top = centered
         ? (ch - fitBox.h * scale) / 2 - fitBox.y * scale
         : ch - pad - (fitBox.y + fitBox.h) * scale;
+      const sig = `${dispW}|${left}|${top}`;
+      if (sig === this.layoutSig) return;
+      this.layoutSig = sig;
       Object.assign(this.canvas.style, {
         width: `${dispW}px`,
         height: `${dispH}px`,
@@ -466,7 +440,7 @@
       }
       shadow.hidden = false;
       const m = this.manifest;
-      const foot = orientBox(this.frameBox || this.animBox, m.frameWidth, flipped);
+      const foot = orientBox(this.footBox || this.frameBox || this.animBox, m.frameWidth, flipped);
       if (!foot) return;
       const footX = left + (foot.x + foot.w / 2) * scale;
       const footY = top + (foot.y + foot.h) * scale;
@@ -475,6 +449,18 @@
       shadow.style.height = `${Math.max(8, shadowW * 0.18)}px`;
       shadow.style.left = `${footX}px`;
       shadow.style.top = `${footY}px`;
+    }
+
+    attach(container) {
+      if (this.container === container) return;
+      if (this.resizeObserver) this.resizeObserver.unobserve(this.container);
+      delete this.container.digimonSprite;
+      this.container = container;
+      container.appendChild(this.canvas);
+      container.digimonSprite = this;
+      this.layoutSig = null;
+      if (this.resizeObserver) this.resizeObserver.observe(container);
+      this.layout();
     }
 
     destroy() {
@@ -543,5 +529,6 @@
     has: async (id) => Boolean(await resolve(id)),
     list: async () => Object.keys((await getIndex()).species),
     manifest: loadManifest,
+    preload: (id) => loadManifest(id).then((m) => { if (m.runtime) runtimeBounds(m); }).catch(() => {}),
   };
 })();

@@ -310,7 +310,12 @@
       const open = new Uint32Array(g.getImageData(0, 0, 256, 256).data.buffer);
       this.variants = { open };
       for (const kind of ["half", "closed", "happy", "ko"]) {
-        this.variants[kind] = rig.eyes.length ? eyeVariant(base, rig.eyes, kind) : open;
+        // Built on first use; most fights never need them.
+        Object.defineProperty(this.variants, kind, { configurable: true, get: () => {
+          const v = rig.eyes.length ? eyeVariant(base, rig.eyes, kind) : open;
+          Object.defineProperty(this.variants, kind, { value: v });
+          return v;
+        } });
       }
       this.points = [];
       let x0 = 256, y0 = 256, x1 = 0, y1 = 0;
@@ -322,6 +327,7 @@
         }
       }
       this.box = [x0 - 24, y0 - 24, x1 + 28, y1 + 28];
+      this.body = { x: (x0 + OX) / this.k, y: (y0 + OY + rig.drop) / this.k, w: (x1 - x0 + 4) / this.k, h: (y1 - y0 + 4) / this.k };
       const pt = (v) => [OX + v[0], OY + v[1] + rig.drop];
       const head = pt(rig.head), hand = pt(rig.hand);
       this.anchors = [
@@ -344,17 +350,14 @@
         return Math.max(1, (x1 - x0) * (y1 - y0));
       });
       const order = names.map((_, i) => i).sort((a, b) => areas[a] - areas[b]);
-      for (let y = 0; y < 256; y++) {
-        for (let x = 0; x < 256; x++) {
-          let best = -1;
-          for (const i of order) {
-            const [x0, y0, x1, y1] = this.rig.parts[names[i]];
-            if (x < x0 || x >= x1 || y < y0 || y >= y1) continue;
-            if (!this.partMovesPixel(names[i], this.rig.parts[names[i]], x, y)) continue;
-            best = i;
-            break;
+      for (const i of order) {
+        const def = this.rig.parts[names[i]];
+        const [x0, y0, x1, y1] = def;
+        for (let y = Math.max(0, Math.ceil(y0)); y < Math.min(256, y1); y++) {
+          for (let x = Math.max(0, Math.ceil(x0)); x < Math.min(256, x1); x++) {
+            const at = y * 256 + x;
+            if (owner[at] < 0 && this.partMovesPixel(names[i], def, x, y)) owner[at] = i;
           }
-          owner[y * 256 + x] = best;
         }
       }
       this.partNames = names;
@@ -414,7 +417,7 @@
       let c = this.cache.get(key);
       if (!c) {
         c = this.render(name, i);
-        if (this.cache.size >= 400) this.cache.delete(this.cache.keys().next().value);
+        if (this.cache.size >= 160) this.cache.delete(this.cache.keys().next().value);
         this.cache.set(key, c);
       }
       return c;

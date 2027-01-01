@@ -1,7 +1,11 @@
 (function () {
   const canvas = document.getElementById("field-canvas");
   if (!canvas) return;
-  const ctx = canvas.getContext("2d");
+  const main = canvas.getContext("2d", { alpha: false });
+  let ctx = main;
+  let scale = 1;
+  let layers = null;
+  let lastDraw = 0;
   const palettes = {
     file: { skyTop: "#071428", skyMid: "#1d5a86", horizon: "#f2c27a", sea: "#1d97b0", seaDeep: "#063044", sand: "#f3d7a0", grass: "#62e89a", grassDark: "#1d9456", cliff: "#c89454", hill: "#1b5a6c", hillFar: "#123844", accent: "#d8f8ff", prop: "#2f6a48" },
     coast: { skyTop: "#061826", skyMid: "#21708e", horizon: "#f6d6a2", sea: "#2aadc0", seaDeep: "#0a4658", sand: "#f7e2b4", grass: "#64e0b4", grassDark: "#1f8870", cliff: "#d4b278", hill: "#1b6272", hillFar: "#144452", accent: "#e8feff", prop: "#d7c08a" },
@@ -41,7 +45,9 @@
   }));
 
   function resize() {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    scale = dpr;
+    layers = null;
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.floor(width * dpr);
@@ -97,7 +103,7 @@
     ctx.fillRect(0, 0, width, horizon + 110);
 
     stars.forEach((star) => {
-      const alpha = 0.16 + Math.sin(t * 1.5 + star.tw) * 0.16;
+      const alpha = 0.22 + Math.sin(star.tw * 3) * 0.14;
       ctx.fillStyle = `rgba(236, 248, 255, ${alpha})`;
       ctx.beginPath();
       ctx.arc(star.x * width, 6 + star.y * Math.max(80, horizon * 0.58), star.r, 0, Math.PI * 2);
@@ -121,6 +127,10 @@
     ctx.arc(mx, my, radius, 0, Math.PI * 2);
     ctx.fill();
 
+  }
+
+  function drawClouds(t) {
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
     for (let i = 0; i < 6; i += 1) {
       const cx = ((t * (6 + i * 0.7) + i * 240) % (width + 320)) - 140;
       const cy = skyFloor + 22 + (i % 3) * 22;
@@ -205,13 +215,17 @@
     ctx.fillStyle = waterline;
     ctx.fillRect(0, top - 8, width, 54);
 
+  }
+
+  function drawWaves(t) {
+    const top = horizonY() + 18;
     ctx.lineWidth = 1.2;
     for (let row = 0; row < 14; row += 1) {
       const depth = row / 13;
       ctx.strokeStyle = `rgba(226, 250, 255, ${0.22 - depth * 0.14})`;
       ctx.beginPath();
       const y = top + 8 + row * (10 + depth * 12);
-      for (let x = 0; x <= width; x += 10) {
+      for (let x = 0; x <= width + 24; x += 24) {
         const yy = y + Math.sin(x * 0.016 + t * (1.1 + depth) + row) * (1.6 + depth * 2.8);
         if (x === 0) ctx.moveTo(x, yy);
         else ctx.lineTo(x, yy);
@@ -486,19 +500,51 @@
     });
   }
 
+  function layer(paint) {
+    const c = document.createElement("canvas");
+    c.width = canvas.width;
+    c.height = canvas.height;
+    ctx = c.getContext("2d");
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    paint();
+    ctx = main;
+    return c;
+  }
+
+  // The sky, hills, and island barely change, so they're painted once per zone
+  // and size. Only clouds, waves, and motes redraw, at about 24 fps.
   function frame(now) {
-    const t = document.body.classList.contains("calm") ? 0 : now / 1000;
+    requestAnimationFrame(frame);
+    const key = `${zoneId}|${width}|${height}|${standY}|${skyFloor}`;
+    const stale = !layers || layers.key !== key;
+    const calm = document.body.classList.contains("calm");
+    const tint = virus >= 20 ? Math.round(virus / 5) : 0;
+    if (!stale && (now - lastDraw < 41 || (calm && layers.tint === tint && layers.calm))) return;
+    lastDraw = now;
     const p = palettes[zoneId] || palettes.file;
-    drawSky(p, t);
-    drawHills(p);
-    drawSea(p, t);
-    drawIsland(p, t);
+    if (stale) {
+      layers = {
+        key,
+        back: layer(() => { drawSky(p, 0); drawHills(p); drawSea(p, 0); }),
+        front: layer(() => drawIsland(p, 0)),
+      };
+    }
+    layers.tint = tint;
+    layers.calm = calm;
+    const t = calm ? 0 : now / 1000;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(layers.back, 0, 0);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    drawClouds(t);
+    drawWaves(t);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(layers.front, 0, 0);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
     drawMotes(p, t);
     if (virus >= 20) {
       ctx.fillStyle = `rgba(180, 30, 70, ${Math.min(0.28, (virus - 20) / 220)})`;
       ctx.fillRect(0, 0, width, height);
     }
-    requestAnimationFrame(frame);
   }
 
   window.DigiField = {

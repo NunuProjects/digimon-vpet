@@ -476,26 +476,30 @@
     document.body.classList.remove("modal-open");
   }
 
+  // Sprites survive re-renders, so switching zones or menus doesn't rebuild the team.
   async function mountSprites() {
     const token = ++mountToken;
-    sprites.forEach((s) => s.destroy && s.destroy());
-    sprites = [];
     const hosts = [...document.querySelectorAll("#partner-stage [data-sprite]"), ...document.querySelectorAll("#party-rail [data-sprite]")];
-    const mounted = await Promise.all(hosts.map(async (host) => {
+    const pool = sprites.slice();
+    const keep = hosts.map((host) => {
+      const i = pool.findIndex((sp) => sp && sp.species === host.getAttribute("data-sprite"));
+      return i < 0 ? null : pool.splice(i, 1)[0];
+    });
+    pool.forEach((sp) => sp.destroy());
+    sprites = keep.filter(Boolean);
+    const mounted = await Promise.all(hosts.map(async (host, i) => {
       const id = host.getAttribute("data-sprite");
       if (!id || !window.DigimonAnimations) return null;
+      const old = keep[i];
+      if (old) { old.attach(host); return old; }
       try {
-        const sprite = await DigimonAnimations.create(host, id, { loop: host.getAttribute("data-loop") || "idle", facing: "right" });
-        if (token !== mountToken) { sprite.destroy(); return null; }
-        const personality = host.getAttribute("data-personality");
-        if (personality && sprite.setPersonality) sprite.setPersonality(personality);
-        return sprite;
+        return await DigimonAnimations.create(host, id, { loop: host.getAttribute("data-loop") || "idle", facing: "right", personality: host.getAttribute("data-personality") });
       } catch (err) {
         host.textContent = id;
         return null;
       }
     }));
-    if (token !== mountToken) { mounted.forEach((s) => s && s.destroy()); return; }
+    if (token !== mountToken) { mounted.forEach((sp, i) => sp && !keep[i] && sp.destroy()); return; }
     sprites = mounted.filter(Boolean);
     placeLeadPlate.tries = 0;
     watchLeadPlate();
@@ -561,13 +565,17 @@
   }
 
   function renderResources() {
-    $("resources").innerHTML = [
-      ["data", "Data", state.data, dataRate()],
-      ["code", "Code", state.code, codeRate()],
-      ["energy", "Energy", state.energy, energyRate()],
-    ].map(([cls, label, value, rate]) => (
-      `<button type="button" class="res ${cls}" data-inspect="${cls}"><span>${label}</span><strong>${fmt(value)}</strong><em>${fmt(rate)}/s</em></button>`
-    )).join("");
+    const host = $("resources");
+    if (!host.firstElementChild) {
+      host.innerHTML = [["data", "Data"], ["code", "Code"], ["energy", "Energy"]].map(([cls, label]) =>
+        `<button type="button" class="res ${cls}" data-inspect="${cls}"><span>${label}</span><strong></strong><em></em></button>`).join("");
+    }
+    [[state.data, dataRate()], [state.code, codeRate()], [state.energy, energyRate()]].forEach(([v, rate], i) => {
+      const el = host.children[i];
+      setText(el.children[1], fmt(v));
+      setText(el.children[2], fmt(rate) + "/s");
+    });
+    if (renderResources.quiet) return;
     const seen = Object.keys(state.guide).length;
     const total = Object.keys(catalog.species).length;
     const fileNatives = ZONES[0].natives.filter((id) => catalog.species[catalog.resolve(id) || id]);
@@ -847,33 +855,16 @@
     const plate = card.querySelector(".plate");
     const canvas = card.querySelector("canvas.digimon-sprite");
     if (!plate || !canvas || !canvas.width) return;
-    let top = 0;
-    let found = false;
-    try {
-      const pixels = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
-      for (let y = 0; y < canvas.height && !found; y += 1) {
-        for (let x = 0; x < canvas.width; x += 1) {
-          if (pixels[(y * canvas.width + x) * 4 + 3] > 28) {
-            top = y;
-            found = true;
-            break;
-          }
-        }
-      }
-    } catch (err) {
-      return;
-    }
-    if (!found) {
-      placeLeadPlate.tries = (placeLeadPlate.tries || 0) + 1;
-      if (placeLeadPlate.tries < 24) requestAnimationFrame(placeLeadPlate);
-      return;
-    }
+    const sprite = card.querySelector("[data-sprite]").digimonSprite;
+    const box = sprite && (sprite.footBox || sprite.animBox);
+    if (!box) return;
+    const top = box.y;
     placeLeadPlate.tries = 0;
     const canvasBox = canvas.getBoundingClientRect();
     const cardBox = card.getBoundingClientRect();
     const visualTop = canvasBox.top + (top / canvas.height) * canvasBox.height;
-    plate.style.top = Math.round(visualTop - cardBox.top - plate.offsetHeight - 22) + "px";
-    plate.style.bottom = "auto";
+    const next = Math.round(visualTop - cardBox.top - plate.offsetHeight - 22) + "px";
+    if (plate.style.top !== next) { plate.style.top = next; plate.style.bottom = "auto"; }
   }
 
   function inspect(kind) {
@@ -1249,6 +1240,11 @@
 
   // Each level has a small fixed group, so repeat encounters build up scan data.
   function levelPool(depth) {
+    return levelPool.cache[depth] || (levelPool.cache[depth] = buildPool(depth));
+  }
+  levelPool.cache = {};
+
+  function buildPool(depth) {
     const info = depthInfo(depth);
     const stage = foeStage(depth);
     const key = info.zi + stage;
@@ -1265,9 +1261,15 @@
   }
 
   function huntSpot(id) {
-    for (let d = Math.min(state.run.best, 60); d >= 0; d -= 1) if (levelPool(d).includes(id)) return { depth: d, boss: false };
-    for (let d = Math.min(state.run.best - 1, 60); d >= 0; d -= 1) if (bossAt(d) === id) return { depth: d, boss: true };
-    return null;
+    const best = state.run.best;
+    if (!huntSpot.map || huntSpot.best !== best) {
+      const map = {};
+      for (let d = Math.min(best - 1, 60); d >= 0; d -= 1) if (!map[bossAt(d)]) map[bossAt(d)] = { depth: d, boss: true };
+      for (let d = 0; d <= Math.min(best, 60); d += 1) levelPool(d).forEach((f) => { map[f] = { depth: d, boss: false }; });
+      huntSpot.map = map;
+      huntSpot.best = best;
+    }
+    return huntSpot.map[id] || null;
   }
 
   function foeAt(depth) {
@@ -1396,7 +1398,7 @@
       const gained = held ? 0 : addScan(id, scanGain(id));
       run.pending[slotKey] = id;
       if (rare) run.rare[slotKey] = rare;
-      if (!held) DigiSave.save(state);
+      if (!held && boss) DigiSave.save(state);
       const hp = boss ? bossHp(run.depth) : parPower(run.depth) * FOE_SECONDS * (0.85 + (run.kills % KILLS) * 0.075) * (rare ? 1.5 : 1);
       f = { id, slotKey, gained, boss, rematch, rare, final: boss && !rematch && isFinal(run.depth), mech: boss ? mechAt(run.depth) : null, hp, limit: boss ? bossTime() : FOE_TIME, par: parPower(run.depth) };
       if (rare && !held) sfx("rare");
@@ -1422,10 +1424,24 @@
     if (window.DigimonAnimations) {
       DigimonAnimations.create($("foe-sprite"), f.id, { loop: "battle_idle", facing: "left" }).then((s) => {
         if (token !== foeToken) s.destroy();
-        else foeSprite = s;
+        else { foeSprite = s; warmNext(); }
       }).catch(() => {});
     }
     refreshCombatUi();
+  }
+
+  // Load the next likely opponents one at a time while the browser is idle.
+  function warmNext() {
+    const d = state.run.depth;
+    if (warmNext.d === d || !DigimonAnimations.preload) return;
+    warmNext.d = d;
+    const queue = [...levelPool(d), bossAt(d), ...levelPool(d + 1)];
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+    const step = () => {
+      if (warmNext.d !== d || !queue.length) return;
+      DigimonAnimations.preload(queue.shift()).then(() => idle(step, { timeout: 1500 }));
+    };
+    idle(step, { timeout: 1500 });
   }
 
   function hitFoe(amount, kind) {
@@ -1449,9 +1465,8 @@
     if (kind !== "special") sfx(kind === "crit" ? "crit" : "hit");
     if (amount > 0) floatGain(fmt(amount), kind === "special" || kind === "crit" ? "hit big" : "hit");
     const el = $("foe");
-    el.classList.remove("struck");
-    void el.offsetWidth;
-    el.classList.add("struck");
+    const art = $("foe-sprite");
+    if (art.animate && !state.settings.calm) art.animate([{ transform: "translateX(6px)" }, { transform: "none" }], { duration: 120 });
     if (f.hp <= 0) winFight();
   }
 
@@ -1843,6 +1858,10 @@
     render();
   }
 
+  function setWidth(el, w) {
+    if (el.dataset.w !== w) { el.dataset.w = w; el.style.width = w; }
+  }
+
   function setText(el, text) {
     if (el && el.textContent !== text) el.textContent = text;
   }
@@ -1879,13 +1898,13 @@
     $("track-prev").disabled = inDaily || run.depth <= info.zi * LEVELS;
     $("track-next").disabled = inDaily || run.depth >= maxDepthIn(info.zi);
     $("track-front").classList.toggle("hidden", inDaily || (front && !state.hunt));
-    $("foe-fill").style.width = (f.hp / f.max) * 100 + "%";
-    $("foe-shield").style.width = f.shieldMax ? (f.shield / f.shieldMax) * 100 + "%" : "0";
+    setWidth($("foe-fill"), (f.hp / f.max) * 100 + "%");
+    setWidth($("foe-shield"), f.shieldMax ? (f.shield / f.shieldMax) * 100 + "%" : "0");
     $("foe").classList.toggle("shielded", f.shield > 0);
     setText($("foe-hp"), f.shield > 0 ? `Shield ${fmt(Math.ceil(f.shield))}` : `${fmt(Math.ceil(f.hp))} HP`);
     const left = Math.max(0, Math.ceil(f.limit - f.time));
     setText($("foe-time"), f.boss || f.time > 5 ? `${left}s` : "");
-    $("foe-clock").style.width = (1 - Math.min(1, f.time / f.limit)) * 100 + "%";
+    setWidth($("foe-clock"), (1 - Math.min(1, f.time / f.limit)) * 100 + "%");
     let mech = "";
     if (f.mech) mech = f.broken > 0 ? "Broken! +50% damage" : f.sealed > 0 ? "Healing sealed" : f.mech.id === "enrage" && f.phase ? "Enraged: clock runs 2x" : `${f.mech.name}: ${f.mech.info}`;
     setText($("foe-mech"), mech);
@@ -1917,7 +1936,8 @@
     refreshVitals();
     const sb = $("special-btn");
     if (sb) {
-      sb.style.setProperty("--charge", Math.round(charge * 100) + "%");
+      const pct = Math.round(charge * 50) * 2 + "%";
+      if (sb.dataset.c !== pct) { sb.dataset.c = pct; sb.style.setProperty("--charge", pct); }
       sb.classList.toggle("ready", charge >= 1);
       setText(sb, charge >= 1 ? "Special!" : `Special ${Math.floor(charge * 100)}%`);
     }
@@ -2284,7 +2304,7 @@
     const line = $("virus-line");
     if (line) line.textContent = `Virus ${Math.round(z.virus)} · ${z.virus >= 70 ? "critical" : Math.max(0, Math.round((70 - z.virus) / 0.12)) + "s to critical"}`;
     const fill = $("virus-fill");
-    if (fill) fill.style.width = Math.min(100, z.virus) + "%";
+    if (fill) setWidth(fill, Math.min(100, z.virus) + "%");
     const cleanBtn = document.querySelector('[data-act="clean"]');
     if (cleanBtn) cleanBtn.classList.toggle("hint", z.virus > 55);
     const haze = $("virus-haze");
@@ -2296,7 +2316,7 @@
     const burst = document.querySelector('[data-act="burst"]');
     if (burst) burst.disabled = state.energy < 8;
     const bar = document.querySelector(".partner-card.lead .sync b");
-    if (bar && lead) bar.style.width = Math.max(6, Math.min(100, lead.sync)) + "%";
+    if (bar && lead) setWidth(bar, Math.max(6, Math.min(100, lead.sync)) + "%");
   }
 
   function tick() {
@@ -2326,8 +2346,11 @@
         toast(`Reboot! Virus surged in ${currentZone().name}.`);
       }
     }
+    renderResources.quiet = true;
     renderResources();
+    renderResources.quiet = false;
     if (now - (tick.last || 0) >= 1000) {
+      renderResources();
       tick.last = now;
       checkGoals();
       if (state.started) checkAchievements();
@@ -2339,7 +2362,7 @@
       if (activeTab === "events" && !$("drawer").classList.contains("hidden") && Math.floor(now / 1000) % 10 === 0 && !(document.activeElement && document.activeElement.tagName === "SELECT")) renderSide();
       if (now - (tick.cloud || (tick.cloud = now)) > 300000) { tick.cloud = now; cloudUpload(false, true); }
     }
-    if (now - (state.lastSeen || 0) >= 4000) saveNow();
+    if (now - (state.lastSeen || 0) >= 10000) saveNow();
   }
 
   // ---- Expansion systems ----
@@ -2552,7 +2575,7 @@
       const pct = (hpOf(p) / maxHp(p)) * 100;
       el.classList.toggle("ko", pct <= 0);
       const bar = el.querySelector(".hp i");
-      if (bar) bar.style.width = pct + "%";
+      if (bar) setWidth(bar, pct + "%");
     });
   }
 
@@ -3864,9 +3887,11 @@
     window.addEventListener("digi-field-layout", () => placeLeadPlate());
     setInterval(() => {
       if (document.querySelector(".partner-card.lead canvas.digimon-sprite")) placeLeadPlate();
-    }, 280);
+    }, 1000);
     bind();
     syncAudio();
+    window.addEventListener("pagehide", () => saveNow());
+    document.addEventListener("visibilitychange", () => { if (document.hidden) saveNow(); });
     setupInstall();
     if (!state.seenOpening) {
       state.seenOpening = true;
