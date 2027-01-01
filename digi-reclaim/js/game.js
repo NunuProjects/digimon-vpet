@@ -2354,6 +2354,8 @@
       checkGoals();
       if (state.started) checkAchievements();
       runAutos();
+      cupScore();
+      if (now - (tick.hub || (tick.hub = now)) > 120000) { tick.hub = now; if (profile() && !document.hidden) hubSync().catch(() => {}); }
       checkStory();
       renderGoals();
       refreshLive();
@@ -2791,7 +2793,7 @@
       }
     }
     if (lines.length) sfx("boss");
-    if (profile()) syncProfile().catch(() => {});
+    if (profile()) hubSync().catch(() => {});
     openModal(r.done >= 1 ? "Raid boss defeated!" : "Raid attempt over", `<p>${catalog.species[fight.id].name} is ${Math.floor(r.done * 100)}% down. Damage carries over all week.</p>${lines.map((l) => `<p>${l}</p>`).join("")}`);
     daily = null;
     saveNow();
@@ -3703,15 +3705,7 @@
 
   function refreshSocial() {
     if (!profile()) return;
-    return socialDo(async () => {
-      await syncProfile();
-      const [b, r, t] = await Promise.all([api("board"), api("rivals"), api("trades")]);
-      Object.assign(social, { board: b, rivals: r.rivals, trades: t.trades });
-    });
-  }
-
-  function boardHtml(title, rows, show) {
-    return `<div class="card"><h3>${title}</h3>${rows.length ? `<ol class="board">${rows.map((r) => `<li class="${r.tag === social.board.me ? "good" : ""}"><span>${esc(r.name)}</span><b>${show(Number(r.score) || 0)}</b></li>`).join("")}</ol>` : `<p class="muted small">No scores yet.</p>`}</div>`;
+    return socialDo(async () => { await hubSync(); await hubLoad(); });
   }
 
   function monOptions(list) {
@@ -3721,22 +3715,16 @@
   function onlineHtml() {
     const me = profile();
     const msg = `<p class="small bad" id="social-msg" role="status"></p>`;
-    if (!me) return `<div class="card"><h3>Join online</h3><p class="muted small">Pick a public name for leaderboards, duels, and trading. Your team and scores will be visible to other players.</p>
+    if (!me) return `<div class="card"><h3>Join online</h3><p class="muted small">Compete on leaderboards, in ranked duels, weekly cups, guilds, and a shared World Boss. The world is filled with AI tamers, marked <span class="ai">AI</span>, who start fresh alongside you and progress at a human pace.</p>
+      <p class="muted small">Pick a public name. Your team and scores will be visible to other players.</p>
       <div class="row"><input id="social-name" maxlength="16" placeholder="Tamer name" aria-label="Tamer name"><button type="button" class="primary" data-y="join">Join</button></div>${msg}</div>`;
-    const b = social.board;
+    return `<div class="row spread"><span><b>${esc(me.name)}</b> <span class="muted small">#${esc(me.tag)}</span></span><button type="button" data-y="refresh">Refresh</button></div>${msg}${hubHtml()}`;
+  }
+
+  function privateTradesHtml() {
     const mine = tradable();
     const o = social.offer;
-    return `<div class="row spread"><span><b>${esc(me.name)}</b> <span class="muted small">#${esc(me.tag)}</span></span><button type="button" data-y="refresh">Refresh</button></div>${msg}
-      ${!b && !social.msg ? `<p class="muted">Loading…</p>` : ""}
-      ${b ? boardHtml("Weekly raid", b.raid, (v) => Math.round(v * 100) + "%") + boardHtml("Deepest Rift", b.rift, (v) => "Floor " + v) + boardHtml("Duel wins", b.duel, (v) => v) : ""}
-      <h4 class="side-title">Duels</h4>
-      <p class="muted small">Fight a copy of another player's team. Your first 3 wins each day pay a chip and bonus Data.</p>
-      <div class="row"><input id="duel-tag" maxlength="6" placeholder="Friend's tag" aria-label="Friend's tag"><button type="button" data-y="find">Find</button></div>
-      ${(social.rivals || []).map((r, i) => `<div class="card"><h3>${esc(r.name)} <span class="muted small">#${esc(r.tag)}</span></h3>
-        <div class="preset-mons">${r.team.filter(validMon).map((m) => portrait(m.species)).join("")}</div>
-        <div class="row"><span class="small">Power ${fmt(duelPower(r.team))} vs your ${fmt(duelPower(livePartners().map(packMon)))}</span><button type="button" data-y="duel:${i}" ${state.egg ? "disabled" : ""}>Duel</button></div></div>`).join("") || (social.rivals ? `<p class="muted small">No opponents found yet.</p>` : "")}
-      <h4 class="side-title">Trading</h4>
-      <div class="card"><h3>Offer a Digimon</h3>${mine.length ? `<p class="muted small">It leaves your DigiBank until the trade completes or you cancel.</p>
+    return `      <div class="card"><h3>Offer a Digimon</h3>${mine.length ? `<p class="muted small">It leaves your DigiBank until the trade completes or you cancel.</p>
         <div class="row"><select id="trade-give" aria-label="Digimon to give">${monOptions(mine)}</select><input id="trade-want" maxlength="40" placeholder="Want (optional name)" aria-label="Digimon wanted"><button type="button" data-y="offer">Create code</button></div>` : `<p class="muted small">Put a Digimon in the DigiBank to offer it.</p>`}</div>
       ${(social.trades || []).filter((t) => validMon(t.mon)).map((t) => `<div class="card"><div class="mon-head">${portrait(t.mon.species)}<p>${catalog.species[t.mon.species].name} · <b class="trade-code">${esc(t.code)}</b><br>
         <span class="muted small">${t.state === "done" && validMon(t.back) ? `Traded for ${catalog.species[t.back.species].name}` : catalog.species[t.want] ? `Asking for ${catalog.species[t.want].name}` : "Open to any offer"}</span></p></div>
@@ -3792,7 +3780,14 @@
     }
     openModal(won ? "Duel won!" : "Duel lost", `<p>${won ? `You beat ${d.name}'s team.` : `${d.name}'s team held firm.`}</p>${prize}`);
     saveNow();
-    try { await api("duel", { tag: d.tag, won }); } catch (e) { /* The result still counts locally. */ }
+    try {
+      await hubSync();
+      const r = await api("o/ranked", { tag: d.tag, won });
+      const note = document.createElement("p");
+      note.className = r.delta >= 0 ? "good" : "bad";
+      note.textContent = r.capped ? "Unrated: daily limit reached for this duel." : `Rating ${r.delta >= 0 ? "+" : ""}${r.delta} → ${r.rating} (${tierBadge(r.rating)})`;
+      if ($("modal-title").textContent.startsWith("Duel")) $("modal-body").appendChild(note);
+    } catch (e) { /* The result still counts locally. */ }
   }
 
   function takeFromBank(id) {
@@ -3809,8 +3804,188 @@
     return p;
   }
 
+  // ---- Online hub ----
+  const CUPS = [["slayer", "wins", 0.2], ["boss", "bosses", 4], ["recruit", "recruits", 8], ["duel", "duels", 10]];
+  const CHEERS = ["gg!", "Nice team!", "Good luck out there!", "Let's push the raid!", "That was close!", "Welcome!", "Thanks for the gift!", "Onward!"];
+  const BOARD_NAMES = { best: "Progress", raid: "Raid", cup: "Cup", rating: "Arena", found: "Collection" };
+  const HUB = [["rank", "Ranks"], ["arena", "Arena"], ["events", "Events"], ["guild", "Guild"], ["friends", "Friends"], ["market", "Market"]];
+  const hub = { tab: "rank", board: "best", home: null, arena: null, guild: null, market: null, found: null };
+
+  function cupScore() {
+    const wk = weekKey();
+    const [, k, per] = CUPS[wk % CUPS.length];
+    if (!state.cup || state.cup.wk !== wk) state.cup = { wk, base: stat(k) };
+    return Math.floor(Math.max(0, stat(k) - state.cup.base) * per);
+  }
+
+  function bestDepth() {
+    state.bestDepth = Math.max(Number(state.bestDepth) || 0, state.run.best, state.stats.bestRift ? state.stats.bestRift + 30 : 0);
+    return state.bestDepth;
+  }
+
+  async function hubSync() {
+    await syncProfile();
+    await api("o/sync", { best: bestDepth(), depth: state.run.best, found: Object.keys(state.guide).length, cup: cupScore() });
+  }
+
+  async function hubLoad() {
+    hub.home = await api("o/home?board=" + hub.board);
+    if (hub.tab === "arena") hub.arena = await api("o/arena");
+    if (hub.tab === "guild") hub.guild = await api("o/guild");
+    if (hub.tab === "market") { hub.market = await api("o/market"); social.trades = (await api("trades")).trades; }
+  }
+
+  function who(r) {
+    return `${r.online === undefined ? "" : `<i class="dot ${r.online ? "on" : ""}"></i>`}${esc(r.name)}${r.ai ? `<span class="ai">AI</span>` : ""}`;
+  }
+
+  function scoreText(k, v) {
+    v = Number(v) || 0;
+    if (k === "best") return v > 30 ? `Rift ${v - 30}` : v ? `${depthName(v - 1)}` : "—";
+    if (k === "raid") return Math.round(v * 100) + "%";
+    return fmt(v);
+  }
+
+  function tierBadge(r) {
+    return r >= 1600 ? "Diamond" : r >= 1400 ? "Platinum" : r >= 1200 ? "Gold" : r >= 1050 ? "Silver" : "Bronze";
+  }
+
+  function rankRows(rows, k) {
+    return `<div class="ranks">${rows.map((r) => `<div class="rank ${r.me ? "me" : ""} r${r.rank}"><b>${r.rank <= 3 ? ["🥇", "🥈", "🥉"][r.rank - 1] : r.rank}</b>
+      ${catalog.species[r.lead] ? portrait(r.lead) : "<span></span>"}<span>${who(r)}${r.me ? " (you)" : ""}</span><strong>${scoreText(k, r.score)}</strong></div>`).join("")}</div>`;
+  }
+
+  function tamerCard(r, actions) {
+    return `<div class="card tamer"><div class="spread row"><b>${who(r)}</b><span class="muted small">${scoreText("best", r.best)} · ${tierBadge(r.rating)}</span></div>
+      <div class="preset-mons">${(r.team || []).filter(validMon).map((m) => portrait(m.species)).join("")}</div><div class="row">${actions}</div></div>`;
+  }
+
+  function hubHtml() {
+    const h = hub.home;
+    const nav = `<div class="hubnav">${HUB.map(([k, n]) => `<button type="button" data-y="hub:${k}" class="${hub.tab === k ? "active" : ""}">${n}${k === "friends" && h && h.mail.length ? ` (${h.mail.length})` : ""}</button>`).join("")}</div>`;
+    if (!h) return nav + (social.msg ? "" : `<p class="muted">Loading…</p>`);
+    const head = `<div class="hubhead"><div><small>Global rank</small><b>#${h.ranks.best}</b><small>of ${h.board.total}</small></div><div><small>${tierBadge(h.me.rating)}</small><b>${h.me.rating}</b><small>rating</small></div><div><small>Online</small><b>${h.online}</b><small>tamers</small></div></div>`;
+    let body = "";
+    if (hub.tab === "rank") {
+      const b = h.board;
+      body = `<div class="hubnav sub">${Object.entries(BOARD_NAMES).map(([k, n]) => `<button type="button" data-y="board:${k}" class="${b.key === k ? "active" : ""}">${n} #${h.ranks[k]}</button>`).join("")}</div>
+        ${rankRows(b.top, b.key)}${b.near.length ? `<p class="muted center">···</p>${rankRows(b.near, b.key)}` : ""}
+        ${h.feed.length ? `<h4 class="side-title">Around the world</h4>${h.feed.map((f) => `<p class="small feed">${catalog.species[f.lead] ? portrait(f.lead) : ""}<span>${who(f)} ${f.gen > 1 ? `is on generation ${Number(f.gen)}` : "is climbing"} · best ${scoreText("best", f.best)}</span></p>`).join("")}` : ""}`;
+    } else if (hub.tab === "arena") {
+      const list = [...(hub.found ? [hub.found] : []), ...((hub.arena && hub.arena.rivals) || [])];
+      body = `<p class="muted small">Ranked duels use base stats only. Up to 15 rated duels a day, and your first 3 wins pay a prize.</p>
+        <div class="row"><input id="duel-tag" maxlength="8" placeholder="Tamer tag" aria-label="Tamer tag"><button type="button" data-y="seek">Find</button></div>
+        ${list.map((r) => tamerCard(r, `<span class="small">${fmt(duelPower(r.team))} vs ${fmt(duelPower(livePartners().map(packMon)))}</span><button type="button" class="primary" data-y="fight:${esc(r.tag)}" ${state.egg ? "disabled" : ""}>Fight</button>`)).join("")}`;
+    } else if (hub.tab === "events") {
+      const c = h.cup;
+      const bs = h.boss;
+      const marks = Math.floor((bs.dmg / bs.hp) * 4);
+      const got = state.wboss && state.wboss.wk === bs.wk ? state.wboss.got : 0;
+      body = `${h.reward ? `<div class="card"><h3>Last week's cup: #${h.reward}</h3><button type="button" class="primary" data-y="cupclaim">Claim reward</button></div>` : ""}
+        <div class="card"><h3>${esc(c.name)}</h3><p class="small">${esc(c.goal)} for points. Ends in ${Math.ceil((c.ends - Date.now()) / 3600000)}h. Top 3 win the most Crests.</p>${rankRows(c.rows, "cup")}</div>
+        <div class="card"><h3>World Boss</h3><div class="mon-head">${portrait(RAID_BOSSES[(bs.wk + 3) % RAID_BOSSES.length])}<p class="small">Every tamer chips away at one shared health bar. Strike every 10 minutes.</p></div>
+          ${bar(1 - bs.dmg / bs.hp)}<p class="muted small">${fmt(bs.hp - bs.dmg)} HP left · your damage ${fmt(bs.mine)}</p>
+          <div class="row"><button type="button" class="primary" data-y="strike" ${bs.ready && bs.dmg < bs.hp ? "" : "disabled"}>${bs.ready ? "Strike" : "Recharging"}</button>
+          ${marks > got && bs.mine > 0 ? `<button type="button" class="hint" data-y="wbclaim">Claim ${marks * 25}% reward</button>` : ""}</div></div>`;
+    } else if (hub.tab === "guild" && hub.guild) {
+      const g = hub.guild.mine;
+      if (!g) body = `<div class="card"><h3>Found a guild</h3><div class="row"><input id="guild-name" maxlength="16" placeholder="Guild name" aria-label="Guild name"><button type="button" data-y="gnew">Create</button></div></div>
+        ${hub.guild.list.map((x) => `<div class="card"><h3>${esc(x.name)}</h3><p class="muted small">${esc(x.motto.replace(/[.,']/g, ""))} · ${x.size} members · ${fmt(x.score)} pts</p><button type="button" data-y="gjoin:${esc(x.id)}">Join</button></div>`).join("")}`;
+      else {
+        const done = g.score >= g.goal;
+        body = `<div class="card"><h3>${esc(g.name)}</h3><p class="small">Weekly guild goal: earn cup points together.</p>${bar(g.score / g.goal)}<p class="muted small">${fmt(g.score)} / ${fmt(g.goal)}</p>
+          <div class="row">${done && state.guildPaid !== weekKey() ? `<button type="button" class="primary" data-y="gclaim">Claim guild chest</button>` : ""}<button type="button" data-y="gjoin:">Leave</button></div></div>
+          <div class="card"><h3>Chat</h3><div class="chat">${g.chat.map((m) => `<p class="small"><b>${who({ name: m.src, ai: m.ai })}</b> ${CHEERS[m.msg] || ""}</p>`).join("") || `<p class="muted small">Quiet in here.</p>`}</div>
+          <div class="row"><select id="cheer" aria-label="Message">${CHEERS.map((m, i) => `<option value="${i}">${m}</option>`).join("")}</select><button type="button" data-y="gsay">Send</button></div></div>
+          ${rankRows(g.members.map((m, i) => ({ ...m, rank: i + 1, score: m.cup, me: m.tag === h.me.tag })), "cup")}
+          <h4 class="side-title">Guild standings</h4>${hub.guild.list.slice(0, 8).map((x, i) => `<p class="small spread row"><span>${i + 1}. ${esc(x.name)}</span><b>${fmt(x.score)}</b></p>`).join("")}`;
+      }
+    } else if (hub.tab === "friends") {
+      const line = (m) => m.kind === "gift" ? "sent you a gift 🎁" : m.kind === "cheer" ? `says “${CHEERS[m.body.msg] || "gg!"}”` : m.kind === "duel" ? (m.body.won ? "challenged your team and lost." : "beat your team in the arena.") : `added you as a friend (#${esc(m.body.tag)}).`;
+      body = `${h.mail.length ? `<div class="card"><h3>Inbox</h3>${h.mail.map((m) => `<p class="small"><b>${who({ name: m.src, ai: m.body.ai })}</b> ${line(m)}</p>`).join("")}<button type="button" class="primary" data-y="mail">Collect all</button></div>` : ""}
+        <div class="row"><input id="friend-tag" maxlength="8" placeholder="Add by tag" aria-label="Friend tag"><button type="button" data-y="fadd">Add</button></div>
+        <h4 class="side-title">Friends ${h.friends.length}</h4>
+        ${h.friends.map((f) => tamerCard(f, `<button type="button" data-y="gift:${esc(f.tag)}">Gift</button><button type="button" data-y="cheer:${esc(f.tag)}">Cheer</button><button type="button" data-y="fight:${esc(f.tag)}" ${state.egg ? "disabled" : ""}>Duel</button><button type="button" data-y="fdel:${esc(f.tag)}">✕</button>`)).join("") || `<p class="muted small">No friends yet.</p>`}
+        <h4 class="side-title">Tamers nearby</h4>${h.people.map((f) => tamerCard(f, `<button type="button" data-y="fadd:${esc(f.tag)}">Add friend</button>`)).join("")}`;
+    } else if (hub.tab === "market" && hub.market) {
+      const mine = tradable();
+      const mon = (m) => `${portrait(m.species)}<span><b>${catalog.species[m.species].name}</b><br><span class="muted small">${tierName(m.stage)} · +${Number(m.talent) || 0}%</span></span>`;
+      body = `<div class="card"><h3>List a Digimon</h3><p class="muted small">Swap for any Digimon of the same stage. If no player bites within 20 minutes, an AI tamer will.</p>
+        ${mine.length ? `<div class="row"><select id="mk-give" aria-label="Digimon to list">${monOptions(mine)}</select><button type="button" data-y="mlist">List</button></div>` : `<p class="muted small">Your DigiBank is empty.</p>`}</div>
+        ${hub.market.mine.filter((o) => validMon(o.give)).map((o) => `<div class="card"><div class="mon-head">${mon(o.back && validMon(o.back) ? o.back : o.give)}</div><button type="button" class="${o.back ? "primary" : ""}" data-y="mclose:${esc(o.id)}">${o.back ? "Collect" : "Cancel listing"}</button></div>`).join("")}
+        <h4 class="side-title">Offers</h4>
+        ${hub.market.offers.filter((o) => validMon(o.give)).map((o, i) => {
+          const ok = mine.filter((p) => p.stage === o.stage);
+          return `<div class="card"><p class="muted small">From ${who({ name: o.by, ai: o.ai })}</p><div class="mon-head">${mon(o.give)}</div>
+            ${ok.length ? `<div class="row"><select id="mk-${i}" aria-label="Your offer">${monOptions(ok)}</select><button type="button" data-y="mtake:${esc(o.id)}:${i}">Swap</button></div>` : `<p class="muted small">Needs a ${tierName(o.stage)} in your DigiBank.</p>`}</div>`;
+        }).join("")}
+        <h4 class="side-title">Private trades</h4>${privateTradesHtml()}`;
+    }
+    return nav + head + body;
+  }
+
+  function grant(crests, mins, chips, label) {
+    state.crests += crests;
+    const data = Math.max(100, dataRate() * mins * 60);
+    state.data += data;
+    for (let i = 0; i < chips; i += 1) rollChip(1);
+    sfx("rare");
+    toast(`${label}: ${crests ? `+${crests} Crests, ` : ""}+${fmt(data)} Data${chips ? `, ${chips} chip${chips > 1 ? "s" : ""}` : ""}`);
+    saveNow();
+  }
+
+  async function swapAway(uidv, route, extra) {
+    const p = tradable().find((x) => x.uid === uidv);
+    if (!p) return;
+    takeFromBank(p.uid);
+    let r;
+    try { r = await api(route, { ...extra, mon: packMon(p) }); } catch (e) { state.bank.push(p); throw e; }
+    saveNow();
+    if (r.mon) toast(`${partnerName(receive(r.mon))} joined your DigiBank.`);
+  }
+
+  function hubAction(a, b, c) {
+    const val = (id) => ($(id) ? $(id).value.trim() : "");
+    const go = (fn) => socialDo(async () => { await fn(); await hubLoad(); });
+    const h = hub.home;
+    switch (a) {
+      case "hub": hub.tab = b; renderSide(); return go(async () => {});
+      case "board": hub.board = b; return go(async () => {});
+      case "seek": { const tag = esc(val("duel-tag")); return go(async () => { hub.found = await api("o/lookup?tag=" + tag); }); }
+      case "fight": {
+        const all = [hub.found, ...((hub.arena && hub.arena.rivals) || []), ...((h && h.friends) || [])].filter(Boolean);
+        const r = all.find((x) => x.tag === b);
+        if (r) { social.rivals = [r]; startDuel(0); }
+        return;
+      }
+      case "cupclaim": return go(async () => { const { rank } = await api("o/claim", {}); grant(rank === 1 ? 10 : rank <= 3 ? 6 : rank <= 6 ? 3 : 1, 30, rank <= 3 ? 2 : 1, `Cup #${rank}`); });
+      case "strike": return go(async () => { const r = await api("o/strike", { effort: Math.random() }); sfx("boom"); grant(0, 5, 0, `Hit for ${r.dmg}`); });
+      case "wbclaim": {
+        const bs = h.boss;
+        const marks = Math.floor((bs.dmg / bs.hp) * 4);
+        const got = state.wboss && state.wboss.wk === bs.wk ? state.wboss.got : 0;
+        if (marks > got && bs.mine > 0) { state.wboss = { wk: bs.wk, got: marks }; grant(2 * (marks - got), 15, marks - got, "World Boss"); renderSide(); }
+        return;
+      }
+      case "gnew": { const name = val("guild-name"); return go(() => api("o/guild/new", { name })); }
+      case "gjoin": return go(() => api("o/guild/join", { id: b }));
+      case "gsay": { const msg = Number(val("cheer")); return go(() => api("o/guild/say", { msg })); }
+      case "gclaim": if (state.guildPaid !== weekKey()) { state.guildPaid = weekKey(); grant(5, 30, 2, "Guild chest"); renderSide(); } return;
+      case "fadd": { const tag = b || esc(val("friend-tag")); return go(() => api("o/friend", { tag })); }
+      case "fdel": return go(() => api("o/friend", { tag: b, remove: true }));
+      case "gift": return go(async () => { await api("o/gift", { tag: b }); toast("Gift sent."); });
+      case "cheer": return go(async () => { await api("o/cheer", { tag: b, msg: Math.floor(Math.random() * 4) }); toast("Cheer sent."); });
+      case "mail": return go(async () => { const r = await api("o/mail", {}); if (r.gifts) grant(0, 5 * r.gifts, r.gifts >= 3 ? 1 : 0, `${r.gifts} gift${r.gifts > 1 ? "s" : ""}`); });
+      case "mlist": { const id = val("mk-give"); return go(() => swapAway(id, "o/market/list", {})); }
+      case "mtake": { const id = val("mk-" + c); return go(() => swapAway(id, "o/market/take", { id: b })); }
+      case "mclose": return go(async () => { const r = await api("o/market/close", { id: b }); receive(r.mon); });
+      default: return undefined;
+    }
+  }
+
   function extraAction2(cmd) {
-    const [a, b] = cmd.split(":");
+    const [a, b, c] = cmd.split(":");
+    hubAction(a, b, c);
     if (a === "auto") { state.auto[b] = !state.auto[b]; saveNow(); renderSide(); }
     else if (a === "info") openInfo(b);
     else if (a === "scene") { const sc = DigiStory.SCENES.find((x) => x.id === b); if (sc) { setDrawer(false); playScene(sc); } }

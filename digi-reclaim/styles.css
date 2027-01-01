@@ -1128,3 +1128,27 @@ button.chapter { font-size: 12px; padding: 5px 10px; }
 @keyframes shake { 20% { translate: -12px 6px; } 40% { translate: 10px -8px; } 60% { translate: -8px -4px; } 80% { translate: 6px 5px; } }
 body.calm .cine-fx { display: none; }
 @media (max-width: 700px) { .cine-actor { width: 48vw; height: 32vh; bottom: 36vh; } .cine-actor.left { left: 1vw; } .cine-actor.right { right: 1vw; } }
+
+/* Online hub */
+.hubnav { display: flex; flex-wrap: wrap; gap: 4px; }
+.hubnav button { flex: 1 1 auto; padding: 6px 8px; font-size: 12px; border-radius: 10px; }
+.hubnav button.active { background: rgba(93, 255, 194, 0.18); border-color: var(--accent); color: var(--accent); }
+.hubnav.sub button { font-size: 11px; padding: 4px 6px; }
+.hubhead { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+.hubhead div { display: grid; padding: 8px 4px; border-radius: 14px; background: linear-gradient(160deg, rgba(255, 200, 80, 0.22), rgba(80, 60, 160, 0.25)); border: 1px solid rgba(255, 210, 122, 0.4); }
+.hubhead b { font: 800 24px "Oxanium", sans-serif; color: var(--gold); }
+.hubhead small { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.ranks { display: grid; gap: 3px; }
+.rank { display: grid; grid-template-columns: 30px 30px 1fr auto; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); font-size: 13px; }
+.rank .thumb { width: 28px; height: 28px; }
+.rank.r1 { background: linear-gradient(90deg, rgba(255, 200, 60, 0.3), transparent); }
+.rank.r2 { background: linear-gradient(90deg, rgba(200, 210, 230, 0.25), transparent); }
+.rank.r3 { background: linear-gradient(90deg, rgba(220, 140, 80, 0.25), transparent); }
+.rank.me { outline: 2px solid var(--accent); background: rgba(93, 255, 194, 0.15); }
+.ai { font: 700 9px "Oxanium", sans-serif; margin-left: 5px; padding: 1px 4px; border-radius: 4px; background: rgba(120, 170, 255, 0.25); color: #a9c8ff; vertical-align: middle; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #556; margin-right: 6px; }
+.dot.on { background: #5f8; box-shadow: 0 0 6px #5f8; }
+.center { text-align: center; margin: 0; }
+.feed { display: flex; align-items: center; gap: 8px; margin: 0; }
+.feed .thumb { flex: 0 0 26px; width: 26px; height: 26px; }
+.chat { max-height: 180px; overflow-y: auto; }

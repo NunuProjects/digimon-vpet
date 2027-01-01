@@ -1,3 +1,5 @@
+import { handleOnline, realMon } from "./online.js";
+
 const MAX_BYTES = 512 * 1024;
 const MAX_SAVES = 5000;
 const MAX_NEW_PER_DAY = 5;
@@ -111,6 +113,7 @@ async function allow(db, key, max, now) {
 
 function cleanMon(m) {
   if (!m || !SPECIES.test(String(m.species)) || !STAGES.includes(m.stage)) return null;
+  if (!realMon(m)) return null;
   return { species: m.species, stage: m.stage, talent: Math.round(num(m.talent, 0, 150)), aptitude: Math.round(num(m.aptitude, 0, 100)), sync: Math.round(num(m.sync, 0, 100)) };
 }
 
@@ -161,6 +164,7 @@ async function handleSocial(request, env, route) {
     return json({ tag: me.tag, name, rift, raid, wins: me.wins });
   }
   if (!me) return json({ error: "Create a profile first." }, 401);
+  if (route.startsWith("o/")) return handleOnline({ db, me, route: route.slice(2), post, body, url: new URL(request.url), now, json, allow, cleanMon });
 
   if (route === "board") {
     const raid = await db.prepare("SELECT tag, name, raid AS score FROM players WHERE wk = ? AND raid > 0 ORDER BY raid DESC, raid_at ASC LIMIT 20").bind(wk).all();
