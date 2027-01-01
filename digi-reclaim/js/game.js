@@ -1919,7 +1919,9 @@
   function fusionsFor(p) {
     return FUSIONS.filter(([a, b, to]) => catalog.species[to] && (a === p.species || b === p.species)).map(([a, b, to]) => {
       const other = a === p.species ? b : a;
-      return { other, to, mate: owned().find((m) => m !== p && m.species === other) };
+      const tier = catalog.species[to].stage === "mega" && p.stage === "mega" ? "ultra" : catalog.species[to].stage;
+      const levels = (GATES[tier] || {}).levels || 0;
+      return { other, to, levels, open: state.run.best >= levels, mate: owned().find((m) => m !== p && m.species === other) };
     });
   }
 
@@ -1929,9 +1931,9 @@
     return `<p class="muted small">DNA digivolution fuses two Digimon you own into one. It costs no Data.</p><div class="evo-list">${list.map((fz, i) => {
       const known = hasEncountered(fz.to);
       const mateName = hasEncountered(fz.other) || fz.mate ? catalog.species[fz.other].name : "???";
-      return `<button type="button" class="choice evo-choice dna" data-fuse="${i}" ${fz.mate ? "" : "disabled"}>
+      return `<button type="button" class="choice evo-choice dna" data-fuse="${i}" ${fz.mate && fz.open ? "" : "disabled"}>
         ${known ? `<span class="evo-art" data-portrait="${fz.to}" data-fit="center" aria-hidden="true"></span>` : `<span class="evo-art" aria-hidden="true">?</span>`}
-        <span class="evo-copy"><strong>DNA: ${known ? catalog.species[fz.to].name : "???"}</strong><span class="req ${fz.mate ? "ok" : ""}">${fz.mate ? "✓" : "🔒"} Fuse with ${mateName}</span></span></button>`;
+        <span class="evo-copy"><strong>DNA: ${known ? catalog.species[fz.to].name : "???"}</strong><span class="req ${fz.mate ? "ok" : ""}">${fz.mate ? "✓" : "🔒"} Fuse with ${mateName}</span>${fz.open ? "" : `<span class="req">🔒 Clear level ${depthName(fz.levels - 1)}</span>`}</span></button>`;
     }).join("")}</div>`;
   }
 
@@ -1939,7 +1941,7 @@
     const lead = livePartners()[0];
     if (!lead || evolving) return;
     const fz = fusionsFor(lead)[index];
-    if (!fz || !fz.mate) return;
+    if (!fz || !fz.mate || !fz.open) return;
     const spec = catalog.species[fz.to];
     const from = `${partnerName(lead)} and ${partnerName(fz.mate)}`;
     state.partners = state.partners.filter((p) => p !== fz.mate);
