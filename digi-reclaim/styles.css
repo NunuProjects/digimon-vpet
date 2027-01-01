@@ -1219,3 +1219,5 @@ button.namelink:hover, button.namelink:focus-visible { text-decoration: underlin
 .walker { position: absolute; left: 50%; top: 88%; transform: translate(-50%, -50%); transition: left 0.7s ease, top 0.7s ease; pointer-events: none; }
 .walker .thumb { width: 40px; height: 40px; display: block; border-radius: 50%; box-shadow: 0 0 0 2px var(--gold); background: rgba(0,0,0,0.3); }
 @media (max-width: 520px) { .war { grid-template-columns: 1fr; } .vlead .thumb { width: 70px; height: 70px; } }
+#nick { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.35); color: inherit; font: inherit; }
+.isle { background: radial-gradient(ellipse 70% 62% at 50% 56%, #3f9a63 0 70%, #c9b27a 71% 75%, transparent 76%), linear-gradient(#16324f, #1d5a78); }

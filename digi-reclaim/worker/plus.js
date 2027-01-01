@@ -213,7 +213,8 @@ async function whileAway(c) {
   if (gap < 60 * MIN || !w.self.team.length) return;
   const res = await db.prepare("UPDATE plus SET def_at = ? WHERE id = ? AND def_at = ?").bind(now, me.id, x.def_at).run();
   if (!res.meta.changes) return;
-  const near = w.bots.filter((b) => b.power > w.self.power / 3 && b.power < w.self.power * 3).sort((a, b) => hash(a.tag + now) - hash(b.tag + now));
+  const gapOf = (b) => Math.abs(Math.log((b.power + 10) / (w.self.power + 10)));
+  const near = w.bots.slice().sort((a, b) => gapOf(a) - gapOf(b)).slice(0, 8).sort((a, b) => hash(a.tag + now) - hash(b.tag + now));
   const count = Math.min(near.length, 3, Math.floor(gap / (60 * MIN)));
   const ops = [];
   for (let i = 0; i < count; i += 1) {

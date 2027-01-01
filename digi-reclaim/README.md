@@ -41,3 +41,7 @@ Live site: https://digi-reclaim.nunuprojects.workers.dev/
 `js/story.js` holds the 28 cinematic scenes of the campaign. Scenes can be replayed from Records or turned off in Settings.
 
 `worker/online.js` serves the online hub under `/api/social/o/`: leaderboards, the ranked arena, weekly cups, the World Boss, friends, guilds, and the market. `worker/ai.js` simulates a cohort of AI tamers that start alongside each player and progress at a realistic pace. After changing evolution lines, run `node tools/build-lines.js` to refresh `worker/lines.js`.
+
+`worker/plus.js` adds monthly ranked seasons, guild territory wars, duel history and replays, live duels, lending, island visits, tamer cards, and fair-play checks. Ranked duels need a server-issued ticket, and score gains draw from a budget that refills over time.
+
+The campaign in `js/story.js` has seven choices that lead to four endings, plus recruitable allies and partner side stories. The Glitch Depths roguelike dungeon, skill trees, nicknames, notifications, and the Root Access prestige layer live in `js/game.js`.

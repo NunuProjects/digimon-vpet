@@ -1921,7 +1921,7 @@
     let status = `${run.farm || !front ? "Farming · " : ""}Power ${fmt(power)} · Boss needs ~${fmt(req)}`;
     const blocked = front && tierBlocked(run.depth);
     if (blocked && run.kills >= need) status = `Boss needs a ${tierName(blocked)} partner`;
-    if (inDaily && daily.delve) status = `${state.delve.run.relics.length} relics · ${ROOMS[state.delve.run.room][1]}`;
+    if (inDaily && daily.delve) status = `${state.delve.run.relics.length} relic${state.delve.run.relics.length === 1 ? "" : "s"} · ${ROOMS[state.delve.run.room][1]}`;
     else if (inDaily) status = daily.duel ? `vs ${daily.duel.name} · ${Math.min(daily.wave + 1, daily.duel.foes.length)}/${daily.duel.foes.length}` : daily.raid ? `${((1 - f.hp / f.max) * 100).toFixed(1)}% defeated` : daily.rule.name;
     else if (f.aid && state.helper) status = `With ${catalog.species[state.helper.species].name} · +${Math.round((f.aid - 1) * 100)}% power`;
     else if (state.hunt) status = `Hunting ${catalog.species[state.hunt].name} · ${Math.floor(state.scans[state.hunt] || 0)}/${state.huntGoal || 100}%`;
@@ -4405,9 +4405,9 @@
     const stage = foeStage(run.depth);
     const up = LINE[Math.min(5, LINE.indexOf(stage) + 1)];
     const id = pick(catalog.byStage[k === "fight" ? stage : up]).id;
-    const scale = 1 + run.floor * 0.16;
-    const secs = (k === "boss" ? 30 : k === "elite" ? 17 : 11) * scale;
-    return { id, boss: true, daily: true, delve: k, mech: k === "fight" ? null : pick(MECHS), hp: daily.power * secs, limit: (k === "boss" ? 35 : 22) + relic("clock") * 5, gained: addScan(id, scanGain(id)), par: daily.power * (k === "fight" ? 0.8 : 1.05) * scale };
+    const scale = 1 + (run.floor * 0.12);
+    const secs = (k === "boss" ? 27 : k === "elite" ? 17 : 11) * scale;
+    return { id, boss: true, daily: true, delve: k, mech: k === "fight" ? null : pick(MECHS), hp: daily.power * secs, limit: (k === "boss" ? 35 : 22) + relic("clock") * 5, gained: addScan(id, scanGain(id)), par: daily.power * (k === "fight" ? 0.7 : 0.95) * scale };
   }
   function delveVitals(f) {
     const run = state.delve.run;
@@ -4632,7 +4632,7 @@
     const lead = (s) => s.team[Math.min(s.team.length - 1, Math.floor((1 - s.hp / 100) * s.team.length))];
     paintSide("va", v.me.hp, lead(v.me)); paintSide("vb", v.foe.hp, lead(v.foe));
     $("va").classList.toggle("guarding", v.me.guard); $("vb").classList.toggle("guarding", v.foe.guard);
-    $("ltime").textContent = `${v.left}s · Guard blocks 70% for 3s. Watch for their Special.`;
+    $("ltime").textContent = `${v.left}s · Guard blocks 70% for 3s. Save it for their Special.`;
     $("lcharge").style.width = v.me.charge + "%";
     $("lsp").disabled = v.me.charge < 100;
     $("lsp").textContent = v.me.charge < 100 ? `Special ${v.me.charge}%` : "Special!";
@@ -4641,7 +4641,7 @@
     if (v.last) $("vlog").textContent = `${v.last.by === v.me.tag ? "You hit" : "Enemy hits"} for ${Number(v.last.dmg)}${v.last.big ? "!" : ""}`;
     if (v.state === "done") {
       stopLive();
-      box.querySelector(".lacts").remove();
+      box.querySelector(".lacts").innerHTML = `<button type="button" class="primary" data-drawer="online">Back to Online</button>`;
       $("vlog").innerHTML = `<b class="${v.won ? "good" : "bad"}">${v.won ? "Victory!" : "Defeat."}</b>`;
       sfx(v.won ? "boss" : "lose");
       if (v.won) {
@@ -4699,10 +4699,10 @@
     return `<div class="isle" id="isle">${list.map((d) => {
       const i = BUILDINGS.indexOf(d);
       const [color, path] = BASE_ART[d.id];
-      const size = 30 + Math.min(4, b[d.id]) * 6;
-      return `<button type="button" class="ibld" style="left:${12 + (i % 5) * 19 + (i > 4 ? 9 : 0)}%;top:${i > 4 ? 50 : 30}%;color:${color}" data-z="look:${d.id}:${Number(b[d.id])}" aria-label="${d.name}"><svg viewBox="0 0 24 30" width="${size}" height="${size * 1.25}"><path d="${path}"/></svg></button>`;
+      const size = 24 + Math.min(4, b[d.id]) * 4;
+      return `<button type="button" class="ibld" style="left:${20 + (i % 5) * 15 + (i > 4 ? 7 : 0)}%;top:${i > 4 ? 54 : 36}%;color:${color}" data-z="look:${d.id}:${Number(b[d.id])}" aria-label="${d.name}"><svg viewBox="0 0 24 30" width="${size}" height="${size * 1.25}"><path d="${path}"/></svg></button>`;
     }).join("")}
-      ${show.map((m, i) => `<button type="button" class="imon" style="left:${18 + i * 21}%;top:${72 + (i % 2) * 10}%;animation-delay:-${i * 1.7}s" data-z="pet:${m}" aria-label="${catalog.species[m].name}">${portrait(m)}</button>`).join("")}
+      ${show.map((m, i) => `<button type="button" class="imon" style="left:${24 + i * 17}%;top:${72 + (i % 2) * 8}%;animation-delay:-${i * 1.7}s" data-z="pet:${m}" aria-label="${catalog.species[m].name}">${portrait(m)}</button>`).join("")}
       <span class="walker" id="walker">${portrait((livePartners()[0] || { species: show[0] }).species)}</span></div>
       <p class="small center" id="isletxt">${list.length || show.length ? "Tap around the island to explore." : "This island is still empty."}</p>`;
   }
@@ -4711,8 +4711,7 @@
     openModal(r.self ? "Your island" : `${esc(r.name)}'s island`, `${cardHtml(r)}
       <ul class="checks near"><li><span>Best</span><span>${scoreText("best", r.best)}</span></li><li><span>Arena</span><span>${tierBadge(r.rating)} ${Number(r.rating)} · ${Number(r.wins) || 0} wins</span></li>
       <li><span>Discovered</span><span>${Number(r.found) || 0}</span></li><li><span>Generation</span><span>${Number(r.island.gen) || 1}</span></li>${r.guildName ? `<li><span>Guild</span><span>${esc(r.guildName)}</span></li>` : ""}</ul>
-      ${islandHtml(r)}
-      <div class="row">${r.self ? "" : `<button type="button" class="primary" data-z="like:${esc(r.tag)}" ${r.liked ? "disabled" : ""}>♥ ${r.liked ? "Liked" : "Like"} · ${Number(r.likes) || 0}</button>${r.friend ? "" : `<button type="button" data-z="vadd:${esc(r.tag)}">Add friend</button>`}`}${r.self ? `<span>♥ ${Number(r.likes) || 0} likes</span>` : ""}</div>`);
+      <div class="row">${r.self ? "" : `<button type="button" class="primary" data-z="like:${esc(r.tag)}" ${r.liked ? "disabled" : ""}>♥ ${r.liked ? "Liked" : "Like"} · ${Number(r.likes) || 0}</button>${r.friend ? "" : `<button type="button" data-z="vadd:${esc(r.tag)}">Add friend</button>`}`}${r.self ? `<span>♥ ${Number(r.likes) || 0} likes</span>` : ""}</div>${islandHtml(r)}`);
     $("isle").onclick = (e) => {
       const box = $("isle").getBoundingClientRect();
       const w = $("walker");
