@@ -4,41 +4,44 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Digi Reclaim</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico" sizes="16x16" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="sky" aria-hidden="true">
-    <div class="stars"></div>
-    <div class="grid-floor"></div>
-    <div class="island"></div>
-    <div class="virus-haze" id="virus-haze"></div>
-  </div>
+  <canvas id="field-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="virus-haze" id="virus-haze" aria-hidden="true"></div>
 
   <div id="app">
     <header class="hud">
       <div class="brand">
-        <p class="eyebrow">Digital World</p>
-        <h1>Digi Reclaim</h1>
+        <span class="crest" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Digital World</p>
+          <h1>Digi Reclaim</h1>
+        </div>
       </div>
       <div class="resources" id="resources"></div>
       <div class="hud-meta">
         <p id="guide-count">Field Guide 0 / 0</p>
         <p id="weather-line"></p>
-        <p id="save-pip" class="save-pip">Saved</p>
-        <button type="button" id="settings-btn" class="icon-btn">Settings</button>
+        <div class="meta-actions">
+          <button type="button" id="settings-btn" class="ghost">Settings</button>
+          <span id="save-pip" class="save-pip">Saved</span>
+        </div>
       </div>
     </header>
 
-    <section class="quest-rail" id="goals" aria-live="polite"></section>
+    <section class="objective" id="goals" aria-live="polite"></section>
 
-    <main class="playfield">
-      <aside class="map-rail">
-        <p class="rail-label">World Map</p>
+    <main class="stage">
+      <aside class="map-nodes">
+        <p class="rail-label">World</p>
         <div id="zone-map" class="zone-map"></div>
-        <div id="zone-detail" class="zone-detail"></div>
       </aside>
 
       <section class="arena">
@@ -53,22 +56,26 @@
         <div id="float-layer" class="float-layer" aria-hidden="true"></div>
       </section>
 
-      <aside class="party-rail">
+      <aside class="party-slots">
         <p class="rail-label">Party</p>
         <div id="party-rail" class="party-rail-list"></div>
       </aside>
     </main>
 
-    <nav class="command-bar" id="command-bar">
-      <div class="stage-actions" id="stage-actions"></div>
-    </nav>
-
-    <div class="dock">
-      <button type="button" data-drawer="party">Party</button>
-      <button type="button" data-drawer="guide">Guide</button>
-      <button type="button" data-drawer="build">Build</button>
-      <button type="button" data-drawer="prestige">Prestige</button>
-    </div>
+    <footer class="console">
+      <section class="field-panel" id="zone-detail"></section>
+      <div class="digivice">
+        <div class="digivice-screen">
+          <div class="stage-actions" id="stage-actions"></div>
+        </div>
+        <div class="dock">
+          <button type="button" data-drawer="party">Party</button>
+          <button type="button" data-drawer="guide">Guide</button>
+          <button type="button" data-drawer="build">Build</button>
+          <button type="button" data-drawer="prestige">Prestige</button>
+        </div>
+      </div>
+    </footer>
   </div>
 
   <div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
@@ -99,6 +106,7 @@
   <script src="js/numbers.js"></script>
   <script src="js/catalog.js"></script>
   <script src="js/save.js"></script>
+  <script src="js/field.js"></script>
   <script src="js/game.js"></script>
 </body>
 </html>

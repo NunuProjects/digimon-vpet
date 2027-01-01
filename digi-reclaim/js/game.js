@@ -8,12 +8,12 @@
   const PERSONALITY_JOB = { eager: "striker", bold: "guard", curious: "scout", sleepy: "farmer", gentle: "farmer", picky: "scout", steady: "guard", stubborn: "striker" };
 
   const ZONES = [
-    { id: "file", name: "File Island", unlock: true, bias: "data", natives: ["botamon", "agumon", "gabumon", "patamon", "piyomon", "tailmon", "palmon", "tentomon", "gomamon"] },
-    { id: "coast", name: "Folder Coast", unlock: false, bias: "code", natives: ["gomamon", "ikkakumon", "zudomon"] },
-    { id: "server", name: "Server Continent", unlock: false, bias: "energy", natives: ["greymon", "garurumon", "angemon", "kabuterimon", "birdramon", "togemon"] },
-    { id: "gear", name: "Gear Savannah", unlock: false, bias: "code", natives: ["metalgreymon", "weregarurumon", "angewomon", "lillymon"] },
-    { id: "dark", name: "Dark Area", unlock: false, bias: "energy", natives: ["wargreymon", "metalgarurumon", "magnadramon"] },
-    { id: "kernel", name: "Kernel Depths", unlock: false, bias: "data", natives: ["rapidmon", "rapidmonarmor", "omnimon"] },
+    { id: "file", name: "File Island", short: "File", unlock: true, bias: "data", natives: ["botamon", "agumon", "gabumon", "patamon", "piyomon", "tailmon", "palmon", "tentomon", "gomamon"] },
+    { id: "coast", name: "Folder Coast", short: "Coast", unlock: false, bias: "code", natives: ["gomamon", "ikkakumon", "zudomon"] },
+    { id: "server", name: "Server Continent", short: "Server", unlock: false, bias: "energy", natives: ["greymon", "garurumon", "angemon", "kabuterimon", "birdramon", "togemon"] },
+    { id: "gear", name: "Gear Savannah", short: "Gear", unlock: false, bias: "code", natives: ["metalgreymon", "weregarurumon", "angewomon", "lillymon"] },
+    { id: "dark", name: "Dark Area", short: "Dark", unlock: false, bias: "energy", natives: ["wargreymon", "metalgarurumon", "magnadramon"] },
+    { id: "kernel", name: "Kernel Depths", short: "Kernel", unlock: false, bias: "data", natives: ["rapidmon", "rapidmonarmor", "omnimon"] },
   ];
 
   const BUILDINGS = [
@@ -198,6 +198,7 @@
         host.textContent = id;
       }
     }
+    requestAnimationFrame(() => requestAnimationFrame(placeLeadPlate));
   }
 
   function currentGoalText() {
@@ -220,7 +221,7 @@
       ["code", "Code", state.code, codeRate()],
       ["energy", "Energy", state.energy, energyRate()],
     ].map(([cls, label, value, rate]) => (
-      `<button type="button" class="res ${cls}" data-inspect="${cls}"><span>${label}</span><strong>${fmt(value)}</strong><span>${fmt(rate)}/s</span></button>`
+      `<button type="button" class="res ${cls}" data-inspect="${cls}"><span>${label}</span><strong>${fmt(value)}</strong><em>${fmt(rate)}/s</em></button>`
     )).join("");
     const seen = Object.keys(state.guide).length;
     const total = Object.keys(catalog.species).length;
@@ -231,27 +232,33 @@
   }
 
   function renderGoals() {
-    $("goals").innerHTML = currentGoalText().map(([when, text, done]) => (
-      `<div class="goal ${done ? "done" : ""}"><b>${when}</b>${text}</div>`
-    )).join("");
+    const goals = currentGoalText();
+    const next = goals.find((goal) => !goal[2]) || goals[goals.length - 1];
+    const doneCount = goals.filter((goal) => goal[2]).length;
+    $("goals").innerHTML = `<b>Objective</b><span>${next[1]}</span><b>${next[0]}</b><span class="muted">${doneCount}/3</span>`;
   }
 
   function renderMap() {
-    $("zone-map").innerHTML = ZONES.map((zone) => {
+    $("zone-map").innerHTML = ZONES.map((zone, index) => {
       const z = state.zones[zone.id];
       return `<button type="button" class="zone ${state.zoneId === zone.id ? "active" : ""} ${z.unlocked ? "" : "locked"}" data-zone="${zone.id}">
-        <strong>${zone.name}</strong>
-        <span class="muted">${z.unlocked ? zone.bias + " field" : "Sealed"}</span>
-        <span class="virus"><i style="width:${Math.min(100, z.virus)}%"></i></span>
+        <i class="zone-index">${index + 1}</i>
+        <span class="zone-copy">
+          <strong><span class="zone-full">${zone.name}</span><span class="zone-short">${zone.short}</span></strong>
+          <span class="muted">${z.unlocked ? zone.bias + " field" : "Sealed"}</span>
+          <span class="virus"><i style="width:${Math.min(100, z.virus)}%"></i></span>
+        </span>
       </button>`;
     }).join("");
     const zone = ZONES.find((z) => z.id === state.zoneId);
     const z = state.zones[zone.id];
     const forecast = z.virus >= 70 ? "critical" : Math.max(0, Math.round((70 - z.virus) / 0.12)) + "s to critical";
     $("zone-detail").innerHTML = `
-      <h3>${zone.name}</h3>
-      <p>Virus ${Math.round(z.virus)} · ${forecast}</p>
-      <p class="muted">${z.spire ? "A Control Spire blocks normal Digivolution here." : "The field is open for scans."}</p>
+      <div class="field-copy">
+        <h3>${zone.name}</h3>
+        <p>Virus ${Math.round(z.virus)} · ${forecast}</p>
+        <p class="muted">${z.spire ? "A Control Spire blocks normal Digivolution here." : "The field is open for scans."}</p>
+      </div>
       <div class="row">
         <button type="button" data-act="scan" ${z.unlocked ? "" : "disabled"}>Scan</button>
         <button type="button" data-act="talk" ${z.unlocked ? "" : "disabled"}>Talk</button>
@@ -261,6 +268,10 @@
       </div>`;
     const haze = $("virus-haze");
     if (haze) haze.classList.toggle("hot", z.virus > 55);
+    if (window.DigiField) {
+      window.DigiField.setZone(zone.id);
+      window.DigiField.setVirus(z.virus);
+    }
   }
 
   function renderStage() {
@@ -269,11 +280,18 @@
     $("arena-hint").classList.toggle("hidden", state.egg);
     $("arena-hint").textContent = state.egg ? "" : "Tap your partner to gather Data";
     if ($("party-rail")) {
-      $("party-rail").innerHTML = livePartners().map((p) => `
-        <div class="party-chip">
-          <div class="sprite-box" data-sprite="${p.species}" data-personality="${p.personality}" data-loop="idle"></div>
-          <div><strong>${partnerName(p)}</strong><span>${catalog.gameStage[p.stage] || p.stage}</span></div>
-        </div>`).join("") || `<p class="muted">No partner yet.</p>`;
+      const partners = livePartners();
+      const visible = Math.max(partners.length, Math.min(state.slots, partners.length + 1), 1);
+      $("party-rail").innerHTML = Array.from({ length: visible }, (_, i) => {
+        const p = partners[i];
+        if (p) {
+          return `<div class="party-chip">
+            <div class="sprite-box" data-sprite="${p.species}" data-personality="${p.personality}" data-loop="idle"></div>
+            <strong>${partnerName(p)}</strong><span>${catalog.gameStage[p.stage] || p.stage}</span>
+          </div>`;
+        }
+        return `<div class="party-slot">Open</div>`;
+      }).join("");
     }
     if (state.egg) {
       $("stage-actions").innerHTML = `<button type="button" class="primary" id="command-hatch">Hatch Egg</button>`;
@@ -286,8 +304,8 @@
         <div class="sprite-box" data-sprite="${p.species}" data-personality="${p.personality}" data-loop="${state.zones[p.zoneId].virus > 60 ? "dirty" : "idle"}"></div>
         <div class="plate">
           <h3>${partnerName(p)}</h3>
-          <p>${(catalog.gameStage[p.stage] || p.stage)} · ${p.attribute}</p>
-          <p>${p.job} · Sync ${Math.round(p.sync)}</p>
+          <p>${(catalog.gameStage[p.stage] || p.stage)} · ${p.attribute} · ${p.job}</p>
+          <span class="sync"><b style="width:${Math.max(6, Math.min(100, p.sync))}%"></b></span>
         </div>
       </article>`).join("")}</div>`;
     const lead = livePartners()[0];
@@ -361,6 +379,36 @@
     renderStage();
     renderSide();
     mountSprites();
+    if (window.DigiField && window.DigiField.layout) window.DigiField.layout();
+  }
+
+  function placeLeadPlate() {
+    const card = document.querySelector(".partner-card.lead");
+    if (!card) return;
+    const plate = card.querySelector(".plate");
+    const canvas = card.querySelector("canvas.digimon-sprite");
+    if (!plate || !canvas || !canvas.width) return;
+    let top = 0;
+    try {
+      const pixels = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+      let found = false;
+      for (let y = 0; y < canvas.height && !found; y += 1) {
+        for (let x = 0; x < canvas.width; x += 1) {
+          if (pixels[(y * canvas.width + x) * 4 + 3] > 28) {
+            top = y;
+            found = true;
+            break;
+          }
+        }
+      }
+    } catch (err) {
+      return;
+    }
+    const canvasBox = canvas.getBoundingClientRect();
+    const cardBox = card.getBoundingClientRect();
+    const visualTop = canvasBox.top + (top / canvas.height) * canvasBox.height;
+    plate.style.top = Math.round(visualTop - cardBox.top - plate.offsetHeight - 8) + "px";
+    plate.style.bottom = "auto";
   }
 
   function inspect(kind) {
@@ -401,6 +449,12 @@
     const lead = sprites[0];
     if (lead) lead.play("petted");
     floatGain("+" + fmt(gain));
+    const card = document.querySelector(".partner-card.lead");
+    if (card) {
+      card.classList.remove("struck");
+      void card.offsetWidth;
+      card.classList.add("struck");
+    }
     renderResources();
   }
 
