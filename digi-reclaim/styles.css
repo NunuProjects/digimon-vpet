@@ -1221,3 +1221,7 @@ button.namelink:hover, button.namelink:focus-visible { text-decoration: underlin
 @media (max-width: 520px) { .war { grid-template-columns: 1fr; } .vlead .thumb { width: 70px; height: 70px; } }
 #nick { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.35); color: inherit; font: inherit; }
 .isle { background: radial-gradient(ellipse 70% 62% at 50% 56%, #3f9a63 0 70%, #c9b27a 71% 75%, transparent 76%), linear-gradient(#16324f, #1d5a78); }
+
+/* Fast taps attack repeatedly, so turn off double-tap zoom while keeping pinch zoom. */
+html, body, body * { touch-action: manipulation; }
+button, [data-partner], #foe, .party-chip { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
