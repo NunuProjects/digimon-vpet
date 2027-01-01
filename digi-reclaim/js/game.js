@@ -7,26 +7,32 @@
   const NEXT_STAGE = { baby: "baby2", baby2: "rookie", rookie: "champion", champion: "ultimate", ultimate: "mega", mega: "ultra" };
   // What a partner needs to reach each stage. Wins count only in the current form.
   const GATES = {
-    baby2: { cost: 80, sync: 15, wins: 0, bosses: 0 },
-    rookie: { cost: 4000, sync: 25, wins: 3, bosses: 0 },
-    champion: { cost: 150000, sync: 40, wins: 8, bosses: 1 },
-    ultimate: { cost: 5000000, sync: 55, wins: 15, bosses: 2 },
-    mega: { cost: 250000000, sync: 70, wins: 25, bosses: 3 },
-    ultra: { cost: 10000000000, sync: 90, wins: 30, bosses: 5 },
+    baby2: { cost: 80, sync: 15, wins: 0, levels: 0 },
+    rookie: { cost: 4000, sync: 25, wins: 10, levels: 2 },
+    champion: { cost: 100000, sync: 40, wins: 30, levels: 6 },
+    ultimate: { cost: 3000000, sync: 55, wins: 60, levels: 11 },
+    mega: { cost: 120000000, sync: 70, wins: 100, levels: 16 },
+    ultra: { cost: 6000000000, sync: 90, wins: 150, levels: 25 },
   };
   const JOBS = ["striker", "guard", "scout", "farmer"];
   const JOB_INFO = { striker: "+15% Data, +15% power", guard: "+25% power, more Energy", scout: "Faster Sync, better scans", farmer: "More Code" };
   const ITEM_JOB = { sparkchip: "striker", dawncrest: "guard", calmribbon: "farmer", glowseed: "scout" };
   const PERSONALITY_JOB = { eager: "striker", bold: "guard", curious: "scout", sleepy: "farmer", gentle: "farmer", picky: "scout", steady: "guard", stubborn: "striker" };
-  const BATTLE_COST = 3;
+  const LEVELS = 5;
+  const KILLS = 5;
+  const FOE_SECONDS = 8;
+  const FOE_TIME = 15;
+  const BOSS_TIME = 30;
+  const TRAIN_PER_LEVEL = 4;
+  const TRAIN_GAIN = 1.04;
 
   const ZONES = [
-    { id: "file", name: "File Island", short: "File", unlock: true, bias: "data", wild: ["baby2", "rookie"], boss: "devimon", power: 150, natives: ["botamon", "agumon", "gabumon", "patamon", "piyomon", "tailmon", "palmon", "tentomon", "gomamon"] },
-    { id: "coast", name: "Folder Coast", short: "Coast", unlock: false, bias: "code", wild: ["champion"], boss: "dragomon", power: 450, natives: ["gomamon", "ikkakumon", "seadramon", "whamon", "scorpiomon"] },
-    { id: "server", name: "Server Continent", short: "Server", unlock: false, bias: "energy", wild: ["champion", "ultimate"], boss: "machinedramon", power: 1600, natives: ["greymon", "garurumon", "angemon", "kabuterimon", "birdramon", "togemon", "andromon", "datamon"] },
-    { id: "gear", name: "Gear Savannah", short: "Gear", unlock: false, bias: "code", wild: ["ultimate"], boss: "piedmon", power: 5000, natives: ["metalgreymon", "weregarurumon", "angewomon", "lillymon", "etemon", "okuwamon"] },
-    { id: "dark", name: "Dark Area", short: "Dark", unlock: false, bias: "energy", wild: ["mega"], boss: "venommyotismon", power: 9000, natives: ["wargreymon", "metalgarurumon", "magnadramon", "myotismon", "ladydevimon", "skullgreymon"] },
-    { id: "kernel", name: "Kernel Depths", short: "Kernel", unlock: false, bias: "data", wild: ["mega"], boss: "apocalymon", power: 16000, natives: ["rapidmon", "seraphimon", "gallantmon", "alphamon", "imperialdramondragonmode"] },
+    { id: "file", name: "File Island", short: "File", unlock: true, bias: "data", wild: ["baby2", "rookie"], boss: "devimon", par: [6, 160], foes: ["baby", "baby2", "rookie"], minibosses: ["kuwagamon", "shellmon", "meramon", "ogremon"], natives: ["botamon", "agumon", "gabumon", "patamon", "piyomon", "tailmon", "palmon", "tentomon", "gomamon"] },
+    { id: "coast", name: "Folder Coast", short: "Coast", unlock: false, bias: "code", wild: ["champion"], boss: "dragomon", par: [300, 1500], foes: ["rookie", "champion"], minibosses: ["coelamon", "seadramon", "gesomon", "ebidramon"], natives: ["gomamon", "ikkakumon", "seadramon", "whamon", "scorpiomon"] },
+    { id: "server", name: "Server Continent", short: "Server", unlock: false, bias: "energy", wild: ["champion", "ultimate"], boss: "machinedramon", par: [3000, 15000], foes: ["champion", "ultimate"], minibosses: ["kokatorimon", "tankmon", "datamon", "megadramon"], natives: ["greymon", "garurumon", "angemon", "kabuterimon", "birdramon", "togemon", "andromon", "datamon"] },
+    { id: "gear", name: "Gear Savannah", short: "Gear", unlock: false, bias: "code", wild: ["ultimate"], boss: "piedmon", par: [30000, 160000], foes: ["ultimate", "mega"], minibosses: ["triceramon", "mammothmon", "skullgreymon", "puppetmon"], natives: ["metalgreymon", "weregarurumon", "angewomon", "lillymon", "etemon", "okuwamon"] },
+    { id: "dark", name: "Dark Area", short: "Dark", unlock: false, bias: "energy", wild: ["mega"], boss: "venommyotismon", par: [240000, 700000], foes: ["ultimate", "mega"], minibosses: ["phantomon", "myotismon", "ladydevimon", "marinedevimon"], natives: ["wargreymon", "metalgarurumon", "magnadramon", "myotismon", "ladydevimon", "skullgreymon"] },
+    { id: "kernel", name: "Kernel Depths", short: "Kernel", unlock: false, bias: "data", wild: ["mega"], boss: "apocalymon", par: [1000000, 4000000], foes: ["mega"], minibosses: ["barbamon", "lilithmon", "creepymon", "millenniummon"], natives: ["rapidmon", "seraphimon", "gallantmon", "alphamon", "imperialdramondragonmode"] },
   ];
 
   const BUILDINGS = [
@@ -55,6 +61,9 @@
   let evolving = false;
   let toastTimer = 0;
   let zonePools = {};
+  let fight = null;
+  let foeSprite = null;
+  let foeToken = 0;
 
   function uid() {
     return "p" + Math.random().toString(36).slice(2, 9);
@@ -92,6 +101,7 @@
       stats: { wins: 0, losses: 0, recruits: 0, peak: 0, rift: 0, bestRift: 0 },
       trophies: {},
       claimed: {},
+      run: { best: 0, depth: 0, kills: 0, farm: false, train: 0 },
       lastSeen: Date.now(),
       rebootAt: Date.now() + 8 * 60 * 1000,
       toast: "",
@@ -197,6 +207,14 @@
         if (ZONES[i + 1]) state.zones[ZONES[i + 1].id].unlocked = true;
       }
     });
+    const cleared = bossesDown() * LEVELS + (state.zones.kernel.rivalDown ? state.stats.rift : 0);
+    if (!state.run || state.run.best < cleared) {
+      const zi = Math.max(0, ZONES.findIndex((z) => z.id === state.zoneId));
+      const train = (state.run && state.run.train) || 0;
+      state.run = { best: cleared, depth: 0, kills: 0, farm: false, train };
+      state.run.depth = maxDepthIn(zi);
+      state.run.farm = state.run.depth < cleared;
+    }
     if (state.goals.recruit) state.stats.recruits = Math.max(1, state.stats.recruits);
     [...state.partners, ...state.bank].forEach((p) => { state.stats.peak = Math.max(state.stats.peak, tierRank(tierOf(p))); });
     if (state.egg && state.partners.length) {
@@ -239,7 +257,7 @@
 
   function globalMult() {
     return (1 + state.crests * 0.25) * (1 + state.kernel * 0.5) * (1 + bossesDown() * 0.25)
-      * (1 + (built("digifarm") + built("node")) * 0.1) * (1 + state.stats.rift * 0.1)
+      * (1 + (built("digifarm") + built("node")) * 0.1) * (1 + state.stats.rift * 0.1) * (1 + Math.min(30, state.run.best) * 0.04)
       * (1 + Math.min(1, Math.floor(Object.keys(state.guide).length / 10) * 0.05));
   }
 
@@ -289,7 +307,7 @@
   }
 
   function teamPower() {
-    return livePartners().reduce((sum, p) => sum + partnerPower(p), 0) * (1 + built("arena") * 0.1) * (1 + state.kernel * 0.2);
+    return livePartners().reduce((sum, p) => sum + partnerPower(p), 0) * Math.pow(TRAIN_GAIN, state.run.train) * (1 + built("arena") * 0.1) * (1 + state.kernel * 0.2);
   }
 
   function markGuide(id) {
@@ -372,7 +390,7 @@
       const id = host.getAttribute("data-sprite");
       if (!id || !window.DigimonAnimations) return null;
       try {
-        const sprite = await DigimonAnimations.create(host, id, { loop: host.getAttribute("data-loop") || "idle", facing: "left" });
+        const sprite = await DigimonAnimations.create(host, id, { loop: host.getAttribute("data-loop") || "idle", facing: host.closest("#partner-stage") ? "right" : "left" });
         if (token !== mountToken) { sprite.destroy(); return null; }
         const personality = host.getAttribute("data-personality");
         if (personality && sprite.setPersonality) sprite.setPersonality(personality);
@@ -402,12 +420,14 @@
     const st = state.stats;
     const found = Object.keys(state.guide).length;
     const team = livePartners().length;
-    const boss = (i) => [`Defeat ${catalog.species[ZONES[i].boss].name} in ${ZONES[i].name}`, state.zones[ZONES[i].id].rivalDown ? 1 : 0, 1];
+    const boss = (i) => [`Clear ${ZONES[i].name}`, Math.max(0, state.run.best - i * LEVELS), LEVELS];
     return [
       ["hatch", "Hatch the Digi-Egg", state.started ? 1 : 0, 1],
       ["combo", "Land a 5-click combo", state.goals.combo || st.peak >= 1 ? 1 : 0, 1],
       ["baby2", "Digivolve to In-Training", st.peak, 1],
       ["win3", "Win 3 battles", st.wins, 3],
+      ["train", "Train your team", state.run.train || state.run.best ? 1 : 0, 1],
+      ["level1", "Clear level 1-1", Math.max(state.run.best, Object.keys(state.trophies).length), 1],
       ["recruit", "Recruit a Digimon with Talk or Scan", st.recruits, 1],
       ["rookie", "Digivolve to Rookie", st.peak >= 2 ? 1 : 0, 1],
       ["boss0", ...boss(0)],
@@ -496,13 +516,11 @@
         <span class="virus-meter"><i id="virus-fill" style="width:${Math.min(100, z.virus)}%"></i></span>
       </div>
       <div class="row">
-        <button type="button" data-act="battle" ${state.egg ? "disabled" : ""}>Battle</button>
+        <button type="button" id="train-btn" data-act="train" ${state.egg ? "disabled" : ""}>Train</button>
+        <button type="button" id="push-btn" data-act="push" ${state.egg ? "disabled" : ""}>Boss</button>
         <button type="button" data-act="scan">Scan</button>
         <button type="button" data-act="talk" ${state.egg ? "disabled" : ""}>Talk</button>
         <button type="button" data-act="clean" class="${z.virus > 55 ? "hint" : ""}">Clean</button>
-        ${z.rivalDown && zone.id === "kernel"
-          ? `<button type="button" data-act="rival" class="hint" ${state.egg ? "disabled" : ""}>Rift</button>`
-          : `<button type="button" data-act="rival" class="${!z.rivalDown && teamPower() >= bossPower(zone) ? "hint" : ""}" ${z.rivalDown || state.egg ? "disabled" : ""}>${z.rivalDown ? "Cleared" : "Boss"}</button>`}
       </div>`;
     const haze = $("virus-haze");
     if (haze) haze.classList.toggle("hot", z.virus > 55);
@@ -515,6 +533,7 @@
   function renderStage() {
     $("egg-stage").classList.toggle("hidden", !state.egg);
     $("partner-stage").classList.toggle("hidden", state.egg);
+    document.body.classList.toggle("in-combat", !state.egg);
     $("arena-hint").classList.toggle("hidden", state.egg);
     $("arena-hint").textContent = state.egg ? "" : "Tap your partner to gather Data";
     if ($("party-rail")) {
@@ -536,7 +555,7 @@
     }
     $("partner-stage").innerHTML = `<div class="partner-row">${livePartners().slice(0, 1).map((p, i) => `
       <article class="partner-card ${i === 0 ? "lead" : ""}" data-partner="${p.uid}">
-        <div class="sprite-box" data-sprite="${p.species}" data-personality="${p.personality}" data-loop="${state.zones[p.zoneId].virus > 60 ? "dirty" : "idle"}"></div>
+        <div class="sprite-box" data-sprite="${p.species}" data-personality="${p.personality}" data-loop="battle_idle"></div>
         <div class="plate">
           <h3>${partnerName(p)}</h3>
           <p>${tierName(tierOf(p))} · ${p.attribute} · ${p.job}</p>
@@ -546,11 +565,11 @@
     const lead = livePartners()[0];
     const final = lead && !nextTier(lead);
     $("stage-actions").innerHTML = `
-      <button type="button" class="primary" data-act="click">Gather</button>
+      <button type="button" class="primary" data-act="click">Attack</button>
       <button type="button" data-act="evolve" class="${canEvolve(lead) ? "hint" : ""}" ${lead ? "" : "disabled"}>${final ? "Max form" : "Digivolve"}</button>
       <button type="button" data-act="reset-path" ${lead && resetTarget(lead) ? "" : "disabled"}>Path Reset</button>
       <button type="button" data-act="buy-slot">Slot ${state.slots}/6</button>
-      <button type="button" data-act="burst" title="Spend 8 Energy for 2.5x Data for 15s" ${state.energy >= 8 ? "" : "disabled"}>Burst</button>
+      <button type="button" data-act="burst" title="Spend 8 Energy for 2.5x Data and 1.5x damage for 15s" ${state.energy >= 8 ? "" : "disabled"}>Burst</button>
     `;
   }
 
@@ -574,7 +593,7 @@
       { label: `${gate.sync} Sync`, have: Math.floor(p.sync), ok: p.sync >= gate.sync },
     ];
     if (gate.wins) checks.push({ label: `${gate.wins} wins in this form`, have: p.wins, ok: p.wins >= gate.wins });
-    if (gate.bosses) checks.push({ label: `${gate.bosses} boss${gate.bosses > 1 ? "es" : ""} defeated`, have: bossesDown(), ok: bossesDown() >= gate.bosses });
+    if (gate.levels) checks.push({ label: `Clear level ${depthName(gate.levels - 1)}`, have: `${levelsCleared()}/${gate.levels}`, ok: levelsCleared() >= gate.levels });
     return checks;
   }
 
@@ -599,7 +618,7 @@
       return { label: `${need} wins in this form (${p.wins}/${need})`, ok: p.wins >= need };
     }
     if (kind === "mistakes") {
-      const need = 1 + Math.floor(rank / 2);
+      const need = 1 + Math.floor(rank / 3);
       return { label: `${need} care mistake${need > 1 ? "s" : ""} (${p.mistakes}/${need})`, ok: p.mistakes >= need, tip: true };
     }
     if (kind === "sync") {
@@ -658,7 +677,8 @@
         ${state.bank.map((p, i) => partnerCard(p, i, true)).join("") || `<p class="muted">Recruits wait here when your party is full.</p>`}
         <div class="card"><h3>Next objectives</h3>
           ${goals.map((g) => `<p>${g.text}${g.need > 1 ? ` <span class="muted">(${g.have}/${g.need})</span>` : ""}</p>`).join("") || "<p>All objectives complete. Keep climbing the Rift.</p>"}
-          <p class="muted small">Team power ${fmt(teamPower())} · Income bonus x${globalMult().toFixed(2)}</p>
+          <p class="muted small">Team power ${fmt(teamPower())} · Training ${state.run.train}/${trainCap()} · Income bonus x${globalMult().toFixed(2)}</p>
+          <button type="button" data-act="train-max">Train max (+4% power each)</button>
           ${state.slots < 6 ? `<button type="button" data-act="buy-slot">Buy slot · ${fmt(slotCost())} Data</button>` : ""}
           <button type="button" data-act="clean-all">Clean all zones</button>
         </div>
@@ -692,7 +712,7 @@
         <h3>Generation ${state.generation}</h3>
         <p>Legacy Crests ${state.crests} <span class="muted">(+25% Data each)</span></p>
         <p class="muted small">Resets Data, Code, buildings, and zones. Your Digimon are reborn at the start of their lines with bonus aptitude and wait in the DigiBank. Discoveries stay.</p>
-        <button type="button" class="primary" data-act="transfer" ${ready ? "" : "disabled"}>${ready ? `Transfer for +${payout} Crests` : `Defeat 2 bosses (${bossesDown()}/2)`}</button>
+        <button type="button" class="primary" data-act="transfer" ${ready ? "" : "disabled"}>${ready ? `Transfer for +${payout} Crests` : `Clear 2 zones (${bossesDown()}/2)`}</button>
       </div>
       <div class="card">
         <h3>World ${state.world}</h3>
@@ -711,6 +731,9 @@
     renderStage();
     renderSide();
     mountSprites();
+    if (state.egg) clearFoe();
+    else if (!fight) spawnFoe();
+    refreshCombatUi();
     if (window.DigiField && window.DigiField.layout) window.DigiField.layout();
     requestAnimationFrame(placeLeadPlate);
   }
@@ -767,33 +790,31 @@
     render();
   }
 
-  function floatGain(text) {
+  function floatGain(text, kind) {
     const layer = $("float-layer");
-    if (!layer) return;
+    if (!layer || layer.childElementCount > 14) return;
     const node = document.createElement("div");
-    node.className = "float-num";
+    node.className = "float-num" + (kind ? " " + kind : "");
     node.textContent = text;
+    if (kind) node.style.marginLeft = Math.round((Math.random() - 0.5) * 60) + "px";
     layer.appendChild(node);
     setTimeout(() => node.remove(), 800);
+  }
+
+  function damageMult() {
+    return state.burstUntil && Date.now() < state.burstUntil ? 1.5 : 1;
   }
 
   function clickPartner() {
     const now = Date.now();
     combo = now < comboUntil ? combo + 1 : 1;
     comboUntil = now + 900;
-    const gain = dataRate() * 0.35 + state.clickPower * combo;
-    state.data += gain;
-    livePartners().forEach((p) => addSync(p, 0.1 * (1 + built("hatchery") * 0.15)));
+    state.data += dataRate() * 0.2 + state.clickPower * Math.min(combo, 20);
+    livePartners().forEach((p) => addSync(p, 0.05 * (1 + built("hatchery") * 0.15)));
     if (combo >= 5) state.goals.combo = true;
-    const lead = sprites[0];
-    if (lead) lead.play("petted");
-    floatGain("+" + fmt(gain));
-    const card = document.querySelector(".partner-card.lead");
-    if (card) {
-      card.classList.remove("struck");
-      void card.offsetWidth;
-      card.classList.add("struck");
-    }
+    if (sprites[0] && !evolving) sprites[0].play("attack");
+    if (!evolving) hitFoe(teamPower() * 0.25 * damageMult(), false);
+    refreshCombatUi();
     renderResources();
   }
 
@@ -845,7 +866,7 @@
       <ul class="checks">${checks.map((c) => `<li class="${c.ok ? "ok" : ""}"><span>${c.ok ? "✓" : "○"} ${c.label}</span><span>${c.have}</span></li>`).join("")}</ul>
       <div class="evo-list">${list}</div>
       ${hidden ? `<p class="muted evo-note">Digimon you have never met stay hidden until you digivolve into them or find them in the wild.</p>` : ""}
-      ${tip ? `<p class="muted evo-note">Care mistakes come from lost battles and from staying where Virus is above 60.</p>` : ""}`);
+      ${tip ? `<p class="muted evo-note">Care mistakes come from lost fights and from staying where Virus is above 60.</p>` : ""}`);
   }
 
   async function applyEvolve(index) {
@@ -1063,105 +1084,323 @@
     render();
   }
 
-  function battle() {
+  // ---- Levels and combat ----
+  // A "depth" is one number across the whole run: 5 levels per zone, then the Rift.
+  function depthInfo(depth) {
+    const total = ZONES.length * LEVELS;
+    if (depth >= total) return { zone: ZONES[5], zi: 5, level: depth - total, rift: true };
+    const zi = Math.floor(depth / LEVELS);
+    return { zone: ZONES[zi], zi, level: depth % LEVELS, rift: false };
+  }
+
+  function depthName(depth) {
+    const info = depthInfo(depth);
+    return info.rift ? `Rift ${info.level + 1}` : `${info.zi + 1}-${info.level + 1}`;
+  }
+
+  function parPower(depth) {
+    const info = depthInfo(depth);
+    const [lo, hi] = info.zone.par;
+    const base = info.rift ? hi * Math.pow(1.25, info.level + 1) : lo * Math.pow(hi / lo, info.level / (LEVELS - 1));
+    return base * (1 + (state.world - 1) * 0.25);
+  }
+
+  function bossAt(depth) {
+    const info = depthInfo(depth);
+    if (info.rift) {
+      const megas = catalog.byStage.mega;
+      return megas[(info.level * 37 + 11) % megas.length].id;
+    }
+    return info.level === LEVELS - 1 ? info.zone.boss : info.zone.minibosses[info.level];
+  }
+
+  function foeAt(depth) {
+    const info = depthInfo(depth);
+    const stages = info.rift ? ["mega"] : info.zone.foes;
+    const stage = stages[Math.min(stages.length - 1, Math.floor((info.level / LEVELS) * stages.length))];
     const lead = livePartners()[0];
-    if (!lead || state.egg || evolving) return;
-    if (state.energy < BATTLE_COST) {
-      openModal("Battle", `<p>Battling costs ${BATTLE_COST} Energy. You have ${Math.floor(state.energy)}. Energy refills over time.</p>`);
+    if (lead && Math.random() < 0.25) {
+      const near = catalog.branchesFor(lead.species).filter((id) => catalog.species[id].stage === stage);
+      if (near.length) return near[Math.floor(Math.random() * near.length)];
+    }
+    const key = info.zi + stage;
+    if (!zonePools[key]) {
+      const all = catalog.byStage[stage];
+      const natives = info.zone.natives.map((id) => catalog.resolve(id)).filter((id) => id && catalog.species[id].stage === stage);
+      const extra = all.filter((s, i) => i % 6 === info.zi).map((s) => s.id).slice(0, 14);
+      zonePools[key] = [...new Set([...natives, ...extra])];
+    }
+    const pool = zonePools[key];
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  function levelsCleared() {
+    return state.run.best;
+  }
+
+  function maxDepthIn(zi) {
+    if (zi === 5) return state.zones.kernel.rivalDown ? Math.max(30, state.run.best) : Math.min(29, state.run.best);
+    return Math.min(zi * LEVELS + LEVELS - 1, state.run.best);
+  }
+
+  function trainCap() {
+    return (state.run.best + 1) * TRAIN_PER_LEVEL;
+  }
+
+  function trainCost(n = state.run.train) {
+    return 15 * Math.pow(10, (n / TRAIN_PER_LEVEL) * 0.27);
+  }
+
+  function train(max) {
+    let bought = 0;
+    while (state.run.train < trainCap() && state.data >= trainCost()) {
+      state.data -= trainCost();
+      state.run.train += 1;
+      bought += 1;
+      if (!max || bought >= 50) break;
+    }
+    if (!bought) {
+      toast(state.run.train >= trainCap() ? "Training is capped for now. Clear the next level to raise the cap." : `Training costs ${fmt(trainCost())} Data.`);
       return;
     }
-    state.energy -= BATTLE_COST;
-    const zone = currentZone();
-    const z = state.zones[zone.id];
-    const foe = wildPick(zone);
-    const mine = teamPower();
-    const floor = [0, 120, 400, 1300, 3500, 6000][ZONES.indexOf(zone)];
-    const theirs = Math.max(floor, mine * (0.45 + Math.random() * 0.75)) * (1 + z.virus / 400);
-    const won = mine * (0.85 + Math.random() * 0.3) >= theirs;
-    let text;
-    if (won) {
-      const data = Math.max(10, dataRate() * 15);
-      const code = Math.max(2, codeRate() * 10);
-      state.data += data;
-      state.code += code;
-      state.stats.wins += 1;
-      if (state.weather.id === "virus-energy") state.energy = Math.min(99, state.energy + 1);
-      z.virus = Math.max(0, z.virus - 2);
-      livePartners().forEach((p) => { p.wins += 1; addSync(p, 1); });
-      addScan(foe, 10);
-      text = `Victory! +${fmt(data)} Data, +${fmt(code)} Code, +1 Sync.`;
-    } else {
-      state.stats.losses += 1;
-      livePartners().forEach((p) => { p.mistakes += 1; });
-      text = floor > mine ? "Defeat. This zone is too strong for your team. +1 care mistake." : "Defeat. +1 care mistake.";
-    }
-    state.guide[foe] = true;
-    const gate = GATES[nextTier(lead)];
-    openModal(won ? "Victory" : "Defeat", `<div class="mon-head">${portrait(foe)}<div><strong>Wild ${catalog.species[foe].name}</strong>
-      <p class="muted small">Your power ${fmt(mine)} · Theirs ${fmt(theirs)}</p></div></div>
-      <p>${text}</p>
-      <p class="muted small">${partnerName(lead)}: ${lead.wins}${gate && gate.wins ? "/" + gate.wins : ""} ${lead.wins === 1 && !(gate && gate.wins) ? "win" : "wins"} · ${Math.floor(lead.sync)} Sync · ${Math.floor(state.energy)} Energy</p>
-      <div class="row"><button type="button" class="primary" data-act="battle" ${state.energy >= BATTLE_COST ? "" : "disabled"}>Fight again (${BATTLE_COST} Energy)</button>
-      ${canEvolve(lead) ? `<button type="button" data-act="evolve">Digivolve</button>` : ""}</div>`);
-    if (sprites[0]) sprites[0].play(won ? "attack" : "hit");
+    if (sprites[0]) sprites[0].play("buff");
+    floatGain(`Power ${fmt(teamPower())}`, "buff");
     saveNow();
     renderResources();
-    renderMap();
-    renderSide();
+    refreshCombatUi();
+    if (!$("drawer").classList.contains("hidden")) renderSide();
   }
 
-  function bossPower(zone) {
-    return zone.power * (1 + (state.world - 1) * 0.25);
+  function clearFoe() {
+    foeToken += 1;
+    if (foeSprite) foeSprite.destroy();
+    foeSprite = null;
+    fight = null;
+    const host = $("foe-sprite");
+    if (host) host.innerHTML = "";
   }
 
-  function riftPower() {
-    return bossPower(ZONES[5]) * Math.pow(1.35, state.stats.rift + 1);
+  function spawnFoe() {
+    clearFoe();
+    if (state.egg || !livePartners().length) return;
+    const run = state.run;
+    const boss = run.kills >= KILLS && !run.farm && run.depth === run.best;
+    const info = depthInfo(run.depth);
+    const final = boss && !info.rift && info.level === LEVELS - 1;
+    const hp = parPower(run.depth) * (boss ? BOSS_TIME * (final ? 1.25 : 1) : FOE_SECONDS * (0.85 + run.kills % KILLS * 0.075));
+    fight = { id: boss ? bossAt(run.depth) : foeAt(run.depth), boss, final, hp, max: hp, time: 0, limit: boss ? BOSS_TIME : FOE_TIME, swing: 0.6, dead: 0 };
+    const host = $("foe-sprite");
+    const token = foeToken;
+    $("foe").classList.toggle("boss", boss);
+    $("foe").classList.remove("down");
+    $("foe-name").textContent = (boss ? "Boss · " : "") + catalog.species[fight.id].name;
+    if (window.DigimonAnimations) {
+      DigimonAnimations.create(host, fight.id, { loop: "battle_idle", facing: "left" }).then((s) => {
+        if (token !== foeToken) s.destroy();
+        else { foeSprite = s; s.play("spawn"); }
+      }).catch(() => {});
+    }
+    refreshCombatUi();
   }
 
-  function riftFoe() {
-    const megas = catalog.byStage.mega;
-    return megas[(state.stats.rift * 37 + 11) % megas.length].id;
+  function hitFoe(amount, big) {
+    if (!fight || fight.dead) return;
+    fight.hp = Math.max(0, fight.hp - amount);
+    floatGain(fmt(amount), big ? "hit big" : "hit");
+    const el = $("foe");
+    el.classList.remove("struck");
+    void el.offsetWidth;
+    el.classList.add("struck");
+    if (fight.hp <= 0) winFight();
   }
 
-  function rival() {
-    const zone = currentZone();
-    const z = state.zones[zone.id];
-    if (state.egg) return;
-    const rift = z.rivalDown && zone.id === "kernel";
-    if (z.rivalDown && !rift) return;
-    const foe = rift ? riftFoe() : zone.boss;
-    const need = rift ? riftPower() : bossPower(zone);
-    const mine = teamPower();
-    const next = ZONES[ZONES.indexOf(zone) + 1];
-    const reward = rift ? "+10% Data income for this run."
-      : `${next ? `Opens ${next.name}. ` : "Opens the endless Rift. "}+25% Data income${state.slots < 6 ? ", +1 party slot" : ""}${state.trophies[zone.id] ? "" : ", +1 Legacy Crest"}.`;
-    openModal(rift ? `Rift floor ${state.stats.rift + 1}` : `${zone.name} boss`, `<div class="evo-reveal">
-      <div class="evo-reveal-art" data-portrait="${foe}" data-fit="center" aria-hidden="true"></div>
-      <h3>${catalog.species[foe].name}</h3>
-      <p>Boss power <strong>${fmt(need)}</strong> · Your team <strong class="${mine >= need ? "good" : "bad"}">${fmt(mine)}</strong></p>
-      <p class="muted small">Reward: ${reward}</p>
-      ${mine >= need ? `<button type="button" class="primary" data-act="fight-boss">Challenge</button>`
-        : `<p class="muted small">Raise Sync, digivolve, add partners, assign the guard job, or build a Training Arena.</p>`}
-    </div>`);
-  }
-
-  function fightBoss() {
-    const zone = currentZone();
-    const z = state.zones[zone.id];
-    const mine = teamPower();
-    if (z.rivalDown) {
-      if (zone.id !== "kernel" || mine < riftPower()) return;
-      markGuide(riftFoe());
-      state.stats.rift += 1;
-      state.stats.bestRift = Math.max(state.stats.bestRift, state.stats.rift);
-      livePartners().forEach((p) => { p.aptitude = Math.min(100, p.aptitude + 3); p.wins += 1; });
-      saveNow();
-      render();
-      rival();
-      toast(`Rift floor ${state.stats.rift} cleared! +10% Data, +3 aptitude.`);
+  function winFight() {
+    const run = state.run;
+    const f = fight;
+    f.dead = 0.9;
+    $("foe").classList.add("down");
+    if (foeSprite) foeSprite.play("ko");
+    const rate = Math.max(1, dataRate());
+    const behind = Math.max(0.2, 1 - (run.best - run.depth) * 0.15);
+    const data = rate * (f.boss ? 60 : 3 * behind);
+    const code = Math.max(0.5, codeRate()) * (f.boss ? 60 : 3 * behind);
+    state.data += data;
+    state.code += code;
+    state.stats.wins += 1;
+    if (state.weather.id === "virus-energy") state.energy = Math.min(99, state.energy + 1);
+    const z = state.zones[state.zoneId];
+    z.virus = Math.max(0, z.virus - (f.boss ? 10 : 0.3));
+    livePartners().forEach((p) => { p.wins += 1; addSync(p, f.boss ? 3 : 0.15); });
+    floatGain("+" + fmt(data), "loot");
+    if (!f.boss) {
+      addScan(f.id, 5);
+      if (run.depth === run.best && run.kills < KILLS) run.kills += 1;
       return;
     }
-    if (mine < bossPower(zone)) return;
+    markGuide(f.id);
+    const info = depthInfo(run.depth);
+    run.best += 1;
+    run.kills = 0;
+    run.farm = false;
+    if (info.rift) {
+      state.stats.rift = run.best - ZONES.length * LEVELS;
+      state.stats.bestRift = Math.max(state.stats.bestRift, state.stats.rift);
+      livePartners().forEach((p) => { p.aptitude = Math.min(100, p.aptitude + 3); });
+      run.depth = run.best;
+      toast(`${depthName(run.best - 1)} cleared! +10% Data, +3 aptitude.`);
+    } else if (f.final) {
+      clearZone(info.zone);
+    } else {
+      run.depth = run.best;
+      toast(`Level ${depthName(run.best - 1)} cleared! +${fmt(data)} Data. On to ${depthName(run.depth)}.`);
+    }
+    saveNow();
+  }
+
+  function loseFight() {
+    const run = state.run;
+    const f = fight;
+    state.stats.losses += 1;
+    const now = Date.now();
+    if (now >= (state.mistakeAt || 0)) {
+      state.mistakeAt = now + 30000;
+      livePartners().forEach((p) => { p.mistakes += 1; });
+    }
+    if (sprites[0]) sprites[0].play("defeat");
+    if (f.boss) {
+      run.farm = true;
+      toast(`${catalog.species[f.id].name} held out. Your team will farm this level. Train up, then challenge again.`);
+    } else {
+      const info = depthInfo(run.depth);
+      run.farm = true;
+      if (run.depth > 0) {
+        run.depth -= 1;
+        const back = depthInfo(run.depth);
+        if (back.zi !== info.zi) {
+          state.zoneId = back.zone.id;
+          livePartners().forEach((p) => { p.zoneId = back.zone.id; });
+          renderMap();
+        }
+        toast(`Too strong! Falling back to farm ${depthName(run.depth)}.`);
+      } else {
+        toast("That one got away. Train to hit harder.");
+      }
+    }
+    spawnFoe();
+  }
+
+  function combatTick(dt) {
+    if (state.egg || evolving) return;
+    if (!fight) { spawnFoe(); return; }
+    if (fight.dead) {
+      fight.dead -= dt;
+      if (fight.dead <= 0) spawnFoe();
+      return;
+    }
+    // Hold the boss clock while a menu covers the fight.
+    const covered = !$("modal").classList.contains("hidden");
+    if (covered && fight.boss) return;
+    fight.time += dt;
+    fight.swing += dt;
+    if (fight.swing >= 1) {
+      fight.swing -= 1;
+      const crit = Math.random() < 0.1;
+      const dmg = teamPower() * damageMult() * (0.9 + Math.random() * 0.2) * (crit ? 1.8 : 0.91);
+      if (sprites[0] && !covered) sprites[0].play(crit ? "special" : "attack");
+      if (foeSprite && !covered && Math.random() < 0.35) foeSprite.play("attack");
+      hitFoe(dmg, crit);
+    }
+    if (fight && !fight.dead && fight.time >= fight.limit) loseFight();
+    refreshCombatUi();
+  }
+
+  function pushOn() {
+    const run = state.run;
+    if (state.egg) return;
+    if (fight && fight.boss && !fight.dead) {
+      run.farm = true;
+      toast("Retreated to farm this level.");
+      spawnFoe();
+      return;
+    }
+    if (run.depth < run.best) {
+      run.depth = run.best;
+      run.farm = false;
+      const info = depthInfo(run.depth);
+      state.zoneId = info.zone.id;
+      livePartners().forEach((p) => { p.zoneId = info.zone.id; });
+      renderMap();
+      spawnFoe();
+      return;
+    }
+    if (run.kills < KILLS) {
+      run.farm = false;
+      toast(`Defeat ${KILLS - run.kills} more to face ${catalog.species[bossAt(run.depth)].name}.`);
+      refreshCombatUi();
+      return;
+    }
+    if (run.farm) {
+      run.farm = false;
+      spawnFoe();
+    }
+  }
+
+  function stepLevel(dir) {
+    const run = state.run;
+    const info = depthInfo(run.depth);
+    const next = Math.max(info.zi * LEVELS, Math.min(maxDepthIn(info.zi), run.depth + dir));
+    if (next === run.depth) return;
+    run.depth = next;
+    run.farm = next < run.best;
+    spawnFoe();
+  }
+
+  function setText(el, text) {
+    if (el && el.textContent !== text) el.textContent = text;
+  }
+
+  function refreshCombatUi() {
+    const run = state.run;
+    const on = !state.egg && !!fight;
+    $("foe").classList.toggle("hidden", !on);
+    $("track").classList.toggle("hidden", !on);
+    if (!on) return;
+    const info = depthInfo(run.depth);
+    const front = run.depth === run.best;
+    setText($("track-level"), info.rift ? depthName(run.depth) : `Level ${depthName(run.depth)}`);
+    const pips = [...$("track-pips").children];
+    pips.forEach((pip, i) => {
+      pip.classList.toggle("done", !front || i < run.kills);
+      pip.classList.toggle("now", front && i === run.kills && !(i === KILLS && run.farm));
+    });
+    const power = teamPower();
+    const need = parPower(run.best) * (depthInfo(run.best).level === LEVELS - 1 && !depthInfo(run.best).rift ? 1.25 : 1);
+    setText($("track-info"), `${run.farm || !front ? "Farming · " : ""}Power ${fmt(power)} · Boss needs ~${fmt(need)}`);
+    $("track-prev").disabled = run.depth <= info.zi * LEVELS;
+    $("track-next").disabled = run.depth >= maxDepthIn(info.zi);
+    $("foe-fill").style.width = (fight.hp / fight.max) * 100 + "%";
+    setText($("foe-hp"), `${fmt(Math.ceil(fight.hp))} HP`);
+    const left = Math.max(0, Math.ceil(fight.limit - fight.time));
+    setText($("foe-time"), fight.boss || fight.time > 5 ? `${left}s` : "");
+    $("foe-clock").style.width = (1 - Math.min(1, fight.time / fight.limit)) * 100 + "%";
+
+    const capped = run.train >= trainCap();
+    const tb = $("train-btn");
+    if (tb) {
+      setText(tb, capped ? "Train max" : `Train ${fmt(trainCost())}`);
+      tb.classList.toggle("dim", capped || state.data < trainCost());
+    }
+    const pb = $("push-btn");
+    if (pb) {
+      const fighting = fight.boss && !fight.dead;
+      const label = fighting ? "Retreat" : !front ? "Push on" : run.kills >= KILLS && run.farm ? "Boss!" : `Boss ${run.kills}/${KILLS}`;
+      setText(pb, label);
+      pb.classList.toggle("hint", !fighting && (!front || (run.farm && run.kills >= KILLS)) && power >= need);
+    }
+  }
+
+  function clearZone(zone) {
+    const z = state.zones[zone.id];
     z.rivalDown = true;
     z.virus = 0;
     const first = !state.trophies[zone.id];
@@ -1171,16 +1410,18 @@
     if (slot) state.slots += 1;
     state.code += Math.max(25, codeRate() * 120);
     state.energy = Math.min(99, state.energy + 20);
-    markGuide(zone.boss);
     addLicense(4);
     const next = ZONES[ZONES.indexOf(zone) + 1];
     if (next) {
       state.zones[next.id].unlocked = true;
       state.zones[next.id].virus = Math.max(state.zones[next.id].virus, 15);
+      state.run.farm = true;
+    } else {
+      state.run.depth = state.run.best;
     }
-    openModal(next ? "Boss defeated" : "Digital World reclaimed!", `<div class="mon-head">${portrait(zone.boss)}<p>${catalog.species[zone.boss].name} has fallen. ${next ? `${next.name} is now open.` : "You freed every zone. The endless Rift is now open in Kernel Depths."}</p></div>
+    openModal(next ? "Zone reclaimed!" : "Digital World reclaimed!", `<div class="mon-head">${portrait(zone.boss)}<p>${catalog.species[zone.boss].name} has fallen. ${next ? `${next.name} is now open.` : "You freed every zone. The endless Rift is now open in Kernel Depths."}</p></div>
       <p class="muted">+25% Data income${slot ? " · +1 party slot" : ""}${first ? " · +1 Legacy Crest" : ""} · bonus Code and Energy</p>
-      ${next ? `<button type="button" class="primary" data-travel="${next.id}">Travel to ${next.name}</button>` : `<button type="button" class="primary" data-act="rival">Enter the Rift</button>`}`);
+      ${next ? `<button type="button" class="primary" data-travel="${next.id}">Travel to ${next.name}</button>` : `<button type="button" class="primary" data-act="close">Enter the Rift</button>`}`);
     saveNow();
     render();
   }
@@ -1190,8 +1431,13 @@
     if (idx < 0) return;
     if (!state.zones[id].unlocked) {
       const prev = ZONES[idx - 1];
-      toast(`${ZONES[idx].name} is sealed. Defeat the ${prev.name} boss to open it.`);
+      toast(`${ZONES[idx].name} is sealed. Clear all 5 levels of ${prev.name} to open it.`);
       return;
+    }
+    if (id !== state.zoneId || depthInfo(state.run.depth).zi !== idx) {
+      state.run.depth = maxDepthIn(idx);
+      state.run.farm = state.run.depth < state.run.best;
+      clearFoe();
     }
     state.zoneId = id;
     livePartners().forEach((p) => { p.zoneId = id; });
@@ -1259,7 +1505,7 @@
   }
 
   function transferPayout() {
-    return bossesDown() * 2 + state.stats.peak + Math.floor(state.stats.rift / 2);
+    return Math.floor(Math.min(30, state.run.best) / 2) + state.stats.peak + Math.floor(state.stats.rift / 2);
   }
 
   function canWorldReset() {
@@ -1284,11 +1530,12 @@
     const base = defaultState();
     Object.assign(state, {
       data: 0, code: 0, energy: 12, egg: true, started: false, partners: [], bank: owned,
-      zoneId: "file", zones: base.zones, buildings: {}, weather: base.weather, rebootAt: base.rebootAt, burstUntil: 0,
+      zoneId: "file", zones: base.zones, buildings: {}, weather: base.weather, rebootAt: base.rebootAt, burstUntil: 0, run: base.run,
       slots: Math.min(6, 1 + Math.floor(state.generation / 2)),
     });
     state.stats.peak = 0;
     state.stats.rift = 0;
+    clearFoe();
     closeModal();
     setDrawer(false);
     saveNow();
@@ -1329,11 +1576,13 @@
     state.data += dataGain;
     state.code += codeGain;
     state.energy = Math.min(99, state.energy + energyRate() * elapsed);
-    livePartners().forEach((p) => { addSync(p, syncRate(p) * elapsed * 0.5); p.age += elapsed; });
+    const away = Math.floor(elapsed / 30);
+    livePartners().forEach((p) => { addSync(p, syncRate(p) * elapsed * 0.5); p.age += elapsed; p.wins += away; });
+    state.stats.wins += away;
     const z = state.zones[state.zoneId];
     z.virus = Math.min(100, z.virus + elapsed * 0.01);
     if (elapsed < 60) return;
-    openModal("Return report", `<p>You were away ${Math.round(elapsed / 60)} min.</p><p>Data +${fmt(dataGain)} · Code +${fmt(codeGain)}</p><p>Virus kept spreading while you were gone.</p>`);
+    openModal("Return report", `<p>You were away ${Math.round(elapsed / 60)} min.</p><p>Data +${fmt(dataGain)} · Code +${fmt(codeGain)}</p><p>Your team won ${away} practice battles. Virus kept spreading while you were gone.</p>`);
   }
 
   function refreshLive() {
@@ -1352,8 +1601,6 @@
     if (evo) evo.classList.toggle("hint", canEvolve(lead));
     const burst = document.querySelector('[data-act="burst"]');
     if (burst) burst.disabled = state.energy < 8;
-    const boss = document.querySelector('#zone-detail [data-act="rival"]');
-    if (boss && !z.rivalDown) boss.classList.toggle("hint", teamPower() >= bossPower(currentZone()));
     const bar = document.querySelector(".partner-card.lead .sync b");
     if (bar && lead) bar.style.width = Math.max(6, Math.min(100, lead.sync)) + "%";
   }
@@ -1367,6 +1614,7 @@
     if (state.started) {
       state.data += dataRate() * dt;
       state.code += codeRate() * dt;
+      combatTick(dt);
       const z = state.zones[state.zoneId];
       z.virus = Math.min(100, z.virus + 0.12 * dt * (1 - built("firewall") * 0.1));
       livePartners().forEach((p) => {
@@ -1374,7 +1622,7 @@
         addSync(p, syncRate(p) * dt);
         if (z.virus > 60) {
           p.neglect = (p.neglect || 0) + dt;
-          if (p.neglect >= 60) { p.neglect = 0; p.mistakes += 1; }
+          if (p.neglect >= 30) { p.neglect = 0; p.mistakes += 1; }
         }
       });
       if (now >= state.rebootAt) {
@@ -1418,6 +1666,7 @@
         try {
           state = { ...defaultState(), ...DigiSave.importSave($("save-box").value) };
           normalizeState();
+          clearFoe();
           rememberOwned();
           saveNow();
           closeModal();
@@ -1429,7 +1678,7 @@
     };
     $("modal-close").onclick = closeModal;
     document.body.addEventListener("click", (event) => {
-      const partnerHit = event.target.closest("[data-partner]");
+      const partnerHit = event.target.closest("[data-partner], #foe");
       if (partnerHit && !event.target.closest("button")) {
         clickPartner();
         return;
@@ -1449,15 +1698,18 @@
       if (d.evolveIndex) applyEvolve(Number(d.evolveIndex));
       if (d.act === "reset-path") pathReset();
       if (d.act === "confirm-reset") confirmReset();
-      if (d.act === "battle") battle();
+      if (d.act === "train") train(false);
+      if (d.act === "train-max") train(true);
+      if (d.act === "push") pushOn();
+      if (d.act === "prev-level") stepLevel(-1);
+      if (d.act === "next-level") stepLevel(1);
+      if (d.act === "close") closeModal();
       if (d.act === "scan") scanZone();
       if (d.convert) convert(d.convert);
       if (d.act === "talk") talk();
       if (d.talk) resolveTalk(d.talk);
       if (d.act === "clean") clean(false);
       if (d.act === "clean-all") clean(true);
-      if (d.act === "rival") rival();
-      if (d.act === "fight-boss") fightBoss();
       if (d.build) buyBuilding(d.build, false);
       if (d.buildMax) buyBuilding(d.buildMax, true);
       if (d.lead) movePartner("lead", d.lead);
@@ -1473,7 +1725,7 @@
       if (d.act === "burst" && state.energy >= 8) {
         state.energy -= 8;
         state.burstUntil = Date.now() + 15000;
-        toast("Burst! 2.5x Data for 15 seconds.");
+        toast("Burst! 2.5x Data and 1.5x damage for 15 seconds.");
         renderResources();
       }
       if (d.act === "transfer") transfer();
@@ -1504,7 +1756,7 @@
     bind();
     if (!state.seenOpening) {
       state.seenOpening = true;
-      openModal("Digi Reclaim", "<p>You arrive as a Tamer. File Island is drowning in Virus, and one Digi-Egg is left in the static. Hatch it, battle and digivolve, then defeat the bosses holding all six zones.</p>");
+      openModal("Digi Reclaim", "<p>You arrive as a Tamer. File Island is drowning in Virus, and one Digi-Egg is left in the static. Hatch it and your partner will fight on its own. Tap to attack, train, and digivolve. Each zone has 5 levels, and each level ends in a boss.</p>");
     } else catchUp();
     render();
     setInterval(tick, 250);

@@ -52,6 +52,23 @@
           <button type="button" id="hatch-btn" class="primary hatch-btn">Hatch</button>
         </div>
         <div id="partner-stage" class="partner-stage"></div>
+        <div id="track" class="track hidden">
+          <div class="track-row">
+            <button type="button" id="track-prev" data-act="prev-level" aria-label="Previous level">‹</button>
+            <strong id="track-level"></strong>
+            <span id="track-pips" class="pips"><i></i><i></i><i></i><i></i><i></i><i class="boss-pip"></i></span>
+            <button type="button" id="track-next" data-act="next-level" aria-label="Next level">›</button>
+          </div>
+          <span id="track-info"></span>
+        </div>
+        <div id="foe" class="foe hidden">
+          <div class="foe-hud">
+            <div class="foe-line"><strong id="foe-name"></strong><span id="foe-time"></span></div>
+            <div class="foe-bar"><i id="foe-fill"></i><span id="foe-hp"></span></div>
+            <div class="foe-clock"><i id="foe-clock"></i></div>
+          </div>
+          <div id="foe-sprite" class="sprite-box"></div>
+        </div>
         <p class="arena-hint" id="arena-hint">Tap your partner to gather Data</p>
         <div id="float-layer" class="float-layer" aria-hidden="true"></div>
       </section>
