@@ -884,3 +884,53 @@ body.modal-open #toast { top: auto; }
 .scan-bar b { background: var(--gold); }
 .checks.near { margin-top: 10px; }
 .checks.near li { color: var(--muted); }
+
+/* Team, specials, mechanics */
+body.has-party .party-slots { display: block; position: absolute; left: 36%; right: auto; top: var(--stand-local, 58vh); width: 0; height: 0; z-index: 0; }
+body.in-combat .partner-stage { z-index: 1; }
+.party-rail-list { display: block; }
+.ally { position: absolute; width: auto; padding: 0; transform: translate(-50%, -100%); }
+.ally .sprite-box { width: 120px; height: 110px; border-radius: 0; background: none; box-shadow: none; }
+.ally-0 { left: -190px; top: -10px; }
+.ally-1 { left: -120px; top: -70px; z-index: -1; }
+.ally-2 { left: 130px; top: -60px; z-index: -1; }
+.ally-3 { left: -270px; top: -60px; z-index: -2; }
+.ally-4 { left: 60px; top: -90px; z-index: -2; }
+.foe { z-index: 1; }
+.foe-hud { width: 230px; }
+.foe.boss .foe-hud { width: 300px; }
+#foe-attr { font-size: 11px; font-weight: 600; margin-bottom: 2px; }
+#foe-mech { font-size: 11px; color: var(--gold); }
+#foe-mech:empty { display: none; }
+#foe-shield { position: absolute; inset: 0 auto 0 0; background: linear-gradient(180deg, #b8ecff, #3d9be0); transition: width 0.15s; }
+.foe.shielded #foe-sprite canvas { filter: drop-shadow(0 0 12px #6cc8ff); }
+.foe.gold #foe-sprite canvas { filter: sepia(1) saturate(4) brightness(1.15) drop-shadow(0 0 10px gold); }
+.foe.gold .foe-line strong { color: var(--gold); }
+.foe.glitch #foe-sprite canvas { filter: hue-rotate(140deg) drop-shadow(3px 0 #f0f) drop-shadow(-3px 0 #0ff); animation: glitch 1.2s steps(2) infinite; }
+.foe.glitch .foe-line strong { color: #f0a0ff; }
+@keyframes glitch { 50% { translate: 3px 0; } }
+.track-sub { display: flex; align-items: center; gap: 8px; }
+#track-front { width: auto; height: auto; padding: 2px 9px; border-radius: 99px; font-size: 11px; line-height: 1.4; border-color: var(--accent); color: var(--accent); }
+.float-num.call { left: 50%; top: calc(var(--stand-local, 58vh) - 230px); font-size: 24px; color: #fff; text-shadow: 0 0 10px #f40, 0 2px 4px #000; white-space: nowrap; margin: 0 !important; }
+.float-num.call.special { color: #9ff; text-shadow: 0 0 12px #08f, 0 2px 4px #000; }
+.stage-actions #special-btn { min-width: 120px; background: linear-gradient(90deg, rgba(60, 150, 255, 0.55) var(--charge, 0%), rgba(4, 14, 22, 0.55) var(--charge, 0%)); }
+.stage-actions #special-btn.ready { background: linear-gradient(180deg, #8fd8ff, #2a7de0); box-shadow: 0 0 14px #4ab0ff; }
+.evo-choice.dna { border-color: rgba(255, 210, 122, 0.6); background: linear-gradient(100deg, rgba(110, 80, 20, 0.6), rgba(20, 18, 30, 0.85)); }
+.evo-choice.dna .evo-art { font: 800 28px "Oxanium", sans-serif; color: var(--gold); }
+button.hunt-btn { padding: 2px 9px; font-size: 11px; border-color: #5cc8ff; color: #bfe9ff; }
+.checks.near li { align-items: center; }
+button.danger { border-color: #ff7a8a; color: #ffb0b8; }
+@media (max-width: 980px) {
+  body.has-party .party-slots { display: block; left: 26%; }
+  .ally .sprite-box { width: 64px; height: 60px; }
+  .ally-0 { left: -55px; top: -40px; }
+  .ally-1 { left: 60px; top: -45px; }
+  .ally-2 { left: 0; top: -70px; z-index: -2; }
+  .ally-3 { left: -60px; top: 30px; }
+  .ally-4 { left: 70px; top: 30px; }
+  .foe-hud, .foe.boss .foe-hud { width: 46vw; }
+  .float-num.call { top: calc(var(--stand-local, 58vh) - 250px); font-size: 18px; }
+  .stage-actions #special-btn { min-width: 0; }
+  .dock button { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .foe.glitch #foe-sprite canvas { animation: none; } }

@@ -51,6 +51,9 @@
           <button type="button" class="egg" id="egg-visual" aria-label="Hatch Digi-Egg"></button>
           <button type="button" id="hatch-btn" class="primary hatch-btn">Hatch</button>
         </div>
+        <aside class="party-slots">
+          <div id="party-rail" class="party-rail-list"></div>
+        </aside>
         <div id="partner-stage" class="partner-stage"></div>
         <div id="track" class="track hidden">
           <div class="track-row">
@@ -59,14 +62,16 @@
             <span id="track-pips" class="pips"><i></i><i></i><i></i><i></i><i></i><i class="boss-pip"></i></span>
             <button type="button" id="track-next" data-act="next-level" aria-label="Next level">›</button>
           </div>
-          <span id="track-info"></span>
+          <span class="track-sub"><span id="track-info"></span><button type="button" id="track-front" class="hidden" data-act="front">Push on »</button></span>
         </div>
         <div id="foe" class="foe hidden">
           <div class="foe-hud">
             <div class="foe-line"><strong id="foe-name"></strong><span id="foe-time"></span></div>
-            <div class="foe-bar"><i id="foe-fill"></i><span id="foe-hp"></span></div>
+            <div id="foe-attr"></div>
+            <div class="foe-bar"><i id="foe-fill"></i><b id="foe-shield"></b><span id="foe-hp"></span></div>
             <div class="foe-clock"><i id="foe-clock"></i></div>
             <div id="foe-scan"></div>
+            <div id="foe-mech"></div>
           </div>
           <div id="foe-sprite" class="sprite-box"></div>
         </div>
@@ -74,9 +79,6 @@
         <div id="float-layer" class="float-layer" aria-hidden="true"></div>
       </section>
 
-      <aside class="party-slots">
-        <div id="party-rail" class="party-rail-list"></div>
-      </aside>
 
       <footer class="console">
         <div class="digivice">
@@ -87,6 +89,7 @@
             <button type="button" data-drawer="guide">Guide</button>
             <button type="button" data-drawer="build">Build</button>
             <button type="button" data-drawer="prestige">Prestige</button>
+            <button type="button" data-act="daily">Daily</button>
           </div>
         </div>
       </footer>

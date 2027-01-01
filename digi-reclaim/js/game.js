@@ -28,6 +28,48 @@
   // Scan percent gained each time a Digimon of this stage is faced.
   const SCAN_RATE = { baby: 5, baby2: 5, rookie: 4, champion: 3, ultimate: 2, mega: 1, armor: 3, hybrid: 2, unknown: 4 };
   const SCAN_MAX = 200;
+  const BEATS = { Vaccine: "Virus", Virus: "Data", Data: "Vaccine" };
+  const MECHS = [
+    { id: "shield", name: "Shield", info: "break it with taps or Special", hp: 0.85 },
+    { id: "regen", name: "Regen", info: "Special seals its healing", hp: 0.85 },
+    { id: "enrage", name: "Enrage", info: "clock speeds up below half HP", hp: 0.8 },
+  ];
+  const SPECIALS = {
+    Vaccine: ["Holy Burst", "Radiant Lance", "Solar Flare", "Aegis Strike"],
+    Virus: ["Dark Crusher", "Venom Surge", "Abyss Claw", "Corrupt Wave"],
+    Data: ["Frost Nova", "Gale Cutter", "Tidal Crash", "Thorn Storm"],
+    Free: ["Meteor Rush", "Primal Roar", "Star Breaker", "Wild Impact"],
+  };
+  const PERKS = [
+    { id: "might", name: "Courage", cost: 2, max: 10, info: "+15% team power." },
+    { id: "shortcut", name: "Shortcut", cost: 4, max: 3, info: "One fewer fight before each boss." },
+    { id: "clock", name: "Extra Time", cost: 3, max: 4, info: "+5 seconds on the boss timer." },
+    { id: "scan", name: "Deep Scan", cost: 4, max: 4, info: "+50% scan data from every source." },
+    { id: "charge", name: "Overcharge", cost: 3, max: 4, info: "Special charges 1.5 seconds faster." },
+    { id: "luck", name: "Fortune", cost: 3, max: 3, info: "+2% chance of rare encounters." },
+  ];
+  const DAILY_RULES = [
+    { name: "Vaccine Surge", attr: "Vaccine", info: "Vaccine partners deal double damage." },
+    { name: "Virus Outbreak", attr: "Virus", info: "Virus partners deal double damage." },
+    { name: "Data Storm", attr: "Data", info: "Data partners deal double damage." },
+    { name: "Overload", special: true, info: "Special moves deal double damage." },
+  ];
+  const FUSIONS = [
+    ["wargreymon", "metalgarurumon", "omnimon"],
+    ["blackwargreymon", "metalgarurumonblack", "omnimonzwart"],
+    ["blitzgreymon", "cresgarurumon", "omnimonalters"],
+    ["exveemon", "stingmon", "paildramon"],
+    ["aquilamon", "gatomon", "silphymon"],
+    ["ankylomon", "angemon", "shakkoumon"],
+    ["angewomon", "ladydevimon", "mastemon"],
+    ["kimeramon", "machinedramon", "millenniummon"],
+    ["bancholeomon", "darkdramon", "chaosmon"],
+    ["slayerdramon", "breakdramon", "examon"],
+    ["apollomon", "dianamon", "gracenovamon"],
+    ["alphamon", "ouryumon", "alphamonouryuken"],
+    ["siriusmon", "arcturusmon", "proximamon"],
+    ["imperialdramonfightermode", "omnimon", "imperialdramonpaladinmode"],
+  ];
 
   const ZONES = [
     { id: "file", name: "File Island", short: "File", unlock: true, bias: "data", wild: ["baby2", "rookie"], boss: "devimon", par: [6, 160], foes: ["baby", "baby2", "rookie"], minibosses: ["kuwagamon", "shellmon", "meramon", "ogremon"], natives: ["botamon", "agumon", "gabumon", "patamon", "piyomon", "tailmon", "palmon", "tentomon", "gomamon"] },
@@ -67,6 +109,8 @@
   let fight = null;
   let foeSprite = null;
   let foeToken = 0;
+  let charge = 0;
+  let daily = null;
 
   function uid() {
     return "p" + Math.random().toString(36).slice(2, 9);
@@ -99,12 +143,16 @@
       world: 1,
       weather: rollWeather(),
       alignment: { moral: 0, harmony: 0, wrath: 0 },
-      settings: { mute: true, numbers: "short", confirmPrestige: true, paused: false },
+      settings: { mute: true, numbers: "short", confirmPrestige: true, paused: false, autoRetry: true, autoSpecial: true },
       goals: {},
       stats: { wins: 0, losses: 0, recruits: 0, peak: 0, rift: 0, bestRift: 0 },
       trophies: {},
       claimed: {},
       scanV2: true,
+      perks: {},
+      crestSpent: 0,
+      hunt: null,
+      dailyDone: "",
       run: { best: 0, depth: 0, kills: 0, farm: false, train: 0 },
       lastSeen: Date.now(),
       rebootAt: Date.now() + 8 * 60 * 1000,
@@ -202,7 +250,7 @@
     state.stats = { ...base.stats, ...(state.stats || {}) };
     state.settings = { ...base.settings, ...(state.settings || {}) };
     state.zones = { ...base.zones, ...(state.zones || {}) };
-    ["goals", "trophies", "claimed", "guide", "scans", "buildings"].forEach((k) => { state[k] = state[k] || {}; });
+    ["perks", "goals", "trophies", "claimed", "guide", "scans", "buildings"].forEach((k) => { state[k] = state[k] || {}; });
     state.partners = (state.partners || []).filter(Boolean).map(normalizePartner);
     state.bank = (state.bank || []).filter(Boolean).map(normalizePartner);
     ZONES.forEach((z, i) => {
@@ -318,7 +366,7 @@
   }
 
   function teamPower() {
-    return livePartners().reduce((sum, p) => sum + partnerPower(p), 0) * Math.pow(TRAIN_GAIN, state.run.train) * (1 + built("arena") * 0.1) * (1 + state.kernel * 0.2);
+    return livePartners().reduce((sum, p) => sum + partnerPower(p), 0) * Math.pow(TRAIN_GAIN, state.run.train) * (1 + perk("might") * 0.15) * (1 + built("arena") * 0.1) * (1 + state.kernel * 0.2);
   }
 
   function markGuide(id) {
@@ -356,6 +404,10 @@
   }
 
   // Percent bonus to power and income: 0 at 100% scan, rising to 50 at 200%.
+  function scanGain(id) {
+    return Math.round(scanRate(id) * (1 + perk("scan") * 0.5));
+  }
+
   function convertBonus(scan) {
     return Math.round(Math.max(0, Math.min(100, scan - 100)) / 2) + built("scanner") * 2;
   }
@@ -418,7 +470,7 @@
       const id = host.getAttribute("data-sprite");
       if (!id || !window.DigimonAnimations) return null;
       try {
-        const sprite = await DigimonAnimations.create(host, id, { loop: host.getAttribute("data-loop") || "idle", facing: host.closest("#partner-stage") ? "right" : "left" });
+        const sprite = await DigimonAnimations.create(host, id, { loop: host.getAttribute("data-loop") || "idle", facing: "right" });
         if (token !== mountToken) { sprite.destroy(); return null; }
         const personality = host.getAttribute("data-personality");
         if (personality && sprite.setPersonality) sprite.setPersonality(personality);
@@ -566,14 +618,15 @@
     $("arena-hint").textContent = state.egg ? "" : "Tap your partner to gather Data";
     if ($("party-rail")) {
       const partners = livePartners();
-      document.body.classList.toggle("has-party", partners.length > 1);
-      $("party-rail").innerHTML = partners.slice(1).map((p) => `
-        <div class="party-chip" data-drawer="party" title="Open party">
-          <div class="sprite-box" data-sprite="${p.species}" data-personality="${p.personality}" data-loop="idle"></div>
-          <strong>${partnerName(p)}</strong><span>${tierName(tierOf(p))}</span>
+      document.body.classList.toggle("has-party", partners.length > 1 && !state.egg);
+      $("party-rail").innerHTML = state.egg ? "" : partners.slice(1).map((p, i) => `
+        <div class="party-chip ally ally-${i}" data-drawer="party" title="${partnerName(p)} · open party">
+          <div class="sprite-box" data-sprite="${p.species}" data-personality="${p.personality}" data-loop="battle_idle"></div>
         </div>`).join("");
     }
     const dockParty = document.querySelector('.dock [data-drawer="party"]');
+    const dockDaily = document.querySelector('.dock [data-act="daily"]');
+    if (dockDaily) dockDaily.classList.toggle("hint", !state.egg && state.dailyDone !== today());
     if (dockParty) dockParty.textContent = `Party ${livePartners().length}/${state.slots}`;
     if (state.egg) {
       $("stage-actions").innerHTML = `<button type="button" class="primary" id="command-hatch">Hatch Egg</button>`;
@@ -594,9 +647,9 @@
     const final = lead && !nextTier(lead);
     $("stage-actions").innerHTML = `
       <button type="button" class="primary" data-act="click">Attack</button>
-      <button type="button" data-act="evolve" class="${canEvolve(lead) ? "hint" : ""}" ${lead ? "" : "disabled"}>${final ? "Max form" : "Digivolve"}</button>
+      <button type="button" id="special-btn" data-act="special" title="${lead ? specialName(lead) : ""}">Special</button>
+      <button type="button" data-act="evolve" class="${canEvolve(lead) ? "hint" : ""}" ${lead ? "" : "disabled"}>${final ? (lead && fusionsFor(lead).length ? "DNA" : "Max form") : "Digivolve"}</button>
       <button type="button" data-act="reset-path" ${lead && resetTarget(lead) ? "" : "disabled"}>Path Reset</button>
-      <button type="button" data-act="buy-slot">Slot ${state.slots}/6</button>
       <button type="button" data-act="burst" title="Spend 8 Energy for 2.5x Data and 1.5x damage for 15s" ${state.energy >= 8 ? "" : "disabled"}>Burst</button>
     `;
   }
@@ -717,6 +770,7 @@
       const items = [...found, ...all.filter((id) => !state.guide[id]).slice(0, Math.max(0, 80 - found.length))];
       $("side-body").innerHTML = `<p class="muted small">Discovered ${found.length} of ${all.length}. Every 10 discoveries add 5% Data income, up to 100%.</p>
         <p class="muted small">Each encounter adds scan data: Baby 5%, Rookie 4%, Champion 3%, Ultimate 2%, Mega 1%. Convert from 100%. Waiting up to 200% gives up to +50% power and income.</p>
+        <p class="muted small">Boss wins give 10x scan data, rematches 4x. Hunt sends your team after one Digimon.</p>
         <div class="guide-grid">${items.map((id) => {
           if (!state.guide[id]) return `<div class="guide-item unknown">??????<br>0%</div>`;
           const spec = catalog.species[id];
@@ -724,7 +778,8 @@
           return `<div class="guide-item ${scan >= 100 ? "ready" : ""}">${portrait(id)}<strong>${spec.name}</strong>
             <span class="scan-bar"><i style="width:${Math.min(100, scan)}%"></i><b style="width:${Math.max(0, scan - 100)}%"></b></span>
             <span>${scan}% scan</span>
-            ${scan >= 100 ? `<button type="button" data-convert="${id}" ${state.egg ? "disabled" : ""}>Convert${convertBonus(scan) ? ` +${convertBonus(scan)}%` : ""}</button>` : ""}</div>`;
+            ${scan >= 100 ? `<button type="button" data-convert="${id}" ${state.egg ? "disabled" : ""}>Convert${convertBonus(scan) ? ` +${convertBonus(scan)}%` : ""}</button>` : ""}
+            ${!state.egg && scan < SCAN_MAX && huntSpot(id) ? `<button type="button" class="hunt-btn" data-hunt="${id}">${state.hunt === id ? "Stop hunt" : "Hunt"}</button>` : ""}</div>`;
         }).join("")}</div>`;
     } else if (activeTab === "build") {
       $("side-body").innerHTML = BUILDINGS.map((b) => {
@@ -750,7 +805,7 @@
         <p>Kernel ${state.kernel} <span class="muted">(+50% Data, +20% power each)</span></p>
         <p class="muted small">Trades your Crests and generations for Kernel. Requires generation 3 and the Kernel Depths boss defeated in this run.</p>
         <button type="button" data-act="world-reset" ${canWorldReset() ? "" : "disabled"}>${canWorldReset() ? `World Reset for +${state.generation} Kernel` : "World Reset locked"}</button>
-      </div>`;
+      </div>${shopHtml()}`;
     }
   }
 
@@ -844,7 +899,7 @@
     livePartners().forEach((p) => addSync(p, 0.05 * (1 + built("hatchery") * 0.15)));
     if (combo >= 5) state.goals.combo = true;
     if (sprites[0] && !evolving) sprites[0].play("attack");
-    if (!evolving) hitFoe(teamPower() * 0.25 * damageMult(), false);
+    if (!evolving) if (fight) { charge = Math.min(1, charge + 0.01); hitFoe(fight.dps * 0.25 * damageMult(), "tap"); }
     refreshCombatUi();
     renderResources();
   }
@@ -865,7 +920,8 @@
     if (!lead || evolving) return;
     const tier = nextTier(lead);
     if (!tier) {
-      openModal("Final form", `<p>${partnerName(lead)} has reached the end of its line. Some Megas can go further into a Mega+ form. Use Path Reset to explore another branch, or raise another partner.</p>`);
+      const dna = fusionHtml(lead);
+      openModal(dna ? "DNA digivolution" : "Final form", dna || `<p>${partnerName(lead)} has reached the end of its line. Some Megas can go further into a Mega+ form or fuse with another Digimon. Use Path Reset to explore another branch, or raise another partner.</p>`);
       return;
     }
     const checks = gateChecks(lead);
@@ -896,6 +952,7 @@
       <p class="muted small">To reach ${tierName(tier)}:</p>
       <ul class="checks">${checks.map((c) => `<li class="${c.ok ? "ok" : ""}"><span>${c.ok ? "✓" : "○"} ${c.label}</span><span>${c.have}</span></li>`).join("")}</ul>
       <div class="evo-list">${list}</div>
+      ${fusionHtml(lead)}
       ${hidden ? `<p class="muted evo-note">Digimon you have never met stay hidden until you digivolve into them or find them in the wild.</p>` : ""}
       ${tip ? `<p class="muted evo-note">Care mistakes come from lost fights and from staying where Virus is above 60.</p>` : ""}`);
   }
@@ -914,7 +971,7 @@
     const discovered = !hasEncountered(to);
     const fromName = partnerName(lead);
     closeModal();
-    lead.path = [...(lead.path || []), { species: lead.species, stage: lead.stage }];
+    lead.path = [...(lead.path || []), { species: lead.species, stage: lead.stage, ultra: !!lead.ultra }];
     lead.species = spec.id;
     lead.stage = spec.stage;
     lead.attribute = spec.attribute;
@@ -953,8 +1010,13 @@
     const to = resetTarget(p);
     if (!to) return false;
     const spec = catalog.species[to];
+    const last = (p.path || [])[(p.path || []).length - 1];
     p.path = (p.path || []).slice(0, -1);
-    p.ultra = !!(p.ultra && p.path.length && catalog.species[p.path[p.path.length - 1].species].stage === "mega");
+    p.ultra = last && last.ultra !== undefined ? last.ultra : !!(p.ultra && p.path.length && catalog.species[p.path[p.path.length - 1].species].stage === "mega");
+    if (last && last.mate) {
+      p.talent = Math.max(0, (p.talent || 0) - 20);
+      state.bank.push(normalizePartner(last.mate));
+    }
     p.species = spec.id;
     p.stage = spec.stage;
     p.attribute = spec.attribute;
@@ -997,7 +1059,7 @@
     };
     openModal("Convert", `<p class="muted small">Face Digimon to gather scan data. Convert at 100%, or keep going to 200% for up to +50% power and income. Converting uses all of that Digimon's scan data.</p>
       ${ready.length ? `<div class="evo-list">${ready.map(row).join("")}</div>` : `<p>No Digimon is at 100% yet.</p>`}
-      ${near.length ? `<ul class="checks near">${near.map((id) => `<li><span>${catalog.species[id].name}</span><span>${Math.floor(state.scans[id])}%</span></li>`).join("")}</ul>` : ""}
+      ${near.length ? `<ul class="checks near">${near.map((id) => `<li><span>${catalog.species[id].name}</span><span>${Math.floor(state.scans[id])}% ${!state.egg && huntSpot(id) ? `<button type="button" class="hunt-btn" data-hunt="${id}">Hunt</button>` : ""}</span></li>`).join("")}</ul>` : ""}
       <p><button type="button" data-drawer="guide">Open Guide</button></p>`);
   }
 
@@ -1049,7 +1111,7 @@
     const chance = tired ? 0 : Math.min(0.6, 0.3 + state.alignment[kind] * 0.01);
     if (lead && Math.random() < chance) {
       state.talkAt = now + 60000;
-      const got = addScan(id, scanRate(id) * 3);
+      const got = addScan(id, scanGain(id) * 3);
       openModal("Friendly chat", `<div class="mon-head">${portrait(id)}<p>${catalog.species[id].name} shared its data. +${got}% scan, now ${Math.floor(state.scans[id])}%.</p></div>
         ${state.scans[id] >= 100 ? `<button type="button" class="primary" data-convert="${id}">Convert</button>` : ""}`);
       saveNow();
@@ -1120,26 +1182,69 @@
     return info.level === LEVELS - 1 ? info.zone.boss : info.zone.minibosses[info.level];
   }
 
-  function foeAt(depth) {
+  function isFinal(depth) {
+    const info = depthInfo(depth);
+    return !info.rift && info.level === LEVELS - 1;
+  }
+
+  function killsNeeded() {
+    return KILLS - perk("shortcut");
+  }
+
+  function bossTime() {
+    return BOSS_TIME + perk("clock") * 5;
+  }
+
+  function mechAt(depth) {
+    if (depth === 0) return null;
+    return MECHS[(depth - 1) % MECHS.length];
+  }
+
+  function bossHp(depth) {
+    const mech = mechAt(depth);
+    return parPower(depth) * BOSS_TIME * (isFinal(depth) ? 1.25 : 1) * (mech ? mech.hp : 1);
+  }
+
+  function bossNeed(depth) {
+    return (bossHp(depth) / bossTime()) * (mechAt(depth) ? 1.15 : 1);
+  }
+
+  function foeStage(depth) {
     const info = depthInfo(depth);
     const stages = info.rift ? ["mega"] : info.zone.foes;
-    const stage = stages[Math.min(stages.length - 1, Math.floor((info.level / LEVELS) * stages.length))];
+    return stages[Math.min(stages.length - 1, Math.floor((info.level / LEVELS) * stages.length))];
+  }
+
+  // Each level has a small fixed group, so repeat encounters build up scan data.
+  function levelPool(depth) {
+    const info = depthInfo(depth);
+    const stage = foeStage(depth);
+    const key = info.zi + stage;
+    if (!zonePools[key]) {
+      const natives = info.zone.natives.map((id) => catalog.resolve(id)).filter((id) => id && catalog.species[id].stage === stage);
+      const extra = catalog.byStage[stage].filter((s, i) => i % 6 === info.zi).map((s) => s.id);
+      zonePools[key] = [...new Set([...natives, ...extra])];
+    }
+    const pool = zonePools[key];
+    return Array.from({ length: Math.min(4, pool.length) }, (_, i) => pool[(info.level * 3 + i) % pool.length]);
+  }
+
+  function huntSpot(id) {
+    for (let d = Math.min(state.run.best, 60); d >= 0; d -= 1) if (levelPool(d).includes(id)) return { depth: d, boss: false };
+    for (let d = Math.min(state.run.best - 1, 60); d >= 0; d -= 1) if (bossAt(d) === id) return { depth: d, boss: true };
+    return null;
+  }
+
+  function foeAt(depth) {
+    const pool = levelPool(depth);
+    if (state.hunt && pool.includes(state.hunt) && Math.random() < 0.7) return state.hunt;
+    const stage = foeStage(depth);
     const lead = livePartners()[0];
     if (lead && Math.random() < 0.15) {
       const near = catalog.branchesFor(lead.species).filter((id) => catalog.species[id].stage === stage);
       if (near.length) return near[Math.floor(Math.random() * near.length)];
     }
-    const key = info.zi + stage;
-    if (!zonePools[key]) {
-      const all = catalog.byStage[stage];
-      const natives = info.zone.natives.map((id) => catalog.resolve(id)).filter((id) => id && catalog.species[id].stage === stage);
-      const extra = all.filter((s, i) => i % 6 === info.zi).map((s) => s.id);
-      zonePools[key] = [...new Set([...natives, ...extra])];
-    }
-    // Each level has a small fixed group, so repeat encounters build up scan data.
-    const pool = zonePools[key];
-    const size = Math.min(4, pool.length);
-    return pool[((info.level * 3) + Math.floor(Math.random() * size)) % pool.length];
+    return pool[Math.floor(Math.random() * pool.length)];
   }
 
   function levelsCleared() {
@@ -1188,30 +1293,84 @@
     if (host) host.innerHTML = "";
   }
 
+  function advantage(att, def) {
+    if (BEATS[att] === def) return 1.5;
+    if (BEATS[def] === att) return 0.75;
+    return 1;
+  }
+
+  // Team damage per second against one enemy, after attributes and daily rules.
+  function powerVs(id, rule) {
+    const def = catalog.species[id].attribute;
+    const team = livePartners();
+    const raw = team.reduce((sum, p) => sum + partnerPower(p), 0);
+    if (!raw) return 0;
+    const adj = team.reduce((sum, p) => sum + partnerPower(p) * advantage(p.attribute, def) * (rule && rule.attr === p.attribute ? 2 : 1), 0);
+    return teamPower() * (adj / raw);
+  }
+
+  function goDepth(depth) {
+    const run = state.run;
+    run.depth = depth;
+    const info = depthInfo(depth);
+    if (state.zoneId !== info.zone.id) {
+      state.zoneId = info.zone.id;
+      livePartners().forEach((p) => { p.zoneId = info.zone.id; });
+      renderMap();
+    }
+  }
+
+  function leaveModes() {
+    state.run.rematch = false;
+    state.run.auto = false;
+    daily = null;
+  }
+
   function spawnFoe() {
     clearFoe();
     if (state.egg || !livePartners().length) return;
     const run = state.run;
-    const boss = run.kills >= KILLS && !run.farm && run.depth === run.best;
-    const info = depthInfo(run.depth);
-    const final = boss && !info.rift && info.level === LEVELS - 1;
-    const hp = parPower(run.depth) * (boss ? BOSS_TIME * (final ? 1.25 : 1) : FOE_SECONDS * (0.85 + run.kills % KILLS * 0.075));
-    // An abandoned encounter comes back without paying scan data twice.
-    const slotKey = run.depth + (boss ? "b" : "f");
-    run.pending = run.pending || {};
-    const held = run.pending[slotKey];
-    const foeId = held && catalog.species[held] ? held : boss ? bossAt(run.depth) : foeAt(run.depth);
-    const gained = held ? 0 : addScan(foeId, scanRate(foeId));
-    run.pending[slotKey] = foeId;
-    if (!held) DigiSave.save(state);
-    fight = { id: foeId, slotKey, gained, boss, final, hp, max: hp, time: 0, limit: boss ? BOSS_TIME : FOE_TIME, swing: 0.6, dead: 0 };
-    const host = $("foe-sprite");
+    let f;
+    if (daily) {
+      const boss = daily.wave >= 3;
+      const id = boss ? daily.boss : daily.foes[daily.wave];
+      const hp = daily.power * (boss ? BOSS_TIME * 0.9 : FOE_SECONDS);
+      f = { id, boss, daily: true, mech: boss ? daily.mech : null, hp, limit: boss ? bossTime() : FOE_TIME, gained: addScan(id, scanGain(id)) };
+    } else {
+      const rematch = !!run.rematch && run.depth < run.best;
+      const boss = rematch || (run.kills >= killsNeeded() && !run.farm && run.depth === run.best);
+      // An abandoned encounter comes back without paying scan data twice.
+      const slotKey = run.depth + (boss ? "b" : "f");
+      run.pending = run.pending || {};
+      run.rare = run.rare || {};
+      const held = catalog.species[run.pending[slotKey]] ? run.pending[slotKey] : null;
+      const id = held || (boss ? bossAt(run.depth) : foeAt(run.depth));
+      let rare = held ? run.rare[slotKey] || null : null;
+      if (!held && !boss && Math.random() < 0.04 + perk("luck") * 0.02) rare = Math.random() < 0.5 ? "gold" : "glitch";
+      const gained = held ? 0 : addScan(id, scanGain(id));
+      run.pending[slotKey] = id;
+      if (rare) run.rare[slotKey] = rare;
+      if (!held) DigiSave.save(state);
+      const hp = boss ? bossHp(run.depth) : parPower(run.depth) * FOE_SECONDS * (0.85 + (run.kills % KILLS) * 0.075) * (rare ? 1.5 : 1);
+      f = { id, slotKey, gained, boss, rematch, rare, final: boss && !rematch && isFinal(run.depth), mech: boss ? mechAt(run.depth) : null, hp, limit: boss ? bossTime() : FOE_TIME };
+      if (rare && !held) toast(rare === "gold" ? `A golden ${catalog.species[id].name} appeared!` : `A glitched ${catalog.species[id].name} appeared!`);
+    }
+    fight = { ...f, max: f.hp, time: 0, swing: 0.6, dead: 0, shield: 0, shieldMax: 0, phase: 0, broken: 0, dps: powerVs(f.id, f.daily ? daily.rule : null) };
+    const el = $("foe");
+    el.classList.toggle("boss", f.boss);
+    el.classList.toggle("gold", f.rare === "gold");
+    el.classList.toggle("glitch", f.rare === "glitch");
+    el.classList.remove("down", "shielded");
+    const prefix = f.boss ? "Boss · " : f.rare === "gold" ? "Golden " : f.rare === "glitch" ? "Glitched " : "";
+    $("foe-name").textContent = prefix + catalog.species[f.id].name;
+    const lead = livePartners()[0];
+    const adv = advantage(lead.attribute, catalog.species[f.id].attribute);
+    const tag = $("foe-attr");
+    tag.textContent = catalog.species[f.id].attribute + (adv > 1 ? " · Weak to you" : adv < 1 ? " · Resists you" : "");
+    tag.className = adv > 1 ? "good" : adv < 1 ? "bad" : "";
     const token = foeToken;
-    $("foe").classList.toggle("boss", boss);
-    $("foe").classList.remove("down");
-    $("foe-name").textContent = (boss ? "Boss · " : "") + catalog.species[fight.id].name;
     if (window.DigimonAnimations) {
-      DigimonAnimations.create(host, fight.id, { loop: "battle_idle", facing: "left" }).then((s) => {
+      DigimonAnimations.create($("foe-sprite"), f.id, { loop: "battle_idle", facing: "left" }).then((s) => {
         if (token !== foeToken) s.destroy();
         else foeSprite = s;
       }).catch(() => {});
@@ -1219,45 +1378,103 @@
     refreshCombatUi();
   }
 
-  function hitFoe(amount, big) {
-    if (!fight || fight.dead) return;
-    fight.hp = Math.max(0, fight.hp - amount);
-    floatGain(fmt(amount), big ? "hit big" : "hit");
+  function hitFoe(amount, kind) {
+    const f = fight;
+    if (!f || f.dead) return;
+    if (f.broken > 0) amount *= 1.5;
+    if (f.mech && f.mech.id === "regen" && kind === "special") f.sealed = 6;
+    if (f.shield > 0) {
+      const mult = kind === "special" ? 3 : kind === "tap" ? 2 : 0.5;
+      const dealt = amount * mult;
+      const used = Math.min(f.shield, dealt);
+      f.shield -= used;
+      amount = (dealt - used) / mult;
+      if (f.shield <= 0) {
+        f.broken = 5;
+        floatGain("Shield break!", "call");
+      }
+    }
+    f.hp = Math.max(0, f.hp - amount);
+    if (amount > 0) floatGain(fmt(amount), kind === "special" || kind === "crit" ? "hit big" : "hit");
     const el = $("foe");
     el.classList.remove("struck");
     void el.offsetWidth;
     el.classList.add("struck");
-    if (fight.hp <= 0) winFight();
+    if (f.hp <= 0) winFight();
+  }
+
+  function mechTick(f, dt) {
+    if (!f.mech) return;
+    f.broken = Math.max(0, f.broken - dt);
+    f.sealed = Math.max(0, (f.sealed || 0) - dt);
+    const pct = f.hp / f.max;
+    if (f.mech.id === "shield" && ((f.phase === 0 && pct < 0.7) || (f.phase === 1 && pct < 0.35))) {
+      f.phase += 1;
+      f.shield = f.shieldMax = f.max * 0.12;
+      floatGain("Shield up!", "call");
+    } else if (f.mech.id === "regen" && !f.sealed) {
+      f.hp = Math.min(f.max, f.hp + f.max * 0.008 * dt);
+    } else if (f.mech.id === "enrage" && pct < 0.5) {
+      if (!f.phase) { f.phase = 1; floatGain("Enraged!", "call"); }
+      f.time += dt;
+    }
+  }
+
+  function endEncounter(f) {
+    if (!f.slotKey) return;
+    delete state.run.pending[f.slotKey];
+    if (state.run.rare) delete state.run.rare[f.slotKey];
   }
 
   function winFight() {
     const run = state.run;
     const f = fight;
     f.dead = 0.9;
-    delete run.pending[f.slotKey];
+    endEncounter(f);
     $("foe").classList.add("down");
     if (foeSprite) foeSprite.play("ko");
     const rate = Math.max(1, dataRate());
     const behind = Math.max(0.2, 1 - (run.best - run.depth) * 0.15);
-    const data = rate * (f.boss ? 60 : 3 * behind);
-    const code = Math.max(0.5, codeRate()) * (f.boss ? 60 : 3 * behind);
+    let secs = f.boss ? (f.rematch ? 10 * behind : 60) : 3 * behind;
+    if (f.rare === "gold") secs = 60;
+    const data = rate * secs;
+    const code = Math.max(0.5, codeRate()) * secs;
     state.data += data;
     state.code += code;
     state.stats.wins += 1;
     if (state.weather.id === "virus-energy") state.energy = Math.min(99, state.energy + 1);
     const z = state.zones[state.zoneId];
     z.virus = Math.max(0, z.virus - (f.boss ? 10 : 0.3));
-    livePartners().forEach((p) => { p.wins += 1; addSync(p, f.boss ? 3 : 0.15); });
+    livePartners().forEach((p) => { p.wins += 1; addSync(p, f.boss && !f.rematch ? 3 : 0.15); });
     floatGain("+" + fmt(data), "loot");
+    if (f.rare === "glitch") {
+      const got = addScan(f.id, scanGain(f.id) * 5);
+      toast(`Glitch data recovered: +${got}% ${catalog.species[f.id].name} scan.`);
+    }
+    if (f.rare === "gold") toast(`Golden ${catalog.species[f.id].name} dropped ${fmt(data)} Data!`);
+    if (f.boss) addScan(f.id, scanGain(f.id) * (f.rematch || f.daily ? 4 : 10));
+    checkHunt();
+    if (f.daily) {
+      if (f.boss) finishDaily();
+      else daily.wave += 1;
+      return;
+    }
     if (!f.boss) {
-      if (run.depth === run.best && run.kills < KILLS) run.kills += 1;
+      if (run.depth === run.best && run.kills < killsNeeded()) run.kills += 1;
       return;
     }
     markGuide(f.id);
+    if (f.rematch) {
+      run.rematch = !!(state.hunt === f.id);
+      toast(`Rematch won! ${catalog.species[f.id].name} scan is ${Math.floor(state.scans[f.id] || 0)}%.`);
+      saveNow();
+      return;
+    }
     const info = depthInfo(run.depth);
     run.best += 1;
     run.kills = 0;
     run.farm = false;
+    run.auto = false;
     if (info.rift) {
       state.stats.rift = run.best - ZONES.length * LEVELS;
       state.stats.bestRift = Math.max(state.stats.bestRift, state.stats.rift);
@@ -1277,27 +1494,37 @@
     const run = state.run;
     const f = fight;
     state.stats.losses += 1;
-    delete run.pending[f.slotKey];
+    endEncounter(f);
+    if (sprites[0]) sprites[0].play("defeat");
+    const name = catalog.species[f.id].name;
+    if (f.daily) {
+      daily = null;
+      toast("The Daily Rift pushed you out. Try again any time today.");
+      spawnFoe();
+      return;
+    }
+    if (f.rare) {
+      toast(`${name} escaped.`);
+      spawnFoe();
+      return;
+    }
     const now = Date.now();
     if (now >= (state.mistakeAt || 0)) {
       state.mistakeAt = now + 30000;
       livePartners().forEach((p) => { p.mistakes += 1; });
     }
-    if (sprites[0]) sprites[0].play("defeat");
-    if (f.boss) {
-      run.farm = true;
-      toast(`${catalog.species[f.id].name} held out. Your team will farm this level. Train up, then challenge again.`);
+    if (f.rematch) {
+      run.rematch = false;
+      toast(`${name} won the rematch.`);
     } else {
-      const info = depthInfo(run.depth);
       run.farm = true;
-      if (run.depth > 0) {
-        run.depth -= 1;
-        const back = depthInfo(run.depth);
-        if (back.zi !== info.zi) {
-          state.zoneId = back.zone.id;
-          livePartners().forEach((p) => { p.zoneId = back.zone.id; });
-          renderMap();
-        }
+      run.auto = !state.hunt;
+      run.retryAt = teamPower() * 1.15;
+      if (f.boss) {
+        toast(`${name} held out. Farming until your team is stronger.`);
+      } else if (run.depth > 0) {
+        if (state.hunt) state.hunt = null;
+        goDepth(run.depth - 1);
         toast(`Too strong! Falling back to farm ${depthName(run.depth)}.`);
       } else {
         toast("That one got away. Train to hit harder.");
@@ -1306,70 +1533,218 @@
     spawnFoe();
   }
 
+  function maybeRetry() {
+    const run = state.run;
+    if (!run.auto || !state.settings.autoRetry || state.hunt || daily) return;
+    const need = bossNeed(run.best);
+    const have = powerVs(bossAt(run.best));
+    if (have >= need || teamPower() >= (run.retryAt || Infinity) * 1.1) {
+      goDepth(run.best);
+      run.farm = false;
+      run.auto = false;
+      toast("Your team is stronger and pushes on again.");
+    }
+  }
+
   function combatTick(dt) {
     if (state.egg || evolving) return;
     if (!fight) { spawnFoe(); return; }
-    if (fight.dead) {
-      fight.dead -= dt;
-      if (fight.dead <= 0) spawnFoe();
+    const f = fight;
+    if (f.dead) {
+      f.dead -= dt;
+      if (f.dead <= 0) {
+        maybeRetry();
+        spawnFoe();
+      }
       return;
     }
     // Hold the boss clock while a menu covers the fight.
     const covered = !$("modal").classList.contains("hidden");
-    if (covered && fight.boss) return;
-    fight.time += dt;
-    fight.swing += dt;
-    if (fight.swing >= 1) {
-      fight.swing -= 1;
+    if (covered && f.boss) return;
+    f.time += dt;
+    f.swing += dt;
+    mechTick(f, dt);
+    charge = Math.min(1, charge + dt / (12 - perk("charge") * 1.5));
+    if (charge >= 1 && state.settings.autoSpecial && !(f.shield <= 0 && f.mech && f.mech.id === "shield" && f.phase === 0 && f.hp / f.max < 0.8)) useSpecial();
+    if (f.swing >= 1 && !f.dead) {
+      f.swing -= 1;
+      f.dps = powerVs(f.id, f.daily && daily ? daily.rule : null);
       const crit = Math.random() < 0.1 + 0.1 * Math.min(3, livePartners().filter((p) => p.job === "scout").length);
-      const dmg = teamPower() * damageMult() * (0.9 + Math.random() * 0.2) * (crit ? 1.8 : 0.91);
-      if (sprites[0] && !covered) sprites[0].play(crit ? "special" : "attack");
-      if (foeSprite && !covered && Math.random() < 0.35) foeSprite.play("attack");
-      hitFoe(dmg, crit);
+      const dmg = f.dps * damageMult() * (0.9 + Math.random() * 0.2) * (crit ? 1.8 : 0.91);
+      if (!covered) {
+        if (sprites[0]) sprites[0].play("attack");
+        sprites.slice(1).forEach((s, i) => setTimeout(() => { if (sprites.includes(s)) s.play("attack"); }, 120 + i * 110));
+        if (foeSprite && Math.random() < 0.35) foeSprite.play("attack");
+      }
+      hitFoe(dmg, crit ? "crit" : "hit");
     }
-    if (fight && !fight.dead && fight.time >= fight.limit) loseFight();
+    if (fight === f && !f.dead && f.time >= f.limit) loseFight();
+    refreshCombatUi();
+  }
+
+  function specialName(p) {
+    const list = SPECIALS[p.attribute] || SPECIALS.Free;
+    let h = 0;
+    for (const ch of p.species) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    return list[h % list.length];
+  }
+
+  function useSpecial() {
+    const lead = livePartners()[0];
+    if (!lead || !fight || fight.dead || evolving) return;
+    if (charge < 1) return toast(`${specialName(lead)} is still charging.`);
+    charge = 0;
+    sprites.forEach((s) => s.play("special"));
+    floatGain(specialName(lead) + "!", "call special");
+    const rule = fight.daily && daily ? daily.rule : null;
+    hitFoe(fight.dps * damageMult() * (rule && rule.special ? 10 : 5), "special");
     refreshCombatUi();
   }
 
   function pushOn() {
     const run = state.run;
     if (state.egg) return;
+    if (daily) {
+      daily = null;
+      toast("Left the Daily Rift.");
+      spawnFoe();
+      return;
+    }
     if (fight && fight.boss && !fight.dead) {
-      run.farm = true;
+      if (!fight.rematch) run.farm = true;
+      run.rematch = false;
+      run.auto = false;
+      if (state.hunt === fight.id) state.hunt = null;
       toast("Retreated to farm this level.");
       spawnFoe();
       return;
     }
     if (run.depth < run.best) {
-      run.depth = run.best;
-      run.farm = false;
-      const info = depthInfo(run.depth);
-      state.zoneId = info.zone.id;
-      livePartners().forEach((p) => { p.zoneId = info.zone.id; });
-      renderMap();
+      run.rematch = true;
       spawnFoe();
       return;
     }
-    if (run.kills < KILLS) {
+    if (run.kills < killsNeeded()) {
       run.farm = false;
-      toast(`Defeat ${KILLS - run.kills} more to face ${catalog.species[bossAt(run.depth)].name}.`);
+      toast(`Defeat ${killsNeeded() - run.kills} more to face ${catalog.species[bossAt(run.depth)].name}.`);
       refreshCombatUi();
       return;
     }
     if (run.farm) {
       run.farm = false;
+      run.auto = false;
+      state.hunt = null;
       spawnFoe();
     }
   }
 
+  function toFront() {
+    leaveModes();
+    state.hunt = null;
+    state.run.farm = false;
+    goDepth(state.run.best);
+    spawnFoe();
+  }
+
   function stepLevel(dir) {
     const run = state.run;
+    if (daily) return;
     const info = depthInfo(run.depth);
     const next = Math.max(info.zi * LEVELS, Math.min(maxDepthIn(info.zi), run.depth + dir));
     if (next === run.depth) return;
+    leaveModes();
+    state.hunt = null;
     run.depth = next;
     run.farm = next < run.best;
     spawnFoe();
+  }
+
+  function hunt(id) {
+    if (state.egg) return;
+    if (state.hunt === id) {
+      state.hunt = null;
+      state.run.rematch = false;
+      toast("Stopped hunting.");
+      renderSide();
+      spawnFoe();
+      return;
+    }
+    const spot = huntSpot(id);
+    if (!spot) return toast(`${catalog.species[id].name} doesn't roam any level you've reached.`);
+    if ((state.scans[id] || 0) >= SCAN_MAX) return toast("That scan is already full.");
+    leaveModes();
+    state.hunt = id;
+    state.huntGoal = (state.scans[id] || 0) >= 100 ? SCAN_MAX : 100;
+    goDepth(spot.depth);
+    state.run.farm = true;
+    state.run.rematch = spot.boss;
+    setDrawer(false);
+    closeModal();
+    toast(`Hunting ${catalog.species[id].name} in ${depthName(spot.depth)} until ${state.huntGoal}%.`);
+    spawnFoe();
+  }
+
+  function checkHunt() {
+    if (!state.hunt || (state.scans[state.hunt] || 0) < (state.huntGoal || 100)) return;
+    const name = catalog.species[state.hunt].name;
+    state.hunt = null;
+    state.run.rematch = false;
+    toast(`Hunt complete: ${name} is at ${state.huntGoal || 100}% scan.`);
+  }
+
+  // ---- Daily Rift ----
+  function today() {
+    const d = new Date();
+    return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  }
+
+  function dailyPlan() {
+    const key = today();
+    let h = 7;
+    for (const ch of key) h = (h * 131 + ch.charCodeAt(0)) >>> 0;
+    const depth = Math.max(0, state.run.best);
+    const stage = foeStage(depth);
+    const pool = catalog.byStage[stage];
+    const bossPool = catalog.byStage[LINE[Math.min(5, LINE.indexOf(stage) + 1)]];
+    const pick = (list, n) => list[(h + n * 7919) % list.length].id;
+    return { key, rule: DAILY_RULES[h % DAILY_RULES.length], mech: MECHS[(h >>> 3) % MECHS.length], foes: [1, 2, 3].map((n) => pick(pool, n)), boss: pick(bossPool, 4) };
+  }
+
+  function openDaily() {
+    if (state.egg) return toast("Hatch your egg first.");
+    const plan = dailyPlan();
+    const done = state.dailyDone === plan.key;
+    openModal("Daily Rift", `<div class="evo-reveal">
+      <div class="evo-reveal-art" data-portrait="${plan.boss}" data-fit="center" aria-hidden="true"></div>
+      <h3>${plan.rule.name}</h3>
+      <p>${plan.rule.info}</p>
+      <p class="muted small">Three fights, then ${catalog.species[plan.boss].name} (${plan.mech.name}).</p>
+      <p class="muted small">Reward: 2 Legacy Crests, 10 minutes of Data, and +5 aptitude for your team.</p>
+      ${done ? `<p class="good">Cleared today. A new Rift opens tomorrow.</p>` : `<button type="button" class="primary" data-act="daily-go">Enter</button>`}
+    </div>`);
+  }
+
+  function startDaily() {
+    const plan = dailyPlan();
+    if (state.dailyDone === plan.key || state.egg) return;
+    leaveModes();
+    state.hunt = null;
+    daily = { ...plan, wave: 0, power: teamPower() };
+    closeModal();
+    setDrawer(false);
+    spawnFoe();
+  }
+
+  function finishDaily() {
+    state.dailyDone = daily.key;
+    daily = null;
+    const data = Math.max(100, dataRate() * 600);
+    state.crests += 2;
+    state.data += data;
+    livePartners().forEach((p) => { p.aptitude = Math.min(100, p.aptitude + 5); });
+    openModal("Daily Rift cleared!", `<p>+2 Legacy Crests, +${fmt(data)} Data, and +5 aptitude for your team.</p><button type="button" class="primary" data-drawer="prestige">Visit the Crest shop</button>`);
+    saveNow();
+    render();
   }
 
   function setText(el, text) {
@@ -1382,33 +1757,48 @@
     $("foe").classList.toggle("hidden", !on);
     $("track").classList.toggle("hidden", !on);
     if (!on) return;
+    const f = fight;
     const info = depthInfo(run.depth);
     const front = run.depth === run.best;
-    setText($("track-level"), info.rift ? depthName(run.depth) : `Level ${depthName(run.depth)}`);
-    const pips = [...$("track-pips").children];
-    pips.forEach((pip, i) => {
-      pip.classList.toggle("done", !front || i < run.kills);
-      pip.classList.toggle("now", front && i === run.kills && !(i === KILLS && run.farm));
+    const inDaily = !!daily;
+    const need = inDaily ? 3 : killsNeeded();
+    const have = inDaily ? daily.wave : run.kills;
+    setText($("track-level"), inDaily ? "Daily Rift" : info.rift ? depthName(run.depth) : `Level ${depthName(run.depth)}`);
+    [...$("track-pips").children].forEach((pip, i) => {
+      const isBoss = i === KILLS;
+      pip.classList.toggle("hidden", !isBoss && i >= need);
+      const cleared = !inDaily && !front;
+      pip.classList.toggle("done", cleared || (!isBoss && i < have));
+      pip.classList.toggle("now", isBoss ? f.boss : !cleared && i === have);
     });
     const power = teamPower();
-    const need = parPower(run.best) * (depthInfo(run.best).level === LEVELS - 1 && !depthInfo(run.best).rift ? 1.25 : 1);
-    setText($("track-info"), `${run.farm || !front ? "Farming · " : ""}Power ${fmt(power)} · Boss needs ~${fmt(need)}`);
-    $("track-prev").disabled = run.depth <= info.zi * LEVELS;
-    $("track-next").disabled = run.depth >= maxDepthIn(info.zi);
-    $("foe-fill").style.width = (fight.hp / fight.max) * 100 + "%";
-    setText($("foe-scan"), `Scan ${Math.floor(state.scans[fight.id] || 0)}%${fight.gained ? ` (+${fight.gained}%)` : ""}`);
-    $("foe-scan").classList.toggle("good", (state.scans[fight.id] || 0) >= 100);
+    const target = front ? run.best : run.depth;
+    const req = bossNeed(target);
+    let status = `${run.farm || !front ? "Farming · " : ""}Power ${fmt(power)} · Boss needs ~${fmt(req)}`;
+    if (inDaily) status = daily.rule.name;
+    else if (state.hunt) status = `Hunting ${catalog.species[state.hunt].name} · ${Math.floor(state.scans[state.hunt] || 0)}/${state.huntGoal || 100}%`;
+    setText($("track-info"), status);
+    $("track-prev").disabled = inDaily || run.depth <= info.zi * LEVELS;
+    $("track-next").disabled = inDaily || run.depth >= maxDepthIn(info.zi);
+    $("track-front").classList.toggle("hidden", inDaily || (front && !state.hunt));
+    $("foe-fill").style.width = (f.hp / f.max) * 100 + "%";
+    $("foe-shield").style.width = f.shieldMax ? (f.shield / f.shieldMax) * 100 + "%" : "0";
+    $("foe").classList.toggle("shielded", f.shield > 0);
+    setText($("foe-hp"), f.shield > 0 ? `Shield ${fmt(Math.ceil(f.shield))}` : `${fmt(Math.ceil(f.hp))} HP`);
+    const left = Math.max(0, Math.ceil(f.limit - f.time));
+    setText($("foe-time"), f.boss || f.time > 5 ? `${left}s` : "");
+    $("foe-clock").style.width = (1 - Math.min(1, f.time / f.limit)) * 100 + "%";
+    let mech = "";
+    if (f.mech) mech = f.broken > 0 ? "Broken! +50% damage" : f.sealed > 0 ? "Healing sealed" : f.mech.id === "enrage" && f.phase ? "Enraged: clock runs 2x" : `${f.mech.name}: ${f.mech.info}`;
+    setText($("foe-mech"), mech);
+    setText($("foe-scan"), `Scan ${Math.floor(state.scans[f.id] || 0)}%${f.gained ? ` (+${f.gained}%)` : ""}`);
+    $("foe-scan").classList.toggle("good", (state.scans[f.id] || 0) >= 100);
     const cb = $("convert-btn");
     if (cb) {
       const ready = readyScans().length;
       setText(cb, ready ? `Convert ${ready}` : "Convert");
       cb.classList.toggle("hint", ready > 0);
     }
-    setText($("foe-hp"), `${fmt(Math.ceil(fight.hp))} HP`);
-    const left = Math.max(0, Math.ceil(fight.limit - fight.time));
-    setText($("foe-time"), fight.boss || fight.time > 5 ? `${left}s` : "");
-    $("foe-clock").style.width = (1 - Math.min(1, fight.time / fight.limit)) * 100 + "%";
-
     const capped = run.train >= trainCap();
     const tb = $("train-btn");
     if (tb) {
@@ -1417,10 +1807,16 @@
     }
     const pb = $("push-btn");
     if (pb) {
-      const fighting = fight.boss && !fight.dead;
-      const label = fighting ? "Retreat" : !front ? "Push on" : run.kills >= KILLS && run.farm ? "Boss!" : `Boss ${run.kills}/${KILLS}`;
-      setText(pb, label);
-      pb.classList.toggle("hint", !fighting && (!front || (run.farm && run.kills >= KILLS)) && power >= need);
+      const fighting = f.boss && !f.dead;
+      const ready = front && run.kills >= need && run.farm;
+      setText(pb, inDaily ? "Leave" : fighting ? "Retreat" : !front ? "Rematch" : ready ? "Boss!" : `Boss ${Math.min(run.kills, need)}/${need}`);
+      pb.classList.toggle("hint", !fighting && ready && power >= req);
+    }
+    const sb = $("special-btn");
+    if (sb) {
+      sb.style.setProperty("--charge", Math.round(charge * 100) + "%");
+      sb.classList.toggle("ready", charge >= 1);
+      setText(sb, charge >= 1 ? "Special!" : `Special ${Math.floor(charge * 100)}%`);
     }
   }
 
@@ -1451,6 +1847,143 @@
     render();
   }
 
+  // ---- Crest shop, feeding, DNA, new game ----
+  function perk(id) {
+    return (state.perks && state.perks[id]) || 0;
+  }
+
+  function crestsFree() {
+    return Math.max(0, state.crests - (state.crestSpent || 0));
+  }
+
+  function perkCost(def) {
+    return def.cost * (perk(def.id) + 1);
+  }
+
+  function buyPerk(id) {
+    const def = PERKS.find((d) => d.id === id);
+    if (!def || perk(id) >= def.max) return;
+    const cost = perkCost(def);
+    if (crestsFree() < cost) return toast(`You need ${cost} Crests to spend.`);
+    state.crestSpent = (state.crestSpent || 0) + cost;
+    state.perks[id] = perk(id) + 1;
+    saveNow();
+    render();
+  }
+
+  function shopHtml() {
+    return `<h4 class="side-title">Crest shop · ${crestsFree()} to spend</h4>
+      <p class="muted small">Spending Crests keeps their income bonus. Upgrades last through every reset.</p>
+      ${PERKS.map((d) => {
+        const n = perk(d.id);
+        return `<div class="card"><h3>${d.name} · ${n}/${d.max}</h3><p class="muted small">${d.info}</p>
+          ${n >= d.max ? `<p class="muted">Maxed</p>` : `<button type="button" data-perk="${d.id}" ${crestsFree() >= perkCost(d) ? "" : "disabled"}>Buy · ${perkCost(d)} Crests</button>`}</div>`;
+      }).join("")}`;
+  }
+
+  function owned() {
+    return [...livePartners(), ...state.bank];
+  }
+
+  function dupeOf(id) {
+    return owned().find((p) => p.species === id) || owned().find((p) => (p.path || []).some((step) => step.species === id));
+  }
+
+  function feedGain(scan) {
+    return 10 + Math.round(convertBonus(scan) / 2);
+  }
+
+  function askConvert(id) {
+    const scan = state.scans[id] || 0;
+    if (scan < 100 || state.egg || !catalog.species[id]) return;
+    const dupe = dupeOf(id);
+    if (!dupe) return convert(id);
+    openModal(`Convert ${catalog.species[id].name}`, `<div class="mon-head">${portrait(id)}<p>You already have ${partnerName(dupe)}${dupe.species === id ? "" : `, which came from ${catalog.species[id].name}`}.</p></div>
+      <button type="button" class="choice evo-choice" data-feed="${id}"><span class="evo-copy"><strong>Feed to ${partnerName(dupe)}</strong><span class="muted">+${feedGain(scan)}% power and income, up to +150%</span></span></button>
+      <button type="button" class="choice evo-choice" data-keep="${id}"><span class="evo-copy"><strong>Keep as a new Digimon</strong><span class="muted">${convertBonus(scan) ? `+${convertBonus(scan)}% power and income` : "No bonus"}</span></span></button>`);
+  }
+
+  function feed(id) {
+    const scan = state.scans[id] || 0;
+    const dupe = dupeOf(id);
+    if (scan < 100 || !dupe || state.egg) return;
+    dupe.talent = Math.min(150, (dupe.talent || 0) + feedGain(scan));
+    state.scans[id] = 0;
+    state.stats.recruits += 1;
+    closeModal();
+    toast(`${partnerName(dupe)} absorbed the data. Bonus is now +${dupe.talent}%.`);
+    saveNow();
+    render();
+  }
+
+  function fusionsFor(p) {
+    return FUSIONS.filter(([a, b, to]) => catalog.species[to] && (a === p.species || b === p.species)).map(([a, b, to]) => {
+      const other = a === p.species ? b : a;
+      return { other, to, mate: owned().find((m) => m !== p && m.species === other) };
+    });
+  }
+
+  function fusionHtml(lead) {
+    const list = fusionsFor(lead);
+    if (!list.length) return "";
+    return `<p class="muted small">DNA digivolution fuses two Digimon you own into one. It costs no Data.</p><div class="evo-list">${list.map((fz, i) => {
+      const known = hasEncountered(fz.to);
+      const mateName = hasEncountered(fz.other) || fz.mate ? catalog.species[fz.other].name : "???";
+      return `<button type="button" class="choice evo-choice dna" data-fuse="${i}" ${fz.mate ? "" : "disabled"}>
+        ${known ? `<span class="evo-art" data-portrait="${fz.to}" data-fit="center" aria-hidden="true"></span>` : `<span class="evo-art" aria-hidden="true">?</span>`}
+        <span class="evo-copy"><strong>DNA: ${known ? catalog.species[fz.to].name : "???"}</strong><span class="req ${fz.mate ? "ok" : ""}">${fz.mate ? "✓" : "🔒"} Fuse with ${mateName}</span></span></button>`;
+    }).join("")}</div>`;
+  }
+
+  function fuse(index) {
+    const lead = livePartners()[0];
+    if (!lead || evolving) return;
+    const fz = fusionsFor(lead)[index];
+    if (!fz || !fz.mate) return;
+    const spec = catalog.species[fz.to];
+    const from = `${partnerName(lead)} and ${partnerName(fz.mate)}`;
+    state.partners = state.partners.filter((p) => p !== fz.mate);
+    state.bank = state.bank.filter((p) => p !== fz.mate);
+    lead.path = [...(lead.path || []), { species: lead.species, stage: lead.stage, ultra: !!lead.ultra, mate: fz.mate }];
+    lead.ultra = spec.stage === "mega" && lead.stage === "mega";
+    lead.species = spec.id;
+    lead.stage = spec.stage;
+    lead.attribute = spec.attribute;
+    lead.talent = Math.min(150, Math.max(lead.talent || 0, fz.mate.talent || 0) + 20);
+    lead.sync = Math.max(lead.sync, fz.mate.sync);
+    lead.aptitude = Math.min(100, Math.max(lead.aptitude, fz.mate.aptitude) + 5);
+    freshForm(lead);
+    state.stats.peak = Math.max(state.stats.peak, tierRank(tierOf(lead)));
+    markGuide(spec.id);
+    saveNow();
+    render();
+    if (sprites[0]) sprites[0].play("evolve_in");
+    openModal("DNA digivolution!", `<div class="evo-reveal">
+      <div class="evo-reveal-art" data-portrait="${spec.id}" data-fit="center" aria-hidden="true"></div>
+      <p>${from} fused into</p><h3>${spec.name}</h3>
+      <p class="muted">${tierName(tierOf(lead))} · ${spec.attribute} · +${lead.talent}% bonus</p></div>`);
+  }
+
+  function askNewGame() {
+    openModal("Start a new game?", `<p>This erases all progress in this browser, including your Digimon, discoveries, and Crests. Export your save first if you might want it back.</p>
+      <div class="row"><button type="button" data-act="close">Cancel</button><button type="button" class="danger" data-act="new-game-go">Erase and start over</button></div>`);
+  }
+
+  function newGame() {
+    const settings = { ...state.settings, paused: false };
+    state = defaultState();
+    state.settings = settings;
+    state.seenOpening = true;
+    daily = null;
+    charge = 0;
+    clearFoe();
+    closeModal();
+    setDrawer(false);
+    saveNow();
+    render();
+    toast("A new Digi-Egg is waiting.");
+  }
+
   function travel(id) {
     const idx = ZONES.findIndex((z) => z.id === id);
     if (idx < 0) return;
@@ -1460,6 +1993,8 @@
       return;
     }
     if (id !== state.zoneId || depthInfo(state.run.depth).zi !== idx) {
+      leaveModes();
+      state.hunt = null;
       state.run.depth = maxDepthIn(idx);
       state.run.farm = state.run.depth < state.run.best;
       clearFoe();
@@ -1539,8 +2074,11 @@
 
   function resetRun() {
     const owned = [...livePartners(), ...state.bank];
-    owned.forEach((p) => {
+    state.bank = [];
+    for (let i = 0; i < owned.length; i += 1) {
+      const p = owned[i];
       for (let n = 0; n < 10 && stepBack(p); n += 1) state.guide[p.species] = true;
+      owned.push(...state.bank.splice(0));
       if (LINE.indexOf(p.stage) > 0) {
         // No earlier form on record, so this partner is reborn as a new baby.
         const spec = catalog.species[catalog.starterEgg()];
@@ -1551,15 +2089,16 @@
       p.sync = Math.max(8, p.sync * 0.3);
       p.zoneId = "file";
       freshForm(p);
-    });
+    }
     const base = defaultState();
     Object.assign(state, {
       data: 0, code: 0, energy: 12, egg: true, started: false, partners: [], bank: owned,
-      zoneId: "file", zones: base.zones, buildings: {}, weather: base.weather, rebootAt: base.rebootAt, burstUntil: 0, run: base.run,
+      zoneId: "file", zones: base.zones, buildings: {}, weather: base.weather, rebootAt: base.rebootAt, burstUntil: 0, run: base.run, hunt: null,
       slots: Math.min(6, 1 + Math.floor(state.generation / 2)),
     });
     state.stats.peak = 0;
     state.stats.rift = 0;
+    daily = null;
     clearFoe();
     closeModal();
     setDrawer(false);
@@ -1589,6 +2128,7 @@
       state.world += 1;
       state.generation = 1;
       state.crests = 0;
+      state.crestSpent = 0;
       resetRun();
     };
   }
@@ -1677,11 +2217,17 @@
         <label><input type="checkbox" id="set-mute" ${state.settings.mute ? "checked" : ""}/> Mute</label><br>
         <label>Numbers <select id="set-num"><option value="short">Short</option><option value="scientific">Scientific</option></select></label><br>
         <label><input type="checkbox" id="set-prestige" ${state.settings.confirmPrestige ? "checked" : ""}/> Confirm prestige</label><br>
-        <label><input type="checkbox" id="set-pause" ${state.settings.paused ? "checked" : ""}/> Pause</label>
+        <label><input type="checkbox" id="set-pause" ${state.settings.paused ? "checked" : ""}/> Pause</label><br>
+        <label><input type="checkbox" id="set-retry" ${state.settings.autoRetry ? "checked" : ""}/> Auto-retry bosses</label><br>
+        <label><input type="checkbox" id="set-special" ${state.settings.autoSpecial ? "checked" : ""}/> Auto Special</label>
         <p><button type="button" id="export-save">Export save</button> <button type="button" id="import-save">Import save</button></p>
         <textarea id="save-box" style="width:100%;height:80px"></textarea>
+        <p class="muted small">Vaccine beats Virus, Virus beats Data, Data beats Vaccine.</p>
+        <button type="button" class="danger" data-act="new-game">New game</button>
       `);
       $("set-num").value = state.settings.numbers;
+      $("set-retry").onchange = (e) => { state.settings.autoRetry = e.target.checked; saveNow(); };
+      $("set-special").onchange = (e) => { state.settings.autoSpecial = e.target.checked; saveNow(); };
       $("set-mute").onchange = (e) => { state.settings.mute = e.target.checked; saveNow(); };
       $("set-num").onchange = (e) => { state.settings.numbers = e.target.value; saveNow(); };
       $("set-prestige").onchange = (e) => { state.settings.confirmPrestige = e.target.checked; saveNow(); };
@@ -1691,6 +2237,7 @@
         try {
           state = { ...defaultState(), scanV2: false, ...DigiSave.importSave($("save-box").value) };
           normalizeState();
+          daily = null;
           clearFoe();
           rememberOwned();
           saveNow();
@@ -1730,7 +2277,18 @@
       if (d.act === "next-level") stepLevel(1);
       if (d.act === "close") closeModal();
       if (d.act === "scan") scanZone();
-      if (d.convert) convert(d.convert);
+      if (d.convert) askConvert(d.convert);
+      if (d.keep) convert(d.keep);
+      if (d.feed) feed(d.feed);
+      if (d.hunt) hunt(d.hunt);
+      if (d.perk) buyPerk(d.perk);
+      if (d.fuse) fuse(Number(d.fuse));
+      if (d.act === "special") useSpecial();
+      if (d.act === "front") toFront();
+      if (d.act === "daily") openDaily();
+      if (d.act === "daily-go") startDaily();
+      if (d.act === "new-game") askNewGame();
+      if (d.act === "new-game-go") newGame();
       if (d.act === "talk") talk();
       if (d.talk) resolveTalk(d.talk);
       if (d.act === "clean") clean(false);
