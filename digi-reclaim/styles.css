@@ -123,7 +123,7 @@ button.hint { outline: 2px solid var(--warn); }
   text-align: center;
 }
 .partner-card.active { border-color: var(--accent); }
-.sprite-box { width: 160px; height: 140px; margin: 0 auto; }
+.sprite-box { position: relative; width: 160px; height: 140px; margin: 0 auto; overflow: hidden; }
 .partner-card h3 { margin: 6px 0 2px; font-size: 16px; }
 .partner-card p { margin: 0; color: var(--muted); font-size: 12px; }
 .stage-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }

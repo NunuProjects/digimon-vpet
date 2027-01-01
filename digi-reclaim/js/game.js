@@ -269,7 +269,7 @@
       <article class="partner-card ${i === 0 ? "active" : ""}" data-partner="${p.uid}">
         <div class="sprite-box" data-sprite="${p.species}" data-personality="${p.personality}" data-loop="${state.zones[p.zoneId].virus > 60 ? "dirty" : "idle"}"></div>
         <h3>${partnerName(p)}</h3>
-        <p>${(catalog.GAME_STAGE[p.stage] || p.stage)} · ${p.attribute}</p>
+        <p>${(catalog.gameStage[p.stage] || p.stage)} · ${p.attribute}</p>
         <p>${p.job} · Sync ${Math.round(p.sync)} · ABI ${Math.round(p.aptitude)}</p>
       </article>`).join("")}</div>`;
     const lead = livePartners()[0];
@@ -309,7 +309,9 @@
         <div class="guide-grid">${items.map((id) => {
           const known = state.guide[id];
           const spec = catalog.species[id];
-          return `<div class="guide-item ${known ? "" : "unknown"}">${known ? spec.name : "??????"}<br>${Math.floor(state.scans[id] || 0)}%</div>`;
+          const scan = state.scans[id] || 0;
+          const shown = scan > 100 ? "100%+" : `${Math.floor(scan)}%`;
+          return `<div class="guide-item ${known ? "" : "unknown"}">${known ? spec.name : "??????"}<br>${shown}</div>`;
         }).join("")}</div>`;
     } else if (activeTab === "build") {
       $("side-body").innerHTML = BUILDINGS.map((b) => {
@@ -344,7 +346,7 @@
   }
 
   function inspect(kind) {
-    const lines = livePartners().map((p) => `${partnerName(p)}: ${catalog.GAME_STAGE[p.stage] || p.stage}, Sync ${Math.round(p.sync)}, ${p.job}`);
+    const lines = livePartners().map((p) => `${partnerName(p)}: ${catalog.gameStage[p.stage] || p.stage}, Sync ${Math.round(p.sync)}, ${p.job}`);
     openModal(kind.toUpperCase() + " inspector", `<p>Current rate ${fmt(kind === "data" ? dataRate() : kind === "code" ? codeRate() : energyRate())}/s</p><p>${lines.join("<br>") || "No partners yet."}</p><p>Crests x${(1 + state.crests * 0.25).toFixed(2)} · Weather ${state.weather.text}</p>`);
   }
 
@@ -381,7 +383,10 @@
       return;
     }
     const cost = evolveCost(lead);
-    if (state.data < cost) return;
+    if (state.data < cost) {
+      openModal("Digivolve", `<p>Need ${fmt(cost)} Data. You have ${fmt(state.data)}.</p>`);
+      return;
+    }
     const options = catalog.branchesFor(lead.species);
     if (!options.length) return;
     openModal("Digivolve " + partnerName(lead), options.map((id) => {
@@ -433,7 +438,9 @@
     livePartners().forEach((p) => { if (p.job === "scout") p.sync += 0.5; });
     addLicense(1);
     const spec = catalog.species[id];
-    openModal("Scan", `<p>${spec ? spec.name : id} scan is now ${Math.floor(state.scans[id])}%</p>${state.scans[id] >= 100 ? `<button type="button" class="primary" data-convert="${id}">Digiconvert</button>` : ""}`);
+    const scan = state.scans[id] || 0;
+    const shown = scan > 100 ? `100% + ${Math.floor(scan - 100)} overscan` : `${Math.floor(scan)}%`;
+    openModal("Scan", `<p>${spec ? spec.name : id} scan is now ${shown}</p>${scan >= 100 ? `<button type="button" class="primary" data-convert="${id}">Digiconvert</button>` : ""}`);
     saveNow();
     renderResources();
   }
@@ -602,6 +609,11 @@
       }
     }
     renderResources();
+    const evo = document.querySelector('[data-act="evolve"]');
+    if (evo) {
+      const lead = livePartners()[0];
+      evo.classList.toggle("hint", !!(lead && NEXT_STAGE[lead.stage] && state.data >= evolveCost(lead)));
+    }
     if (Math.floor(now / 4000) !== Math.floor((now - dt * 1000) / 4000)) saveNow();
   }
 
@@ -695,6 +707,10 @@
     }
     state = { ...defaultState(), ...(DigiSave.load() || {}) };
     if (!state.zones) state = defaultState();
+    if (!state.egg && (!state.partners || !state.partners.length)) {
+      state.egg = true;
+      state.started = false;
+    }
     bind();
     if (!state.seenOpening) {
       state.seenOpening = true;
