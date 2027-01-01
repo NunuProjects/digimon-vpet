@@ -29,3 +29,9 @@ Then open `http://localhost:8777/`.
 This game deploys as its own Worker, `digi-reclaim`, with static assets. It does not replace the V-pet Worker.
 
 Live site: https://digi-reclaim.nunuprojects.workers.dev/
+
+`worker/index.js` serves cloud saves at `/api/save` from the D1 database `digi-reclaim-saves`. Run `npx wrangler dev` to try them locally. A plain static server runs everything except cloud saves.
+
+## Balance
+
+`node tools/simulate.js 5 5` plays full runs headlessly and prints when each milestone lands.

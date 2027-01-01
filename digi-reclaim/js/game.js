@@ -1855,7 +1855,7 @@
     let status = `${run.farm || !front ? "Farming · " : ""}Power ${fmt(power)} · Boss needs ~${fmt(req)}`;
     const blocked = front && tierBlocked(run.depth);
     if (blocked && run.kills >= need) status = `Boss needs a ${tierName(blocked)} partner`;
-    if (inDaily) status = daily.raid ? `${Math.floor((1 - f.hp / f.max) * 100)}% defeated` : daily.rule.name;
+    if (inDaily) status = daily.raid ? `${((1 - f.hp / f.max) * 100).toFixed(1)}% defeated` : daily.rule.name;
     else if (state.hunt) status = `Hunting ${catalog.species[state.hunt].name} · ${Math.floor(state.scans[state.hunt] || 0)}/${state.huntGoal || 100}%`;
     setText($("track-info"), status);
     $("track-prev").disabled = inDaily || run.depth <= info.zi * LEVELS;
@@ -2705,7 +2705,7 @@
   }
 
   // Raid health is measured in seconds of the team's own damage, so it stays fair all week.
-  const RAID_HP = 600;
+  const RAID_HP = 300;
 
   function startRaid() {
     const r = raidState();
@@ -2723,7 +2723,7 @@
     if (!daily || !daily.raid || !fight || !fight.raid) return;
     const r = raidState();
     r.done = Math.min(1, Math.max(r.done, 1 - fight.hp / fight.max));
-    r.next = Date.now() + 5 * 60000;
+    r.next = fight.time >= 5 ? Date.now() + 5 * 60000 : 0;
     const marks = Math.floor(r.done * 4 + 1e-9);
     const lines = [];
     while (r.paid < marks) {
