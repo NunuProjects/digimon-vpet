@@ -6,9 +6,11 @@
   <title>Digi Reclaim</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon.ico" sizes="16x16" />
+  <link rel="shortcut icon" href="favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -47,8 +49,8 @@
       <section class="arena">
         <div class="egg-stage hidden" id="egg-stage">
           <div class="egg-glow"></div>
-          <button type="button" class="egg" id="egg-visual" aria-label="Hatch Digi-Egg"></button>
           <p id="egg-copy">A Digi-Egg is waiting in the static.</p>
+          <button type="button" class="egg" id="egg-visual" aria-label="Hatch Digi-Egg"></button>
           <button type="button" id="hatch-btn" class="primary hatch-btn">Hatch</button>
         </div>
         <div id="partner-stage" class="partner-stage"></div>
@@ -60,22 +62,22 @@
         <p class="rail-label">Party</p>
         <div id="party-rail" class="party-rail-list"></div>
       </aside>
-    </main>
 
-    <footer class="console">
-      <section class="field-panel" id="zone-detail"></section>
-      <div class="digivice">
-        <div class="digivice-screen">
-          <div class="stage-actions" id="stage-actions"></div>
+      <footer class="console">
+        <section class="field-panel" id="zone-detail"></section>
+        <div class="digivice">
+          <div class="digivice-screen">
+            <div class="stage-actions" id="stage-actions"></div>
+          </div>
+          <div class="dock">
+            <button type="button" data-drawer="party">Party</button>
+            <button type="button" data-drawer="guide">Guide</button>
+            <button type="button" data-drawer="build">Build</button>
+            <button type="button" data-drawer="prestige">Prestige</button>
+          </div>
         </div>
-        <div class="dock">
-          <button type="button" data-drawer="party">Party</button>
-          <button type="button" data-drawer="guide">Guide</button>
-          <button type="button" data-drawer="build">Build</button>
-          <button type="button" data-drawer="prestige">Prestige</button>
-        </div>
-      </div>
-    </footer>
+      </footer>
+    </main>
   </div>
 
   <div class="drawer-backdrop hidden" id="drawer-backdrop"></div>

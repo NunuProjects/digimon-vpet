@@ -198,6 +198,7 @@
         host.textContent = id;
       }
     }
+    placeLeadPlate.tries = 0;
     requestAnimationFrame(() => requestAnimationFrame(placeLeadPlate));
   }
 
@@ -257,6 +258,7 @@
       <div class="field-copy">
         <h3>${zone.name}</h3>
         <p>Virus ${Math.round(z.virus)} · ${forecast}</p>
+        <span class="virus-meter"><i style="width:${Math.min(100, z.virus)}%"></i></span>
         <p class="muted">${z.spire ? "A Control Spire blocks normal Digivolution here." : "The field is open for scans."}</p>
       </div>
       <div class="row">
@@ -389,9 +391,9 @@
     const canvas = card.querySelector("canvas.digimon-sprite");
     if (!plate || !canvas || !canvas.width) return;
     let top = 0;
+    let found = false;
     try {
       const pixels = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
-      let found = false;
       for (let y = 0; y < canvas.height && !found; y += 1) {
         for (let x = 0; x < canvas.width; x += 1) {
           if (pixels[(y * canvas.width + x) * 4 + 3] > 28) {
@@ -404,10 +406,16 @@
     } catch (err) {
       return;
     }
+    if (!found) {
+      placeLeadPlate.tries = (placeLeadPlate.tries || 0) + 1;
+      if (placeLeadPlate.tries < 12) requestAnimationFrame(placeLeadPlate);
+      return;
+    }
+    placeLeadPlate.tries = 0;
     const canvasBox = canvas.getBoundingClientRect();
     const cardBox = card.getBoundingClientRect();
     const visualTop = canvasBox.top + (top / canvas.height) * canvasBox.height;
-    plate.style.top = Math.round(visualTop - cardBox.top - plate.offsetHeight - 8) + "px";
+    plate.style.top = Math.round(visualTop - cardBox.top - plate.offsetHeight - 14) + "px";
     plate.style.bottom = "auto";
   }
 
@@ -817,6 +825,7 @@
       state.egg = true;
       state.started = false;
     }
+    window.addEventListener("resize", () => requestAnimationFrame(placeLeadPlate));
     bind();
     if (!state.seenOpening) {
       state.seenOpening = true;
