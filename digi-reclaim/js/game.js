@@ -176,30 +176,44 @@
     $("modal-title").textContent = title;
     $("modal-body").innerHTML = html;
     $("modal").classList.remove("hidden");
+    document.body.classList.add("modal-open");
   }
 
   function closeModal() {
     $("modal").classList.add("hidden");
+    document.body.classList.remove("modal-open");
   }
 
   async function mountSprites() {
     sprites.forEach((s) => s.destroy && s.destroy());
     sprites = [];
-    const hosts = document.querySelectorAll("[data-sprite]");
-    for (const host of hosts) {
+    const hosts = [...document.querySelectorAll("[data-sprite]")];
+    const mounted = await Promise.all(hosts.map(async (host) => {
       const id = host.getAttribute("data-sprite");
-      if (!id || !window.DigimonAnimations) continue;
+      if (!id || !window.DigimonAnimations) return null;
       try {
         const sprite = await DigimonAnimations.create(host, id, { loop: host.getAttribute("data-loop") || "idle", facing: "left" });
         const personality = host.getAttribute("data-personality");
         if (personality && sprite.setPersonality) sprite.setPersonality(personality);
-        sprites.push(sprite);
+        return sprite;
       } catch (err) {
         host.textContent = id;
+        return null;
       }
-    }
+    }));
+    sprites = mounted.filter(Boolean);
     placeLeadPlate.tries = 0;
+    watchLeadPlate();
     requestAnimationFrame(() => requestAnimationFrame(placeLeadPlate));
+  }
+
+  function watchLeadPlate() {
+    const canvas = document.querySelector(".partner-card.lead canvas.digimon-sprite");
+    if (!canvas || canvas.dataset.plateWatch) return;
+    canvas.dataset.plateWatch = "1";
+    const observer = new ResizeObserver(() => placeLeadPlate());
+    observer.observe(canvas);
+    if (canvas.parentElement) observer.observe(canvas.parentElement);
   }
 
   function currentGoalText() {
@@ -229,7 +243,7 @@
     const fileNatives = ZONES[0].natives.filter((id) => catalog.species[catalog.resolve(id) || id]);
     const fileSeen = fileNatives.filter((id) => state.guide[catalog.resolve(id) || id]).length;
     $("guide-count").textContent = `Field Guide ${seen} / ${total} · File Island ${fileSeen}/${fileNatives.length || 0}`;
-    $("weather-line").textContent = state.weather.text;
+    $("weather-line").textContent = state.weather.text || "";
   }
 
   function renderGoals() {
@@ -259,7 +273,6 @@
         <h3>${zone.name}</h3>
         <p>Virus ${Math.round(z.virus)} · ${forecast}</p>
         <span class="virus-meter"><i style="width:${Math.min(100, z.virus)}%"></i></span>
-        <p class="muted">${z.spire ? "A Control Spire blocks normal Digivolution here." : "The field is open for scans."}</p>
       </div>
       <div class="row">
         <button type="button" data-act="scan" ${z.unlocked ? "" : "disabled"}>Scan</button>
@@ -283,17 +296,12 @@
     $("arena-hint").textContent = state.egg ? "" : "Tap your partner to gather Data";
     if ($("party-rail")) {
       const partners = livePartners();
-      const visible = Math.max(partners.length, Math.min(state.slots, partners.length + 1), 1);
-      $("party-rail").innerHTML = Array.from({ length: visible }, (_, i) => {
-        const p = partners[i];
-        if (p) {
-          return `<div class="party-chip">
-            <div class="sprite-box" data-sprite="${p.species}" data-personality="${p.personality}" data-loop="idle"></div>
-            <strong>${partnerName(p)}</strong><span>${catalog.gameStage[p.stage] || p.stage}</span>
-          </div>`;
-        }
-        return `<div class="party-slot">Open</div>`;
-      }).join("");
+      document.body.classList.toggle("has-party", partners.length > 1);
+      $("party-rail").innerHTML = partners.slice(1).map((p) => `
+        <div class="party-chip">
+          <div class="sprite-box" data-sprite="${p.species}" data-personality="${p.personality}" data-loop="idle"></div>
+          <strong>${partnerName(p)}</strong><span>${catalog.gameStage[p.stage] || p.stage}</span>
+        </div>`).join("");
     }
     if (state.egg) {
       $("stage-actions").innerHTML = `<button type="button" class="primary" id="command-hatch">Hatch Egg</button>`;
@@ -382,6 +390,7 @@
     renderSide();
     mountSprites();
     if (window.DigiField && window.DigiField.layout) window.DigiField.layout();
+    requestAnimationFrame(placeLeadPlate);
   }
 
   function placeLeadPlate() {
@@ -408,14 +417,14 @@
     }
     if (!found) {
       placeLeadPlate.tries = (placeLeadPlate.tries || 0) + 1;
-      if (placeLeadPlate.tries < 12) requestAnimationFrame(placeLeadPlate);
+      if (placeLeadPlate.tries < 24) requestAnimationFrame(placeLeadPlate);
       return;
     }
     placeLeadPlate.tries = 0;
     const canvasBox = canvas.getBoundingClientRect();
     const cardBox = card.getBoundingClientRect();
     const visualTop = canvasBox.top + (top / canvas.height) * canvasBox.height;
-    plate.style.top = Math.round(visualTop - cardBox.top - plate.offsetHeight - 14) + "px";
+    plate.style.top = Math.round(visualTop - cardBox.top - plate.offsetHeight - 22) + "px";
     plate.style.bottom = "auto";
   }
 
@@ -826,6 +835,10 @@
       state.started = false;
     }
     window.addEventListener("resize", () => requestAnimationFrame(placeLeadPlate));
+    window.addEventListener("digi-field-layout", () => placeLeadPlate());
+    setInterval(() => {
+      if (document.querySelector(".partner-card.lead canvas.digimon-sprite")) placeLeadPlate();
+    }, 280);
     bind();
     if (!state.seenOpening) {
       state.seenOpening = true;

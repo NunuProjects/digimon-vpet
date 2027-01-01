@@ -3,12 +3,12 @@
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   const palettes = {
-    file: { skyTop: "#06101c", skyMid: "#1a4d78", horizon: "#f0b56a", sea: "#1c8eaa", seaDeep: "#062838", sand: "#f0d49a", grass: "#54e492", grassDark: "#1c8a50", cliff: "#c49252", hill: "#1a5264", hillFar: "#143646", accent: "#d4f8ff", prop: "#2f6a48" },
-    coast: { skyTop: "#051622", skyMid: "#1d6484", horizon: "#f6d29a", sea: "#27a6bc", seaDeep: "#0a4054", sand: "#f6e0b0", grass: "#5adcb0", grassDark: "#1e8068", cliff: "#d0ae74", hill: "#1a5c6c", hillFar: "#143e4c", accent: "#e8feff", prop: "#d7c08a" },
-    server: { skyTop: "#0a081c", skyMid: "#2c286c", horizon: "#a08ae8", sea: "#355496", seaDeep: "#10163a", sand: "#d0bc96", grass: "#7894e6", grassDark: "#3e54a0", cliff: "#908ab8", hill: "#262054", hillFar: "#18143a", accent: "#ddd0ff", prop: "#6d78c8" },
-    gear: { skyTop: "#180c08", skyMid: "#6e3a1a", horizon: "#f2a850", sea: "#945830", seaDeep: "#462410", sand: "#e8bc76", grass: "#d09844", grassDark: "#7e521e", cliff: "#ae7238", hill: "#5c3218", hillFar: "#3e2010", accent: "#ffe0a4", prop: "#8a5a28" },
-    dark: { skyTop: "#0e060a", skyMid: "#401626", horizon: "#bc5060", sea: "#401a28", seaDeep: "#16080e", sand: "#946058", grass: "#743646", grassDark: "#3c1a26", cliff: "#704044", hill: "#281018", hillFar: "#180a10", accent: "#ffb0bc", prop: "#4a2030" },
-    kernel: { skyTop: "#020e16", skyMid: "#0c3848", horizon: "#56dcc8", sea: "#105464", seaDeep: "#04262e", sand: "#9adccc", grass: "#44dcc8", grassDark: "#187e76", cliff: "#52b0a6", hill: "#0c404c", hillFar: "#062830", accent: "#9dfff4", prop: "#2a8c84" },
+    file: { skyTop: "#071428", skyMid: "#1d5a86", horizon: "#f2c27a", sea: "#1d97b0", seaDeep: "#063044", sand: "#f3d7a0", grass: "#62e89a", grassDark: "#1d9456", cliff: "#c89454", hill: "#1b5a6c", hillFar: "#123844", accent: "#d8f8ff", prop: "#2f6a48" },
+    coast: { skyTop: "#061826", skyMid: "#21708e", horizon: "#f6d6a2", sea: "#2aadc0", seaDeep: "#0a4658", sand: "#f7e2b4", grass: "#64e0b4", grassDark: "#1f8870", cliff: "#d4b278", hill: "#1b6272", hillFar: "#144452", accent: "#e8feff", prop: "#d7c08a" },
+    server: { skyTop: "#0c0a22", skyMid: "#34307a", horizon: "#b09af0", sea: "#3a5aa0", seaDeep: "#12183e", sand: "#d4c09c", grass: "#84a0ea", grassDark: "#465ca8", cliff: "#9892c0", hill: "#2a2460", hillFar: "#1a1640", accent: "#e4d8ff", prop: "#6d78c8" },
+    gear: { skyTop: "#1a0e08", skyMid: "#7a421c", horizon: "#f4b05a", sea: "#9c6034", seaDeep: "#4c2812", sand: "#ecc480", grass: "#d6a04c", grassDark: "#865820", cliff: "#b67a3c", hill: "#643618", hillFar: "#442410", accent: "#ffe4b0", prop: "#8a5a28" },
+    dark: { skyTop: "#10070c", skyMid: "#4a1a2c", horizon: "#c85a6a", sea: "#4a2030", seaDeep: "#180a10", sand: "#9c6860", grass: "#7c3c4c", grassDark: "#421c28", cliff: "#78484c", hill: "#2c121a", hillFar: "#1a0c12", accent: "#ffb8c4", prop: "#4a2030" },
+    kernel: { skyTop: "#031018", skyMid: "#0e4254", horizon: "#62e4d0", sea: "#146070", seaDeep: "#052c36", sand: "#a4e0d0", grass: "#4ee0cc", grassDark: "#1a8880", cliff: "#5ab8ae", hill: "#0e4854", hillFar: "#073038", accent: "#a8fff6", prop: "#2a8c84" },
   };
 
   let zoneId = "file";
@@ -17,22 +17,27 @@
   let height = 0;
   let standY = 0;
   let skyFloor = 0;
-  const stars = Array.from({ length: 120 }, (_, i) => ({
+  const stars = Array.from({ length: 140 }, (_, i) => ({
     x: ((i * 97) % 1000) / 1000,
     y: ((i * 53) % 420) / 1000,
     r: 0.4 + (i % 5) * 0.26,
     tw: (i % 9) * 0.35,
   }));
-  const motes = Array.from({ length: 34 }, (_, i) => ({
+  const motes = Array.from({ length: 40 }, (_, i) => ({
     x: ((i * 61) % 100) / 100,
-    y: 0.12 + ((i * 37) % 52) / 100,
+    y: 0.1 + ((i * 37) % 58) / 100,
     s: 1 + (i % 3),
-    sp: 0.02 + (i % 5) * 0.01,
+    sp: 0.018 + (i % 5) * 0.01,
   }));
-  const speckles = Array.from({ length: 42 }, (_, i) => ({
+  const speckles = Array.from({ length: 56 }, (_, i) => ({
     x: ((i * 47) % 100) / 100 - 0.5,
     y: ((i * 29) % 100) / 100 - 0.45,
-    r: 1.2 + (i % 3),
+    r: 1.1 + (i % 4) * 0.4,
+  }));
+  const blades = Array.from({ length: 28 }, (_, i) => ({
+    x: ((i * 37) % 100) / 100 - 0.5,
+    y: 0.08 + ((i * 19) % 40) / 100,
+    h: 6 + (i % 5),
   }));
 
   function resize() {
@@ -50,76 +55,79 @@
   function layout() {
     const arena = document.querySelector(".arena");
     const consoleEl = document.querySelector(".console");
+    const mapEl = document.querySelector(".map-nodes");
     const mobile = width < 980;
     if (!arena) {
-      standY = Math.round(height * 0.7);
+      standY = Math.round(height * 0.68);
       skyFloor = 72;
     } else {
       const arenaBox = arena.getBoundingClientRect();
       let floor = arenaBox.bottom;
-      if (!mobile && consoleEl) floor = consoleEl.getBoundingClientRect().top - 28;
-      standY = Math.round(floor - (mobile ? 66 : 8));
-      standY = Math.max(standY, Math.round(arenaBox.top + (mobile ? 210 : 300)));
-      standY = Math.min(standY, Math.round(height - (mobile ? 168 : 132)));
-      skyFloor = Math.round(Math.max(56, arenaBox.top));
-      const local = Math.max(190, Math.round(standY - arenaBox.top));
+      if (!mobile && consoleEl) floor = consoleEl.getBoundingClientRect().top - 108;
+      if (mobile && mapEl) floor = Math.min(floor, mapEl.getBoundingClientRect().top - 78);
+      standY = Math.round(floor - (mobile ? 2 : 2));
+      standY = Math.max(standY, Math.round(arenaBox.top + (mobile ? 300 : 360)));
+      standY = Math.min(standY, Math.round(height - (mobile ? 220 : 220)));
+      skyFloor = Math.round(Math.max(48, document.querySelector(".hud")?.getBoundingClientRect().bottom || 64));
+      const local = Math.max(200, Math.round(standY - arenaBox.top));
       document.documentElement.style.setProperty("--stand-local", local + "px");
     }
     document.documentElement.style.setProperty("--stand-y", standY + "px");
+    window.dispatchEvent(new Event("digi-field-layout"));
   }
 
   function horizonY() {
-    const lift = width < 980 ? 146 : 214;
-    return Math.max(height * 0.4, standY - lift);
+    const lift = width < 980 ? 128 : 166;
+    return Math.max(height * 0.34, standY - lift);
   }
 
   function drawSky(p, t) {
     const horizon = horizonY();
-    const g = ctx.createLinearGradient(0, 0, 0, horizon + 50);
+    const g = ctx.createLinearGradient(0, 0, 0, horizon + 70);
     g.addColorStop(0, p.skyTop);
-    g.addColorStop(0.48, p.skyMid);
+    g.addColorStop(0.42, p.skyMid);
     g.addColorStop(1, p.horizon);
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, width, height);
 
-    const sunWash = ctx.createRadialGradient(width * 0.7, horizon - 10, 16, width * 0.7, horizon, width * 0.5);
-    sunWash.addColorStop(0, "rgba(255, 220, 160, 0.34)");
-    sunWash.addColorStop(1, "rgba(255, 220, 160, 0)");
+    const sunWash = ctx.createRadialGradient(width * 0.72, horizon - 8, 18, width * 0.72, horizon, width * 0.55);
+    sunWash.addColorStop(0, "rgba(255, 226, 170, 0.42)");
+    sunWash.addColorStop(1, "rgba(255, 226, 170, 0)");
     ctx.fillStyle = sunWash;
-    ctx.fillRect(0, 0, width, horizon + 90);
+    ctx.fillRect(0, 0, width, horizon + 110);
 
     stars.forEach((star) => {
-      const alpha = 0.18 + Math.sin(t * 1.5 + star.tw) * 0.18;
-      ctx.fillStyle = `rgba(232, 246, 255, ${alpha})`;
+      const alpha = 0.16 + Math.sin(t * 1.5 + star.tw) * 0.16;
+      ctx.fillStyle = `rgba(236, 248, 255, ${alpha})`;
       ctx.beginPath();
-      ctx.arc(star.x * width, 8 + star.y * Math.max(70, horizon * 0.62), star.r, 0, Math.PI * 2);
+      ctx.arc(star.x * width, 6 + star.y * Math.max(80, horizon * 0.58), star.r, 0, Math.PI * 2);
       ctx.fill();
     });
 
     const mobile = width < 980;
-    const mx = width * (mobile ? 0.8 : 0.78);
-    const my = skyFloor + (mobile ? 28 : 18);
-    const radius = mobile ? 12 : 18;
-    const glow = ctx.createRadialGradient(mx, my, 4, mx, my, mobile ? 54 : 78);
-    glow.addColorStop(0, "rgba(255, 250, 240, 0.95)");
-    glow.addColorStop(0.3, "rgba(255, 220, 170, 0.24)");
+    const mx = width * (mobile ? 0.8 : 0.76);
+    const my = skyFloor + (mobile ? 36 : 28);
+    const radius = mobile ? 13 : 20;
+    const glow = ctx.createRadialGradient(mx, my, 4, mx, my, mobile ? 58 : 88);
+    glow.addColorStop(0, "rgba(255, 250, 240, 0.96)");
+    glow.addColorStop(0.28, "rgba(255, 220, 170, 0.28)");
     glow.addColorStop(1, "rgba(255, 220, 170, 0)");
     ctx.fillStyle = glow;
     ctx.beginPath();
-    ctx.arc(mx, my, mobile ? 54 : 78, 0, Math.PI * 2);
+    ctx.arc(mx, my, mobile ? 58 : 88, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "#fff8ee";
     ctx.beginPath();
     ctx.arc(mx, my, radius, 0, Math.PI * 2);
     ctx.fill();
 
-    for (let i = 0; i < 5; i += 1) {
-      const cx = ((t * (7 + i) + i * 260) % (width + 300)) - 120;
-      const cy = skyFloor + 18 + i * 18;
-      ctx.fillStyle = "rgba(255,255,255,0.07)";
+    for (let i = 0; i < 6; i += 1) {
+      const cx = ((t * (6 + i * 0.7) + i * 240) % (width + 320)) - 140;
+      const cy = skyFloor + 22 + (i % 3) * 22;
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
       ctx.beginPath();
-      ctx.ellipse(cx, cy, 90 + i * 10, 16, 0, 0, Math.PI * 2);
-      ctx.ellipse(cx + 40, cy + 5, 48, 12, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy, 110 + i * 8, 18, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + 46, cy + 6, 54, 13, 0, 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -128,60 +136,83 @@
     const horizon = horizonY();
     ctx.fillStyle = p.hillFar;
     ctx.beginPath();
-    ctx.moveTo(0, horizon + 10);
-    ctx.quadraticCurveTo(width * 0.1, horizon - 58, width * 0.24, horizon - 10);
-    ctx.quadraticCurveTo(width * 0.38, horizon + 16, width * 0.52, horizon - 36);
-    ctx.quadraticCurveTo(width * 0.72, horizon - 78, width, horizon - 8);
-    ctx.lineTo(width, horizon + 36);
-    ctx.lineTo(0, horizon + 36);
+    ctx.moveTo(0, horizon + 8);
+    ctx.lineTo(width * 0.08, horizon - 34);
+    ctx.lineTo(width * 0.16, horizon - 8);
+    ctx.quadraticCurveTo(width * 0.28, horizon - 62, width * 0.4, horizon - 12);
+    ctx.quadraticCurveTo(width * 0.55, horizon + 18, width * 0.68, horizon - 48);
+    ctx.lineTo(width * 0.8, horizon - 18);
+    ctx.quadraticCurveTo(width * 0.9, horizon - 70, width, horizon - 6);
+    ctx.lineTo(width, horizon + 40);
+    ctx.lineTo(0, horizon + 40);
     ctx.fill();
 
     ctx.fillStyle = p.hill;
     ctx.beginPath();
-    ctx.moveTo(0, horizon + 22);
-    ctx.quadraticCurveTo(width * 0.16, horizon - 22, width * 0.32, horizon + 8);
-    ctx.quadraticCurveTo(width * 0.5, horizon + 40, width * 0.68, horizon + 2);
-    ctx.quadraticCurveTo(width * 0.86, horizon - 28, width, horizon + 18);
-    ctx.lineTo(width, horizon + 54);
-    ctx.lineTo(0, horizon + 54);
+    ctx.moveTo(0, horizon + 26);
+    ctx.quadraticCurveTo(width * 0.14, horizon - 16, width * 0.3, horizon + 10);
+    ctx.quadraticCurveTo(width * 0.48, horizon + 42, width * 0.66, horizon + 4);
+    ctx.quadraticCurveTo(width * 0.84, horizon - 24, width, horizon + 20);
+    ctx.lineTo(width, horizon + 58);
+    ctx.lineTo(0, horizon + 58);
     ctx.fill();
 
-    ctx.fillStyle = "rgba(8, 20, 28, 0.28)";
-    ctx.beginPath();
-    ctx.ellipse(width * 0.18, horizon + 28, 46, 10, 0, 0, Math.PI * 2);
-    ctx.ellipse(width * 0.84, horizon + 24, 58, 12, 0, 0, Math.PI * 2);
-    ctx.fill();
+    drawFarIsland(width * 0.16, horizon + 34, width < 980 ? 28 : 46, p);
+    drawFarIsland(width * 0.86, horizon + 38, width < 980 ? 22 : 38, p);
 
-    const haze = ctx.createLinearGradient(0, horizon - 24, 0, horizon + 56);
+    const haze = ctx.createLinearGradient(0, horizon - 18, 0, horizon + 64);
     haze.addColorStop(0, "rgba(255, 220, 180, 0)");
-    haze.addColorStop(1, "rgba(8, 24, 36, 0.16)");
+    haze.addColorStop(1, "rgba(8, 24, 36, 0.18)");
     ctx.fillStyle = haze;
-    ctx.fillRect(0, horizon - 24, width, 80);
+    ctx.fillRect(0, horizon - 18, width, 90);
+  }
+
+  function drawFarIsland(x, y, r, p) {
+    ctx.fillStyle = "rgba(6, 18, 24, 0.28)";
+    ctx.beginPath();
+    ctx.ellipse(x, y + 8, r * 1.15, r * 0.28, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = p.cliff;
+    ctx.beginPath();
+    ctx.ellipse(x, y + 4, r, r * 0.34, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = p.grassDark;
+    ctx.beginPath();
+    ctx.ellipse(x, y, r * 0.86, r * 0.26, 0, 0, Math.PI * 2);
+    ctx.fill();
   }
 
   function drawSea(p, t) {
-    const top = horizonY() + 16;
+    const top = horizonY() + 18;
     const sea = ctx.createLinearGradient(0, top, 0, height);
     sea.addColorStop(0, p.sea);
-    sea.addColorStop(0.38, p.seaDeep);
-    sea.addColorStop(1, "#031018");
+    sea.addColorStop(0.34, p.seaDeep);
+    sea.addColorStop(1, "#020c14");
     ctx.fillStyle = sea;
     ctx.fillRect(0, top, width, height - top);
 
-    const shine = ctx.createLinearGradient(width * 0.52, top, width * 0.82, top + 110);
-    shine.addColorStop(0, "rgba(255, 230, 180, 0.18)");
-    shine.addColorStop(1, "rgba(255, 230, 180, 0)");
+    const shine = ctx.createLinearGradient(0, top, width, top);
+    shine.addColorStop(0, "rgba(255, 232, 186, 0)");
+    shine.addColorStop(0.58, "rgba(255, 232, 186, 0)");
+    shine.addColorStop(0.76, "rgba(255, 232, 186, 0.16)");
+    shine.addColorStop(1, "rgba(255, 232, 186, 0)");
     ctx.fillStyle = shine;
-    ctx.fillRect(width * 0.42, top, width * 0.46, 120);
+    ctx.fillRect(0, top, width, 150);
 
-    ctx.lineWidth = 1.15;
-    for (let row = 0; row < 12; row += 1) {
-      const depth = row / 11;
-      ctx.strokeStyle = `rgba(220, 248, 255, ${0.2 - depth * 0.12})`;
+    const waterline = ctx.createLinearGradient(0, top - 8, 0, top + 46);
+    waterline.addColorStop(0, "rgba(255, 220, 176, 0.28)");
+    waterline.addColorStop(1, "rgba(255, 220, 176, 0)");
+    ctx.fillStyle = waterline;
+    ctx.fillRect(0, top - 8, width, 54);
+
+    ctx.lineWidth = 1.2;
+    for (let row = 0; row < 14; row += 1) {
+      const depth = row / 13;
+      ctx.strokeStyle = `rgba(226, 250, 255, ${0.22 - depth * 0.14})`;
       ctx.beginPath();
-      const y = top + 8 + row * (11 + depth * 10);
-      for (let x = 0; x <= width; x += 12) {
-        const yy = y + Math.sin(x * 0.015 + t * (1.05 + depth) + row) * (1.5 + depth * 2.4);
+      const y = top + 8 + row * (10 + depth * 12);
+      for (let x = 0; x <= width; x += 10) {
+        const yy = y + Math.sin(x * 0.016 + t * (1.1 + depth) + row) * (1.6 + depth * 2.8);
         if (x === 0) ctx.moveTo(x, yy);
         else ctx.lineTo(x, yy);
       }
@@ -192,100 +223,197 @@
   function drawIsland(p, t) {
     const mobile = width < 980;
     const cx = width * 0.5;
-    const gy = standY - (mobile ? 14 : 22);
-    const rx = Math.min(width * (mobile ? 0.48 : 0.34), mobile ? 204 : 470);
-    const ry = mobile ? 58 : 86;
+    const gy = standY - (mobile ? 8 : 12);
+    const rx = Math.min(width * (mobile ? 0.42 : 0.4), mobile ? 164 : 580);
+    const ry = mobile ? 60 : 86;
 
-    ctx.fillStyle = "rgba(2, 10, 16, 0.38)";
+    ctx.fillStyle = "rgba(2, 10, 16, 0.4)";
     ctx.beginPath();
-    ctx.ellipse(cx, gy + ry * 0.95, rx * 1.12, ry * 0.7, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, gy + ry * 1.02, rx * 1.16, ry * 0.72, 0, 0, Math.PI * 2);
     ctx.fill();
 
+    ctx.fillStyle = shade(p.cliff, -28);
+    ctx.beginPath();
+    ctx.ellipse(cx, gy + ry * 0.5, rx * 1.02, ry * 1.2, 0, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = p.cliff;
     ctx.beginPath();
-    ctx.ellipse(cx, gy + ry * 0.42, rx, ry * 1.12, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, gy + ry * 0.38, rx, ry * 1.08, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "rgba(40, 22, 10, 0.28)";
+    ctx.fillStyle = "rgba(40, 22, 10, 0.26)";
     ctx.beginPath();
-    ctx.ellipse(cx, gy + ry * 0.62, rx * 0.98, ry * 0.62, 0, 0, Math.PI);
+    ctx.ellipse(cx, gy + ry * 0.66, rx * 0.98, ry * 0.58, 0, 0, Math.PI);
     ctx.fill();
-    ctx.strokeStyle = "rgba(60, 32, 16, 0.22)";
-    ctx.lineWidth = 1;
-    for (let i = -4; i <= 4; i += 1) {
-      const x = cx + i * rx * 0.16;
+    ctx.strokeStyle = "rgba(60, 32, 16, 0.2)";
+    ctx.lineWidth = 1.2;
+    for (let i = -5; i <= 5; i += 1) {
+      const x = cx + i * rx * 0.15;
       ctx.beginPath();
-      ctx.moveTo(x, gy + ry * 0.28);
-      ctx.lineTo(x + (i % 2 ? 4 : -3), gy + ry * 0.78);
+      ctx.moveTo(x, gy + ry * 0.26);
+      ctx.quadraticCurveTo(x + (i % 2 ? 6 : -5), gy + ry * 0.52, x + (i % 2 ? 2 : -2), gy + ry * 0.82);
       ctx.stroke();
     }
 
     ctx.fillStyle = p.sand;
     ctx.beginPath();
-    ctx.ellipse(cx, gy + 10, rx * 0.99, ry * 0.98, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, gy + 8, rx * 1.01, ry * 1.02, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = shade(p.sand, -18);
+    ctx.beginPath();
+    ctx.ellipse(cx, gy + ry * 0.42, rx * 0.92, ry * 0.28, 0, 0, Math.PI);
     ctx.fill();
 
-    const grass = ctx.createLinearGradient(0, gy - ry, 0, gy + ry * 0.72);
-    grass.addColorStop(0, p.grass);
+    const grass = ctx.createLinearGradient(0, gy - ry, 0, gy + ry * 0.7);
+    grass.addColorStop(0, shade(p.grass, 18));
+    grass.addColorStop(0.55, p.grass);
     grass.addColorStop(1, p.grassDark);
     ctx.fillStyle = grass;
     ctx.beginPath();
-    ctx.ellipse(cx, gy - 4, rx * 0.86, ry * 0.78, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, gy - 6, rx * 0.88, ry * 0.8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = p.grass;
+    ctx.beginPath();
+    ctx.ellipse(cx - rx * 0.28, gy - ry * 0.18, rx * 0.22, ry * 0.2, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + rx * 0.3, gy - ry * 0.08, rx * 0.2, ry * 0.18, 0, 0, Math.PI * 2);
     ctx.fill();
 
     speckles.forEach((spot) => {
-      if (spot.x * spot.x * 1.4 + spot.y * spot.y > 0.22) return;
-      ctx.fillStyle = spot.r > 2.4 ? "rgba(255,255,255,0.1)" : "rgba(8, 60, 36, 0.16)";
+      if (spot.x * spot.x * 1.5 + spot.y * spot.y > 0.2) return;
+      ctx.fillStyle = spot.r > 2.2 ? "rgba(255,255,255,0.12)" : "rgba(8, 60, 36, 0.16)";
       ctx.beginPath();
-      ctx.ellipse(cx + spot.x * rx * 1.15, gy + spot.y * ry * 0.9, spot.r * 1.6, spot.r, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + spot.x * rx * 1.2, gy + spot.y * ry * 0.95, spot.r * 1.7, spot.r, 0, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    ctx.fillStyle = "rgba(255,255,255,0.1)";
+    blades.forEach((blade) => {
+      if (blade.x * blade.x * 1.6 + blade.y * blade.y > 0.18) return;
+      const x = cx + blade.x * rx * 1.15;
+      const y = gy + blade.y * ry;
+      ctx.strokeStyle = "rgba(12, 70, 36, 0.28)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(x + 2, y - blade.h * 0.6, x + 1, y - blade.h);
+      ctx.stroke();
+    });
+
+    ctx.fillStyle = "rgba(255,255,255,0.12)";
     ctx.beginPath();
-    ctx.ellipse(cx - rx * 0.06, gy - ry * 0.3, rx * 0.36, ry * 0.16, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx - rx * 0.08, gy - ry * 0.32, rx * 0.34, ry * 0.14, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(92, 58, 28, 0.16)";
+    ctx.beginPath();
+    ctx.ellipse(cx, gy + 2, rx * 0.28, ry * 0.22, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = `rgba(236, 252, 255, ${0.34 + Math.sin(t * 1.7) * 0.1})`;
-    ctx.lineWidth = 2.4;
+    const foam = 0.38 + Math.sin(t * 1.8) * 0.12;
+    ctx.strokeStyle = `rgba(236, 252, 255, ${foam})`;
+    ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.ellipse(cx, gy + 12, rx * 1.015, ry * 1.02, 0, Math.PI * 0.06, Math.PI * 0.94);
+    ctx.ellipse(cx, gy + 12, rx * 1.03, ry * 1.05, 0, Math.PI * 0.04, Math.PI * 0.96);
+    ctx.stroke();
+    ctx.strokeStyle = `rgba(180, 230, 240, ${0.18 + Math.sin(t * 1.3) * 0.06})`;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.ellipse(cx, gy + 16, rx * 1.08, ry * 1.12, 0, Math.PI * 0.08, Math.PI * 0.92);
     ctx.stroke();
 
-    const scale = mobile ? 0.78 : 1.12;
-    drawTree(cx - rx * 0.74, gy + 4, scale, p);
-    drawTree(cx + rx * 0.72, gy + 1, scale * 0.88, p);
-    drawTree(cx - rx * 0.52, gy - ry * 0.18, scale * 0.62, p);
-    drawBush(cx - rx * 0.34, gy + ry * 0.28, p);
-    drawBush(cx + rx * 0.3, gy + ry * 0.32, p);
-    drawBush(cx + rx * 0.5, gy + ry * 0.18, p);
+    drawRock(cx - rx * 0.78, gy + ry * 0.42, mobile ? 10 : 14, p);
+    drawRock(cx + rx * 0.74, gy + ry * 0.46, mobile ? 8 : 12, p);
+    drawRock(cx + rx * 0.52, gy + ry * 0.58, mobile ? 6 : 9, p);
+
+    const scale = mobile ? 0.78 : 1.05;
+    drawTree(cx - rx * 0.76, gy + 2, scale, p);
+    drawTree(cx + rx * 0.74, gy, scale * 0.9, p);
+    drawTree(cx - rx * 0.54, gy - ry * 0.22, scale * 0.64, p);
+    drawTree(cx + rx * 0.46, gy - ry * 0.28, scale * 0.52, p);
+    drawCrystal(cx - rx * 0.18, gy + ry * 0.18, mobile ? 16 : 24, p.accent);
+    drawCrystal(cx + rx * 0.22, gy + ry * 0.22, mobile ? 12 : 18, p.accent);
+    drawBush(cx - rx * 0.36, gy + ry * 0.3, p);
+    drawBush(cx + rx * 0.32, gy + ry * 0.34, p);
+    drawBush(cx + rx * 0.52, gy + ry * 0.16, p);
     drawProps(cx, gy, rx, ry, p);
+  }
+
+  function shade(hex, amount) {
+    const n = parseInt(hex.slice(1), 16);
+    const r = Math.max(0, Math.min(255, (n >> 16) + amount));
+    const g = Math.max(0, Math.min(255, ((n >> 8) & 255) + amount));
+    const b = Math.max(0, Math.min(255, (n & 255) + amount));
+    return `rgb(${r}, ${g}, ${b})`;
+  }
+
+  function drawRock(x, y, r, p) {
+    ctx.fillStyle = "rgba(0,0,0,0.2)";
+    ctx.beginPath();
+    ctx.ellipse(x, y + 4, r * 1.1, r * 0.4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = shade(p.cliff, -10);
+    ctx.beginPath();
+    ctx.ellipse(x, y, r, r * 0.7, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.16)";
+    ctx.beginPath();
+    ctx.ellipse(x - r * 0.25, y - r * 0.2, r * 0.35, r * 0.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawCrystal(x, y, h, color) {
+    ctx.fillStyle = "rgba(0,0,0,0.18)";
+    ctx.beginPath();
+    ctx.ellipse(x, y + 2, 8, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = color;
+    ctx.globalAlpha = 0.82;
+    ctx.beginPath();
+    ctx.moveTo(x, y - h);
+    ctx.lineTo(x + 7, y - 2);
+    ctx.lineTo(x, y + 2);
+    ctx.lineTo(x - 6, y - 3);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.45)";
+    ctx.beginPath();
+    ctx.moveTo(x, y - h);
+    ctx.lineTo(x + 2, y - h * 0.35);
+    ctx.lineTo(x - 1, y - 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.globalAlpha = 1;
   }
 
   function drawTree(x, y, scale, p) {
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(scale, scale);
-    ctx.fillStyle = "rgba(0,0,0,0.22)";
+    ctx.fillStyle = "rgba(0,0,0,0.24)";
     ctx.beginPath();
-    ctx.ellipse(0, 22, 20, 6, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 22, 18, 6, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#5a3c28";
-    ctx.fillRect(-4.5, -6, 9, 30);
-    ctx.fillStyle = "#3e281c";
-    ctx.fillRect(-1.5, -6, 2.2, 30);
+    ctx.fillStyle = "#6a4630";
+    ctx.beginPath();
+    ctx.moveTo(-5, 20);
+    ctx.lineTo(-3, -26);
+    ctx.lineTo(3.5, -26);
+    ctx.lineTo(6.5, 20);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#4a2e1e";
+    ctx.fillRect(-1, -22, 2, 40);
     ctx.fillStyle = p.grassDark;
     ctx.beginPath();
-    ctx.ellipse(0, -18, 22, 18, 0, 0, Math.PI * 2);
+    ctx.ellipse(-2, -34, 20, 16, -0.2, 0, Math.PI * 2);
+    ctx.ellipse(12, -30, 14, 12, 0.3, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = p.grass;
     ctx.beginPath();
-    ctx.ellipse(-9, -28, 14, 13, 0, 0, Math.PI * 2);
-    ctx.ellipse(9, -26, 13, 12, 0, 0, Math.PI * 2);
-    ctx.ellipse(0, -38, 12, 11, 0, 0, Math.PI * 2);
+    ctx.ellipse(-12, -44, 13, 12, 0, 0, Math.PI * 2);
+    ctx.ellipse(8, -42, 14, 12, 0, 0, Math.PI * 2);
+    ctx.ellipse(-1, -56, 12, 11, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "rgba(255,255,255,0.16)";
+    ctx.fillStyle = "rgba(255,255,255,0.2)";
     ctx.beginPath();
-    ctx.ellipse(-7, -34, 5, 4, 0, 0, Math.PI * 2);
+    ctx.ellipse(-8, -50, 5, 3.5, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
@@ -293,12 +421,12 @@
   function drawBush(x, y, p) {
     ctx.fillStyle = p.grassDark;
     ctx.beginPath();
-    ctx.ellipse(x, y, 16, 8, 0, 0, Math.PI * 2);
-    ctx.ellipse(x + 12, y + 2, 12, 7, 0, 0, Math.PI * 2);
+    ctx.ellipse(x, y, 18, 9, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + 13, y + 2, 13, 8, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = p.grass;
     ctx.beginPath();
-    ctx.ellipse(x - 2, y - 3, 9, 5, 0, 0, Math.PI * 2);
+    ctx.ellipse(x - 2, y - 3, 10, 6, 0, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -306,40 +434,40 @@
     if (zoneId === "coast") {
       ctx.fillStyle = p.prop;
       ctx.beginPath();
-      ctx.ellipse(cx - rx * 0.18, gy + ry * 0.4, 18, 8, 0, 0, Math.PI * 2);
-      ctx.ellipse(cx + rx * 0.16, gy + ry * 0.44, 13, 6, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx - rx * 0.18, gy + ry * 0.42, 20, 8, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + rx * 0.16, gy + ry * 0.46, 14, 6, 0, 0, Math.PI * 2);
       ctx.fill();
     } else if (zoneId === "server") {
       ctx.fillStyle = p.prop;
-      ctx.fillRect(cx - rx * 0.2, gy - 36, 8, 42);
-      ctx.fillRect(cx + rx * 0.14, gy - 28, 7, 34);
+      ctx.fillRect(cx - rx * 0.22, gy - 40, 9, 46);
+      ctx.fillRect(cx + rx * 0.16, gy - 32, 8, 38);
       ctx.fillStyle = p.accent;
-      ctx.globalAlpha = 0.6;
-      ctx.fillRect(cx - rx * 0.2, gy - 42, 8, 6);
-      ctx.fillRect(cx + rx * 0.14, gy - 34, 7, 6);
+      ctx.globalAlpha = 0.65;
+      ctx.fillRect(cx - rx * 0.22, gy - 46, 9, 6);
+      ctx.fillRect(cx + rx * 0.16, gy - 38, 8, 6);
       ctx.globalAlpha = 1;
     } else if (zoneId === "gear") {
       ctx.strokeStyle = p.prop;
       ctx.lineWidth = 3.5;
       ctx.beginPath();
-      ctx.arc(cx + rx * 0.16, gy + 2, 14, 0, Math.PI * 2);
+      ctx.arc(cx + rx * 0.18, gy, 16, 0, Math.PI * 2);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(cx + rx * 0.16, gy + 2, 5, 0, Math.PI * 2);
+      ctx.arc(cx + rx * 0.18, gy, 6, 0, Math.PI * 2);
       ctx.stroke();
     } else if (zoneId === "dark") {
       ctx.fillStyle = p.prop;
       ctx.beginPath();
-      ctx.moveTo(cx - rx * 0.18, gy + 10);
-      ctx.lineTo(cx - rx * 0.12, gy - 28);
-      ctx.lineTo(cx - rx * 0.04, gy + 10);
+      ctx.moveTo(cx - rx * 0.2, gy + 12);
+      ctx.lineTo(cx - rx * 0.13, gy - 32);
+      ctx.lineTo(cx - rx * 0.04, gy + 12);
       ctx.fill();
     } else if (zoneId === "kernel") {
       ctx.strokeStyle = p.accent;
-      ctx.globalAlpha = 0.5;
+      ctx.globalAlpha = 0.55;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.ellipse(cx, gy - 10, rx * 0.3, ry * 0.24, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, gy - 12, rx * 0.32, ry * 0.26, 0, 0, Math.PI * 2);
       ctx.stroke();
       ctx.globalAlpha = 1;
     }
@@ -348,8 +476,8 @@
   function drawMotes(p, t) {
     motes.forEach((mote, i) => {
       const x = ((mote.x + t * mote.sp) % 1) * width;
-      const y = skyFloor + 16 + mote.y * Math.max(140, standY - skyFloor - 30) + Math.sin(t + i) * 8;
-      ctx.globalAlpha = 0.3;
+      const y = skyFloor + 20 + mote.y * Math.max(150, standY - skyFloor - 40) + Math.sin(t + i) * 8;
+      ctx.globalAlpha = 0.32;
       ctx.fillStyle = p.accent;
       ctx.beginPath();
       ctx.arc(x, y, mote.s, 0, Math.PI * 2);
