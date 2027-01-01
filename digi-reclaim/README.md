@@ -30,7 +30,7 @@ This game deploys as its own Worker, `digi-reclaim`, with static assets. It does
 
 Live site: https://digi-reclaim.nunuprojects.workers.dev/
 
-`worker/index.js` serves cloud saves at `/api/save` from the D1 database `digi-reclaim-saves`. Run `npx wrangler dev` to try them locally. A plain static server runs everything except cloud saves.
+`worker/index.js` serves cloud saves at `/api/save` and leaderboards, duels, and trades under `/api/social/` from the D1 database `digi-reclaim-saves`. Run `npx wrangler dev` to try them locally. A plain static server runs everything except cloud saves.
 
 ## Balance
 

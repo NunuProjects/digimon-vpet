@@ -1258,7 +1258,10 @@
       zonePools[key] = [...new Set([...natives, ...extra])];
     }
     const pool = zonePools[key];
-    return Array.from({ length: Math.min(3, pool.length) }, (_, i) => pool[(info.level * 2 + i) % pool.length]);
+    let first = info.level;
+    if (!info.rift) while (first > 0 && foeStage(depth - (info.level - first) - 1) === stage) first -= 1;
+    const start = (info.level - (info.rift ? 0 : first)) * 3;
+    return Array.from({ length: Math.min(3, pool.length) }, (_, i) => pool[(start + i) % pool.length]);
   }
 
   function huntSpot(id) {
@@ -3297,7 +3300,7 @@
     const run = state.run;
     const out = { levels: 0, scans: {} };
     if (elapsed < 60 || state.egg || !livePartners().length) return out;
-    let budget = Math.floor(elapsed / 20);
+    let budget = Math.floor(elapsed / 60);
     const farm = (d, n) => {
       const pool = levelPool(d);
       for (let i = 0; i < n; i += 1) {
@@ -3309,11 +3312,11 @@
       }
     };
     // Offline pushing stops at zone bosses and at anything close to a fair fight.
-    while (!run.farm && !state.hunt && run.depth === run.best && out.levels < 5 && budget > 10) {
+    while (!run.farm && !state.hunt && run.depth === run.best && out.levels < 5 && budget > 5) {
       const d = run.best;
       if (isFinal(d) || powerVs(bossAt(d)) < bossNeed(d) * 1.5) break;
       farm(d, killsNeeded());
-      budget -= 10;
+      budget -= 5;
       markGuide(bossAt(d));
       rollChip(0);
       bump("bosses");
@@ -3323,7 +3326,7 @@
       out.levels += 1;
       if (run.best > 30) { state.stats.rift = run.best - 30; state.stats.bestRift = Math.max(state.stats.bestRift, state.stats.rift); }
     }
-    if (powerVs(levelPool(run.depth)[0]) * FOE_TIME >= parPower(run.depth) * FOE_SECONDS) farm(run.depth, Math.min(budget, 300));
+    if (powerVs(levelPool(run.depth)[0]) * FOE_TIME >= parPower(run.depth) * FOE_SECONDS) farm(run.depth, Math.min(budget, 60));
     return out;
   }
 
@@ -3381,13 +3384,16 @@
   }
 
   // ---- Breeding ----
+  const CANON = { agumon: "koromon", koromon: "botamon", gabumon: "tsunomon", tsunomon: "punimon", patamon: "tokomon", tokomon: "poyomon", gomamon: "bukamon", bukamon: "pichimon", tentomon: "motimon", motimon: "pabumon", palmon: "tanemon", tanemon: "yuramon", piyomon: "yokomon", yokomon: "nyokimon", guilmon: "gigimon", gigimon: "jyarimon", greymon: "agumon", garurumon: "gabumon", angemon: "patamon" };
+
   function rootOf(p) {
     const first = (p.path || [])[0];
     let id = first && catalog.species[first.species] ? first.species : p.species;
     for (let i = 0; i < 8; i += 1) {
       const idx = LINE.indexOf(catalog.species[id].stage);
       if (idx <= 0) break;
-      const up = catalog.previousFor(id, LINE[idx - 1]);
+      const ups = parentsOf(id).filter((u) => catalog.species[u].stage === LINE[idx - 1]);
+      const up = ups.find((u) => CANON[id] === u) || ups.find((u) => catalog.branchesFor(u)[0] === id && state.guide[u]) || ups.find((u) => catalog.branchesFor(u)[0] === id) || ups[0];
       if (!up) break;
       id = up;
     }
@@ -3446,18 +3452,18 @@
     const el = $("base");
     if (!el) return;
     const built_ = BUILDINGS.filter((b) => built(b.id));
-    const roam = state.egg ? [] : freeBank().slice(0, 5);
+    const roam = state.egg ? [] : freeBank().slice(0, 4);
     const key = built_.map((b) => b.id + Math.min(3, built(b.id))).join() + roam.map((p) => p.species).join();
     if (el.dataset.key === key) return;
     el.dataset.key = key;
     el.innerHTML = built_.map((b) => {
       const i = BUILDINGS.indexOf(b);
       const [color, d] = BASE_ART[b.id];
-      const x = 8 + i * 10.5;
-      const y = 30 + Math.abs(i - 4) * 9;
+      const x = 14 + i * 9;
+      const y = 62 + (i - 4) * (i - 4) * 2.2;
       const size = 34 + Math.min(3, built(b.id)) * 7;
       return `<svg class="bldg" style="left:${x}%;top:${y}px;width:${size}px;height:${size * 1.25}px;color:${color}" viewBox="0 0 24 30"><title>${b.name}</title><path d="${d}"/></svg>`;
-    }).join("") + roam.map((p, i) => `<span class="roamer" style="left:${10 + i * 18}%;animation-delay:-${i * 3.1}s;animation-duration:${12 + i * 2}s">${portrait(p.species)}</span>`).join("");
+    }).join("") + roam.map((p, i) => `<span class="roamer" style="left:${[42, 80, 18, 58][i]}%;top:${[70, 95, 120, 125][i]}px;animation-delay:-${i * 3.1}s;animation-duration:${12 + i * 2}s">${portrait(p.species)}</span>`).join("");
   }
 
   // ---- Story ----
@@ -3591,7 +3597,7 @@
       <h4 class="side-title">Trading</h4>
       <div class="card"><h3>Offer a Digimon</h3>${mine.length ? `<p class="muted small">It leaves your DigiBank until the trade completes or you cancel.</p>
         <div class="row"><select id="trade-give" aria-label="Digimon to give">${monOptions(mine)}</select><input id="trade-want" maxlength="40" placeholder="Want (optional name)" aria-label="Digimon wanted"><button type="button" data-y="offer">Create code</button></div>` : `<p class="muted small">Put a Digimon in the DigiBank to offer it.</p>`}</div>
-      ${(social.trades || []).filter((t) => validMon(t.mon)).map((t) => `<div class="card"><div class="mon-head">${portrait(t.mon.species)}<p>${catalog.species[t.mon.species].name} · <b class="code">${esc(t.code)}</b><br>
+      ${(social.trades || []).filter((t) => validMon(t.mon)).map((t) => `<div class="card"><div class="mon-head">${portrait(t.mon.species)}<p>${catalog.species[t.mon.species].name} · <b class="trade-code">${esc(t.code)}</b><br>
         <span class="muted small">${t.state === "done" && validMon(t.back) ? `Traded for ${catalog.species[t.back.species].name}` : catalog.species[t.want] ? `Asking for ${catalog.species[t.want].name}` : "Open to any offer"}</span></p></div>
         <button type="button" class="${t.state === "done" ? "primary" : ""}" data-y="close:${esc(t.code)}">${t.state === "done" ? "Collect" : "Cancel"}</button></div>`).join("")}
       <div class="card"><h3>Accept a trade</h3><div class="row"><input id="trade-code" maxlength="8" placeholder="Trade code" aria-label="Trade code"><button type="button" data-y="look">Look up</button></div>
