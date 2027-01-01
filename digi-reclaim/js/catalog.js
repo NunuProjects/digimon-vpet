@@ -95,7 +95,7 @@
     function branchesFor(id) {
       const current = species[id];
       if (!current) return [];
-      const listed = current.evolves.map(resolve).filter((next) => next && species[next]);
+      const listed = [...new Set(current.evolves.map(resolve).filter((next) => next && species[next]))];
       if (listed.length) return listed;
       const idx = STAGE_ORDER.indexOf(current.stage);
       const nextStage = STAGE_ORDER[idx + 1];
@@ -109,9 +109,9 @@
     }
 
     function starterEgg() {
-      if (species.botamon) return "botamon";
       const babies = byStage.baby || [];
-      return (babies[0] && babies[0].id) || Object.keys(species)[0];
+      if (!babies.length) return Object.keys(species)[0];
+      return babies[Math.floor(Math.random() * babies.length)].id;
     }
 
     return {
