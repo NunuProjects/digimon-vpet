@@ -12,6 +12,59 @@
     unknown: "Unknown",
   };
   const ATTRS = ["Vaccine", "Virus", "Data", "Free"];
+  // Final forms beyond Mega. Each target is reached only from the listed Megas.
+  const FINAL_FORMS = {
+    wargreymon: ["omnimon"],
+    metalgarurumon: ["omnimon"],
+    blackwargreymon: ["omnimonzwart"],
+    metalgarurumonblack: ["omnimonzwart"],
+    blitzgreymon: ["omnimonalters"],
+    cresgarurumon: ["omnimonalters"],
+    omnimon: ["omnimonmercifulmode"],
+    gallantmon: ["gallantmoncrimsonmode"],
+    imperialdramondragonmode: ["imperialdramonfightermode"],
+    imperialdramondragonmodeblack: ["imperialdramonfightermodeblack"],
+    imperialdramonfightermode: ["imperialdramonpaladinmode"],
+    shinegreymon: ["shinegreymonburstmode", "shinegreymonruinmode"],
+    miragegaogamon: ["miragegaogamonburstmode"],
+    rosemon: ["rosemonburstmode"],
+    ravemon: ["ravemonburstmode"],
+    armamon: ["armamonburstmode"],
+    beelzemon: ["beelzemonblastmode"],
+    erlangmon: ["erlangmonblastmode"],
+    nezhamon: ["nezhamoncrimsonmode"],
+    fanglongmon: ["fanglongmonruinmode"],
+    jupitermon: ["jupitermonwrathmode"],
+    takutoumon: ["takutoumonwrathmode"],
+    belphemonsleepmode: ["belphemonragemode"],
+    shoutmonx7: ["shoutmonx7superiormode"],
+    alphamon: ["alphamonouryuken"],
+    ouryumon: ["alphamonouryuken"],
+    jesmon: ["jesmongx"],
+    gankoomon: ["jesmongx"],
+    bancholeomon: ["chaosmon"],
+    darkdramon: ["chaosmon"],
+    chaosmon: ["ultimatechaosmon"],
+    slayerdramon: ["examon"],
+    breakdramon: ["examon"],
+    apollomon: ["gracenovamon"],
+    dianamon: ["gracenovamon"],
+    siriusmon: ["proximamon"],
+    arcturusmon: ["proximamon"],
+    mastemon: ["ordinemon"],
+    ophanimon: ["ordinemon"],
+    ophanimonfalldownmode: ["ordinemon"],
+    diaboromon: ["armageddemon"],
+    machinedramon: ["millenniummon"],
+    millenniummon: ["moonmillenniummon"],
+    moonmillenniummon: ["zeedmillenniummon"],
+    ancientgreymon: ["susanomon"],
+    ancientgarurumon: ["susanomon"],
+    dorugoramon: ["deathxmon"],
+    venommyotismon: ["malomyotismon"],
+    metaletemon: ["kingetemon"],
+  };
+  const MAIN_LINE = ["baby", "baby2", "rookie", "champion", "ultimate", "mega"];
   const PERSONALITIES = ["curious", "gentle", "eager", "bold", "picky", "sleepy", "steady", "stubborn"];
 
   function titleCase(id) {
@@ -78,6 +131,8 @@
         attribute: meta.attribute || pick(ATTRS, seed),
         personality: PERSONALITIES[seed % PERSONALITIES.length],
         evolves: Array.isArray(meta.evolves) ? meta.evolves.map((e) => (typeof e === "string" ? e : e.to)).filter(Boolean) : [],
+        rules: Array.isArray(meta.evolves) ? meta.evolves.filter((e) => e && typeof e === "object") : [],
+        portrait: info && info.sprite ? `assets/animations/${info.path || ""}${info.sprite}` : "",
         line: meta.line || meta.family || id,
       };
     });
@@ -95,20 +150,29 @@
     function branchesFor(id) {
       const current = species[id];
       if (!current) return [];
-      const listed = [...new Set(current.evolves.map(resolve).filter((next) => next && species[next]))];
+      if (current.stage === "mega") return (FINAL_FORMS[id] || []).filter((next) => species[next]);
+      const idx = MAIN_LINE.indexOf(current.stage);
+      if (idx < 0) return [];
+      const nextStage = MAIN_LINE[idx + 1];
+      const listed = [...new Set(current.evolves.map(resolve).filter((next) => next && species[next] && species[next].stage === nextStage))];
       if (listed.length) return listed;
-      const idx = STAGE_ORDER.indexOf(current.stage);
-      const nextStage = STAGE_ORDER[idx + 1];
-      if (!nextStage || nextStage === "armor" || nextStage === "hybrid" || nextStage === "unknown") {
-        return (byStage.mega || []).slice(0, 3).map((s) => s.id);
-      }
       const pool = byStage[nextStage] || [];
-      const sameLetter = pool.filter((s) => s.id[0] === current.id[0]);
-      const pickPool = (sameLetter.length ? sameLetter : pool).slice(0, 4);
-      return pickPool.map((s) => s.id);
+      const start = hash(id) % Math.max(1, pool.length);
+      return [0, 1, 2].slice(0, pool.length).map((n) => pool[(start + n) % pool.length].id);
+    }
+
+    function ruleFor(id, next) {
+      const current = species[id];
+      if (!current) return {};
+      const rules = current.rules.filter((rule) => resolve(rule.to) === next);
+      return rules.find((rule) => !rule.needItem) || rules[0] || {};
     }
 
     function previousFor(id, stage) {
+      if (species[id] && species[id].stage === "mega") {
+        const source = Object.keys(FINAL_FORMS).find((from) => species[from] && FINAL_FORMS[from].includes(id));
+        if (source && stage === "mega") return source;
+      }
       const pool = byStage[stage] || [];
       const parent = pool.find((s) => s.evolves.some((next) => resolve(next) === id))
         || pool.find((s) => branchesFor(s.id).includes(id));
@@ -129,6 +193,7 @@
       resolve,
       branchesFor,
       previousFor,
+      ruleFor,
       starterEgg,
       stageOrder: STAGE_ORDER,
       gameStage: GAME_STAGE,
