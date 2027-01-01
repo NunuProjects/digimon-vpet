@@ -1,10 +1,16 @@
 {
   "name": "digi-reclaim",
+  "main": "worker/index.js",
   "compatibility_date": "2027-01-01",
   "workers_dev": true,
   "assets": {
-    "directory": "./"
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
   },
+  "d1_databases": [
+    { "binding": "SAVES", "database_name": "digi-reclaim-saves" }
+  ],
   "observability": {
     "enabled": true,
     "traces": {

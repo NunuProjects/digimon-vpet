@@ -7,12 +7,12 @@
   const NEXT_STAGE = { baby: "baby2", baby2: "rookie", rookie: "champion", champion: "ultimate", ultimate: "mega", mega: "ultra" };
   // What a partner needs to reach each stage. Wins count only in the current form.
   const GATES = {
-    baby2: { cost: 80, sync: 15, wins: 0, levels: 0 },
-    rookie: { cost: 4000, sync: 25, wins: 10, levels: 2 },
-    champion: { cost: 100000, sync: 40, wins: 30, levels: 6 },
-    ultimate: { cost: 3000000, sync: 55, wins: 60, levels: 11 },
-    mega: { cost: 120000000, sync: 70, wins: 100, levels: 16 },
-    ultra: { cost: 6000000000, sync: 90, wins: 150, levels: 25 },
+    baby2: { cost: 120, sync: 15, wins: 0, levels: 0 },
+    rookie: { cost: 6000, sync: 25, wins: 20, levels: 2 },
+    champion: { cost: 200000, sync: 40, wins: 60, levels: 5 },
+    ultimate: { cost: 7000000, sync: 55, wins: 120, levels: 10 },
+    mega: { cost: 400000000, sync: 70, wins: 250, levels: 15 },
+    ultra: { cost: 8000000000, sync: 90, wins: 250, levels: 25 },
   };
   const JOBS = ["striker", "guard", "scout", "farmer"];
   const JOB_INFO = { striker: "+15% Data, +15% power", guard: "+25% power, more Energy", scout: "Faster Sync, +10% crit chance", farmer: "More Code" };
@@ -72,12 +72,12 @@
   ];
 
   const ZONES = [
-    { id: "file", name: "File Island", short: "File", unlock: true, bias: "data", wild: ["baby2", "rookie"], boss: "devimon", par: [6, 160], foes: ["baby", "baby2", "rookie"], minibosses: ["kuwagamon", "shellmon", "meramon", "ogremon"], natives: ["botamon", "agumon", "gabumon", "patamon", "piyomon", "tailmon", "palmon", "tentomon", "gomamon"] },
-    { id: "coast", name: "Folder Coast", short: "Coast", unlock: false, bias: "code", wild: ["champion"], boss: "dragomon", par: [300, 1500], foes: ["rookie", "champion"], minibosses: ["coelamon", "seadramon", "gesomon", "ebidramon"], natives: ["gomamon", "ikkakumon", "seadramon", "whamon", "scorpiomon"] },
-    { id: "server", name: "Server Continent", short: "Server", unlock: false, bias: "energy", wild: ["champion", "ultimate"], boss: "machinedramon", par: [3000, 15000], foes: ["champion", "ultimate"], minibosses: ["kokatorimon", "tankmon", "datamon", "megadramon"], natives: ["greymon", "garurumon", "angemon", "kabuterimon", "birdramon", "togemon", "andromon", "datamon"] },
-    { id: "gear", name: "Gear Savannah", short: "Gear", unlock: false, bias: "code", wild: ["ultimate"], boss: "piedmon", par: [30000, 160000], foes: ["ultimate", "mega"], minibosses: ["triceramon", "mammothmon", "skullgreymon", "puppetmon"], natives: ["metalgreymon", "weregarurumon", "angewomon", "lillymon", "etemon", "okuwamon"] },
-    { id: "dark", name: "Dark Area", short: "Dark", unlock: false, bias: "energy", wild: ["mega"], boss: "venommyotismon", par: [240000, 700000], foes: ["ultimate", "mega"], minibosses: ["phantomon", "myotismon", "ladydevimon", "marinedevimon"], natives: ["wargreymon", "metalgarurumon", "magnadramon", "myotismon", "ladydevimon", "skullgreymon"] },
-    { id: "kernel", name: "Kernel Depths", short: "Kernel", unlock: false, bias: "data", wild: ["mega"], boss: "apocalymon", par: [1000000, 4000000], foes: ["mega"], minibosses: ["barbamon", "lilithmon", "creepymon", "millenniummon"], natives: ["rapidmon", "seraphimon", "gallantmon", "alphamon", "imperialdramondragonmode"] },
+    { id: "file", name: "File Island", short: "File", unlock: true, bias: "data", wild: ["baby2", "rookie"], boss: "devimon", par: [8, 200], foes: ["baby", "baby2", "rookie"], minibosses: ["kuwagamon", "shellmon", "meramon", "ogremon"], natives: ["botamon", "agumon", "gabumon", "patamon", "piyomon", "tailmon", "palmon", "tentomon", "gomamon"] },
+    { id: "coast", name: "Folder Coast", short: "Coast", unlock: false, bias: "code", wild: ["champion"], boss: "dragomon", par: [400, 2500], foes: ["rookie", "champion"], minibosses: ["coelamon", "seadramon", "gesomon", "ebidramon"], natives: ["gomamon", "ikkakumon", "seadramon", "whamon", "scorpiomon"] },
+    { id: "server", name: "Server Continent", short: "Server", unlock: false, bias: "energy", wild: ["champion", "ultimate"], boss: "machinedramon", par: [5000, 25000], foes: ["champion", "ultimate"], minibosses: ["kokatorimon", "tankmon", "datamon", "megadramon"], natives: ["greymon", "garurumon", "angemon", "kabuterimon", "birdramon", "togemon", "andromon", "datamon"] },
+    { id: "gear", name: "Gear Savannah", short: "Gear", unlock: false, bias: "code", wild: ["ultimate"], boss: "piedmon", par: [50000, 300000], foes: ["ultimate", "mega"], minibosses: ["triceramon", "mammothmon", "skullgreymon", "puppetmon"], natives: ["metalgreymon", "weregarurumon", "angewomon", "lillymon", "etemon", "okuwamon"] },
+    { id: "dark", name: "Dark Area", short: "Dark", unlock: false, bias: "energy", wild: ["mega"], boss: "venommyotismon", par: [600000, 1700000], foes: ["ultimate", "mega"], minibosses: ["phantomon", "myotismon", "ladydevimon", "marinedevimon"], natives: ["wargreymon", "metalgarurumon", "magnadramon", "myotismon", "ladydevimon", "skullgreymon"] },
+    { id: "kernel", name: "Kernel Depths", short: "Kernel", unlock: false, bias: "data", wild: ["mega"], boss: "apocalymon", par: [2500000, 6000000], foes: ["mega"], minibosses: ["barbamon", "lilithmon", "creepymon", "millenniummon"], natives: ["rapidmon", "seraphimon", "gallantmon", "alphamon", "imperialdramondragonmode"] },
   ];
 
   const BUILDINGS = [
@@ -143,12 +143,14 @@
       world: 1,
       weather: rollWeather(),
       alignment: { moral: 0, harmony: 0, wrath: 0 },
-      settings: { mute: true, numbers: "short", confirmPrestige: true, paused: false, autoRetry: true, autoSpecial: true },
+      settings: { mute: false, skipScenes: false, numbers: "short", confirmPrestige: true, paused: false, autoRetry: true, autoSpecial: true },
       goals: {},
       stats: { wins: 0, losses: 0, recruits: 0, peak: 0, rift: 0, bestRift: 0 },
       trophies: {},
       claimed: {},
       scanV2: true,
+      audioV1: true,
+      bonds: {}, ach: {}, tips: {}, sets: {}, cleared: {}, chips: [], trips: [], presets: [], title: "",
       perks: {},
       crestSpent: 0,
       hunt: null,
@@ -239,6 +241,8 @@
       p.attribute = spec.attribute;
     }
     if (!state.zones[p.zoneId]) p.zoneId = "file";
+    if (!/^[a-z0-9]+$/i.test(String(p.uid))) p.uid = uid();
+    if (!Array.isArray(p.path)) p.path = [];
     ["wins", "mistakes", "age", "sync", "aptitude", "cam", "talent"].forEach((k) => { p[k] = Number(p[k]) || 0; });
     p.sync = Math.min(100, p.sync);
     if (!JOBS.includes(p.job)) p.job = "striker";
@@ -251,8 +255,12 @@
     state.settings = { ...base.settings, ...(state.settings || {}) };
     state.zones = { ...base.zones, ...(state.zones || {}) };
     ["perks", "goals", "trophies", "claimed", "guide", "scans", "buildings"].forEach((k) => { state[k] = state[k] || {}; });
-    state.partners = (state.partners || []).filter(Boolean).map(normalizePartner);
-    state.bank = (state.bank || []).filter(Boolean).map(normalizePartner);
+    ["data", "code", "energy", "slots", "crests", "crestSpent", "generation", "kernel", "world", "clickPower"].forEach((k) => { state[k] = Number(state[k]) || base[k] || 0; });
+    state.slots = Math.max(1, Math.min(6, Math.floor(state.slots)));
+    if (!ZONES.some((z) => z.id === state.zoneId)) state.zoneId = "file";
+    if (!state.weather || typeof state.weather !== "object") state.weather = base.weather;
+    state.partners = (state.partners || []).filter((p) => p && speciesOf(p.species)).map(normalizePartner);
+    state.bank = (state.bank || []).filter((p) => p && speciesOf(p.species)).map(normalizePartner);
     ZONES.forEach((z, i) => {
       if (state.zones[z.id].rivalDown) {
         state.trophies[z.id] = true;
@@ -272,6 +280,10 @@
       state.run.depth = maxDepthIn(zi);
       state.run.farm = state.run.depth < cleared;
     }
+    ["best", "depth", "kills", "train"].forEach((k) => { state.run[k] = Math.max(0, Math.floor(Number(state.run[k]) || 0)); });
+    state.run.depth = Math.min(state.run.depth, state.run.best);
+    if (state.hunt && !catalog.species[state.hunt]) state.hunt = null;
+    initExtras();
     if (state.goals.recruit) state.stats.recruits = Math.max(1, state.stats.recruits);
     [...state.partners, ...state.bank].forEach((p) => { state.stats.peak = Math.max(state.stats.peak, tierRank(tierOf(p))); });
     if (state.egg && state.partners.length) {
@@ -310,6 +322,7 @@
     v *= 1 + p.sync / 200;
     v *= 1 + p.aptitude / 100;
     v *= 1 + (p.talent || 0) / 100;
+    v *= 1 + chipVal(p, "income") / 100;
     if (p.job === "striker") v *= 1.15;
     return v;
   }
@@ -317,7 +330,7 @@
   function globalMult() {
     return (1 + state.crests * 0.25) * (1 + state.kernel * 0.5) * (1 + bossesDown() * 0.25)
       * (1 + (built("digifarm") + built("node")) * 0.1) * (1 + state.stats.rift * 0.1) * (1 + Math.min(30, state.run.best) * 0.04)
-      * (1 + Math.min(1, Math.floor(Object.keys(state.guide).length / 10) * 0.05));
+      * (1 + Math.min(1, Math.floor(Object.keys(state.guide).length / 10) * 0.05)) * setBonus("income");
   }
 
   function dataRate() {
@@ -360,13 +373,14 @@
 
   function partnerPower(p) {
     let v = (STAGE_POWER[tierOf(p)] || 10) * (1 + p.sync / 100) * (1 + p.aptitude / 100) * (1 + (p.talent || 0) / 100);
+    v *= (1 + chipVal(p, "power") / 100) * ROLE_DMG[roleOf(p)];
     if (p.job === "guard") v *= 1.25;
     if (p.job === "striker") v *= 1.15;
     return v;
   }
 
   function teamPower() {
-    return livePartners().reduce((sum, p) => sum + partnerPower(p), 0) * Math.pow(TRAIN_GAIN, state.run.train) * (1 + perk("might") * 0.15) * (1 + built("arena") * 0.1) * (1 + state.kernel * 0.2);
+    return livePartners().reduce((sum, p) => sum + (allowed(p) ? partnerPower(p) : 0), 0) * extraPower() * Math.pow(TRAIN_GAIN, state.run.train) * (1 + perk("might") * 0.15) * (1 + built("arena") * 0.1) * (1 + state.kernel * 0.2);
   }
 
   function markGuide(id) {
@@ -450,7 +464,7 @@
     clearModalSprites();
     $("modal-title").textContent = title;
     $("modal-body").innerHTML = html;
-    $("modal").classList.remove("hidden");
+    $("modal").classList.remove("hidden", "wide");
     document.body.classList.add("modal-open");
     mountModalSprites();
   }
@@ -558,7 +572,7 @@
     const fileNatives = ZONES[0].natives.filter((id) => catalog.species[catalog.resolve(id) || id]);
     const fileSeen = fileNatives.filter((id) => state.guide[catalog.resolve(id) || id]).length;
     $("guide-count").textContent = `Field Guide ${seen} / ${total} · File Island ${fileSeen}/${fileNatives.length || 0}`;
-    $("weather-line").textContent = state.weather.text || "";
+    $("weather-line").textContent = (titleName() ? titleName() + " · " : "") + (state.weather.text || "");
   }
 
   function renderGoals() {
@@ -575,17 +589,10 @@
   }
 
   function renderMap() {
-    $("zone-map").innerHTML = ZONES.map((zone, index) => {
-      const z = state.zones[zone.id];
-      return `<button type="button" class="zone ${state.zoneId === zone.id ? "active" : ""} ${z.unlocked ? "" : "locked"} ${z.rivalDown ? "cleared" : ""}" data-zone="${zone.id}" title="${zone.name}${z.unlocked ? "" : " (sealed)"}">
-        <i class="zone-index">${index + 1}</i>
-        <span class="zone-copy">
-          <strong><span class="zone-full">${zone.name}</span><span class="zone-short">${zone.short}</span></strong>
-          <span class="muted">${z.unlocked ? zone.bias + " field" : "Sealed"}</span>
-          <span class="virus"><i style="width:${Math.min(100, z.virus)}%"></i></span>
-        </span>
-      </button>`;
-    }).join("");
+    const here = ZONES.findIndex((z) => z.id === state.zoneId);
+    const ch = challenge();
+    $("zone-map").innerHTML = `<button type="button" id="map-btn" class="zone active" data-x="map">🗺 World map · ${ZONES[here].name}${ch ? ` · ${ch.name}` : ""}</button>`;
+    if (window.DigiAudio) DigiAudio.setTrack(state.zoneId);
     const zone = ZONES.find((z) => z.id === state.zoneId);
     const z = state.zones[zone.id];
     const forecast = z.virus >= 70 ? "critical" : Math.max(0, Math.round((70 - z.virus) / 0.12)) + "s to critical";
@@ -621,12 +628,11 @@
       document.body.classList.toggle("has-party", partners.length > 1 && !state.egg);
       $("party-rail").innerHTML = state.egg ? "" : partners.slice(1).map((p, i) => `
         <div class="party-chip ally ally-${i}" data-drawer="party" title="${partnerName(p)} · open party">
-          <div class="sprite-box" data-sprite="${p.species}" data-personality="${p.personality}" data-loop="battle_idle"></div>
+          <div class="sprite-box" data-sprite="${p.species}" data-personality="${p.personality}" data-loop="battle_idle"></div><span class="hp"><i></i></span>
         </div>`).join("");
     }
     const dockParty = document.querySelector('.dock [data-drawer="party"]');
-    const dockDaily = document.querySelector('.dock [data-act="daily"]');
-    if (dockDaily) dockDaily.classList.toggle("hint", !state.egg && state.dailyDone !== today());
+    refreshDock();
     if (dockParty) dockParty.textContent = `Party ${livePartners().length}/${state.slots}`;
     if (state.egg) {
       $("stage-actions").innerHTML = `<button type="button" class="primary" id="command-hatch">Hatch Egg</button>`;
@@ -640,6 +646,7 @@
         <div class="plate">
           <h3>${partnerName(p)}</h3>
           <p>${tierName(tierOf(p))} · ${p.attribute} · ${p.job}</p>
+          <span class="hp"><i></i></span>
           <span class="sync"><b style="width:${Math.max(6, Math.min(100, p.sync))}%"></b></span>
         </div>
       </article>`).join("")}</div>`;
@@ -733,15 +740,21 @@
       <h3>${partnerName(p)} ${!banked && i === 0 ? `<span class="tag">Lead</span>` : ""}</h3>
       <p class="muted">${tierName(tierOf(p))} · ${p.attribute} · Power ${fmt(partnerPower(p))}${p.talent ? ` · <span class="good">+${p.talent}% scan bonus</span>` : ""}</p>
       <p class="muted">Sync ${Math.floor(p.sync)} · Wins ${p.wins}${gate && gate.wins ? "/" + gate.wins : ""} · Mistakes ${p.mistakes}</p>
+      <p class="small"><b class="role ${roleOf(p)}">${ROLES[roleOf(p)].name}</b> ${ROLES[roleOf(p)].info}</p>
+      ${allowed(p) ? "" : `<p class="bad small">Benched by the Virus only challenge.</p>`}
     </div></div>`;
     if (banked) {
-      const full = livePartners().length >= state.slots;
-      return `<div class="card">${head}<div class="row"><button type="button" data-withdraw="${p.uid}" ${state.egg ? "disabled" : ""}>${full ? "Swap with lead" : "Add to party"}</button></div></div>`;
+      const full = livePartners().length >= partyCap();
+      return `<div class="card">${head}<div class="row"><button type="button" data-withdraw="${p.uid}" ${state.egg || onTrip(p) ? "disabled" : ""}>${onTrip(p) ? "On expedition" : full ? "Swap with lead" : "Add to party"}</button></div></div>`;
     }
+    const chip = chipOf(p);
+    const bond = bestBond(p);
     return `<div class="card">${head}
       <div class="row jobs">${JOBS.map((job) => `<button type="button" class="${p.job === job ? "active" : ""}" data-job="${job}" data-uid="${p.uid}" title="${JOB_INFO[job]}">${job}</button>`).join("")}</div>
-      <p class="muted small">${JOB_INFO[p.job]}</p>
+      <p class="muted small">${JOB_INFO[p.job]} · Special: ${specialName(p)}</p>
+      ${bond ? `<p class="small ${bond.v >= BOND_AT ? "good" : "muted"}">Bond with ${partnerName(bond.o)}: ${bond.v >= BOND_AT ? `combo unlocked (${bond.v}/${BOND_MAX})` : `${bond.v}/${BOND_AT} wins to combo`}</p>` : ""}
       <div class="row">
+        <button type="button" data-x="chips:${p.uid}">${chip ? chipName(chip) : "Equip chip"}</button>
         ${i > 0 ? `<button type="button" data-lead="${p.uid}">Make lead</button>` : ""}
         ${livePartners().length > 1 ? `<button type="button" data-store="${p.uid}">Send to DigiBank</button>` : ""}
       </div></div>`;
@@ -749,11 +762,14 @@
 
   function renderSide() {
     document.querySelectorAll("#side-tabs button").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === activeTab));
+    if ($("drawer").classList.contains("hidden")) return;
+    if (renderExtraTab()) return;
     if (activeTab === "party") {
       const goals = goalList().filter((g) => !g.done).slice(0, 3);
       $("side-body").innerHTML = `
-        <h4 class="side-title">Party ${livePartners().length}/${state.slots}</h4>
+        <h4 class="side-title">Party ${livePartners().length}/${partyCap()}</h4>
         ${livePartners().map((p, i) => partnerCard(p, i, false)).join("") || `<p class="muted">Hatch your egg first.</p>`}
+        ${presetsHtml()}
         <h4 class="side-title">DigiBank · ${state.bank.length}</h4>
         ${state.bank.map((p, i) => partnerCard(p, i, true)).join("") || `<p class="muted">Recruits wait here when your party is full.</p>`}
         <div class="card"><h3>Next objectives</h3>
@@ -805,7 +821,7 @@
         <p>Kernel ${state.kernel} <span class="muted">(+50% Data, +20% power each)</span></p>
         <p class="muted small">Trades your Crests and generations for Kernel. Requires generation 3 and the Kernel Depths boss defeated in this run.</p>
         <button type="button" data-act="world-reset" ${canWorldReset() ? "" : "disabled"}>${canWorldReset() ? `World Reset for +${state.generation} Kernel` : "World Reset locked"}</button>
-      </div>${shopHtml()}`;
+      </div>${challengeHtml()}${shopHtml()}`;
     }
   }
 
@@ -819,6 +835,7 @@
     mountSprites();
     if (state.egg) clearFoe();
     else if (!fight) spawnFoe();
+    refreshVitals();
     refreshCombatUi();
     if (window.DigiField && window.DigiField.layout) window.DigiField.layout();
     requestAnimationFrame(placeLeadPlate);
@@ -869,6 +886,7 @@
     state.egg = false;
     state.started = true;
     const partner = makePartner(id);
+    sfx("rare");
     state.partners = [partner];
     markGuide(id);
     addLicense(2);
@@ -898,6 +916,7 @@
     state.data += dataRate() * 0.2 + state.clickPower * Math.min(combo, 20);
     livePartners().forEach((p) => addSync(p, 0.05 * (1 + built("hatchery") * 0.15)));
     if (combo >= 5) state.goals.combo = true;
+    if (tipShown === "attack" && combo >= 3) clearTip(true);
     if (sprites[0] && !evolving) sprites[0].play("attack");
     if (!evolving) if (fight) { charge = Math.min(1, charge + 0.01); hitFoe(fight.dps * 0.25 * damageMult(), "tap"); }
     refreshCombatUi();
@@ -970,6 +989,7 @@
     const spec = catalog.species[to];
     const discovered = !hasEncountered(to);
     const fromName = partnerName(lead);
+    const fromId = lead.species;
     closeModal();
     lead.path = [...(lead.path || []), { species: lead.species, stage: lead.stage, ultra: !!lead.ultra }];
     lead.species = spec.id;
@@ -983,7 +1003,8 @@
     markGuide(spec.id);
     addLicense(3);
     saveNow();
-    if (sprites[0]) await Promise.race([sprites[0].play("evolve_out"), new Promise((done) => setTimeout(done, 3000))]);
+    bump("evolves");
+    await evolveScene(fromId, spec.id, fromName);
     evolving = false;
     render();
     if (sprites[0]) sprites[0].play("evolve_in");
@@ -1065,7 +1086,8 @@
 
   function recruit(p) {
     const name = partnerName(p);
-    const joined = livePartners().length < state.slots;
+    const joined = livePartners().length < partyCap();
+    sfx("rare");
     if (joined) {
       p.zoneId = state.zoneId;
       state.partners.push(p);
@@ -1192,7 +1214,7 @@
   }
 
   function bossTime() {
-    return BOSS_TIME + perk("clock") * 5;
+    return (BOSS_TIME + perk("clock") * 5) * (state.run.challenge === "rush" ? 0.5 : 1);
   }
 
   function mechAt(depth) {
@@ -1203,6 +1225,15 @@
   function bossHp(depth) {
     const mech = mechAt(depth);
     return parPower(depth) * BOSS_TIME * (isFinal(depth) ? 1.25 : 1) * (mech ? mech.hp : 1);
+  }
+
+  // Each zone's last boss demands a partner of a certain stage.
+  const FINAL_TIER = [2, 3, 4, 5, 5, 5];
+
+  function tierBlocked(depth) {
+    if (!isFinal(depth)) return null;
+    const need = FINAL_TIER[depthInfo(depth).zi];
+    return livePartners().some((p) => tierRank(tierOf(p)) >= need) ? null : LINE[need];
   }
 
   function bossNeed(depth) {
@@ -1226,7 +1257,7 @@
       zonePools[key] = [...new Set([...natives, ...extra])];
     }
     const pool = zonePools[key];
-    return Array.from({ length: Math.min(4, pool.length) }, (_, i) => pool[(info.level * 3 + i) % pool.length]);
+    return Array.from({ length: Math.min(3, pool.length) }, (_, i) => pool[(info.level * 2 + i) % pool.length]);
   }
 
   function huntSpot(id) {
@@ -1260,23 +1291,29 @@
     return (state.run.best + 1) * TRAIN_PER_LEVEL;
   }
 
+  // Past the soft cap each level costs 50% more, so grinding can always break a wall.
   function trainCost(n = state.run.train) {
-    return 15 * Math.pow(10, (n / TRAIN_PER_LEVEL) * 0.27);
+    const cap = trainCap();
+    const base = (k) => 15 * Math.pow(10, (k / TRAIN_PER_LEVEL) * 0.27);
+    return n < cap ? base(n) : base(cap) * Math.pow(1.5, n - cap + 1);
   }
 
   function train(max) {
+    if (state.run.challenge === "notrain") return toast("Training is disabled in this challenge.");
     let bought = 0;
-    while (state.run.train < trainCap() && state.data >= trainCost()) {
+    while ((state.run.train < trainCap() || !max || !bought) && state.data >= trainCost()) {
       state.data -= trainCost();
       state.run.train += 1;
       bought += 1;
       if (!max || bought >= 50) break;
     }
     if (!bought) {
-      toast(state.run.train >= trainCap() ? "Training is capped for now. Clear the next level to raise the cap." : `Training costs ${fmt(trainCost())} Data.`);
+      toast(`Training costs ${fmt(trainCost())} Data.${state.run.train >= trainCap() ? " Clearing a level makes it cheaper." : ""}`);
       return;
     }
     if (sprites[0]) sprites[0].play("buff");
+    sfx("buy");
+    state.tips.train = true;
     floatGain(`Power ${fmt(teamPower())}`, "buff");
     saveNow();
     renderResources();
@@ -1302,10 +1339,10 @@
   // Team damage per second against one enemy, after attributes and daily rules.
   function powerVs(id, rule) {
     const def = catalog.species[id].attribute;
-    const team = livePartners();
+    const team = livePartners().filter(allowed);
     const raw = team.reduce((sum, p) => sum + partnerPower(p), 0);
     if (!raw) return 0;
-    const adj = team.reduce((sum, p) => sum + partnerPower(p) * advantage(p.attribute, def) * (rule && rule.attr === p.attribute ? 2 : 1), 0);
+    const adj = team.filter((p) => hpOf(p) > 0).reduce((sum, p) => sum + partnerPower(p) * advantage(p.attribute, def) * (rule && rule.attr === p.attribute ? 2 : 1), 0);
     return teamPower() * (adj / raw);
   }
 
@@ -1331,14 +1368,17 @@
     if (state.egg || !livePartners().length) return;
     const run = state.run;
     let f;
-    if (daily) {
+    if (daily && daily.raid) {
+      const hp = daily.power * RAID_HP;
+      f = { id: daily.boss, boss: true, daily: true, raid: true, mech: daily.mech, hp, limit: BOSS_TIME, gained: 0, par: daily.power };
+    } else if (daily) {
       const boss = daily.wave >= 3;
       const id = boss ? daily.boss : daily.foes[daily.wave];
       const hp = daily.power * (boss ? BOSS_TIME * 0.9 : FOE_SECONDS);
-      f = { id, boss, daily: true, mech: boss ? daily.mech : null, hp, limit: boss ? bossTime() : FOE_TIME, gained: addScan(id, scanGain(id)) };
+      f = { id, boss, daily: true, mech: boss ? daily.mech : null, hp, limit: boss ? bossTime() : FOE_TIME, gained: addScan(id, scanGain(id)), par: daily.power };
     } else {
       const rematch = !!run.rematch && run.depth < run.best;
-      const boss = rematch || (run.kills >= killsNeeded() && !run.farm && run.depth === run.best);
+      const boss = rematch || (run.kills >= killsNeeded() && !run.farm && run.depth === run.best && !tierBlocked(run.depth));
       // An abandoned encounter comes back without paying scan data twice.
       const slotKey = run.depth + (boss ? "b" : "f");
       run.pending = run.pending || {};
@@ -1352,10 +1392,14 @@
       if (rare) run.rare[slotKey] = rare;
       if (!held) DigiSave.save(state);
       const hp = boss ? bossHp(run.depth) : parPower(run.depth) * FOE_SECONDS * (0.85 + (run.kills % KILLS) * 0.075) * (rare ? 1.5 : 1);
-      f = { id, slotKey, gained, boss, rematch, rare, final: boss && !rematch && isFinal(run.depth), mech: boss ? mechAt(run.depth) : null, hp, limit: boss ? bossTime() : FOE_TIME };
+      f = { id, slotKey, gained, boss, rematch, rare, final: boss && !rematch && isFinal(run.depth), mech: boss ? mechAt(run.depth) : null, hp, limit: boss ? bossTime() : FOE_TIME, par: parPower(run.depth) };
+      if (rare && !held) sfx("rare");
       if (rare && !held) toast(rare === "gold" ? `A golden ${catalog.species[id].name} appeared!` : `A glitched ${catalog.species[id].name} appeared!`);
     }
     fight = { ...f, max: f.hp, time: 0, swing: 0.6, dead: 0, shield: 0, shieldMax: 0, phase: 0, broken: 0, dps: powerVs(f.id, f.daily ? daily.rule : null) };
+    startFightVitals(fight);
+    fight.dps = powerVs(f.id, f.daily ? daily.rule : null);
+    if (f.raid) fight.hp = fight.max * (1 - raidState().done);
     const el = $("foe");
     el.classList.toggle("boss", f.boss);
     el.classList.toggle("gold", f.rare === "gold");
@@ -1395,6 +1439,7 @@
       }
     }
     f.hp = Math.max(0, f.hp - amount);
+    if (kind !== "special") sfx(kind === "crit" ? "crit" : "hit");
     if (amount > 0) floatGain(fmt(amount), kind === "special" || kind === "crit" ? "hit big" : "hit");
     const el = $("foe");
     el.classList.remove("struck");
@@ -1408,6 +1453,11 @@
     f.broken = Math.max(0, f.broken - dt);
     f.sealed = Math.max(0, (f.sealed || 0) - dt);
     const pct = f.hp / f.max;
+    if (f.raid) {
+      if (f.mech.id === "shield" && f.time > 10 && !f.phase) { f.phase = 1; f.shield = f.shieldMax = f.par * 4; floatGain("Shield up!", "call"); }
+      if (f.mech.id === "enrage" && f.time > 15) { if (!f.phase) { f.phase = 1; floatGain("Enraged!", "call"); } f.time += dt * 0.5; }
+      return;
+    }
     if (f.mech.id === "shield" && ((f.phase === 0 && pct < 0.7) || (f.phase === 1 && pct < 0.35))) {
       f.phase += 1;
       f.shield = f.shieldMax = f.max * 0.12;
@@ -1431,6 +1481,10 @@
     const f = fight;
     f.dead = 0.9;
     endEncounter(f);
+    sfx(f.boss ? "boss" : "win");
+    growBonds();
+    if (f.boss) bump("bosses");
+    if (f.rare) bump(f.rare);
     $("foe").classList.add("down");
     if (foeSprite) foeSprite.play("ko");
     const rate = Math.max(1, dataRate());
@@ -1454,6 +1508,11 @@
     if (f.rare === "gold") toast(`Golden ${catalog.species[f.id].name} dropped ${fmt(data)} Data!`);
     if (f.boss) addScan(f.id, scanGain(f.id) * (f.rematch || f.daily ? 4 : 10));
     checkHunt();
+    if (f.raid) { bankRaid(); return; }
+    if (f.boss && !f.daily && (!f.rematch || Math.random() < 0.15)) {
+      rollChip(f.final ? 2 : 0);
+      if (f.rematch) floatGain("Chip found!", "loot");
+    }
     if (f.daily) {
       if (f.boss) finishDaily();
       else daily.wave += 1;
@@ -1485,7 +1544,7 @@
       clearZone(info.zone);
     } else {
       run.depth = run.best;
-      toast(`Level ${depthName(run.best - 1)} cleared! +${fmt(data)} Data. On to ${depthName(run.depth)}.`);
+      toast(`Level ${depthName(run.best - 1)} cleared! +${fmt(data)} Data and a chip. On to ${depthName(run.depth)}.`);
     }
     saveNow();
   }
@@ -1493,8 +1552,11 @@
   function loseFight() {
     const run = state.run;
     const f = fight;
-    state.stats.losses += 1;
     endEncounter(f);
+    if (f.raid) { bankRaid(); spawnFoe(); return; }
+    state.stats.losses += 1;
+    vitals = {};
+    sfx("lose");
     if (sprites[0]) sprites[0].play("defeat");
     const name = catalog.species[f.id].name;
     if (f.daily) {
@@ -1520,6 +1582,7 @@
       run.farm = true;
       run.auto = !state.hunt;
       run.retryAt = teamPower() * 1.15;
+      run.farmed = 0;
       if (f.boss) {
         toast(`${name} held out. Farming until your team is stronger.`);
       } else if (run.depth > 0) {
@@ -1538,7 +1601,9 @@
     if (!run.auto || !state.settings.autoRetry || state.hunt || daily) return;
     const need = bossNeed(run.best);
     const have = powerVs(bossAt(run.best));
-    if (have >= need || teamPower() >= (run.retryAt || Infinity) * 1.1) {
+    run.farmed = (run.farmed || 0) + 1;
+    if (have >= need || teamPower() >= (run.retryAt || Infinity) * 1.1 || (run.farmed >= 40 && have >= need * 0.6)) {
+      run.farmed = 0;
       goDepth(run.best);
       run.farm = false;
       run.auto = false;
@@ -1564,17 +1629,22 @@
     f.time += dt;
     f.swing += dt;
     mechTick(f, dt);
-    charge = Math.min(1, charge + dt / (12 - perk("charge") * 1.5));
+    supportTick(f, dt);
+    if (!standing().length) { loseFight(); refreshCombatUi(); return; }
+    charge = Math.min(1, charge + (dt / (12 - perk("charge") * 1.5)) * (1 + Math.min(100, teamChip("charge")) / 100));
     if (charge >= 1 && state.settings.autoSpecial && !(f.shield <= 0 && f.mech && f.mech.id === "shield" && f.phase === 0 && f.hp / f.max < 0.8)) useSpecial();
     if (f.swing >= 1 && !f.dead) {
       f.swing -= 1;
       f.dps = powerVs(f.id, f.daily && daily ? daily.rule : null);
-      const crit = Math.random() < 0.1 + 0.1 * Math.min(3, livePartners().filter((p) => p.job === "scout").length);
+      const crit = Math.random() < 0.1 + 0.1 * Math.min(3, livePartners().filter((p) => p.job === "scout").length) + Math.min(40, teamChip("crit")) / 100;
       const dmg = f.dps * damageMult() * (0.9 + Math.random() * 0.2) * (crit ? 1.8 : 0.91);
       if (!covered) {
-        if (sprites[0]) sprites[0].play("attack");
-        sprites.slice(1).forEach((s, i) => setTimeout(() => { if (sprites.includes(s)) s.play("attack"); }, 120 + i * 110));
-        if (foeSprite && Math.random() < 0.35) foeSprite.play("attack");
+        const team = livePartners();
+        sprites.forEach((s, i) => {
+          if (!team[i] || hpOf(team[i]) <= 0) return;
+          if (!i) s.play("attack");
+          else setTimeout(() => { if (sprites.includes(s)) s.play("attack"); }, i * 110);
+        });
       }
       hitFoe(dmg, crit ? "crit" : "hit");
     }
@@ -1583,6 +1653,7 @@
   }
 
   function specialName(p) {
+    if (DigiContent.MOVES[p.species]) return DigiContent.MOVES[p.species];
     const list = SPECIALS[p.attribute] || SPECIALS.Free;
     let h = 0;
     for (const ch of p.species) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -1595,15 +1666,21 @@
     if (charge < 1) return toast(`${specialName(lead)} is still charging.`);
     charge = 0;
     sprites.forEach((s) => s.play("special"));
-    floatGain(specialName(lead) + "!", "call special");
+    const bond = bestBond(lead);
+    const combo2 = bond && bond.v >= BOND_AT && hpOf(bond.o) > 0;
+    const boost = combo2 ? 1.3 + (0.5 * (bond.v - BOND_AT)) / (BOND_MAX - BOND_AT) : 1;
+    floatGain(combo2 ? `Combo! ${specialName(lead)} + ${specialName(bond.o)}` : specialName(lead) + "!", "call special");
+    sfx("special");
+    bump("specials");
     const rule = fight.daily && daily ? daily.rule : null;
-    hitFoe(fight.dps * damageMult() * (rule && rule.special ? 10 : 5), "special");
+    hitFoe(fight.dps * damageMult() * (rule && rule.special ? 10 : 5) * boost, "special");
     refreshCombatUi();
   }
 
   function pushOn() {
     const run = state.run;
     if (state.egg) return;
+    if (daily && daily.raid) { bankRaid(); spawnFoe(); return; }
     if (daily) {
       daily = null;
       toast("Left the Daily Rift.");
@@ -1624,6 +1701,7 @@
       spawnFoe();
       return;
     }
+    if (tierBlocked(run.depth)) return toast(`Bring a ${tierName(tierBlocked(run.depth))} partner to face ${catalog.species[bossAt(run.depth)].name}.`);
     if (run.kills < killsNeeded()) {
       run.farm = false;
       toast(`Defeat ${killsNeeded() - run.kills} more to face ${catalog.species[bossAt(run.depth)].name}.`);
@@ -1761,9 +1839,9 @@
     const info = depthInfo(run.depth);
     const front = run.depth === run.best;
     const inDaily = !!daily;
-    const need = inDaily ? 3 : killsNeeded();
+    const need = inDaily ? (daily.raid ? 0 : 3) : killsNeeded();
     const have = inDaily ? daily.wave : run.kills;
-    setText($("track-level"), inDaily ? "Daily Rift" : info.rift ? depthName(run.depth) : `Level ${depthName(run.depth)}`);
+    setText($("track-level"), inDaily ? (daily.raid ? "Weekly Raid" : "Daily Rift") : info.rift ? depthName(run.depth) : `Level ${depthName(run.depth)}`);
     [...$("track-pips").children].forEach((pip, i) => {
       const isBoss = i === KILLS;
       pip.classList.toggle("hidden", !isBoss && i >= need);
@@ -1775,7 +1853,9 @@
     const target = front ? run.best : run.depth;
     const req = bossNeed(target);
     let status = `${run.farm || !front ? "Farming · " : ""}Power ${fmt(power)} · Boss needs ~${fmt(req)}`;
-    if (inDaily) status = daily.rule.name;
+    const blocked = front && tierBlocked(run.depth);
+    if (blocked && run.kills >= need) status = `Boss needs a ${tierName(blocked)} partner`;
+    if (inDaily) status = daily.raid ? `${Math.floor((1 - f.hp / f.max) * 100)}% defeated` : daily.rule.name;
     else if (state.hunt) status = `Hunting ${catalog.species[state.hunt].name} · ${Math.floor(state.scans[state.hunt] || 0)}/${state.huntGoal || 100}%`;
     setText($("track-info"), status);
     $("track-prev").disabled = inDaily || run.depth <= info.zi * LEVELS;
@@ -1802,16 +1882,19 @@
     const capped = run.train >= trainCap();
     const tb = $("train-btn");
     if (tb) {
-      setText(tb, capped ? "Train max" : `Train ${fmt(trainCost())}`);
-      tb.classList.toggle("dim", capped || state.data < trainCost());
+      const off = run.challenge === "notrain";
+      setText(tb, off ? "No train" : `Train ${fmt(trainCost())}`);
+      tb.classList.toggle("dim", off || state.data < trainCost());
+      tb.classList.toggle("over", capped);
     }
     const pb = $("push-btn");
     if (pb) {
       const fighting = f.boss && !f.dead;
       const ready = front && run.kills >= need && run.farm;
       setText(pb, inDaily ? "Leave" : fighting ? "Retreat" : !front ? "Rematch" : ready ? "Boss!" : `Boss ${Math.min(run.kills, need)}/${need}`);
-      pb.classList.toggle("hint", !fighting && ready && power >= req);
+      pb.classList.toggle("hint", !fighting && ready && !blocked && power >= req);
     }
+    refreshVitals();
     const sb = $("special-btn");
     if (sb) {
       sb.style.setProperty("--charge", Math.round(charge * 100) + "%");
@@ -1827,6 +1910,10 @@
     const first = !state.trophies[zone.id];
     state.trophies[zone.id] = true;
     if (first) state.crests += 1;
+    // Clearing a zone completes the scan of one local Digimon, so teams keep growing.
+    const zi = ZONES.indexOf(zone);
+    const gift = [...levelPool(zi * LEVELS), ...levelPool(zi * LEVELS + 1)].find((id) => !dupeOf(id) && (state.scans[id] || 0) < 100);
+    if (gift) { state.scans[gift] = 100; state.guide[gift] = true; }
     const slot = state.slots < 6;
     if (slot) state.slots += 1;
     state.code += Math.max(25, codeRate() * 120);
@@ -1841,7 +1928,7 @@
       state.run.depth = state.run.best;
     }
     openModal(next ? "Zone reclaimed!" : "Digital World reclaimed!", `<div class="mon-head">${portrait(zone.boss)}<p>${catalog.species[zone.boss].name} has fallen. ${next ? `${next.name} is now open.` : "You freed every zone. The endless Rift is now open in Kernel Depths."}</p></div>
-      <p class="muted">+25% Data income${slot ? " · +1 party slot" : ""}${first ? " · +1 Legacy Crest" : ""} · bonus Code and Energy</p>
+      <p class="muted">+25% Data income${slot ? " · +1 party slot" : ""}${first ? " · +1 Legacy Crest" : ""} · bonus Code, Energy, and a chip</p>${gift ? `<p class="good">${catalog.species[gift].name} scan filled to 100%. Convert it to add it to your team.</p>` : ""}
       ${next ? `<button type="button" class="primary" data-travel="${next.id}">Travel to ${next.name}</button>` : `<button type="button" class="primary" data-act="close">Enter the Rift</button>`}`);
     saveNow();
     render();
@@ -1867,6 +1954,7 @@
     if (crestsFree() < cost) return toast(`You need ${cost} Crests to spend.`);
     state.crestSpent = (state.crestSpent || 0) + cost;
     state.perks[id] = perk(id) + 1;
+    sfx("buy");
     saveNow();
     render();
   }
@@ -1921,7 +2009,7 @@
       const other = a === p.species ? b : a;
       const tier = catalog.species[to].stage === "mega" && p.stage === "mega" ? "ultra" : catalog.species[to].stage;
       const levels = (GATES[tier] || {}).levels || 0;
-      return { other, to, levels, open: state.run.best >= levels, mate: owned().find((m) => m !== p && m.species === other) };
+      return { other, to, levels, open: state.run.best >= levels, mate: owned().find((m) => m !== p && m.species === other && !onTrip(m)) };
     });
   }
 
@@ -1937,13 +2025,17 @@
     }).join("")}</div>`;
   }
 
-  function fuse(index) {
+  async function fuse(index) {
     const lead = livePartners()[0];
     if (!lead || evolving) return;
     const fz = fusionsFor(lead)[index];
     if (!fz || !fz.mate || !fz.open) return;
     const spec = catalog.species[fz.to];
     const from = `${partnerName(lead)} and ${partnerName(fz.mate)}`;
+    const fromId = lead.species;
+    evolving = true;
+    bump("fusions");
+    closeModal();
     state.partners = state.partners.filter((p) => p !== fz.mate);
     state.bank = state.bank.filter((p) => p !== fz.mate);
     lead.path = [...(lead.path || []), { species: lead.species, stage: lead.stage, ultra: !!lead.ultra, mate: fz.mate }];
@@ -1958,6 +2050,8 @@
     state.stats.peak = Math.max(state.stats.peak, tierRank(tierOf(lead)));
     markGuide(spec.id);
     saveNow();
+    await evolveScene(fromId, spec.id, from);
+    evolving = false;
     render();
     if (sprites[0]) sprites[0].play("evolve_in");
     openModal("DNA digivolution!", `<div class="evo-reveal">
@@ -1967,7 +2061,7 @@
   }
 
   function askNewGame() {
-    openModal("Start a new game?", `<p>This erases all progress in this browser, including your Digimon, discoveries, and Crests. Export your save first if you might want it back.</p>
+    openModal("Start a new game?", `<p>This erases all progress in this browser, including your Digimon, discoveries, and Crests. Export your save first if you might want it back.${cloudLink() ? " This browser will be unlinked from your cloud save, which stays intact." : ""}</p>
       <div class="row"><button type="button" data-act="close">Cancel</button><button type="button" class="danger" data-act="new-game-go">Erase and start over</button></div>`);
   }
 
@@ -1975,6 +2069,9 @@
     const settings = { ...state.settings, paused: false };
     state = defaultState();
     state.settings = settings;
+    setCloudLink(null);
+    bonusCache = null;
+    vitals = {};
     state.seenOpening = true;
     daily = null;
     charge = 0;
@@ -2047,10 +2144,10 @@
     if (state.egg || evolving) return;
     if (kind === "withdraw") {
       const i = state.bank.findIndex((p) => p.uid === id);
-      if (i < 0) return;
+      if (i < 0 || onTrip(state.bank[i])) return;
       const [p] = state.bank.splice(i, 1);
       p.zoneId = state.zoneId;
-      if (livePartners().length < state.slots) state.partners.push(p);
+      if (livePartners().length < partyCap()) state.partners.push(p);
       else state.bank.unshift(state.partners.splice(0, 1, p)[0]);
     } else {
       const i = state.partners.findIndex((p) => p.uid === id);
@@ -2067,7 +2164,8 @@
   }
 
   function transferPayout() {
-    return Math.floor(Math.min(30, state.run.best) / 2) + state.stats.peak + Math.floor(state.stats.rift / 2);
+    const ch = challenge();
+    return Math.round((Math.floor(Math.min(30, state.run.best) / 2) + state.stats.peak + Math.floor(state.stats.rift / 2)) * (ch ? ch.mult : 1));
   }
 
   function canWorldReset() {
@@ -2098,6 +2196,9 @@
       zoneId: "file", zones: base.zones, buildings: {}, weather: base.weather, rebootAt: base.rebootAt, burstUntil: 0, run: base.run, hunt: null,
       slots: Math.min(6, 1 + Math.floor(state.generation / 2)),
     });
+    state.run.challenge = state.nextChallenge || null;
+    state.nextChallenge = null;
+    vitals = {};
     state.stats.peak = 0;
     state.stats.rift = 0;
     daily = null;
@@ -2113,11 +2214,12 @@
     const payout = transferPayout();
     const run = () => {
       state.crests += payout;
+      if (state.run.challenge) { state.cleared[state.run.challenge] = true; bump("challenges"); }
       state.generation += 1;
       resetRun();
     };
     if (state.settings.confirmPrestige) {
-      openModal("Generation Transfer", `<p>Reset this generation for +${payout} Legacy Crests?</p><button type="button" class="primary" id="confirm-transfer">Confirm</button>`);
+      openModal("Generation Transfer", `<p>Reset this generation for +${payout} Legacy Crests?</p>${state.nextChallenge ? `<p>Next run challenge: ${CHALLENGES.find((c) => c.id === state.nextChallenge).name}.</p>` : ""}<button type="button" class="primary" id="confirm-transfer">Confirm</button>`);
       $("confirm-transfer").onclick = run;
     } else run();
   }
@@ -2203,10 +2305,779 @@
     if (now - (tick.last || 0) >= 1000) {
       tick.last = now;
       checkGoals();
+      if (state.started) checkAchievements();
       renderGoals();
       refreshLive();
+      refreshDock();
+      updateTip();
+      if (activeTab === "events" && !$("drawer").classList.contains("hidden") && Math.floor(now / 1000) % 10 === 0) renderSide();
+      if (now - (tick.cloud || (tick.cloud = now)) > 300000) { tick.cloud = now; cloudUpload(false, true); }
     }
     if (now - (state.lastSeen || 0) >= 4000) saveNow();
+  }
+
+  // ---- Expansion systems ----
+  const ROLES = DigiContent.ROLES;
+  const ROLE_DMG = { attacker: 1, healer: 0.85, tank: 0.85, buffer: 0.85 };
+  const CHIP_STATS = { power: "power", income: "income", hp: "HP", crit: "crit chance", charge: "Special charge" };
+  const CHIP_TIERS = [["Common", 1, 50], ["Rare", 1.6, 32], ["Epic", 2.4, 14], ["Legendary", 3.5, 4]];
+  const CHIP_BASE = { power: 6, income: 8, hp: 10, crit: 2, charge: 5 };
+  const TRIPS = [
+    { id: "short", name: "Scout", mins: 5, data: 300, scan: 3, chip: 0 },
+    { id: "mid", name: "Survey", mins: 30, data: 1500, scan: 10, chip: 1 },
+    { id: "long", name: "Expedition", mins: 120, data: 5000, scan: 25, chip: 2 },
+  ];
+  const CHALLENGES = [
+    { id: "virus", name: "Virus only", info: "Only Virus partners deal damage. Babies are exempt.", mult: 1.5 },
+    { id: "notrain", name: "No training", info: "Training is disabled.", mult: 2 },
+    { id: "solo", name: "Lone wolf", info: "Only one party slot.", mult: 1.75 },
+    { id: "rush", name: "Sudden death", info: "Boss timer is halved.", mult: 1.5 },
+  ];
+  const RAID_BOSSES = ["zeedmillenniummon", "lucemonsatanmode", "apocalymon", "armageddemon", "deathxmon", "ordinemon", "belphemonragemode", "diaboromon"];
+  const BOND_AT = 150;
+  const BOND_MAX = 1000;
+  const ACHIEVEMENTS = [
+    ["w100", "Brawler", "Win 100 battles", () => state.stats.wins, 100, 1],
+    ["w1000", "Veteran", "Win 1,000 battles", () => state.stats.wins, 1000, 3],
+    ["w10000", "Warlord", "Win 10,000 battles", () => state.stats.wins, 10000, 10],
+    ["b10", "Boss Hunter", "Defeat 10 bosses", () => stat("bosses"), 10, 1],
+    ["b100", "Giant Slayer", "Defeat 100 bosses", () => stat("bosses"), 100, 5],
+    ["g5", "Prospector", "Defeat 5 golden Digimon", () => stat("gold"), 5, 2],
+    ["g50", "Midas", "Defeat 50 golden Digimon", () => stat("gold"), 50, 8],
+    ["x10", "Debugger", "Defeat 10 glitched Digimon", () => stat("glitch"), 10, 3],
+    ["c10", "Recruiter", "Convert 10 Digimon", () => state.stats.recruits, 10, 2],
+    ["c50", "Commander", "Convert 50 Digimon", () => state.stats.recruits, 50, 5],
+    ["d100", "Researcher", "Discover 100 Digimon", () => Object.keys(state.guide).length, 100, 3],
+    ["d500", "Archivist", "Discover 500 Digimon", () => Object.keys(state.guide).length, 500, 10],
+    ["e10", "Mentor", "Digivolve 10 times", () => stat("evolves"), 10, 1],
+    ["f1", "Geneticist", "Perform a DNA digivolution", () => stat("fusions"), 1, 3],
+    ["t5", "Explorer", "Finish 5 expeditions", () => stat("trips"), 5, 2],
+    ["k1", "World Saver", "Clear Kernel Depths", () => (state.trophies.kernel ? 1 : 0), 1, 5],
+    ["r1", "Raider", "Defeat a weekly raid boss", () => stat("raids"), 1, 5],
+    ["ch1", "Daredevil", "Finish a challenge run", () => stat("challenges"), 1, 5],
+    ["s100", "Specialist", "Use Special 100 times", () => stat("specials"), 100, 2],
+    ["bond", "Inseparable", "Max out a bond", () => Math.max(0, ...Object.values(state.bonds)), BOND_MAX, 3],
+  ];
+  const TIPS = [
+    ["attack", '[data-act="click"]', "Your partner fights on its own. Tap Attack or the enemy for extra hits.", () => true],
+    ["train", "#train-btn", "Spend Data here to train. Each level adds 4% power.", () => state.data >= trainCost() && state.run.train < trainCap()],
+    ["special", "#special-btn", "Special charges as you fight and lands a huge hit.", () => charge >= 0.8],
+    ["evolve", '[data-act="evolve"]', "Your partner is ready to digivolve!", () => canEvolve(livePartners()[0])],
+    ["map", "#map-btn", "Open the world map to travel and see where Digimon live.", () => state.run.best >= 1],
+    ["convert", "#convert-btn", "A scan hit 100%. Convert it into a new partner.", () => readyScans().length > 0],
+    ["events", '.dock [data-drawer="events"]', "Events holds the Daily Rift, the weekly raid, and expeditions.", () => state.run.best >= 3],
+  ];
+  let vitals = {};
+  let teamShield = 0;
+  let supportClock = 0;
+  let tipShown = null;
+  let mapPick = 0;
+  let bonusCache = null;
+
+  function sfx(name) {
+    if (window.DigiAudio) DigiAudio.play(name);
+  }
+
+  function stat(k) {
+    return state.stats[k] || 0;
+  }
+
+  function bump(k, n = 1) {
+    state.stats[k] = stat(k) + n;
+  }
+
+  function initExtras() {
+    ["bonds", "ach", "tips", "sets", "cleared"].forEach((k) => { if (!state[k] || typeof state[k] !== "object") state[k] = {}; });
+    ["chips", "trips", "presets"].forEach((k) => { if (!Array.isArray(state[k])) state[k] = []; });
+    state.chips = state.chips.filter((c) => c && CHIP_STATS[c.stat] && CHIP_TIERS[c.tier]);
+    state.trips = state.trips.filter((t) => t && TRIPS.some((d) => d.id === t.kind));
+    if (!ACHIEVEMENTS.some((a) => a[0] === state.title)) state.title = "";
+    if (state.run.challenge && !CHALLENGES.some((c) => c.id === state.run.challenge)) state.run.challenge = null;
+    if (state.nextChallenge && !CHALLENGES.some((c) => c.id === state.nextChallenge)) state.nextChallenge = null;
+    if (!state.audioV1) { state.settings.mute = false; state.audioV1 = true; }
+    bonusCache = null;
+  }
+
+  // ---- Bonuses ----
+  function setDone(set) {
+    return set.ids.every((id) => state.guide[id]);
+  }
+
+  function setBonus(kind) {
+    const n = Object.keys(state.guide).length;
+    if (!bonusCache || bonusCache.n !== n) {
+      bonusCache = { n, power: 0, income: 0 };
+      DigiContent.SETS.forEach((set) => { if (setDone(set)) bonusCache[set.kind] += set.bonus; });
+    }
+    return 1 + bonusCache[kind] / 100;
+  }
+
+  function roleOf(p) {
+    const s = catalog.species[p.species];
+    return (s && s.role) || "attacker";
+  }
+
+  function chipOf(p) {
+    return p.chip ? state.chips.find((c) => c.id === p.chip) : null;
+  }
+
+  function chipVal(p, k) {
+    const c = chipOf(p);
+    return c && c.stat === k ? Number(c.val) || 0 : 0;
+  }
+
+  function teamChip(k) {
+    return livePartners().reduce((sum, p) => sum + chipVal(p, k), 0);
+  }
+
+  function allowed(p) {
+    return state.run.challenge !== "virus" || p.attribute === "Virus" || tierRank(p.stage) < 2;
+  }
+
+  function partyCap() {
+    return state.run.challenge === "solo" ? 1 : state.slots;
+  }
+
+  function extraPower() {
+    const boosters = Math.min(2, livePartners().filter((p) => roleOf(p) === "buffer" && allowed(p)).length);
+    return setBonus("power") * (1 + boosters * 0.15);
+  }
+
+  // ---- Team health ----
+  function maxHp(p) {
+    return 100 * (roleOf(p) === "tank" ? 2 : 1) * (1 + chipVal(p, "hp") / 100);
+  }
+
+  function hpOf(p) {
+    return vitals[p.uid] === undefined ? maxHp(p) : Math.min(maxHp(p), vitals[p.uid]);
+  }
+
+  function standing() {
+    return livePartners().filter((p) => hpOf(p) > 0);
+  }
+
+  function healTeam(frac) {
+    livePartners().forEach((p) => {
+      const hp = hpOf(p);
+      vitals[p.uid] = frac >= 1 ? maxHp(p) : Math.min(maxHp(p), hp + maxHp(p) * frac);
+    });
+  }
+
+  function startFightVitals(f) {
+    if (f.boss || !standing().length) vitals = {};
+    else healTeam(0.35);
+    teamShield = livePartners().some((p) => roleOf(p) === "tank") ? 40 : 0;
+    supportClock = 0;
+  }
+
+  function foeStrike(f) {
+    const up = standing();
+    if (!up.length) return;
+    const ratio = Math.max(0.3, Math.min(3, (f.par || f.dps || 1) / Math.max(0.001, teamPower())));
+    let dmg = (f.boss ? 7 : 9) * ratio * (1 + (up.length - 1) * 0.35);
+    if (f.mech && f.mech.id === "enrage" && f.phase) dmg *= 1.5;
+    if (teamShield > 0) {
+      const used = Math.min(teamShield, dmg);
+      teamShield -= used;
+      dmg -= used;
+    }
+    if (dmg <= 0) return;
+    const tanks = up.filter((p) => roleOf(p) === "tank");
+    const pool = tanks.length && Math.random() < 0.7 ? tanks : up;
+    const target = pool[Math.floor(Math.random() * pool.length)];
+    vitals[target.uid] = Math.max(0, hpOf(target) - dmg);
+    if (vitals[target.uid] <= 0) {
+      sfx("ko");
+      floatGain(`${partnerName(target)} is down!`, "buff");
+      const s = sprites[livePartners().indexOf(target)];
+      if (s) s.play("ko");
+    }
+  }
+
+  function supportTick(f, dt) {
+    f.strike = (f.strike || 0) + dt;
+    supportClock += dt;
+    if (f.strike >= 1.5) {
+      f.strike = 0;
+      if (foeSprite) foeSprite.play("attack");
+      foeStrike(f);
+    }
+    if (supportClock >= 3) {
+      supportClock = 0;
+      const up = standing();
+      up.filter((p) => roleOf(p) === "healer").slice(0, 2).forEach(() => {
+        const hurt = up.slice().sort((a, b) => hpOf(a) / maxHp(a) - hpOf(b) / maxHp(b))[0];
+        if (hurt && hpOf(hurt) < maxHp(hurt)) {
+          vitals[hurt.uid] = Math.min(maxHp(hurt), hpOf(hurt) + maxHp(hurt) * 0.18);
+          sfx("heal");
+        }
+      });
+      if (up.some((p) => roleOf(p) === "tank")) teamShield = Math.min(60, teamShield + 8);
+    }
+  }
+
+  function refreshVitals() {
+    livePartners().forEach((p, i) => {
+      const el = i === 0 ? document.querySelector(".partner-card.lead") : document.querySelector(".ally-" + (i - 1));
+      if (!el) return;
+      const pct = (hpOf(p) / maxHp(p)) * 100;
+      el.classList.toggle("ko", pct <= 0);
+      const bar = el.querySelector(".hp i");
+      if (bar) bar.style.width = pct + "%";
+    });
+  }
+
+  // ---- Bonds ----
+  function bondKey(a, b) {
+    return [a.uid, b.uid].sort().join("|");
+  }
+
+  function growBonds() {
+    const team = livePartners();
+    for (let i = 0; i < team.length; i += 1) for (let j = i + 1; j < team.length; j += 1) {
+      const k = bondKey(team[i], team[j]);
+      const before = state.bonds[k] || 0;
+      state.bonds[k] = Math.min(BOND_MAX, before + 1);
+      if (before < BOND_AT && state.bonds[k] >= BOND_AT) toast(`${partnerName(team[i])} and ${partnerName(team[j])} unlocked a combo attack!`);
+    }
+  }
+
+  function bestBond(p) {
+    let best = null;
+    livePartners().forEach((o) => {
+      if (o === p) return;
+      const v = state.bonds[bondKey(p, o)] || 0;
+      if (!best || v > best.v) best = { o, v };
+    });
+    return best;
+  }
+
+  // ---- Chips ----
+  function rollChip(luck = 0) {
+    let r = Math.random() * 100 + luck * 15;
+    let tier = 0;
+    for (let acc = 0; tier < CHIP_TIERS.length - 1; tier += 1) { acc += CHIP_TIERS[tier][2]; if (r < acc) break; }
+    const keys = Object.keys(CHIP_STATS);
+    const k = keys[Math.floor(Math.random() * keys.length)];
+    const depthBoost = 1 + Math.min(30, state.run.best) / 30;
+    const val = Math.max(1, Math.round(CHIP_BASE[k] * CHIP_TIERS[tier][1] * (k === "crit" || k === "charge" ? 1 : depthBoost) * (0.8 + Math.random() * 0.4)));
+    const chip = { id: uid(), stat: k, tier, val };
+    state.chips.push(chip);
+    if (state.chips.length > 60) {
+      const used = new Set(owned().map((p) => p.chip));
+      const worst = state.chips.filter((c) => !used.has(c.id)).sort((a, b) => a.tier - b.tier)[0];
+      if (worst) state.chips = state.chips.filter((c) => c !== worst);
+    }
+    return chip;
+  }
+
+  function chipName(c) {
+    return `<span class="chip t${c.tier}">${CHIP_TIERS[c.tier][0]} +${Number(c.val)}% ${CHIP_STATS[c.stat]}</span>`;
+  }
+
+  function chipScore(c) {
+    return c.tier * 100 + c.val;
+  }
+
+  function openChips(id) {
+    const p = owned().find((x) => x.uid === id);
+    if (!p) return;
+    const list = state.chips.slice().sort((a, b) => chipScore(b) - chipScore(a));
+    openModal(`Chip for ${partnerName(p)}`, list.length ? `<div class="evo-list">${list.map((c) => {
+      const holder = owned().find((x) => x.chip === c.id);
+      return `<button type="button" class="choice" data-equip="${c.id}" data-uid="${p.uid}">${chipName(c)} <span class="muted small">${holder === p ? "Equipped (tap to remove)" : holder ? "On " + partnerName(holder) : ""}</span></button>`;
+    }).join("")}</div>` : `<p>No chips yet. Bosses and longer expeditions drop them.</p>`);
+  }
+
+  function equipChip(id, chipId) {
+    const p = owned().find((x) => x.uid === id);
+    if (!p) return;
+    const same = p.chip === chipId;
+    owned().forEach((x) => { if (x.chip === chipId) x.chip = null; });
+    if (!same) p.chip = chipId;
+    sfx("buy");
+    closeModal();
+    saveNow();
+    render();
+  }
+
+  function autoEquip() {
+    const list = state.chips.slice().sort((a, b) => chipScore(b) - chipScore(a));
+    owned().forEach((x) => { x.chip = null; });
+    livePartners().forEach((p, i) => { if (list[i]) p.chip = list[i].id; });
+    toast(list.length ? "Equipped your best chips." : "No chips yet. Bosses drop them.");
+    saveNow();
+    render();
+  }
+
+  // ---- Presets ----
+  function savePreset(i) {
+    if (state.egg) return;
+    state.presets[i] = livePartners().map((p) => p.uid);
+    toast(`Saved team ${i + 1}.`);
+    saveNow();
+    renderSide();
+  }
+
+  function loadPreset(i) {
+    const ids = state.presets[i];
+    if (!ids || state.egg || evolving) return;
+    const all = owned();
+    const team = ids.map((id) => all.find((p) => p.uid === id)).filter((p) => p && !onTrip(p)).slice(0, partyCap());
+    if (!team.length) return toast("None of that team is available.");
+    team.forEach((p) => { p.zoneId = state.zoneId; });
+    state.bank = all.filter((p) => !team.includes(p));
+    state.partners = team;
+    vitals = {};
+    toast(`Switched to team ${i + 1}.`);
+    saveNow();
+    render();
+  }
+
+  function presetsHtml() {
+    if (state.egg) return "";
+    return `<div class="card"><h3>Teams</h3>${[0, 1, 2].map((i) => {
+      const ids = state.presets[i];
+      const mons = (ids || []).map((id) => owned().find((p) => p.uid === id)).filter(Boolean);
+      return `<div class="preset"><span>${i + 1}</span><span class="preset-mons">${mons.map((p) => portrait(p.species)).join("") || `<span class="muted small">Empty</span>`}</span>
+        ${mons.length ? `<button type="button" data-x="load:${i}">Use</button>` : ""}<button type="button" data-x="save:${i}">Save</button></div>`;
+    }).join("")}
+      <div class="row"><button type="button" data-x="autoequip">Auto-equip chips (${state.chips.length})</button></div></div>`;
+  }
+
+  // ---- Expeditions ----
+  function onTrip(p) {
+    return state.trips.some((t) => t.uid === p.uid);
+  }
+
+  function freeBank() {
+    return state.bank.filter((p) => !onTrip(p));
+  }
+
+  function startTrip(kind) {
+    const def = TRIPS.find((t) => t.id === kind);
+    if (!def) return;
+    if (state.trips.length >= 3) return toast("Three expeditions are already out.");
+    const p = freeBank().sort((a, b) => partnerPower(b) - partnerPower(a))[0];
+    if (!p) return toast("Send a Digimon to the DigiBank first.");
+    state.trips.push({ uid: p.uid, kind, end: Date.now() + def.mins * 60000, depth: state.run.best });
+    saveNow();
+    renderSide();
+  }
+
+  function claimTrip(id) {
+    const t = state.trips.find((x) => x.uid === id);
+    if (!t || Date.now() < t.end) return;
+    const def = TRIPS.find((d) => d.id === t.kind);
+    state.trips = state.trips.filter((x) => x !== t);
+    const data = Math.max(50, dataRate() * def.data);
+    state.data += data;
+    const depth = Math.min(state.run.best, Number(t.depth) || 0);
+    const pool = levelPool(depth);
+    const target = state.hunt && catalog.species[state.hunt] ? state.hunt : pool[Math.floor(Math.random() * pool.length)];
+    const got = addScan(target, scanGain(target) * def.scan);
+    const chips = Array.from({ length: def.chip }, () => rollChip(def.chip - 1));
+    bump("trips");
+    sfx("rare");
+    openModal(`${def.name} complete`, `<p>+${fmt(data)} Data</p><p>+${got}% ${catalog.species[target].name} scan</p>${chips.map((c) => `<p>${chipName(c)}</p>`).join("")}`);
+    saveNow();
+    render();
+  }
+
+  function minsLeft(end) {
+    const s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    return s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m` : s >= 60 ? `${Math.ceil(s / 60)}m` : `${s}s`;
+  }
+
+  // ---- Weekly raid ----
+  function weekKey() {
+    return Math.floor((Date.now() / 86400000 + 3) / 7);
+  }
+
+  function raidState() {
+    const wk = weekKey();
+    if (!state.raid || state.raid.wk !== wk) state.raid = { wk, done: 0, paid: 0, next: 0, tries: 0 };
+    return state.raid;
+  }
+
+  function raidBoss() {
+    return RAID_BOSSES[weekKey() % RAID_BOSSES.length];
+  }
+
+  // Raid health is measured in seconds of the team's own damage, so it stays fair all week.
+  const RAID_HP = 600;
+
+  function startRaid() {
+    const r = raidState();
+    if (state.egg || r.done >= 1 || Date.now() < r.next) return;
+    leaveModes();
+    state.hunt = null;
+    r.tries += 1;
+    daily = { raid: true, wave: 3, boss: raidBoss(), foes: [], rule: { name: "Weekly Raid" }, mech: MECHS[weekKey() % 2 ? 0 : 2], power: teamPower() };
+    closeModal();
+    setDrawer(false);
+    spawnFoe();
+  }
+
+  function bankRaid() {
+    if (!daily || !daily.raid || !fight || !fight.raid) return;
+    const r = raidState();
+    r.done = Math.min(1, Math.max(r.done, 1 - fight.hp / fight.max));
+    r.next = Date.now() + 5 * 60000;
+    const marks = Math.floor(r.done * 4 + 1e-9);
+    const lines = [];
+    while (r.paid < marks) {
+      r.paid += 1;
+      const crests = r.paid === 4 ? 6 : 2;
+      state.crests += crests;
+      lines.push(`${r.paid * 25}%: +${crests} Crests, ${chipName(rollChip(r.paid))}`);
+      if (r.paid === 4) {
+        bump("raids");
+        addScan(fight.id, 100);
+        lines.push(`+100% ${catalog.species[fight.id].name} scan`);
+      }
+    }
+    if (lines.length) sfx("boss");
+    openModal(r.done >= 1 ? "Raid boss defeated!" : "Raid attempt over", `<p>${catalog.species[fight.id].name} is ${Math.floor(r.done * 100)}% down. Damage carries over all week.</p>${lines.map((l) => `<p>${l}</p>`).join("")}`);
+    daily = null;
+    saveNow();
+  }
+
+  // ---- Challenges ----
+  function challenge() {
+    return CHALLENGES.find((c) => c.id === state.run.challenge) || null;
+  }
+
+  function pickChallenge(id) {
+    state.nextChallenge = state.nextChallenge === id ? null : id;
+    saveNow();
+    renderSide();
+  }
+
+  function quitChallenge() {
+    state.run.challenge = null;
+    toast("Challenge abandoned. This run pays normally.");
+    saveNow();
+    render();
+  }
+
+  function challengeHtml() {
+    const cur = challenge();
+    return `<h4 class="side-title">Challenge runs</h4>
+      ${cur ? `<div class="card"><h3>Active: ${cur.name}</h3><p class="muted small">${cur.info} Pays x${cur.mult} Crests.</p><button type="button" data-x="quitch">Abandon</button></div>` : ""}
+      <p class="muted small">Pick one for your next Generation Transfer.</p>
+      ${CHALLENGES.map((c) => `<div class="card"><h3>${c.name} · x${c.mult}${state.cleared[c.id] ? " ✓" : ""}</h3><p class="muted small">${c.info}</p>
+        <button type="button" data-x="ch:${c.id}" class="${state.nextChallenge === c.id ? "hint" : ""}">${state.nextChallenge === c.id ? "Selected" : "Select"}</button></div>`).join("")}`;
+  }
+
+  // ---- Achievements ----
+  function checkAchievements() {
+    const fresh = ACHIEVEMENTS.filter((a) => !state.ach[a[0]] && a[3]() >= a[4]);
+    if (!fresh.length) return;
+    fresh.forEach((a) => { state.ach[a[0]] = true; state.crests += a[5]; });
+    if (!state.title) state.title = fresh[0][0];
+    sfx("rare");
+    toast(fresh.length > 1 ? `${fresh.length} achievements unlocked!` : `Achievement: ${fresh[0][1]}! +${fresh[0][5]} Crest${fresh[0][5] > 1 ? "s" : ""}.`);
+  }
+
+  function titleName() {
+    const a = ACHIEVEMENTS.find((x) => x[0] === state.title);
+    return a ? a[1] : "";
+  }
+
+  function bar(v) {
+    return `<span class="scan-bar"><i style="width:${Math.min(100, v * 100)}%"></i></span>`;
+  }
+
+  function renderExtraTab() {
+    if (activeTab === "events") {
+      const r = raidState();
+      const plan = dailyPlan();
+      const done = state.dailyDone === plan.key;
+      const wait = Date.now() < r.next;
+      $("side-body").innerHTML = `
+        <div class="card"><h3>Daily Rift</h3><div class="mon-head">${portrait(plan.boss)}<p class="small"><strong>${plan.rule.name}</strong><br>${plan.rule.info}</p></div>
+          <button type="button" data-act="daily" ${state.egg ? "disabled" : ""}>${done ? "Cleared today" : "View"}</button></div>
+        <div class="card"><h3>Weekly Raid</h3><div class="mon-head">${portrait(raidBoss())}<p class="small"><strong>${catalog.species[raidBoss()].name}</strong><br>Damage carries over between 30s attempts. Rewards at every 25%.</p></div>
+          ${bar(r.done)}<p class="muted small">${Math.floor(r.done * 100)}% defeated</p>
+          <button type="button" data-x="raid" ${state.egg || r.done >= 1 || wait ? "disabled" : ""}>${r.done >= 1 ? "Defeated this week" : wait ? `Next attempt in ${minsLeft(r.next)}` : "Attack"}</button></div>
+        <h4 class="side-title">Expeditions ${state.trips.length}/3</h4>
+        ${state.trips.map((t) => {
+          const p = owned().find((x) => x.uid === t.uid);
+          const def = TRIPS.find((d) => d.id === t.kind);
+          const ready = Date.now() >= t.end;
+          return `<div class="card"><div class="mon-head">${p ? portrait(p.species) : ""}<p>${p ? partnerName(p) : "Team"} · ${def.name}</p></div>
+            <button type="button" class="${ready ? "primary" : ""}" data-x="claim:${t.uid}" ${ready ? "" : "disabled"}>${ready ? "Claim" : `Back in ${minsLeft(t.end)}`}</button></div>`;
+        }).join("")}
+        <p class="muted small">Sends your strongest free DigiBank Digimon (${freeBank().length} free). Scan data goes to your hunt target if you have one.</p>
+        ${TRIPS.map((d) => `<div class="card"><h3>${d.name} · ${d.mins < 60 ? d.mins + " min" : d.mins / 60 + " hr"}</h3>
+          <p class="muted small">${Math.round(d.data / 60)} min of Data, ${d.scan}x scan${d.chip ? `, ${d.chip} chip${d.chip > 1 ? "s" : ""}` : ""}</p>
+          <button type="button" data-x="trip:${d.id}" ${state.trips.length >= 3 || !freeBank().length ? "disabled" : ""}>Send</button></div>`).join("")}`;
+      return true;
+    }
+    if (activeTab === "records") {
+      $("side-body").innerHTML = `<h4 class="side-title">Achievements ${Object.keys(state.ach).length}/${ACHIEVEMENTS.length}</h4>
+        ${ACHIEVEMENTS.map((a) => {
+          const got = state.ach[a[0]];
+          const v = Math.min(a[4], a[3]());
+          return `<div class="card"><h3>${a[1]}</h3><p class="muted small">${a[2]} · ${fmt(v)}/${fmt(a[4])} · ${a[5]} Crest${a[5] > 1 ? "s" : ""}</p>${bar(v / a[4])}
+            ${got ? `<div class="row"><button type="button" data-x="title:${a[0]}" class="${state.title === a[0] ? "hint" : ""}">${state.title === a[0] ? "Title in use" : "Use title"}</button></div>` : ""}</div>`;
+        }).join("")}
+        <h4 class="side-title">Collection sets</h4>
+        ${DigiContent.SETS.map((set) => {
+          const ids = set.ids.filter((id) => catalog.species[id]);
+          const n = ids.filter((id) => state.guide[id]).length;
+          return `<div class="card"><h3>${set.name} · ${n}/${ids.length}</h3><p class="${n === ids.length ? "good" : "muted"} small">+${set.bonus}% ${set.kind}</p>
+            <div class="preset-mons">${ids.map((id) => (state.guide[id] ? `<span title="${catalog.species[id].name}">${portrait(id)}</span>` : `<span class="unknown-mon">?</span>`)).join("")}</div></div>`;
+        }).join("")}`;
+      return true;
+    }
+    return false;
+  }
+
+  // ---- World map ----
+  const MAP_POS = [[16, 72], [30, 34], [50, 62], [66, 26], [80, 66], [90, 30]];
+
+  function openWorldMap(pick) {
+    mapPick = pick === undefined ? depthInfo(state.run.depth).zi : pick;
+    const zone = ZONES[mapPick];
+    const z = state.zones[zone.id];
+    const path = MAP_POS.map(([x, y]) => `${x},${y}`).join(" ");
+    const levels = Array.from({ length: LEVELS }, (_, l) => {
+      const d = mapPick * LEVELS + l;
+      const open = z.unlocked && d <= state.run.best && !state.egg;
+      const mon = (id) => (hasEncountered(id) ? `<span title="${catalog.species[id].name}">${portrait(id)}</span>` : `<span class="unknown-mon">?</span>`);
+      return `<div class="map-level ${d === state.run.depth ? "here" : ""}"><strong>${depthName(d)}</strong>
+        <span class="preset-mons">${levelPool(d).map(mon).join("")}<em>vs</em>${mon(bossAt(d))}</span>
+        <button type="button" data-x="go:${d}" ${open ? "" : "disabled"}>${d < state.run.best ? "Farm" : open ? "Go" : "🔒"}</button></div>`;
+    }).join("");
+    openModal("World map", `<div class="world">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${path}"/></svg>
+      ${ZONES.map((zn, i) => {
+        const s = state.zones[zn.id];
+        const n = Math.max(0, Math.min(LEVELS, state.run.best - i * LEVELS));
+        return `<button type="button" class="node n${i} ${s.unlocked ? "" : "locked"} ${s.rivalDown ? "cleared" : ""} ${i === mapPick ? "picked" : ""}" style="left:${MAP_POS[i][0]}%;top:${MAP_POS[i][1]}%" data-x="map:${i}"><b>${s.rivalDown ? "✓" : s.unlocked ? i + 1 : "🔒"}</b><span>${zn.short}</span><small>${n}/${LEVELS}</small></button>`;
+      }).join("")}</div>
+      <h3 class="map-title">${zone.name}</h3>${levels}`);
+    $("modal").classList.add("wide");
+  }
+
+  function goLevel(d) {
+    if (state.egg || d < 0 || d > state.run.best) return;
+    leaveModes();
+    state.hunt = null;
+    goDepth(d);
+    state.run.farm = d < state.run.best;
+    closeModal();
+    clearFoe();
+    render();
+  }
+
+  // ---- Evolution scene ----
+  function evolveScene(fromId, toId, fromName) {
+    if (state.settings.skipScenes) return Promise.resolve();
+    return new Promise((resolve) => {
+      const el = document.createElement("div");
+      el.className = "evo-scene";
+      const bits = Array.from({ length: 36 }, (_, i) => `<i style="--a:${i * 10}deg;--d:${(i % 6) * 0.12}s;--r:${30 + (i % 5) * 8}vmin"></i>`).join("");
+      el.innerHTML = `<div class="rays"></div><div class="ring"></div><div class="ring r2"></div><div class="bits">${bits}</div>
+        <div class="evo-from">${portrait(fromId)}</div><div class="evo-to">${portrait(toId)}</div><div class="flash"></div>
+        <p class="evo-cap c1">${fromName} digivolve to...</p><p class="evo-cap c2">${catalog.species[toId].name}!</p><small>Tap to skip</small>`;
+      document.body.appendChild(el);
+      sfx("evolve");
+      const end = () => { clearTimeout(timer); el.remove(); resolve(); };
+      const timer = setTimeout(end, 4200);
+      el.onclick = end;
+    });
+  }
+
+  // ---- Tutorial ----
+  function clearTip(done) {
+    if (!tipShown) return;
+    if (done) state.tips[tipShown] = true;
+    document.querySelectorAll(".tip-target").forEach((e) => e.classList.remove("tip-target"));
+    const el = $("tip");
+    if (el) el.remove();
+    tipShown = null;
+  }
+
+  function updateTip() {
+    const blocked = state.egg || evolving || !$("modal").classList.contains("hidden") || !$("drawer").classList.contains("hidden");
+    if (blocked) { clearTip(false); return; }
+    if (tipShown) {
+      const tip = TIPS.find((t) => t[0] === tipShown);
+      const target = document.querySelector(tip[1]);
+      if (!target || !tip[3]()) clearTip(true);
+      else target.classList.add("tip-target");
+      return;
+    }
+    const tip = TIPS.find((t) => !state.tips[t[0]] && t[3]());
+    if (!tip) return;
+    const target = document.querySelector(tip[1]);
+    if (!target) return;
+    tipShown = tip[0];
+    target.classList.add("tip-target");
+    const el = document.createElement("div");
+    el.id = "tip";
+    el.innerHTML = `<span>${tip[2]}</span><button type="button" data-x="tip">Got it</button>`;
+    document.body.appendChild(el);
+    const box = target.getBoundingClientRect();
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    el.style.left = Math.max(8, Math.min(innerWidth - w - 8, box.left + box.width / 2 - w / 2)) + "px";
+    el.style.top = (box.top - h - 12 > 8 ? box.top - h - 12 : box.bottom + 12) + "px";
+  }
+
+  // ---- Cloud saves ----
+  function cloudLink() {
+    try { return JSON.parse(localStorage.getItem("digi-reclaim-cloud") || "null"); } catch (e) { return null; }
+  }
+
+  function setCloudLink(link) {
+    if (link) localStorage.setItem("digi-reclaim-cloud", JSON.stringify(link));
+    else localStorage.removeItem("digi-reclaim-cloud");
+  }
+
+  async function cloudCall(method, code, body) {
+    const res = await fetch("/api/save", { method, headers: { "X-Save-Code": code, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    let data = {};
+    try { data = await res.json(); } catch (e) { throw new Error("Cloud saves only work on the live site."); }
+    if (!res.ok) { const err = new Error(data.error || "Cloud save failed."); err.status = res.status; throw err; }
+    return data;
+  }
+
+  function newCode() {
+    const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    return [...bytes].map((b) => abc[b % 32]).join("").match(/.{4}/g).join("-");
+  }
+
+  function cloudMsg(text) {
+    const el = $("cloud-msg");
+    if (el) el.textContent = text;
+  }
+
+  function openCloud(msg) {
+    const link = cloudLink();
+    openModal("Cloud save", `${link ? `<p class="small">Your save code. Keep it private, because anyone with it can load or replace this save.</p>
+      <p class="cloud-code">${link.code}</p>
+      <div class="row"><button type="button" data-x="cloud-copy">Copy code</button><button type="button" class="primary" data-x="cloud-up">Upload now</button>
+      <button type="button" data-x="cloud-down">Load from cloud</button><button type="button" data-x="cloud-off">Unlink</button></div>
+      <p class="muted small">Uploads automatically every 5 minutes.</p>`
+      : `<p class="small">Back up your progress and carry it to another device with a private code.</p>
+      <button type="button" class="primary" data-x="cloud-new">Create cloud save</button>
+      <p class="small">Already have a code?</p>
+      <div class="row"><input id="cloud-code" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" maxlength="24"><button type="button" data-x="cloud-link">Load</button></div>`}
+      <p id="cloud-msg" class="small" role="status"></p>`);
+    if (msg) cloudMsg(msg);
+  }
+
+  async function cloudUpload(force, quiet) {
+    const link = cloudLink();
+    if (!link || cloudUpload.busy) return;
+    cloudUpload.busy = true;
+    try {
+      saveNow();
+      const res = await cloudCall("PUT", link.code, { rev: link.rev || 0, force: !!force, save: state });
+      setCloudLink({ code: link.code, rev: res.rev });
+      if (!quiet) openCloud("Uploaded.");
+    } catch (err) {
+      if (err.status === 409) {
+        if (!quiet) openModal("Cloud save changed", `<p>Another device uploaded a newer save.</p><div class="row"><button type="button" class="primary" data-x="cloud-down">Load theirs</button><button type="button" class="danger" data-x="cloud-force">Overwrite with mine</button></div>`);
+        else if (!cloudUpload.warned) { cloudUpload.warned = true; toast("A newer cloud save exists. Open Settings to choose one."); }
+      } else if (!quiet) cloudMsg(err.message);
+    }
+    cloudUpload.busy = false;
+  }
+
+  async function cloudDownload(code) {
+    try {
+      const res = await cloudCall("GET", code);
+      cloudDownload.pending = { code, ...res };
+      const s = res.save || {};
+      const lead = s.partners && s.partners[0] && catalog.species[s.partners[0].species];
+      openModal("Load cloud save?", `<p>${lead ? lead.name + " · " : ""}Generation ${Number(s.generation) || 1} · ${Object.keys(s.guide || {}).length} discovered</p>
+        <p class="muted small">Saved ${new Date(Number(res.at)).toLocaleString()}. This replaces the progress in this browser.</p>
+        <div class="row"><button type="button" data-act="close">Cancel</button><button type="button" class="primary" data-x="cloud-apply">Load</button></div>`);
+    } catch (err) { cloudMsg(err.message); }
+  }
+
+  function applySave(raw) {
+    if (!raw || typeof raw !== "object" || !raw.zones) throw new Error("bad save");
+    const prev = state;
+    try {
+      state = { ...defaultState(), scanV2: false, audioV1: false, ...scrub(raw) };
+      normalizeState();
+      if (!state.egg && !state.partners.length) { state.egg = true; state.started = false; }
+      rememberOwned();
+      dataRate();
+    } catch (err) { state = prev; bonusCache = null; throw err; }
+    daily = null;
+    vitals = {};
+    clearFoe();
+    syncAudio();
+    saveNow();
+    closeModal();
+    render();
+  }
+
+  // Saves can arrive from someone else's code, so strip anything that could become markup.
+  function scrub(v, depth = 0) {
+    if (depth > 30) return null;
+    if (typeof v === "string") return v.replace(/[<>"'`&]/g, "");
+    if (typeof v === "number") return Number.isFinite(v) ? v : 0;
+    if (Array.isArray(v)) return v.map((x) => scrub(x, depth + 1));
+    if (v && typeof v === "object") {
+      const out = {};
+      Object.keys(v).forEach((k) => { if (k !== "__proto__" && k !== "constructor" && !/[<>"'`&]/.test(k)) out[k] = scrub(v[k], depth + 1); });
+      return out;
+    }
+    return v;
+  }
+
+  function syncAudio() {
+    if (window.DigiAudio) DigiAudio.setMuted(state.settings.mute);
+    const b = $("sound-btn");
+    if (b) { b.textContent = state.settings.mute ? "🔇" : "🔊"; b.setAttribute("aria-label", state.settings.mute ? "Turn sound on" : "Turn sound off"); }
+  }
+
+  function extraAction(cmd) {
+    const [a, b] = cmd.split(":");
+    if (a === "save") savePreset(Number(b));
+    else if (a === "load") loadPreset(Number(b));
+    else if (a === "chips") openChips(b);
+    else if (a === "autoequip") autoEquip();
+    else if (a === "trip") startTrip(b);
+    else if (a === "claim") claimTrip(b);
+    else if (a === "raid") startRaid();
+    else if (a === "ch") pickChallenge(b);
+    else if (a === "quitch") quitChallenge();
+    else if (a === "title") { state.title = b; saveNow(); render(); }
+    else if (a === "map") openWorldMap(b === undefined ? undefined : Number(b));
+    else if (a === "go") goLevel(Number(b));
+    else if (a === "tip") clearTip(true);
+    else if (a === "sound") { state.settings.mute = !state.settings.mute; syncAudio(); saveNow(); }
+    else if (a === "cloud") openCloud();
+    else if (a === "cloud-new") { setCloudLink({ code: newCode(), rev: 0 }); cloudUpload(false).then(() => { const l = cloudLink(); if (l && !l.rev) { setCloudLink(null); } }); }
+    else if (a === "cloud-up") cloudUpload(false);
+    else if (a === "cloud-force") { openCloud(); cloudUpload(true); }
+    else if (a === "cloud-down") cloudDownload(cloudLink().code);
+    else if (a === "cloud-link") {
+      const raw = $("cloud-code").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (raw.length !== 16) cloudMsg("That code should have 16 letters and numbers.");
+      else cloudDownload(raw.match(/.{4}/g).join("-"));
+    }
+    else if (a === "cloud-apply" && cloudDownload.pending) {
+      const p = cloudDownload.pending;
+      try { applySave(p.save); setCloudLink({ code: p.code, rev: p.rev }); toast("Cloud save loaded."); } catch (e) { openModal("Load failed", "<p>That cloud save could not be read.</p>"); }
+    }
+    else if (a === "cloud-copy") { if (navigator.clipboard) navigator.clipboard.writeText(cloudLink().code).then(() => cloudMsg("Copied."), () => cloudMsg("Select the code to copy it.")); }
+    else if (a === "cloud-off") { setCloudLink(null); openCloud("Unlinked. The cloud copy is kept."); }
+  }
+
+  function refreshDock() {
+    const b = document.querySelector('.dock [data-drawer="events"]');
+    if (b) b.classList.toggle("hint", (!state.egg && state.dailyDone !== today()) || state.trips.some((t) => Date.now() >= t.end));
   }
 
   function bind() {
@@ -2221,7 +3092,9 @@
         <label><input type="checkbox" id="set-prestige" ${state.settings.confirmPrestige ? "checked" : ""}/> Confirm prestige</label><br>
         <label><input type="checkbox" id="set-pause" ${state.settings.paused ? "checked" : ""}/> Pause</label><br>
         <label><input type="checkbox" id="set-retry" ${state.settings.autoRetry ? "checked" : ""}/> Auto-retry bosses</label><br>
-        <label><input type="checkbox" id="set-special" ${state.settings.autoSpecial ? "checked" : ""}/> Auto Special</label>
+        <label><input type="checkbox" id="set-special" ${state.settings.autoSpecial ? "checked" : ""}/> Auto Special</label><br>
+        <label><input type="checkbox" id="set-scenes" ${state.settings.skipScenes ? "checked" : ""}/> Skip digivolution scenes</label>
+        <p><button type="button" class="primary" data-x="cloud">Cloud save</button></p>
         <p><button type="button" id="export-save">Export save</button> <button type="button" id="import-save">Import save</button></p>
         <textarea id="save-box" style="width:100%;height:80px"></textarea>
         <p class="muted small">Vaccine beats Virus, Virus beats Data, Data beats Vaccine.</p>
@@ -2230,21 +3103,15 @@
       $("set-num").value = state.settings.numbers;
       $("set-retry").onchange = (e) => { state.settings.autoRetry = e.target.checked; saveNow(); };
       $("set-special").onchange = (e) => { state.settings.autoSpecial = e.target.checked; saveNow(); };
-      $("set-mute").onchange = (e) => { state.settings.mute = e.target.checked; saveNow(); };
+      $("set-mute").onchange = (e) => { state.settings.mute = e.target.checked; syncAudio(); saveNow(); };
+      $("set-scenes").onchange = (e) => { state.settings.skipScenes = e.target.checked; saveNow(); };
       $("set-num").onchange = (e) => { state.settings.numbers = e.target.value; saveNow(); };
       $("set-prestige").onchange = (e) => { state.settings.confirmPrestige = e.target.checked; saveNow(); };
       $("set-pause").onchange = (e) => { state.settings.paused = e.target.checked; saveNow(); };
       $("export-save").onclick = () => { $("save-box").value = DigiSave.exportSave(state); };
       $("import-save").onclick = () => {
         try {
-          state = { ...defaultState(), scanV2: false, ...DigiSave.importSave($("save-box").value) };
-          normalizeState();
-          daily = null;
-          clearFoe();
-          rememberOwned();
-          saveNow();
-          closeModal();
-          render();
+          applySave(DigiSave.importSave($("save-box").value));
         } catch (err) {
           openModal("Import failed", "<p>That save string could not be read.</p>");
         }
@@ -2262,6 +3129,10 @@
       const t = event.target.closest("button");
       if (!t || t.disabled) return;
       const d = t.dataset;
+      if (tipShown && t.classList.contains("tip-target") && tipShown !== "attack") clearTip(true);
+      if (d.act !== "click") sfx("click");
+      if (d.x) extraAction(d.x);
+      if (d.equip) equipChip(d.uid, d.equip);
       if (d.inspect) inspect(d.inspect);
       if (d.zone) travel(d.zone);
       if (d.travel) travel(d.travel);
@@ -2326,7 +3197,7 @@
       return;
     }
     const saved = DigiSave.load();
-    state = saved ? { ...defaultState(), scanV2: false, ...saved } : defaultState();
+    state = saved ? { ...defaultState(), scanV2: false, audioV1: false, ...saved } : defaultState();
     if (!state.zones) state = defaultState();
     normalizeState();
     if (!state.egg && (!state.partners || !state.partners.length)) {
@@ -2340,6 +3211,7 @@
       if (document.querySelector(".partner-card.lead canvas.digimon-sprite")) placeLeadPlate();
     }, 280);
     bind();
+    syncAudio();
     if (!state.seenOpening) {
       state.seenOpening = true;
       openModal("Digi Reclaim", "<p>You arrive as a Tamer. File Island is drowning in Virus, and one Digi-Egg is left in the static. Hatch it and your partner will fight on its own. Tap to attack, train, and digivolve. Each zone has 5 levels, and each level ends in a boss.</p>");

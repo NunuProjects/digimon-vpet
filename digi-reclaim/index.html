@@ -32,6 +32,7 @@
         <p id="weather-line"></p>
         <p id="guide-count" class="sr-only"></p>
         <div class="meta-actions">
+          <button type="button" id="sound-btn" class="ghost" data-x="sound" aria-label="Sound">🔊</button>
           <button type="button" id="settings-btn" class="ghost" aria-label="Settings">Settings</button>
           <span id="save-pip" class="save-pip">Saved</span>
         </div>
@@ -89,7 +90,7 @@
             <button type="button" data-drawer="guide">Guide</button>
             <button type="button" data-drawer="build">Build</button>
             <button type="button" data-drawer="prestige">Prestige</button>
-            <button type="button" data-act="daily">Daily</button>
+            <button type="button" data-drawer="events">Events</button>
           </div>
         </div>
       </footer>
@@ -103,6 +104,8 @@
         <button type="button" data-tab="party" class="active">Party</button>
         <button type="button" data-tab="guide">Guide</button>
         <button type="button" data-tab="build">Build</button>
+        <button type="button" data-tab="events">Events</button>
+        <button type="button" data-tab="records">Records</button>
         <button type="button" data-tab="prestige">Prestige</button>
       </div>
       <button type="button" id="drawer-close">Close</button>
@@ -122,6 +125,8 @@
 
   <script src="assets/animations/player.js"></script>
   <script src="js/numbers.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/audio.js"></script>
   <script src="js/catalog.js"></script>
   <script src="js/save.js"></script>
   <script src="js/field.js"></script>

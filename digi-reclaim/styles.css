@@ -953,3 +953,76 @@ button.danger { border-color: #ff7a8a; color: #ffb0b8; }
   .foe.boss #foe-sprite { height: min(18vh, 145px); }
   #convert-btn { flex: 1.4 1 0; }
 }
+
+/* Expansion */
+#sound-btn { padding: 4px 9px; border-radius: 999px; }
+#map-btn { width: auto; padding: 6px 18px; font: 700 13px "Oxanium", sans-serif; }
+.hp { display: block; height: 4px; margin-top: 3px; border-radius: 99px; background: rgba(0, 0, 0, 0.5); overflow: hidden; }
+.hp i { display: block; height: 100%; width: 100%; background: #7dff8a; transition: width 0.2s; }
+.ally .hp { width: 60%; margin: 2px auto 0; }
+.ko .sprite-box { filter: grayscale(1) brightness(0.6); opacity: 0.5; }
+.role { font-size: 11px; padding: 1px 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); margin-right: 4px; }
+.role.healer { color: #8dffa0; } .role.tank { color: #8fc8ff; } .role.buffer { color: #ffd27a; } .role.attacker { color: #ff9a8a; }
+.chip.t0 { color: #d5e6ee; } .chip.t1 { color: #6cc8ff; } .chip.t2 { color: #d29bff; } .chip.t3 { color: #ffc94a; }
+.preset { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.preset .preset-mons { flex: 1; }
+.preset-mons { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.preset-mons .thumb, .unknown-mon { flex: 0 0 32px; width: 32px; height: 32px; }
+.preset-mons em { font-size: 11px; color: #ff9a8a; margin: 0 3px; }
+.unknown-mon { display: grid; place-items: center; border-radius: 8px; background: rgba(255, 255, 255, 0.08); color: var(--muted); font-weight: 700; }
+.modal.wide .modal-card { width: min(720px, 100%); }
+.modal.wide { padding-top: 24px; }
+.world { position: relative; height: 260px; margin: 12px 0; border-radius: 16px; overflow: hidden;
+  background: radial-gradient(circle at 20% 70%, rgba(60, 200, 120, 0.35), transparent 30%), radial-gradient(circle at 65% 25%, rgba(230, 180, 80, 0.3), transparent 25%), radial-gradient(circle at 85% 60%, rgba(150, 70, 220, 0.4), transparent 30%),
+  repeating-linear-gradient(0deg, rgba(120, 200, 255, 0.07) 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, rgba(120, 200, 255, 0.07) 0 1px, transparent 1px 24px), #0a2a40; }
+.world svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.world polyline { fill: none; stroke: rgba(255, 255, 255, 0.5); stroke-width: 2; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
+.node { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; padding: 4px 8px; border-radius: 14px; background: rgba(6, 18, 28, 0.9); font: 700 12px "Oxanium", sans-serif; }
+.node b { font-size: 16px; } .node small { font-size: 10px; color: var(--muted); }
+.node.cleared { border-color: var(--accent); } .node.cleared b { color: var(--accent); }
+.node.picked { box-shadow: 0 0 0 2px var(--gold), 0 0 16px var(--gold); }
+.map-title { margin: 8px 0; font-family: "Oxanium", sans-serif; }
+.map-level { display: flex; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 10px; }
+.map-level.here { background: rgba(93, 255, 194, 0.12); }
+.map-level strong { width: 34px; } .map-level .preset-mons { flex: 1; } .map-level button { padding: 4px 10px; font-size: 12px; min-width: 56px; }
+.evo-scene { position: fixed; inset: 0; z-index: 50; overflow: hidden; display: grid; place-items: center; cursor: pointer;
+  background: radial-gradient(circle, #1d6fa8, #071a3a 55%, #02040c); animation: fadein 0.3s both; }
+.evo-scene > * { position: absolute; }
+.evo-scene .rays { width: 200vmax; height: 200vmax; background: repeating-conic-gradient(rgba(120, 220, 255, 0.18) 0 6deg, transparent 6deg 18deg); animation: spin 6s linear infinite; }
+.evo-scene .ring { width: 60vmin; height: 60vmin; border-radius: 50%; border: 4px dashed #7ff; box-shadow: 0 0 30px #3cf, inset 0 0 30px #3cf; animation: ring 1.8s ease-in both; }
+.evo-scene .ring.r2 { width: 80vmin; height: 80vmin; border-color: #ffd27a; animation-direction: reverse; animation-name: ring2; }
+.evo-scene .bits { width: 0; height: 0; }
+.evo-scene .bits i { position: absolute; width: 10px; height: 10px; background: #9ff; box-shadow: 0 0 10px #3cf; animation: bit 1.2s var(--d) ease-in both; }
+.evo-scene .thumb { width: min(50vmin, 340px); height: min(50vmin, 340px); }
+.evo-from { animation: evofrom 1.8s ease-in both; }
+.evo-to { animation: evoto 1.2s 1.8s ease-out both; }
+.evo-scene .flash { inset: 0; background: #fff; animation: flash 0.9s 1.5s both; pointer-events: none; }
+.evo-cap { bottom: 14%; margin: 0; width: 90%; text-align: center; font: 800 clamp(22px, 5vmin, 44px) "Oxanium", sans-serif; text-shadow: 0 0 20px #3cf, 0 3px 6px #000; }
+.evo-cap.c1 { animation: cap1 1.8s both; } .evo-cap.c2 { color: var(--gold); animation: fadein 0.4s 2.3s both; }
+.evo-scene small { bottom: 4%; opacity: 0.6; }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes ring { from { transform: scale(1.6) rotate(0); opacity: 0; } 30% { opacity: 1; } to { transform: scale(0.2) rotate(540deg); opacity: 0; } }
+@keyframes ring2 { from { transform: scale(1.4) rotate(0); opacity: 0; } 30% { opacity: 1; } to { transform: scale(0.2) rotate(-540deg); opacity: 0; } }
+@keyframes bit { from { transform: rotate(var(--a)) translateX(calc(var(--r) * 1.4)); opacity: 0; } 30% { opacity: 1; } to { transform: rotate(calc(var(--a) + 200deg)) translateX(0); opacity: 0; } }
+@keyframes evofrom { 0% { transform: scale(0.8); filter: none; } 60% { filter: brightness(3) drop-shadow(0 0 20px #fff); } 100% { transform: scale(0.3) rotateY(720deg); filter: brightness(6); opacity: 0; } }
+@keyframes evoto { from { transform: scale(0.3); filter: brightness(6); opacity: 0; } to { transform: scale(1.1); filter: drop-shadow(0 0 18px rgba(255, 220, 120, 0.8)); opacity: 1; } }
+@keyframes flash { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cap1 { 0% { opacity: 0; } 20%, 85% { opacity: 1; } 100% { opacity: 0; } }
+#tip { position: fixed; z-index: 15; max-width: 260px; display: grid; gap: 8px; justify-items: end; padding: 10px 12px; border-radius: 14px; background: #fff6dc; color: #1a1405; font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+#tip button { padding: 3px 10px; font-size: 12px; background: #1a1405; }
+.tip-target { outline: 3px solid #fff6dc; outline-offset: 2px; animation: tippulse 1s ease-in-out infinite alternate; }
+@keyframes tippulse { to { outline-offset: 6px; } }
+.cloud-code { font: 800 22px "Oxanium", monospace; letter-spacing: 0.08em; text-align: center; color: var(--gold); user-select: all; }
+#cloud-code, #save-box, #set-num { background: rgba(0, 0, 0, 0.35); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+#cloud-code { flex: 1; min-width: 0; }
+#set-num option { background: #0b1d2b; }
+@media (max-width: 980px) {
+  .save-pip { display: none; }
+  .meta-actions { gap: 4px; }
+  .world { height: 210px; } .node { padding: 2px 5px; font-size: 10px; }
+  .map-level { gap: 4px; padding: 4px 0; } .map-level .thumb, .map-level .unknown-mon { flex-basis: 26px; width: 26px; height: 26px; }
+  .float-num.call { white-space: normal; width: 90vw; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .evo-scene .rays, .evo-scene .bits, .evo-scene .ring, .evo-scene .flash { display: none; } }
+#train-btn.over { border-color: rgba(255, 160, 90, 0.7); }

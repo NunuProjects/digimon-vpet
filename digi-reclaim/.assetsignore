@@ -1,2 +1,5 @@
 README.md
 wrangler.jsonc
+worker/
+tools/
+.wrangler/

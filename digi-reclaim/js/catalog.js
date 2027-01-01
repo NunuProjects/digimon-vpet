@@ -133,6 +133,8 @@
         evolves: Array.isArray(meta.evolves) ? meta.evolves.map((e) => (typeof e === "string" ? e : e.to)).filter(Boolean) : [],
         rules: Array.isArray(meta.evolves) ? meta.evolves.filter((e) => e && typeof e === "object") : [],
         portrait: info && info.sprite ? `assets/animations/${info.path || ""}${info.sprite}` : "",
+        type: meta.type || "",
+        role: global.DigiContent ? global.DigiContent.roleFor(meta.type, seed) : "attacker",
         line: meta.line || meta.family || id,
       };
     });
