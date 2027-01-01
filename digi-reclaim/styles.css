@@ -873,3 +873,14 @@ body.modal-open #toast { top: auto; }
 @media (min-width: 981px) {
   body:not(.modal-open) #toast { left: 18px; top: 90px; max-width: 260px; transform: none; }
 }
+#foe-scan { font: 700 12px "Oxanium", sans-serif; color: #9fe8ff; margin-top: 2px; }
+#foe-scan.good { color: var(--accent); }
+.guide-item { display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; }
+.guide-item.ready { box-shadow: inset 0 0 0 1px var(--accent); }
+.guide-item .thumb { flex-basis: auto; width: 48px; height: 48px; }
+.guide-item button { padding: 4px 10px; font-size: 12px; border-color: var(--accent); }
+.scan-bar { position: relative; display: block; width: 100%; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+.scan-bar i, .scan-bar b { position: absolute; left: 0; top: 0; bottom: 0; background: #5cc8ff; }
+.scan-bar b { background: var(--gold); }
+.checks.near { margin-top: 10px; }
+.checks.near li { color: var(--muted); }

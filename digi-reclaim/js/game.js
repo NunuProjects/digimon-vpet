@@ -15,7 +15,7 @@
     ultra: { cost: 6000000000, sync: 90, wins: 150, levels: 25 },
   };
   const JOBS = ["striker", "guard", "scout", "farmer"];
-  const JOB_INFO = { striker: "+15% Data, +15% power", guard: "+25% power, more Energy", scout: "Faster Sync, better scans", farmer: "More Code" };
+  const JOB_INFO = { striker: "+15% Data, +15% power", guard: "+25% power, more Energy", scout: "Faster Sync, +10% crit chance", farmer: "More Code" };
   const ITEM_JOB = { sparkchip: "striker", dawncrest: "guard", calmribbon: "farmer", glowseed: "scout" };
   const PERSONALITY_JOB = { eager: "striker", bold: "guard", curious: "scout", sleepy: "farmer", gentle: "farmer", picky: "scout", steady: "guard", stubborn: "striker" };
   const LEVELS = 5;
@@ -25,6 +25,9 @@
   const BOSS_TIME = 30;
   const TRAIN_PER_LEVEL = 4;
   const TRAIN_GAIN = 1.04;
+  // Scan percent gained each time a Digimon of this stage is faced.
+  const SCAN_RATE = { baby: 5, baby2: 5, rookie: 4, champion: 3, ultimate: 2, mega: 1, armor: 3, hybrid: 2, unknown: 4 };
+  const SCAN_MAX = 200;
 
   const ZONES = [
     { id: "file", name: "File Island", short: "File", unlock: true, bias: "data", wild: ["baby2", "rookie"], boss: "devimon", par: [6, 160], foes: ["baby", "baby2", "rookie"], minibosses: ["kuwagamon", "shellmon", "meramon", "ogremon"], natives: ["botamon", "agumon", "gabumon", "patamon", "piyomon", "tailmon", "palmon", "tentomon", "gomamon"] },
@@ -38,7 +41,7 @@
   const BUILDINGS = [
     { id: "farm", name: "Server Farm", cost: { data: 80 }, info: "Generates Code and boosts Code income by 10%." },
     { id: "chamber", name: "Digivolution Chamber", cost: { data: 150 }, max: 8, info: "Digivolution costs 5% less Data." },
-    { id: "scanner", name: "Scanner", cost: { data: 60 }, max: 10, info: "Each scan adds 8% more." },
+    { id: "scanner", name: "Scanner", cost: { data: 60 }, max: 10, info: "Converted Digimon get 2% more power and income." },
     { id: "node", name: "Network Node", cost: { code: 40 }, info: "+10% Data income." },
     { id: "firewall", name: "Firewall", cost: { code: 70 }, max: 6, info: "Virus spreads 10% slower." },
     { id: "hatchery", name: "Hatchery", cost: { code: 90 }, max: 10, info: "Partners gain Sync 15% faster." },
@@ -101,6 +104,7 @@
       stats: { wins: 0, losses: 0, recruits: 0, peak: 0, rift: 0, bestRift: 0 },
       trophies: {},
       claimed: {},
+      scanV2: true,
       run: { best: 0, depth: 0, kills: 0, farm: false, train: 0 },
       lastSeen: Date.now(),
       rebootAt: Date.now() + 8 * 60 * 1000,
@@ -187,7 +191,7 @@
       p.attribute = spec.attribute;
     }
     if (!state.zones[p.zoneId]) p.zoneId = "file";
-    ["wins", "mistakes", "age", "sync", "aptitude", "cam"].forEach((k) => { p[k] = Number(p[k]) || 0; });
+    ["wins", "mistakes", "age", "sync", "aptitude", "cam", "talent"].forEach((k) => { p[k] = Number(p[k]) || 0; });
     p.sync = Math.min(100, p.sync);
     if (!JOBS.includes(p.job)) p.job = "striker";
     return p;
@@ -207,6 +211,11 @@
         if (ZONES[i + 1]) state.zones[ZONES[i + 1].id].unlocked = true;
       }
     });
+    if (!state.scanV2) {
+      // Older saves handed out a free 100% scan for every owned or boss species.
+      state.scans = {};
+      state.scanV2 = true;
+    }
     const cleared = bossesDown() * LEVELS + (state.zones.kernel.rivalDown ? state.stats.rift : 0);
     if (!state.run || state.run.best < cleared) {
       const zi = Math.max(0, ZONES.findIndex((z) => z.id === state.zoneId));
@@ -237,6 +246,7 @@
       sync: extra && extra.sync ? extra.sync : 8,
       aptitude: extra && extra.aptitude ? extra.aptitude : 0,
       cam: 0,
+      talent: (extra && extra.talent) || 0,
       wins: 0,
       mistakes: 0,
       age: 0,
@@ -251,6 +261,7 @@
     let v = STAGE_MULT[tierOf(p)] || 1;
     v *= 1 + p.sync / 200;
     v *= 1 + p.aptitude / 100;
+    v *= 1 + (p.talent || 0) / 100;
     if (p.job === "striker") v *= 1.15;
     return v;
   }
@@ -300,7 +311,7 @@
   }
 
   function partnerPower(p) {
-    let v = (STAGE_POWER[tierOf(p)] || 10) * (1 + p.sync / 100) * (1 + p.aptitude / 100);
+    let v = (STAGE_POWER[tierOf(p)] || 10) * (1 + p.sync / 100) * (1 + p.aptitude / 100) * (1 + (p.talent || 0) / 100);
     if (p.job === "guard") v *= 1.25;
     if (p.job === "striker") v *= 1.15;
     return v;
@@ -314,7 +325,6 @@
     const key = catalog.resolve(id) || id;
     if (!catalog.species[key]) return;
     state.guide[key] = true;
-    state.scans[key] = Math.max(state.scans[key] || 0, 100);
   }
 
   function hasEncountered(id) {
@@ -331,9 +341,27 @@
 
   function addScan(id, amount) {
     const key = catalog.resolve(id);
-    if (!key) return;
-    state.scans[key] = Math.min(150, (state.scans[key] || 0) + amount);
-    if (state.scans[key] >= 20) state.guide[key] = true;
+    if (!key) return 0;
+    const before = state.scans[key] || 0;
+    const after = Math.min(SCAN_MAX, before + amount);
+    state.scans[key] = after;
+    state.guide[key] = true;
+    if (before < 100 && after >= 100) toast(`${catalog.species[key].name} reached 100% scan and can be converted.`);
+    else if (before < SCAN_MAX && after >= SCAN_MAX) toast(`${catalog.species[key].name} reached 200% scan for the full conversion bonus.`);
+    return after - before;
+  }
+
+  function scanRate(id) {
+    return SCAN_RATE[catalog.species[id].stage] || 1;
+  }
+
+  // Percent bonus to power and income: 0 at 100% scan, rising to 50 at 200%.
+  function convertBonus(scan) {
+    return Math.round(Math.max(0, Math.min(100, scan - 100)) / 2) + built("scanner") * 2;
+  }
+
+  function readyScans() {
+    return Object.keys(state.scans).filter((id) => state.scans[id] >= 100 && catalog.species[id]);
   }
 
   function addLicense(n) {
@@ -428,7 +456,7 @@
       ["win3", "Win 3 battles", st.wins, 3],
       ["train", "Train your team", state.run.train || state.run.best ? 1 : 0, 1],
       ["level1", "Clear level 1-1", Math.max(state.run.best, Object.keys(state.trophies).length), 1],
-      ["recruit", "Recruit a Digimon with Talk or Scan", st.recruits, 1],
+      ["recruit", "Convert a Digimon at 100% scan", st.recruits, 1],
       ["rookie", "Digivolve to Rookie", st.peak >= 2 ? 1 : 0, 1],
       ["boss0", ...boss(0)],
       ["team2", "Have 2 Digimon in your party", team, 2],
@@ -518,7 +546,7 @@
       <div class="row">
         <button type="button" id="train-btn" data-act="train" ${state.egg ? "disabled" : ""}>Train</button>
         <button type="button" id="push-btn" data-act="push" ${state.egg ? "disabled" : ""}>Boss</button>
-        <button type="button" data-act="scan">Scan</button>
+        <button type="button" id="convert-btn" data-act="scan">Convert</button>
         <button type="button" data-act="talk" ${state.egg ? "disabled" : ""}>Talk</button>
         <button type="button" data-act="clean" class="${z.virus > 55 ? "hint" : ""}">Clean</button>
       </div>`;
@@ -650,7 +678,7 @@
     const gate = GATES[nextTier(p)];
     const head = `<div class="mon-head">${portrait(p.species)}<div>
       <h3>${partnerName(p)} ${!banked && i === 0 ? `<span class="tag">Lead</span>` : ""}</h3>
-      <p class="muted">${tierName(tierOf(p))} · ${p.attribute} · Power ${fmt(partnerPower(p))}</p>
+      <p class="muted">${tierName(tierOf(p))} · ${p.attribute} · Power ${fmt(partnerPower(p))}${p.talent ? ` · <span class="good">+${p.talent}% scan bonus</span>` : ""}</p>
       <p class="muted">Sync ${Math.floor(p.sync)} · Wins ${p.wins}${gate && gate.wins ? "/" + gate.wins : ""} · Mistakes ${p.mistakes}</p>
     </div></div>`;
     if (banked) {
@@ -685,15 +713,18 @@
 `;
     } else if (activeTab === "guide") {
       const all = Object.keys(catalog.species);
-      const found = all.filter((id) => state.guide[id]);
+      const found = all.filter((id) => state.guide[id]).sort((a, b) => (state.scans[b] || 0) - (state.scans[a] || 0));
       const items = [...found, ...all.filter((id) => !state.guide[id]).slice(0, Math.max(0, 80 - found.length))];
-      $("side-body").innerHTML = `<p class="muted">Discovered ${found.length} of ${all.length}. Every 10 discoveries add 5% Data income, up to 100%.</p>
+      $("side-body").innerHTML = `<p class="muted small">Discovered ${found.length} of ${all.length}. Every 10 discoveries add 5% Data income, up to 100%.</p>
+        <p class="muted small">Each encounter adds scan data: Baby 5%, Rookie 4%, Champion 3%, Ultimate 2%, Mega 1%. Convert from 100%. Waiting up to 200% gives up to +50% power and income.</p>
         <div class="guide-grid">${items.map((id) => {
-          const known = state.guide[id];
+          if (!state.guide[id]) return `<div class="guide-item unknown">??????<br>0%</div>`;
           const spec = catalog.species[id];
-          const scan = state.scans[id] || 0;
-          const shown = scan > 100 ? "100%+" : `${Math.floor(scan)}%`;
-          return `<div class="guide-item ${known ? "" : "unknown"}">${known ? spec.name : "??????"}<br>${shown}</div>`;
+          const scan = Math.floor(state.scans[id] || 0);
+          return `<div class="guide-item ${scan >= 100 ? "ready" : ""}">${portrait(id)}<strong>${spec.name}</strong>
+            <span class="scan-bar"><i style="width:${Math.min(100, scan)}%"></i><b style="width:${Math.max(0, scan - 100)}%"></b></span>
+            <span>${scan}% scan</span>
+            ${scan >= 100 ? `<button type="button" data-convert="${id}" ${state.egg ? "disabled" : ""}>Convert${convertBonus(scan) ? ` +${convertBonus(scan)}%` : ""}</button>` : ""}</div>`;
         }).join("")}</div>`;
     } else if (activeTab === "build") {
       $("side-body").innerHTML = BUILDINGS.map((b) => {
@@ -954,47 +985,20 @@
     return ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
   }
 
-  function zonePool(zone) {
-    if (!zonePools[zone.id]) {
-      const idx = ZONES.indexOf(zone);
-      const pool = new Set(zone.natives.map((id) => catalog.resolve(id)).filter(Boolean));
-      zone.wild.forEach((stage) => {
-        catalog.byStage[stage].forEach((s, i) => { if (i % 6 === idx) pool.add(s.id); });
-      });
-      zonePools[zone.id] = [...pool];
-    }
-    return zonePools[zone.id];
-  }
-
-  // Wild encounters often turn up something on the lead's own evolution paths.
-  function wildPick(zone) {
-    const lead = livePartners()[0];
-    if (lead && Math.random() < 0.35) {
-      const near = catalog.branchesFor(lead.species).filter((id) => catalog.species[id].stage !== "mega" || ZONES.indexOf(zone) >= 4);
-      if (near.length) return near[Math.floor(Math.random() * near.length)];
-    }
-    const pool = zonePool(zone);
-    return pool[Math.floor(Math.random() * pool.length)];
-  }
-
   function scanZone() {
-    if (state.energy < 1) {
-      openModal("Scan", "<p>Scanning costs 1 Energy. Energy refills over time.</p>");
-      return;
-    }
-    state.energy -= 1;
-    const id = wildPick(currentZone());
-    const scouts = livePartners().filter((p) => p.job === "scout").length;
-    addScan(id, 25 + built("scanner") * 8 + scouts * 5);
-    livePartners().forEach((p) => { if (p.job === "scout") addSync(p, 0.1); });
-    addLicense(1);
-    const spec = catalog.species[id];
-    const scan = state.scans[id] || 0;
-    const shown = scan > 100 ? `100% + ${Math.floor(scan - 100)} overscan` : `${Math.floor(scan)}%`;
-    openModal("Scan", `<div class="mon-head">${portrait(id)}<p>${spec.name} scan is now ${shown}</p></div>
-      <div class="row">${scan >= 100 && !state.egg ? `<button type="button" class="primary" data-convert="${id}">Digiconvert</button>` : ""}<button type="button" data-act="scan">Scan again (1 Energy)</button></div>`);
-    saveNow();
-    renderResources();
+    const ready = readyScans().sort((a, b) => state.scans[b] - state.scans[a]);
+    const near = Object.keys(state.scans).filter((id) => state.scans[id] > 0 && state.scans[id] < 100 && catalog.species[id])
+      .sort((a, b) => state.scans[b] - state.scans[a]).slice(0, 4);
+    const row = (id) => {
+      const scan = Math.floor(state.scans[id]);
+      const bonus = convertBonus(scan);
+      return `<button type="button" class="choice evo-choice" data-convert="${id}" ${state.egg ? "disabled" : ""}>${portrait(id)}
+        <span class="evo-copy"><strong>${catalog.species[id].name} · ${scan}%</strong><span class="muted">${tierName(catalog.species[id].stage)} · ${bonus ? `+${bonus}% power and income` : "No bonus yet"}</span></span></button>`;
+    };
+    openModal("Convert", `<p class="muted small">Face Digimon to gather scan data. Convert at 100%, or keep going to 200% for up to +50% power and income. Converting uses all of that Digimon's scan data.</p>
+      ${ready.length ? `<div class="evo-list">${ready.map(row).join("")}</div>` : `<p>No Digimon is at 100% yet.</p>`}
+      ${near.length ? `<ul class="checks near">${near.map((id) => `<li><span>${catalog.species[id].name}</span><span>${Math.floor(state.scans[id])}%</span></li>`).join("")}</ul>` : ""}
+      <p><button type="button" data-drawer="guide">Open Guide</button></p>`);
   }
 
   function recruit(p) {
@@ -1010,18 +1014,19 @@
     state.goals.recruit = true;
     state.stats.recruits += 1;
     markGuide(p.species);
-    openModal(joined ? "Recruited" : "Sent to DigiBank", `<div class="mon-head">${portrait(p.species)}<p>${joined
+    openModal(joined ? "Recruited" : "Sent to DigiBank", `<div class="mon-head">${portrait(p.species)}<p>${p.talent ? `<span class="good">+${p.talent}% scan bonus.</span> ` : ""}${joined
       ? `${name} joined your party (${livePartners().length}/${state.slots}).`
-      : `${name} was recruited, but your party is full (${livePartners().length}/${state.slots}), so it's waiting in the DigiBank. Open Party to swap it in or buy another slot.`}</p></div>
+      : `${name} is yours, but your party is full (${livePartners().length}/${state.slots}), so it's waiting in the DigiBank. Open Party to swap it in or buy another slot.`}</p></div>
       <button type="button" class="primary" data-drawer="party">Open Party</button>`);
     saveNow();
     render();
   }
 
   function convert(id) {
-    if ((state.scans[id] || 0) < 100 || state.egg) return;
-    const p = makePartner(id, { aptitude: state.scans[id] > 100 ? 4 : 0 });
-    state.scans[id] -= 100;
+    const scan = state.scans[id] || 0;
+    if (scan < 100 || state.egg || !catalog.species[id]) return;
+    const p = makePartner(id, { talent: convertBonus(scan), sync: 8 + Math.round((Math.min(SCAN_MAX, scan) - 100) / 5) });
+    state.scans[id] = 0;
     recruit(p);
   }
 
@@ -1037,26 +1042,27 @@
   function resolveTalk(kind) {
     if (state.egg) return;
     state.alignment[kind] += 1;
-    const zone = currentZone();
     const lead = livePartners()[0];
-    const cap = Math.max(1, ...livePartners().map((p) => tierRank(tierOf(p))));
-    const pool = zonePool(zone).filter((id) => tierRank(catalog.species[id].stage) <= cap);
-    const fallback = catalog.byStage[LINE[Math.min(5, cap)]];
-    const id = pool.length ? pool[Math.floor(Math.random() * pool.length)] : fallback[Math.floor(Math.random() * fallback.length)].id;
+    const id = foeAt(state.run.depth);
     const now = Date.now();
     const tired = now < (state.talkAt || 0);
     const chance = tired ? 0 : Math.min(0.6, 0.3 + state.alignment[kind] * 0.01);
     if (lead && Math.random() < chance) {
       state.talkAt = now + 60000;
-      recruit(makePartner(id));
+      const got = addScan(id, scanRate(id) * 3);
+      openModal("Friendly chat", `<div class="mon-head">${portrait(id)}<p>${catalog.species[id].name} shared its data. +${got}% scan, now ${Math.floor(state.scans[id])}%.</p></div>
+        ${state.scans[id] >= 100 ? `<button type="button" class="primary" data-convert="${id}">Convert</button>` : ""}`);
+      saveNow();
+      renderResources();
+      refreshCombatUi();
       return;
     }
     const gift = Math.max(3, codeRate() * 5);
     const paid = !tired && now >= (state.giftAt || 0);
     if (paid) { state.code += gift; state.giftAt = now + 10000; }
     openModal("Talk", tired
-      ? `<p>Word of your last recruit is still spreading. Try again in ${Math.ceil((state.talkAt - now) / 1000)}s.</p>`
-      : `<p>The Digimon refused to join${paid ? `, but left ${fmt(gift)} Code` : ""}.</p>`);
+      ? `<p>The wild Digimon are wary for now. Try again in ${Math.ceil((state.talkAt - now) / 1000)}s.</p>`
+      : `<p>The Digimon wandered off${paid ? `, but left ${fmt(gift)} Code` : ""}.</p>`);
     saveNow();
     renderResources();
   }
@@ -1119,7 +1125,7 @@
     const stages = info.rift ? ["mega"] : info.zone.foes;
     const stage = stages[Math.min(stages.length - 1, Math.floor((info.level / LEVELS) * stages.length))];
     const lead = livePartners()[0];
-    if (lead && Math.random() < 0.25) {
+    if (lead && Math.random() < 0.15) {
       const near = catalog.branchesFor(lead.species).filter((id) => catalog.species[id].stage === stage);
       if (near.length) return near[Math.floor(Math.random() * near.length)];
     }
@@ -1127,11 +1133,13 @@
     if (!zonePools[key]) {
       const all = catalog.byStage[stage];
       const natives = info.zone.natives.map((id) => catalog.resolve(id)).filter((id) => id && catalog.species[id].stage === stage);
-      const extra = all.filter((s, i) => i % 6 === info.zi).map((s) => s.id).slice(0, 14);
+      const extra = all.filter((s, i) => i % 6 === info.zi).map((s) => s.id);
       zonePools[key] = [...new Set([...natives, ...extra])];
     }
+    // Each level has a small fixed group, so repeat encounters build up scan data.
     const pool = zonePools[key];
-    return pool[Math.floor(Math.random() * pool.length)];
+    const size = Math.min(4, pool.length);
+    return pool[((info.level * 3) + Math.floor(Math.random() * size)) % pool.length];
   }
 
   function levelsCleared() {
@@ -1188,7 +1196,14 @@
     const info = depthInfo(run.depth);
     const final = boss && !info.rift && info.level === LEVELS - 1;
     const hp = parPower(run.depth) * (boss ? BOSS_TIME * (final ? 1.25 : 1) : FOE_SECONDS * (0.85 + run.kills % KILLS * 0.075));
-    fight = { id: boss ? bossAt(run.depth) : foeAt(run.depth), boss, final, hp, max: hp, time: 0, limit: boss ? BOSS_TIME : FOE_TIME, swing: 0.6, dead: 0 };
+    // An abandoned encounter comes back without paying scan data twice.
+    const slotKey = run.depth + (boss ? "b" : "f");
+    run.pending = run.pending || {};
+    const held = run.pending[slotKey];
+    const foeId = held && catalog.species[held] ? held : boss ? bossAt(run.depth) : foeAt(run.depth);
+    const gained = held ? 0 : addScan(foeId, scanRate(foeId));
+    run.pending[slotKey] = foeId;
+    fight = { id: foeId, slotKey, gained, boss, final, hp, max: hp, time: 0, limit: boss ? BOSS_TIME : FOE_TIME, swing: 0.6, dead: 0 };
     const host = $("foe-sprite");
     const token = foeToken;
     $("foe").classList.toggle("boss", boss);
@@ -1218,6 +1233,7 @@
     const run = state.run;
     const f = fight;
     f.dead = 0.9;
+    delete run.pending[f.slotKey];
     $("foe").classList.add("down");
     if (foeSprite) foeSprite.play("ko");
     const rate = Math.max(1, dataRate());
@@ -1233,7 +1249,6 @@
     livePartners().forEach((p) => { p.wins += 1; addSync(p, f.boss ? 3 : 0.15); });
     floatGain("+" + fmt(data), "loot");
     if (!f.boss) {
-      addScan(f.id, 5);
       if (run.depth === run.best && run.kills < KILLS) run.kills += 1;
       return;
     }
@@ -1261,6 +1276,7 @@
     const run = state.run;
     const f = fight;
     state.stats.losses += 1;
+    delete run.pending[f.slotKey];
     const now = Date.now();
     if (now >= (state.mistakeAt || 0)) {
       state.mistakeAt = now + 30000;
@@ -1304,7 +1320,7 @@
     fight.swing += dt;
     if (fight.swing >= 1) {
       fight.swing -= 1;
-      const crit = Math.random() < 0.1;
+      const crit = Math.random() < 0.1 + 0.1 * Math.min(3, livePartners().filter((p) => p.job === "scout").length);
       const dmg = teamPower() * damageMult() * (0.9 + Math.random() * 0.2) * (crit ? 1.8 : 0.91);
       if (sprites[0] && !covered) sprites[0].play(crit ? "special" : "attack");
       if (foeSprite && !covered && Math.random() < 0.35) foeSprite.play("attack");
@@ -1379,6 +1395,14 @@
     $("track-prev").disabled = run.depth <= info.zi * LEVELS;
     $("track-next").disabled = run.depth >= maxDepthIn(info.zi);
     $("foe-fill").style.width = (fight.hp / fight.max) * 100 + "%";
+    setText($("foe-scan"), `Scan ${Math.floor(state.scans[fight.id] || 0)}%${fight.gained ? ` (+${fight.gained}%)` : ""}`);
+    $("foe-scan").classList.toggle("good", (state.scans[fight.id] || 0) >= 100);
+    const cb = $("convert-btn");
+    if (cb) {
+      const ready = readyScans().length;
+      setText(cb, ready ? `Convert ${ready}` : "Convert");
+      cb.classList.toggle("hint", ready > 0);
+    }
     setText($("foe-hp"), `${fmt(Math.ceil(fight.hp))} HP`);
     const left = Math.max(0, Math.ceil(fight.limit - fight.time));
     setText($("foe-time"), fight.boss || fight.time > 5 ? `${left}s` : "");
@@ -1664,7 +1688,7 @@
       $("export-save").onclick = () => { $("save-box").value = DigiSave.exportSave(state); };
       $("import-save").onclick = () => {
         try {
-          state = { ...defaultState(), ...DigiSave.importSave($("save-box").value) };
+          state = { ...defaultState(), scanV2: false, ...DigiSave.importSave($("save-box").value) };
           normalizeState();
           clearFoe();
           rememberOwned();
@@ -1740,7 +1764,8 @@
       document.body.innerHTML = "<p style='padding:24px'>Digi Reclaim needs the packed animation folder at assets/animations, served over HTTP.</p>";
       return;
     }
-    state = { ...defaultState(), ...(DigiSave.load() || {}) };
+    const saved = DigiSave.load();
+    state = saved ? { ...defaultState(), scanV2: false, ...saved } : defaultState();
     if (!state.zones) state = defaultState();
     normalizeState();
     if (!state.egg && (!state.partners || !state.partners.length)) {
