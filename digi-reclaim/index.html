@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digi Reclaim</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico" sizes="16x16" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="theme-color" content="#061018" />
+</head>
+<body>
+  <canvas id="field-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="virus-haze" id="virus-haze" aria-hidden="true"></div>
+
+  <div id="app">
+    <header class="hud">
+      <div class="brand">
+        <span class="crest" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Digital World</p>
+          <h1>Digi Reclaim</h1>
+        </div>
+      </div>
+      <div class="resources" id="resources"></div>
+      <div class="hud-meta">
+        <p id="weather-line"></p>
+        <p id="guide-count" class="sr-only"></p>
+        <div class="meta-actions">
+          <button type="button" id="sound-btn" class="ghost" data-x="sound" aria-label="Sound">🔊</button>
+          <button type="button" id="settings-btn" class="ghost" aria-label="Settings">Settings</button>
+          <span id="save-pip" class="save-pip">Saved</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="objective" id="goals" aria-live="polite"></section>
+      <nav class="map-nodes" aria-label="World">
+        <div id="zone-map" class="zone-map"></div>
+      </nav>
+
+      <section class="arena">
+        <div class="egg-stage hidden" id="egg-stage">
+          <div class="egg-glow"></div>
+          <p id="egg-copy">A Digi-Egg is waiting in the static.</p>
+          <button type="button" class="egg" id="egg-visual" aria-label="Hatch Digi-Egg"></button>
+          <button type="button" id="hatch-btn" class="primary hatch-btn">Hatch</button>
+        </div>
+        <div id="base" class="base" aria-hidden="true"></div>
+        <aside class="party-slots">
+          <div id="party-rail" class="party-rail-list"></div>
+        </aside>
+        <div id="partner-stage" class="partner-stage"></div>
+        <div id="track" class="track hidden">
+          <div class="track-row">
+            <button type="button" id="track-prev" data-act="prev-level" aria-label="Previous level">‹</button>
+            <strong id="track-level"></strong>
+            <span id="track-pips" class="pips"><i></i><i></i><i></i><i></i><i></i><i class="boss-pip"></i></span>
+            <button type="button" id="track-next" data-act="next-level" aria-label="Next level">›</button>
+          </div>
+          <span class="track-sub"><span id="track-info"></span><button type="button" id="track-front" class="hidden" data-act="front">Push on »</button></span>
+          <div class="track-acts"><button type="button" id="ult-btn" data-w="ult" title="Team ultimate">✦ 0%</button><button type="button" id="counter-btn" class="hidden" data-w="counter">⚠ Counter!</button><button type="button" id="merch-btn" class="hidden" data-v="merch">💰 Merchant</button></div>
+        </div>
+        <div id="foe" class="foe hidden">
+          <div class="foe-hud">
+            <div class="foe-line"><strong id="foe-name"></strong><span id="foe-time"></span></div>
+            <div id="foe-attr"></div>
+            <div class="foe-bar"><i id="foe-fill"></i><b id="foe-shield"></b><span id="foe-hp"></span></div>
+            <div class="foe-clock"><i id="foe-clock"></i></div>
+            <div id="foe-scan"></div>
+            <div id="foe-mech"></div>
+            <div id="foe-status"></div>
+          </div>
+          <div id="foe-sprite" class="sprite-box"></div>
+        </div>
+        <p class="arena-hint" id="arena-hint">Tap your partner to gather Data</p>
+        <div id="float-layer" class="float-layer" aria-hidden="true"></div>
+      </section>
+
+
+      <footer class="console">
+        <div class="digivice">
+          <section class="field-panel" id="zone-detail"></section>
+          <div class="stage-actions" id="stage-actions"></div>
+          <div class="dock">
+            <button type="button" data-drawer="party">Party</button>
+            <button type="button" data-drawer="guide">Guide</button>
+            <button type="button" data-drawer="build">Build</button>
+            <button type="button" data-drawer="prestige">Prestige</button>
+            <button type="button" data-drawer="events">Events</button>
+            <button type="button" data-drawer="online">Online</button>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
+  <aside class="drawer hidden" id="drawer" aria-hidden="true">
+    <header>
+      <div class="tabs" id="side-tabs">
+        <button type="button" data-tab="party" class="active">Party</button>
+        <button type="button" data-tab="guide">Guide</button>
+        <button type="button" data-tab="build">Build</button>
+        <button type="button" data-tab="events">Events</button>
+        <button type="button" data-tab="records">Records</button>
+        <button type="button" data-tab="online">Online</button>
+        <button type="button" data-tab="prestige">Prestige</button>
+      </div>
+      <button type="button" id="drawer-close">Close</button>
+    </header>
+    <div id="side-body" class="side-body"></div>
+  </aside>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <header>
+        <h2 id="modal-title">Notice</h2>
+        <button type="button" id="modal-close" aria-label="Close">Close</button>
+      </header>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="assets/animations/player.js"></script>
+  <script src="js/numbers.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/field.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
