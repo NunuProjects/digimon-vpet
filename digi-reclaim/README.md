@@ -45,3 +45,5 @@ Live site: https://digi-reclaim.nunuprojects.workers.dev/
 `worker/plus.js` adds monthly ranked seasons, guild territory wars, duel history and replays, live duels, lending, island visits, tamer cards, and fair-play checks. Ranked duels need a server-issued ticket, and score gains draw from a budget that refills over time.
 
 The campaign in `js/story.js` has seven choices that lead to four endings, plus recruitable allies and partner side stories. The Glitch Depths roguelike dungeon, skill trees, nicknames, notifications, and the Root Access prestige layer live in `js/game.js`.
+
+`worker/more.js` adds weekly tournaments, live co-op raids, nemeses, and shared island decorations. Counters, team ultimates, two-phase bosses, daily missions, research, chip forging, care, seasonal events, bounties, and the stats dashboard live in `js/game.js`.

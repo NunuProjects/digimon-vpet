@@ -21,11 +21,12 @@ export const MORE_TABLES = [
 const entrant = (r) => ({ tag: r.tag, name: r.name, ai: !!r.ai, power: r.power, lead: r.team[0].species });
 function bracket(w, me, wk) {
   const gap = (r) => Math.abs(Math.log((r.power + 10) / (w.self.power + 10)));
-  const pool = w.all.filter((r) => r.tag !== me.tag && r.team.length && r.power > 0).sort((a, b) => gap(a) - gap(b)).slice(0, 14);
-  pool.sort((a, b) => (a.ai - b.ai) || hash(a.tag + wk + me.tag) - hash(b.tag + wk + me.tag));
-  // Real players near your level get seats first, up to three.
-  const humans = pool.filter((r) => !r.ai && gap(r) < 1.5).slice(0, 3);
-  const list = [w.self, ...humans, ...pool.filter((r) => r.ai)].slice(0, 8).map(entrant);
+  const pool = w.all.filter((r) => r.tag !== me.tag && r.team.length && r.power > 0).sort((a, b) => gap(a) - gap(b));
+  const mix = (l) => l.sort((a, b) => hash(a.tag + wk + me.tag) - hash(b.tag + wk + me.tag));
+  // Real players near your level get up to three seats.
+  const humans = mix(pool.filter((r) => !r.ai && gap(r) < 1.5).slice(0, 8)).slice(0, 3);
+  const bots = mix(pool.filter((r) => r.ai).slice(0, 12));
+  const list = [w.self, ...humans, ...bots].slice(0, 8).map(entrant);
   return { round: 0, rounds: [list], out: false, done: false, claimed: false, place: 0 };
 }
 function advance(b, won, wk) {

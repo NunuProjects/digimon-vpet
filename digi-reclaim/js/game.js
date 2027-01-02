@@ -1497,6 +1497,8 @@
       }
     }
     f.hp = Math.max(0, f.hp - amount);
+    // A phase-two boss always gets to transform.
+    if (f.p2 && !f.shifted && f.hp < f.max * 0.45) f.hp = f.max * 0.45;
     if (kind !== "special") sfx(kind === "crit" ? "crit" : "hit");
     if (amount > 0) floatGain(fmt(amount), kind === "special" || kind === "crit" ? "hit big" : "hit");
     const el = $("foe");
@@ -4905,6 +4907,7 @@
   }
   function bindHold() {
     document.body.addEventListener("pointerdown", (e) => {
+      stopHold.until = 0;
       if (!state.settings.hold || e.button > 0 || state.egg) return;
       const t = e.target.closest('[data-act="click"], [data-partner], #foe');
       if (!t || (e.target.closest("button") && !e.target.closest('[data-act="click"]'))) return;
@@ -4974,6 +4977,9 @@
     $("foe-name").textContent = `Phase 2 · ${name}`;
     if (form && window.DigimonAnimations) {
       markGuide(form);
+      const adv = advantage(livePartners()[0].attribute, catalog.species[form].attribute);
+      $("foe-attr").className = adv > 1 ? "good" : adv < 1 ? "bad" : "";
+      $("foe-attr").textContent = catalog.species[form].attribute + (adv > 1 ? " · Weak to you" : adv < 1 ? " · Resists you" : "");
       const token = ++foeToken;
       if (foeSprite) foeSprite.destroy();
       foeSprite = null;
@@ -5007,9 +5013,14 @@
       setTimeout(() => el.remove(), 1600);
     }
     healTeam(0.25);
-    f.shield = 0;
-    hitFoe(f.dps * damageMult() * 12, "special");
-    refreshCombatUi();
+    const strike = () => {
+      const g = fight;
+      if (!g || g.dead || g.duel) { X().ult = 1; return; }
+      g.shield = 0;
+      hitFoe(g.dps * damageMult() * 12, "special");
+      refreshCombatUi();
+    };
+    if (state.settings.calm) strike(); else setTimeout(strike, 700);
   }
   function ui4(f) {
     const u = $("ult-btn");
@@ -5029,7 +5040,7 @@
   // ---- Calendar and missions ----
   const calReady = () => X().cal.last !== dayNo();
   const calStreak = () => { const c = X().cal; return c.last >= dayNo() - 1 ? c.streak || 0 : 0; };
-  const prizeText = ([cr, m, ch]) => [cr ? `${cr} Crest${cr > 1 ? "s" : ""}` : "", `${m}m Data`, ch ? `${ch} chip${ch > 1 ? "s" : ""}` : ""].filter(Boolean).join(", ");
+  const prizeText = ([cr, m, ch]) => [cr ? `${cr} Crest${cr > 1 ? "s" : ""}` : "", `${m} min Data`, ch ? `${ch} chip${ch > 1 ? "s" : ""}` : ""].filter(Boolean).join("<br>");
   function claimCal() {
     if (!calReady()) return;
     const n = calStreak();
@@ -5041,7 +5052,7 @@
     const x = X();
     if (x.mis.day !== dayNo() || !Array.isArray(x.mis.list)) {
       const r = seeded(dayNo());
-      const pool = MISSIONS.slice().sort(() => 0).map((m) => [r(), m]).sort((a, b) => a[0] - b[0]).slice(0, 3);
+      const pool = MISSIONS.map((m) => [r(), m]).sort((a, b) => a[0] - b[0]).slice(0, 3);
       x.mis = { day: dayNo(), list: pool.map(([, m]) => ({ k: m[0], base: stat(m[0]), got: false })), bonus: false };
     }
     return x.mis;
@@ -5101,7 +5112,7 @@
     const label = { decor: `${DECOR[f.decor][0]} ${DECOR[f.decor][1]} decoration`, chip: "Epic or better chip", crest: "2 Crests", mon: `${catalog.species[f.boss].name} (+40%)` };
     return `<div class="card fest" style="--fc:${f.color}"><h3>${f.icon} ${f.name}</h3><div class="mon-head">${portrait(f.boss)}<p class="small">Limited event until ${f.end[0]}/${f.end[1]}. Earn ${f.token} from battles, missions, and the event boss.<br><b>${f.s.tok} ${f.token}</b></p></div>
       <button type="button" class="primary" data-w="fest" ${state.egg || f.s.tries >= 3 ? "disabled" : ""}>Challenge ${catalog.species[f.boss].name} (${3 - f.s.tries} left)</button>
-      ${FEST_SHOP.map(([k, cost, max]) => { const left = max - (f.s.bought[k] || 0); return `<div class="row spread"><span class="small">${label[k]} <span class="muted">×${left}</span></span><button type="button" data-w="fbuy:${k}" ${left > 0 && f.s.tok >= cost ? "" : "disabled"}>${cost}</button></div>`; }).join("")}</div>`;
+      ${FEST_SHOP.map(([k, cost, max]) => { const left = max - (f.s.bought[k] || 0); return `<div class="row spread"><span class="small">${label[k]} <span class="muted">×${left}</span></span><button type="button" data-w="fbuy:${k}" ${left > 0 && f.s.tok >= cost ? "" : "disabled"}>${left > 0 ? `${f.icon} ${cost}` : "Sold out"}</button></div>`; }).join("")}</div>`;
   }
   function festBuy(k) {
     const f = fest();
@@ -5110,7 +5121,7 @@
     f.s.tok -= it[1];
     f.s.bought[k] = (f.s.bought[k] || 0) + 1;
     if (k === "decor") { X().unlocked[f.decor] = true; toast("Decoration unlocked in Build → Decorate."); }
-    if (k === "chip") { const c = rollChip(6); toast(`${CHIP_TIERS[c.tier][0]} chip received.`); }
+    if (k === "chip") { const c = makeChip(Math.random() < 0.25 ? 3 : 2, pick(Object.keys(CHIP_STATS))); state.chips.push(c); toast(`${CHIP_TIERS[c.tier][0]} chip received.`); }
     if (k === "crest") { state.crests += 2; toast("+2 Crests"); }
     sfx("buy");
     saveNow();
@@ -5126,7 +5137,7 @@
     if (el.dataset.k === key) return;
     el.dataset.k = key;
     el.style.color = f ? f.color : "";
-    el.innerHTML = f ? Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:-${i * 1.3}s;animation-duration:${10 + (i % 5) * 2}s">${f.icon}</i>`).join("") : "";
+    el.innerHTML = f ? Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:-${i * 1.3}s;animation-duration:${10 + (i % 5) * 2}s">${{ newyear: "✦", spooky: "✧", odaiba: "◆" }[f.id] || f.icon}</i>`).join("") : "";
   }
 
   // ---- Bounties and one-off fights ----
