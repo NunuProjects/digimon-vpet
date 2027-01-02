@@ -734,7 +734,7 @@
     }
     if (kind === "mistakes") {
       const need = 1 + Math.floor(rank / 3);
-      return { label: `${need} care mistake${need > 1 ? "s" : ""} (${p.mistakes}/${need})`, ok: p.mistakes >= need, tip: true };
+      return { label: `${need} care mistake${need > 1 ? "s" : ""} (${p.mistakes}/${need})`, ok: p.mistakes >= need, tip: p.mistakes < need };
     }
     if (kind === "sync") {
       const need = Math.min(100, gate.sync + 10);
@@ -1002,7 +1002,9 @@
       <div class="evo-list">${list}</div>
       ${fusionHtml(lead)}
       ${hidden ? `<p class="muted evo-note">Digimon you have never met stay hidden until you digivolve into them or find them in the wild.</p>` : ""}
-      ${tip ? `<p class="muted evo-note">Care mistakes come from lost fights and from staying where Virus is above 60.</p>` : ""}`);
+      ${tip ? `<div class="card"><p class="small">Some paths need care mistakes. They have no downside beyond the Sync you spend here.</p>
+        <button type="button" data-v="slack" id="slack-btn" ${slackWait(lead) ? "disabled" : ""}>${slackLabel(lead)}</button>
+        <p class="muted evo-note">You also get one for losing or retreating from a fight, and every 20 seconds while Virus is above 40.</p></div>` : ""}`);
   }
 
   async function applyEvolve(index) {
@@ -1665,11 +1667,7 @@
       spawnFoe();
       return;
     }
-    const now = Date.now();
-    if (now >= (state.mistakeAt || 0)) {
-      state.mistakeAt = now + 30000;
-      livePartners().forEach((p) => { p.mistakes += 1; });
-    }
+    addMistake();
     if (f.rematch) {
       run.rematch = false;
       toast(`${name} won the rematch.`);
@@ -1793,6 +1791,7 @@
     }
     if (fight && fight.boss && !fight.dead) {
       if (!fight.rematch) run.farm = true;
+      if (fight.time > 3) addMistake();
       run.rematch = false;
       run.auto = false;
       if (state.hunt === fight.id) state.hunt = null;
@@ -2415,9 +2414,9 @@
       livePartners().forEach((p) => {
         p.age += dt;
         addSync(p, syncRate(p) * dt);
-        if (z.virus > 60) {
+        if (z.virus > 40) {
           p.neglect = (p.neglect || 0) + dt;
-          if (p.neglect >= 30) { p.neglect = 0; p.mistakes += 1; }
+          if (p.neglect >= 20) { p.neglect = 0; p.mistakes += 1; }
         }
       });
       if (now >= state.rebootAt) {
@@ -2434,6 +2433,8 @@
       renderResources();
       tick.last = now;
       checkGoals();
+      const sl = $("slack-btn");
+      if (sl && livePartners()[0]) { sl.disabled = !!slackWait(livePartners()[0]); setText(sl, slackLabel(livePartners()[0])); }
       if (state.started) checkAchievements();
       runAutos();
       cupScore();
@@ -6081,6 +6082,29 @@
   const pow5 = () => (1 + syn("power") / 100) * (1 + arcWorlds() * 0.25) * (1 + perkG("forge") * 0.04) * (Y().boost > Date.now() ? 1.3 : 1);
   const inc5 = () => (1 + syn("income") / 100) * (1 + arcWorlds() * 0.5) * (1 + perkG("hall") * 0.05);
 
+  function addMistake() {
+    const now = Date.now();
+    if (now < (state.mistakeAt || 0)) return;
+    state.mistakeAt = now + 15000;
+    livePartners().forEach((p) => { p.mistakes += 1; });
+  }
+  const slackWait = (p) => Math.max(0, Math.ceil(((Number(p.slackAt) || 0) - Date.now()) / 1000));
+  const slackLabel = (p) => (slackWait(p) ? `Slack off again in ${slackWait(p)}s` : "Slack off · +1 care mistake, -3 Sync");
+  function slackOff() {
+    const p = livePartners()[0];
+    if (!p || slackWait(p)) return;
+    p.mistakes += 1;
+    addSync(p, -3);
+    p.slackAt = Date.now() + 20000;
+    sfx("ko");
+    saveNow();
+    const top = $("modal-body").scrollTop;
+    tryEvolve();
+    $("modal-body").scrollTop = top;
+    const b = $("slack-btn");
+    if (b && b.scrollIntoView) b.scrollIntoView({ block: "nearest" });
+  }
+
   function tick5(now) {
     checkUnlocks();
     lockUi();
@@ -6093,6 +6117,7 @@
     const go = (fn) => socialDo(async () => { await fn(); await hubLoad(); });
     switch (a) {
       case "smart": return smartTeam();
+      case "slack": return slackOff();
       case "arc": return startArc();
       case "game": return startGame(b);
       case "g5": if (game5 && game5.act) game5.act(Number(b)); return;
