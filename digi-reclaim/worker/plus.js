@@ -1,5 +1,5 @@
 // Seasons, territory wars, duel records, live duels, lending, islands, tamer cards, and fair-play checks.
-import { MORE_TABLES, handleMore, cleanDecor, botDecor, tourneyFoe, tourneyResult, coopInvite } from "./more.js";
+import { MORE_TABLES, handleMore, cleanDecor, botDecor, tourneyFoe, tourneyResult, coopInvite, wishHits, guildPerks } from "./more.js";
 import { GUILDS, hash, weekOf, seasonOf, seasonStart, depthAt, monPower } from "./ai.js";
 
 const STAGES = ["baby", "baby2", "rookie", "champion", "ultimate", "mega"];
@@ -443,7 +443,7 @@ export async function handlePlus(c) {
     const inv = await db.prepare("SELECT id, body FROM live WHERE b = ? AND state = 'wait' AND at > ? ORDER BY at DESC LIMIT 1").bind(me.id, now - 60000).first();
     const rank = w.all.filter((r) => r.best > w.self.best).length + 1;
     const above = w.all.filter((r) => r.best > w.self.best).sort((a, b) => a.best - b.best)[0];
-    return json({ mail: m.n || 0, count: m.c, gifts: m.g || 0, def: d.n || 0, rank, above: above ? above.name : "", coop: await coopInvite(db, me.tag, now), invite: inv ? { id: inv.id, name: JSON.parse(inv.body).a.name } : null, held: t.guild ? (await territory(db, w, t, now)).held : [] });
+    return json({ mail: m.n || 0, count: m.c, gifts: m.g || 0, def: d.n || 0, rank, above: above ? above.name : "", coop: await coopInvite(db, me.tag, now), wish: await wishHits(db, me, (url.searchParams.get("wish") || "").split(",")), perks: await guildPerks(db, t, w), invite: inv ? { id: inv.id, name: JSON.parse(inv.body).a.name } : null, held: t.guild ? (await territory(db, w, t, now)).held : [] });
   }
   return handleMore(c);
 }

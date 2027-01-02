@@ -1,5 +1,5 @@
 // Weekly tournaments, live co-op raids, and nemeses.
-import { hash, weekOf } from "./ai.js";
+import { hash, weekOf, seasonOf, seasonStart } from "./ai.js";
 
 const num = (v, lo, hi) => Math.max(lo, Math.min(hi, Number(v) || 0));
 export const DECOR = ["tree", "pine", "flower", "lamp", "bench", "fountain", "path", "statue", "tent", "pond", "flag", "crystal", "snowman", "pumpkin", "blossom", "torch"];
@@ -11,6 +11,11 @@ export function botDecor(tag) {
 }
 
 export const MORE_TABLES = [
+  "CREATE TABLE IF NOT EXISTS community (season INTEGER NOT NULL, owner TEXT NOT NULL, pts INTEGER NOT NULL, got INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (season, owner))",
+  "CREATE TABLE IF NOT EXISTS speedrun (owner TEXT PRIMARY KEY, id TEXT NOT NULL, at INTEGER NOT NULL, cat TEXT NOT NULL, done INTEGER NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS speedbest (owner TEXT NOT NULL, cat TEXT NOT NULL, secs INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (owner, cat))",
+  "CREATE TABLE IF NOT EXISTS gbase (guild TEXT NOT NULL, b TEXT NOT NULL, pts INTEGER NOT NULL, PRIMARY KEY (guild, b))",
+  "CREATE TABLE IF NOT EXISTS gdonor (guild TEXT NOT NULL, owner TEXT NOT NULL, pts INTEGER NOT NULL, PRIMARY KEY (guild, owner))",
   "CREATE TABLE IF NOT EXISTS tourney (owner TEXT NOT NULL, wk INTEGER NOT NULL, body TEXT NOT NULL, PRIMARY KEY (owner, wk))",
   "CREATE TABLE IF NOT EXISTS coop (id TEXT PRIMARY KEY, state TEXT NOT NULL, body TEXT NOT NULL, rev INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL)",
   "CREATE TABLE IF NOT EXISTS coopm (pid TEXT PRIMARY KEY, room TEXT NOT NULL, at INTEGER NOT NULL)",
@@ -223,7 +228,7 @@ export async function handleMore(c) {
     if (n.ahead && w.self.best <= foe.best) await db.prepare("UPDATE nemesis SET ahead = 0 WHERE owner = ?").bind(me.id).run();
     return json({ foe: c.card(foe), mine: w.self.best, passed, ready: passed && n.paid !== day, wins: n.wins });
   }
-  return null;
+  return handleExtra(c);
 }
 
 export async function coopInvite(db, tag, now) {
@@ -231,4 +236,125 @@ export async function coopInvite(db, tag, now) {
   if (!r) return null;
   const [, , id, name] = r.k.split(":");
   return { id, name };
+}
+
+// ---- Community goals, speedruns, guild bases, wishlist ----
+const GOALS = [["wins", "Win battles together", 1000000, 12], ["bosses", "Defeat bosses together", 60000, 0.7], ["recruits", "Recruit Digimon together", 30000, 0.35], ["specials", "Use Special moves together", 400000, 5]];
+const GBASE = { hall: 5, forge: 5, vault: 5, library: 5, beacon: 5 };
+const gCost = (lv) => 400 * (lv + 1) * (lv + 1);
+const gLevel = (pts, max) => { let lv = 0; while (lv < max && pts >= gCost(lv)) { pts -= gCost(lv); lv += 1; } return { lv, into: pts, need: lv < max ? gCost(lv) : 0 }; };
+const SPEED_MIN = 15 * 60;
+
+async function community(db, now) {
+  const s = seasonOf(now);
+  const [k, name, goal, rate] = GOALS[s % GOALS.length];
+  const start = seasonStart(s);
+  const ends = seasonStart(s + 1);
+  // The wider AI population carries most of the goal, leaving the rest to players.
+  const frac = (now - start) / (ends - start);
+  const row = await db.prepare("SELECT SUM(pts) AS n, COUNT(*) AS c FROM community WHERE season = ?").bind(s).first();
+  return { s, k, name, goal, rate, ends, total: Math.floor(goal * 0.9 * frac + (row.n || 0)), players: row.c || 0 };
+}
+async function guildBase(db, t, w) {
+  const rows = (await db.prepare("SELECT b, pts FROM gbase WHERE guild = ?").bind(t.guild).all()).results;
+  const ai = w.bots.filter((b) => b.guild === t.guild);
+  const aiPts = ai.reduce((s, b) => s + b.minutes, 0) * 1.5;
+  return Object.fromEntries(Object.keys(GBASE).map((b, i) => {
+    const r = rows.find((x) => x.b === b);
+    const share = aiPts * (0.12 + hash(t.guild + b) * 0.16);
+    return [b, { ...gLevel(Math.floor((r ? r.pts : 0) + share), GBASE[b]), max: GBASE[b] }];
+  }));
+}
+export async function guildPerks(db, t, w) {
+  if (!t.guild) return {};
+  return Object.fromEntries(Object.entries(await guildBase(db, t, w)).map(([k, v]) => [k, v.lv]));
+}
+export async function wishHits(db, me, wish) {
+  const list = (Array.isArray(wish) ? wish : []).filter((x) => typeof x === "string" && /^[a-z0-9]{2,60}$/.test(x)).slice(0, 20);
+  if (!list.length) return [];
+  const rows = (await db.prepare(`SELECT id, mon FROM market WHERE state = 'open' AND owner != ? AND json_extract(mon, '$.species') IN (${list.map(() => "?").join(",")}) LIMIT 5`).bind(me.id, ...list).all()).results;
+  return rows.map((r) => ({ id: r.id, species: JSON.parse(r.mon).species }));
+}
+
+async function handleExtra(c) {
+  const { db, me, t, w, route, post, body, now, json, allow } = c;
+  const err = (m, s = 400) => json({ error: m }, s);
+  if (route === "community" || route.startsWith("community/")) {
+    const g = await community(db, now);
+    let mine = await db.prepare("SELECT pts, got, at FROM community WHERE season = ? AND owner = ?").bind(g.s, me.id).first();
+    if (!mine) { mine = { pts: 0, got: 0, at: now - 600000 }; await db.prepare("INSERT OR IGNORE INTO community (season, owner, pts, got, at) VALUES (?, ?, 0, 0, ?)").bind(g.s, me.id, mine.at).run(); }
+    if (route === "community/add" && post && body.k === g.k) {
+      const mins = Math.min(600, (now - mine.at) / 60000);
+      const add = Math.floor(num(body.n, 0, Math.ceil(mins * g.rate * 3)));
+      if (add > 0) {
+        const res = await db.prepare("UPDATE community SET pts = pts + ?, at = ? WHERE season = ? AND owner = ? AND at = ?").bind(add, now, g.s, me.id, mine.at).run();
+        if (res.meta.changes) { mine.pts += add; g.total += add; }
+      }
+      return json({ added: add });
+    }
+    const marks = Math.min(4, Math.floor((g.total / g.goal) * 4));
+    const need = Math.ceil(g.rate * 10);
+    if (route === "community/claim" && post) {
+      if (marks <= mine.got || mine.pts < need) return err("Nothing to claim yet.");
+      const res = await db.prepare("UPDATE community SET got = ? WHERE season = ? AND owner = ? AND got = ?").bind(marks, g.s, me.id, mine.got).run();
+      return res.meta.changes ? json({ n: marks - mine.got }) : err("Already claimed.");
+    }
+    const top = (await db.prepare("SELECT p.name, c.pts FROM community c JOIN players p ON p.id = c.owner WHERE c.season = ? AND c.pts > 0 ORDER BY c.pts DESC LIMIT 5").bind(g.s).all()).results;
+    return json({ ...g, total: Math.min(g.goal, g.total), mine: mine.pts, need, claim: mine.pts >= need ? Math.max(0, marks - mine.got) : 0, marks, top });
+  }
+
+  if (route === "speed/start" && post) {
+    if (!(await allow(db, "speed:" + me.id, 20, now))) return err("Too many runs started today.", 429);
+    const id = crypto.randomUUID();
+    await db.prepare("INSERT OR REPLACE INTO speedrun (owner, id, at, cat, done) VALUES (?, ?, ?, ?, 0)").bind(me.id, id, now, body.cat === "ng" ? "ng" : "fresh").run();
+    return json({ id });
+  }
+  if (route === "speed/finish" && post) {
+    const r = await db.prepare("SELECT * FROM speedrun WHERE owner = ? AND id = ? AND done = 0").bind(me.id, String(body.id)).first();
+    if (!r) return err("That run wasn't registered.");
+    // The server's own clock is the authority on elapsed time.
+    const real = Math.floor((now - r.at) / 1000);
+    const floor = r.cat === "ng" ? 5 * 60 : SPEED_MIN;
+    if (real < floor || t.best < 30) return err("That run couldn't be verified.", 403);
+    const secs = Math.max(floor, Math.min(real, Math.max(Math.floor(num(body.secs, 0, 1e8)), Math.floor(real * 0.5))));
+    await db.batch([
+      db.prepare("UPDATE speedrun SET done = 1 WHERE owner = ?").bind(me.id),
+      db.prepare("INSERT INTO speedbest (owner, cat, secs, at) VALUES (?, ?, ?, ?) ON CONFLICT(owner, cat) DO UPDATE SET secs = MIN(secs, excluded.secs)").bind(me.id, r.cat, secs, now),
+    ]);
+    return json({ secs });
+  }
+  if (route === "speed") {
+    const out = {};
+    for (const cat of ["fresh", "ng"]) {
+      const rows = (await db.prepare("SELECT p.tag, p.name, s.secs FROM speedbest s JOIN players p ON p.id = s.owner WHERE s.cat = ? ORDER BY s.secs LIMIT 50").bind(cat).all()).results.map((r) => ({ ...r, ai: false }));
+      w.bots.filter((b) => (cat === "ng" ? b.gen > 2 : b.best >= 30 || b.gen > 1)).forEach((b) => {
+        const base = cat === "ng" ? 900 : 3300;
+        rows.push({ tag: b.tag, name: b.name, ai: true, secs: Math.round(base * (0.8 + hash(b.tag + cat) * 1.4)) });
+      });
+      rows.sort((a, b) => a.secs - b.secs);
+      const all = rows.map((r, i) => ({ ...r, rank: i + 1, me: r.tag === me.tag }));
+      out[cat] = { top: all.slice(0, 10), me: all.find((r) => r.me) || null };
+    }
+    return json(out);
+  }
+
+  if (route === "gbase" || route === "gbase/give") {
+    if (!t.guild) return err("Join a guild first.");
+    if (route === "gbase/give" && post) {
+      const b = String(body.b);
+      if (!GBASE[b]) return err("Unknown building.");
+      const cur = (await guildBase(db, t, w))[b];
+      if (cur.lv >= cur.max) return err("That building is complete.");
+      if (!(await allow(db, "give:" + me.id, 10, now))) return err("Ten donations a day at most.", 429);
+      const pts = 100 + Math.min(100, t.best * 3);
+      await db.batch([
+        db.prepare("INSERT INTO gbase (guild, b, pts) VALUES (?, ?, ?) ON CONFLICT(guild, b) DO UPDATE SET pts = pts + excluded.pts").bind(t.guild, b, pts),
+        db.prepare("INSERT INTO gdonor (guild, owner, pts) VALUES (?, ?, ?) ON CONFLICT(guild, owner) DO UPDATE SET pts = pts + excluded.pts").bind(t.guild, me.id, pts),
+      ]);
+      return json({ pts });
+    }
+    const donors = (await db.prepare("SELECT p.name, d.pts FROM gdonor d JOIN players p ON p.id = d.owner WHERE d.guild = ? ORDER BY d.pts DESC LIMIT 5").bind(t.guild).all()).results;
+    return json({ b: await guildBase(db, t, w), donors });
+  }
+  return null;
 }

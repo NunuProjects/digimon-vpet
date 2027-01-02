@@ -13,6 +13,9 @@
     gear: { skyTop: "#1a0e08", skyMid: "#7a421c", horizon: "#f4b05a", sea: "#9c6034", seaDeep: "#4c2812", sand: "#ecc480", grass: "#d6a04c", grassDark: "#865820", cliff: "#b67a3c", hill: "#643618", hillFar: "#442410", accent: "#ffe4b0", prop: "#8a5a28" },
     dark: { skyTop: "#10070c", skyMid: "#4a1a2c", horizon: "#c85a6a", sea: "#4a2030", seaDeep: "#180a10", sand: "#9c6860", grass: "#7c3c4c", grassDark: "#421c28", cliff: "#78484c", hill: "#2c121a", hillFar: "#1a0c12", accent: "#ffb8c4", prop: "#4a2030" },
     kernel: { skyTop: "#031018", skyMid: "#0e4254", horizon: "#62e4d0", sea: "#146070", seaDeep: "#052c36", sand: "#a4e0d0", grass: "#4ee0cc", grassDark: "#1a8880", cliff: "#5ab8ae", hill: "#0e4854", hillFar: "#073038", accent: "#a8fff6", prop: "#2a8c84" },
+    iliad: { skyTop: "#1c1640", skyMid: "#7a5aa8", horizon: "#ffd9a0", sea: "#5a7ac8", seaDeep: "#1c2450", sand: "#f4ead8", grass: "#c8d890", grassDark: "#7a9050", cliff: "#d8ccb8", hill: "#5a4a80", hillFar: "#46386a", accent: "#fff0b0", prop: "#c8b890" },
+    shambala: { skyTop: "#1a0c1c", skyMid: "#8a3a5a", horizon: "#ffb08a", sea: "#7a4a78", seaDeep: "#2a1430", sand: "#e8c8b0", grass: "#7ab87a", grassDark: "#3a7048", cliff: "#8a6a60", hill: "#4a2038", hillFar: "#36182c", accent: "#ffd0e0", prop: "#a04050" },
+    witchelny: { skyTop: "#0a0620", skyMid: "#3a1c6a", horizon: "#d08ae8", sea: "#4a3a9a", seaDeep: "#140c34", sand: "#b8a8d8", grass: "#6a8ad8", grassDark: "#3a3a90", cliff: "#6a5a98", hill: "#2a1a58", hillFar: "#1e1244", accent: "#f0c0ff", prop: "#8a6ac8" },
   };
 
   let zoneId = "file";
@@ -26,12 +29,6 @@
     y: ((i * 53) % 420) / 1000,
     r: 0.4 + (i % 5) * 0.26,
     tw: (i % 9) * 0.35,
-  }));
-  const motes = Array.from({ length: 40 }, (_, i) => ({
-    x: ((i * 61) % 100) / 100,
-    y: 0.1 + ((i * 37) % 58) / 100,
-    s: 1 + (i % 3),
-    sp: 0.018 + (i % 5) * 0.01,
   }));
   const speckles = Array.from({ length: 56 }, (_, i) => ({
     x: ((i * 47) % 100) / 100 - 0.5,
@@ -337,15 +334,17 @@
     drawRock(cx + rx * 0.52, gy + ry * 0.58, mobile ? 6 : 9, p);
 
     const scale = mobile ? 0.78 : 1.05;
-    drawTree(cx - rx * 0.76, gy + 2, scale, p);
-    drawTree(cx + rx * 0.74, gy, scale * 0.9, p);
-    drawTree(cx - rx * 0.54, gy - ry * 0.22, scale * 0.64, p);
-    drawTree(cx + rx * 0.46, gy - ry * 0.28, scale * 0.52, p);
+    drawFlora(cx - rx * 0.76, gy + 2, scale, p);
+    drawFlora(cx + rx * 0.74, gy, scale * 0.9, p);
+    drawFlora(cx - rx * 0.54, gy - ry * 0.22, scale * 0.64, p);
+    drawFlora(cx + rx * 0.46, gy - ry * 0.28, scale * 0.52, p);
     drawCrystal(cx - rx * 0.18, gy + ry * 0.18, mobile ? 16 : 24, p.accent);
     drawCrystal(cx + rx * 0.22, gy + ry * 0.22, mobile ? 12 : 18, p.accent);
-    drawBush(cx - rx * 0.36, gy + ry * 0.3, p);
-    drawBush(cx + rx * 0.32, gy + ry * 0.34, p);
-    drawBush(cx + rx * 0.52, gy + ry * 0.16, p);
+    if (zoneId === "file" || zoneId === "coast" || zoneId === "shambala") {
+      drawBush(cx - rx * 0.36, gy + ry * 0.3, p);
+      drawBush(cx + rx * 0.32, gy + ry * 0.34, p);
+      drawBush(cx + rx * 0.52, gy + ry * 0.16, p);
+    }
     drawProps(cx, gy, rx, ry, p);
   }
 
@@ -487,17 +486,149 @@
     }
   }
 
-  function drawMotes(p, t) {
-    motes.forEach((mote, i) => {
-      const x = ((mote.x + t * mote.sp) % 1) * width;
-      const y = skyFloor + 20 + mote.y * Math.max(150, standY - skyFloor - 40) + Math.sin(t + i) * 8;
-      ctx.globalAlpha = 0.32;
-      ctx.fillStyle = p.accent;
-      ctx.beginPath();
-      ctx.arc(x, y, mote.s, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = 1;
-    });
+  // ---- Zone landmarks and weather ----
+  const TAU = Math.PI * 2;
+  const rnd = (i) => { const v = Math.sin(i * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v); };
+  function poly(pts, fill) { ctx.fillStyle = fill; ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fill(); }
+  function disc(x, y, r, fill) { ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
+  function cog(x, y, r, rot, fill, hole) {
+    ctx.fillStyle = fill; ctx.beginPath();
+    const n = 12;
+    for (let i = 0; i < n * 4; i += 1) { const a = rot + (i / (n * 4)) * TAU; const rr = i % 4 < 2 ? r : r * 0.84; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    ctx.closePath(); ctx.fill();
+    disc(x, y, r * 0.55, hole);
+    ctx.strokeStyle = fill; ctx.lineWidth = r * 0.14; ctx.beginPath();
+    for (let i = 0; i < 3; i += 1) { const a = rot + (i / 3) * Math.PI; ctx.moveTo(x + Math.cos(a) * r * 0.6, y + Math.sin(a) * r * 0.6); ctx.lineTo(x - Math.cos(a) * r * 0.6, y - Math.sin(a) * r * 0.6); }
+    ctx.stroke();
+  }
+  const U = () => Math.min(width, 1100) / (width < 980 ? 520 : 1000);
+
+  function drawLandmark(p) {
+    const h = horizonY() + 20;
+    const u = U();
+    const L = width * 0.2;
+    const R = width * 0.8;
+    if (zoneId === "file") {
+      // Infinity Mountain
+      poly([[L - 150 * u, h], [L - 40 * u, h - 150 * u], [L - 10 * u, h - 210 * u], [L + 20 * u, h - 170 * u], [L + 140 * u, h]], "#173f52");
+      poly([[L - 10 * u, h - 210 * u], [L + 20 * u, h - 170 * u], [L + 140 * u, h], [L + 10 * u, h]], "#10303f");
+      poly([[L - 38 * u, h - 158 * u], [L - 10 * u, h - 210 * u], [L + 20 * u, h - 170 * u], [L + 2 * u, h - 176 * u], [L - 14 * u, h - 160 * u]], "#cfe6ee");
+    } else if (zoneId === "coast") {
+      // Lighthouse and sea arches
+      for (let i = 0; i < 5; i += 1) { const y = h - i * 26 * u; const w = (20 - i * 2) * u; poly([[L - w, y], [L - w + 2 * u, y - 26 * u], [L + w - 2 * u, y - 26 * u], [L + w, y]], i % 2 ? "#c8505a" : "#e8e2d4"); }
+      ctx.fillStyle = "#ffe9a0"; ctx.fillRect(L - 9 * u, h - 148 * u, 18 * u, 18 * u);
+      poly([[L - 14 * u, h - 148 * u], [L, h - 166 * u], [L + 14 * u, h - 148 * u]], "#8a3038");
+      ctx.strokeStyle = "#17485a"; ctx.lineWidth = 22 * u; ctx.beginPath(); ctx.arc(R, h, 60 * u, Math.PI, 0); ctx.stroke();
+    } else if (zoneId === "server") {
+      for (let i = 0; i < 26; i += 1) {
+        const bw = width / 22; const x = i * (width / 25); const bh = (40 + rnd(i) * 130) * u;
+        ctx.fillStyle = i % 2 ? "#1d1948" : "#262058"; ctx.fillRect(x, h - bh, bw, bh);
+        ctx.fillStyle = "rgba(140,220,255,0.55)";
+        for (let k = 0; k < 8; k += 1) if (rnd(i * 9 + k) > 0.4) ctx.fillRect(x + 4 + rnd(k + i) * (bw - 10), h - rnd(k * 3 + i) * bh * 0.9 - 4, 3, 4);
+      }
+      poly([[width / 2 - 16 * u, h], [width / 2, h - 260 * u], [width / 2 + 16 * u, h]], "#2e2870");
+    } else if (zoneId === "gear") {
+      [[0.08, 90], [0.42, 60], [0.9, 110]].forEach(([x, s]) => poly([[x * width - s * u, h], [x * width - s * 0.6 * u, h - s * u], [x * width + s * 0.6 * u, h - s * u], [x * width + s * u, h]], "#5a2e14"));
+    } else if (zoneId === "dark") {
+      for (let i = 0; i < 14; i += 1) { const x = rnd(i) * width; const s = (60 + rnd(i + 40) * 160) * u; poly([[x - 22 * u, h], [x + 6 * u, h - s], [x + 24 * u, h]], i % 2 ? "#1c0a10" : "#2a0f18"); }
+      disc(width * 0.5, h - 170 * u, 46 * u, "#ff5a6a"); disc(width * 0.5 + 8 * u, h - 174 * u, 42 * u, "#12060a");
+    } else if (zoneId === "kernel") {
+      ctx.strokeStyle = "rgba(120,255,230,0.35)"; ctx.lineWidth = 1.5;
+      for (let i = 0; i < 18; i += 1) { const x = rnd(i) * width; const y = h - rnd(i + 7) * 200 * u; ctx.beginPath(); ctx.moveTo(x, h); ctx.lineTo(x, y); ctx.lineTo(x + 30 * u, y - 30 * u); ctx.stroke(); disc(x + 30 * u, y - 30 * u, 3, "#a8fff6"); }
+    } else if (zoneId === "iliad") {
+      // Marble temple on a peak
+      poly([[L - 200 * u, h], [L - 80 * u, h - 90 * u], [L + 80 * u, h - 90 * u], [L + 200 * u, h]], "#6b5a86");
+      ctx.fillStyle = "#f1e6d2";
+      for (let i = 0; i < 6; i += 1) ctx.fillRect(L - 66 * u + i * 25 * u, h - 160 * u, 9 * u, 70 * u);
+      ctx.fillRect(L - 76 * u, h - 170 * u, 152 * u, 12 * u);
+      poly([[L - 80 * u, h - 170 * u], [L, h - 210 * u], [L + 80 * u, h - 170 * u]], "#e6c36a");
+      disc(R, h - 150 * u, 40 * u, "rgba(255,230,160,0.8)");
+    } else if (zoneId === "shambala") {
+      for (let i = 0; i < 5; i += 1) { const w = (60 - i * 9) * u; const y = h - i * 34 * u; ctx.fillStyle = "#7a1f2b"; ctx.fillRect(R - w * 0.6, y - 30 * u, w * 1.2, 30 * u); poly([[R - w, y - 26 * u], [R - w * 0.5, y - 40 * u], [R + w * 0.5, y - 40 * u], [R + w, y - 26 * u]], "#2a1418"); }
+      ctx.strokeStyle = "#d83a3a"; ctx.lineWidth = 8 * u; ctx.beginPath();
+      ctx.moveTo(L - 40 * u, h); ctx.lineTo(L - 40 * u, h - 100 * u); ctx.moveTo(L + 40 * u, h); ctx.lineTo(L + 40 * u, h - 100 * u);
+      ctx.moveTo(L - 62 * u, h - 100 * u); ctx.lineTo(L + 62 * u, h - 100 * u); ctx.moveTo(L - 50 * u, h - 78 * u); ctx.lineTo(L + 50 * u, h - 78 * u); ctx.stroke();
+    } else if (zoneId === "witchelny") {
+      [[0.15, 150], [0.3, 90], [0.72, 120], [0.88, 170]].forEach(([x, s], i) => {
+        const X = x * width; const y = h - s * u;
+        poly([[X - 50 * u, y], [X + 50 * u, y], [X + 10 * u, y + 50 * u]], "#3a2a5e");
+        ctx.fillStyle = "#5b4a8a"; ctx.fillRect(X - 12 * u, y - 60 * u, 24 * u, 60 * u);
+        poly([[X - 20 * u, y - 60 * u], [X + 4 * u, y - 110 * u], [X + 20 * u, y - 60 * u]], i % 2 ? "#b05ad8" : "#4a8ad8");
+        ctx.fillStyle = "#ffe08a"; ctx.fillRect(X - 3 * u, y - 44 * u, 6 * u, 10 * u);
+      });
+    }
+  }
+
+  function drawAmbient(p, t) {
+    const h = horizonY() + 20;
+    const u = U();
+    if (zoneId === "gear") { cog(width * 0.24, h - 90 * u, 90 * u, t * 0.2, "#7a4420", "#4a2610"); cog(width * 0.24 + 130 * u, h - 40 * u, 55 * u, -t * 0.33, "#8a5028", "#4a2610"); cog(width * 0.7, h - 70 * u, 70 * u, -t * 0.25, "#6e3c1c", "#4a2610"); }
+    if (zoneId === "coast") {
+      const a = Math.sin(t * 0.8); const x = width * 0.2; const y = h - 139 * u;
+      poly([[x, y], [x + a * 400 * u, y - 40 * u], [x + a * 400 * u, y + 40 * u]], "rgba(255,240,180,0.16)");
+      const bx = ((t * 12) % (width + 100)) - 50; poly([[bx - 16, h + 22], [bx + 16, h + 22], [bx + 10, h + 28], [bx - 10, h + 28]], "#3a2a20"); poly([[bx, h + 20], [bx, h - 6], [bx + 14, h + 18]], "#f4f0e6");
+    }
+    if (zoneId === "kernel" || zoneId === "witchelny") {
+      ctx.save(); ctx.translate(width / 2, h - 150 * u); ctx.strokeStyle = zoneId === "kernel" ? "rgba(120,255,230,0.3)" : "rgba(220,160,255,0.3)"; ctx.lineWidth = 2;
+      for (let i = 0; i < 3; i += 1) { ctx.rotate(t * (i % 2 ? -0.3 : 0.2)); ctx.setLineDash([20 + i * 10, 12]); ctx.beginPath(); ctx.arc(0, 0, (60 + i * 35) * u, 0, TAU); ctx.stroke(); }
+      ctx.restore();
+    }
+    if (zoneId === "server") for (let i = 0; i < 4; i += 1) { const x = ((t * (60 + i * 25) + i * 300) % (width + 200)) - 100; ctx.fillStyle = i % 2 ? "rgba(255,120,220,0.7)" : "rgba(120,230,255,0.7)"; ctx.fillRect(x, h - (120 + i * 30) * u, 26, 3); }
+    if (zoneId === "file" || zoneId === "iliad") {
+      ctx.strokeStyle = "rgba(20,30,40,0.6)"; ctx.lineWidth = 1.6; ctx.beginPath();
+      for (let i = 0; i < 5; i += 1) { const x = ((t * 22 + i * 34) % (width + 200)) - 100; const y = h - 150 * u + (i % 3) * 14; const f = Math.sin(t * 8 + i) * 4; ctx.moveTo(x - 7, y - f); ctx.lineTo(x, y); ctx.lineTo(x + 7, y - f); }
+      ctx.stroke();
+    }
+    if (zoneId === "dark") { const k = (t % 9) / 9; if (k < 0.02 && t) { ctx.fillStyle = "rgba(255,120,140,0.18)"; ctx.fillRect(0, 0, width, h); } }
+  }
+
+  const WEATHER = { file: "leaf", coast: "rain", server: "code", gear: "dust", dark: "ember", kernel: "bit", iliad: "gold", shambala: "petal", witchelny: "spark" };
+  function drawWeather(p, t) {
+    const kind = WEATHER[zoneId] || "leaf";
+    const span = standY + 60;
+    ctx.save();
+    for (let i = 0; i < 36; i += 1) {
+      const a = rnd(i); const b = rnd(i + 100); const sp = 0.5 + rnd(i + 200);
+      let x = a * width; let y = b * span;
+      const fall = (v) => ((b * span + t * v * sp) % span);
+      const rise = (v) => span - fall(v);
+      ctx.globalAlpha = 0.6;
+      if (kind === "rain") { y = fall(520); x = (x + y * 0.15) % width; ctx.strokeStyle = "rgba(200,235,255,0.35)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 3, y + 16); ctx.stroke(); }
+      else if (kind === "leaf" || kind === "petal") { y = fall(40); x = (x + t * 30 * sp + Math.sin(t + i) * 20) % width; ctx.fillStyle = kind === "leaf" ? (i % 2 ? "#8fe08a" : "#e8c060") : "#ffb0cc"; ctx.beginPath(); ctx.ellipse(x, y, 5, 2.5, t * 2 + i, 0, TAU); ctx.fill(); }
+      else if (kind === "code") { y = fall(120); ctx.fillStyle = "#7dffb0"; ctx.globalAlpha = 0.35; ctx.font = "12px monospace"; ctx.fillText(i % 2 ? "1" : "0", x, y); }
+      else if (kind === "dust") { x = (x + t * 160 * sp) % width; ctx.fillStyle = "rgba(255,220,160,0.35)"; ctx.fillRect(x, y, 14 * sp, 1.5); }
+      else if (kind === "ember") { y = rise(50); x += Math.sin(t * 1.5 + i) * 14; disc(x, y, 1.5 + sp, i % 2 ? "#ff7a3a" : "#ffc04a"); }
+      else if (kind === "bit") { y = rise(30); ctx.strokeStyle = p.accent; ctx.globalAlpha = 0.4; ctx.strokeRect(x, y, 6, 6); }
+      else if (kind === "gold") { y = fall(22); x += Math.sin(t + i) * 10; ctx.globalAlpha = 0.3 + 0.4 * Math.abs(Math.sin(t * 2 + i)); disc(x, y, 2, "#ffe08a"); }
+      else { x += Math.sin(t * 0.7 + i) * 30; y += Math.cos(t * 0.5 + i) * 20; const r = 2 + 3 * Math.abs(Math.sin(t * 2 + i)); ctx.fillStyle = i % 2 ? "#e0a0ff" : "#a0e0ff"; ctx.fillRect(x - r, y - 0.7, r * 2, 1.4); ctx.fillRect(x - 0.7, y - r, 1.4, r * 2); }
+    }
+    ctx.restore();
+  }
+
+  // Each zone grows its own kind of scenery on the island.
+  function drawFlora(x, y, s, p) {
+    if (zoneId === "file") return drawTree(x, y, s, p);
+    ctx.save(); ctx.translate(x, y + 20 * s); ctx.scale(s, s);
+    ctx.fillStyle = "rgba(0,0,0,0.22)"; ctx.beginPath(); ctx.ellipse(0, 0, 18, 6, 0, 0, TAU); ctx.fill();
+    if (zoneId === "coast") {
+      ctx.strokeStyle = "#8a6440"; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(4, -40, 14, -66); ctx.stroke();
+      ctx.fillStyle = "#2f9a5a"; for (let i = 0; i < 6; i += 1) { const a = (i / 6) * TAU; ctx.beginPath(); ctx.ellipse(14 + Math.cos(a) * 16, -66 + Math.sin(a) * 7, 18, 5, a, 0, TAU); ctx.fill(); }
+    } else if (zoneId === "server") {
+      ctx.fillStyle = "#2a2c60"; ctx.fillRect(-12, -70, 24, 70); for (let i = 0; i < 6; i += 1) { ctx.fillStyle = i % 3 ? "#6ae0ff" : "#ff7ad8"; ctx.fillRect(-8, -64 + i * 10, 10, 3); ctx.fillRect(5, -64 + i * 10, 3, 3); }
+    } else if (zoneId === "gear") {
+      ctx.fillStyle = "#6a4020"; ctx.fillRect(-3, -50, 6, 50); cog(0, -56, 20, x, "#c08a40", "#6a4020");
+    } else if (zoneId === "dark") {
+      ctx.strokeStyle = "#1e0c12"; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(2, -50); ctx.lineTo(-14, -72); ctx.moveTo(2, -40); ctx.lineTo(18, -60); ctx.lineTo(20, -74); ctx.moveTo(2, -50); ctx.lineTo(4, -80); ctx.stroke(); disc(-14, -72, 3, "#ff5a6a");
+    } else if (zoneId === "kernel") {
+      poly([[-10, 0], [-14, -50], [0, -80], [14, -50], [10, 0]], "#2ab8a8"); poly([[0, 0], [0, -80], [14, -50], [10, 0]], "#7affe8");
+    } else if (zoneId === "iliad") {
+      ctx.fillStyle = "#efe6d6"; ctx.fillRect(-9, -64, 18, 64); ctx.fillRect(-14, -70, 28, 8); ctx.fillRect(-13, -6, 26, 6); ctx.fillStyle = "#cfc2aa"; ctx.fillRect(-4, -60, 2, 52); ctx.fillRect(3, -60, 2, 52);
+    } else if (zoneId === "shambala") {
+      ctx.fillStyle = "#4a2a20"; ctx.fillRect(-4, -40, 8, 40); disc(0, -56, 22, "#f29ac0"); disc(-16, -46, 14, "#ffb8d4"); disc(16, -48, 14, "#e07aa8");
+    } else {
+      ctx.fillStyle = "#e8dcc8"; ctx.fillRect(-5, -36, 10, 36); ctx.fillStyle = "#9a4ad0"; ctx.beginPath(); ctx.ellipse(0, -36, 26, 22, 0, Math.PI, 0); ctx.fill(); disc(-10, -44, 4, "#f0d0ff"); disc(9, -48, 3, "#f0d0ff");
+    }
+    ctx.restore();
   }
 
   function layer(paint) {
@@ -525,7 +656,7 @@
     if (stale) {
       layers = {
         key,
-        back: layer(() => { drawSky(p, 0); drawHills(p); drawSea(p, 0); }),
+        back: layer(() => { drawSky(p, 0); drawHills(p); drawLandmark(p); drawSea(p, 0); }),
         front: layer(() => drawIsland(p, 0)),
       };
     }
@@ -536,11 +667,12 @@
     ctx.drawImage(layers.back, 0, 0);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     drawClouds(t);
+    drawAmbient(p, t);
     drawWaves(t);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(layers.front, 0, 0);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    drawMotes(p, t);
+    drawWeather(p, t);
     if (virus >= 20) {
       ctx.fillStyle = `rgba(180, 30, 70, ${Math.min(0.28, (virus - 20) / 220)})`;
       ctx.fillRect(0, 0, width, height);

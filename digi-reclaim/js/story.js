@@ -390,5 +390,117 @@
     buffer: Q("", "Loudest Cheer", [["me", "I wrote us a team chant! Want to hear it?"]], [["me", "My cheers didn't help today. Maybe I'm useless.", "dark"]], [["me", "One voice starts it. Everyone else joins in. Let's hear it!", "rise"]]),
   };
 
-  global.DigiStory = { CAST, SCENES, VEX, ENDINGS, TRUST, MERCY, ALLIES, QUESTS, GENERIC };
+  Object.assign(CAST, {
+    aegio: { name: "Aegiomon", color: "#ffe08a", mon: "aegiomon", left: true },
+    juno: { name: "Junomon", color: "#f0c0ff", mon: "junomon", left: true },
+    minerva: { name: "Minervamon", color: "#ffb0a0", mon: "minervamon", left: true },
+    titan: { name: "Titamon", color: "#c0a080", mon: "titamon" },
+    pluto: { name: "Plutomon", color: "#b080ff", mon: "plutomon" },
+    jupiter: { name: "Jupitermon", color: "#fff2a0", mon: "jupitermon", left: true },
+    sanzo: { name: "Sanzomon", color: "#ffd0a0", mon: "sanzomon", left: true },
+    goku: { name: "Gokuwmon", color: "#ffcf60", mon: "gokuumon", left: true },
+    nezha: { name: "Nezhamon", color: "#ff9070", mon: "nezhamon", left: true },
+    erlang: { name: "Erlangmon", color: "#a0d0ff", mon: "erlangmon" },
+    kaguya: { name: "Kaguyamon", color: "#ffc0e0", mon: "kaguyamon", left: true },
+    enma: { name: "Enmamon", color: "#ff7060", mon: "enmamon" },
+    amatera: { name: "Amaterasumon", color: "#fff0c0", mon: "amaterasumon", left: true },
+    witch: { name: "Witchmon", color: "#e0a0ff", mon: "witchmon", left: true },
+    wiz: { name: "Wizardmon", color: "#c0b0ff", mon: "wizardmon", left: true },
+    mediev: { name: "MedievalGallantmon", color: "#ff8080", mon: "medievalgallantmon", left: true },
+    wise: { name: "AncientWisemon", color: "#a0c0ff", mon: "ancientwisemon" },
+    chrono: { name: "Chronomon", color: "#ff5060", mon: "chronomondestroymode" },
+    holy: { name: "Chronomon", color: "#fff6d0", mon: "chronomonholymode", left: true },
+  });
+  const A2 = (at, title, kicker, beats, pre) => ({ id: (pre ? "apre" : "a") + at, at, arc: true, pre: !!pre, title, kicker, beats });
+  const ARC = {
+    zones: [
+      { id: "iliad", name: "Iliad", short: "Iliad", boss: "plutomon", minis: ["merukimon", "minervamon", "marsmon", "titamon"], foes: ["apollomon", "dianamon", "neptunemon", "venusmon", "ceresmon", "bacchusmon", "vulcanusmon"] },
+      { id: "shambala", name: "Shambala", short: "Shambala", boss: "enmamon", minis: ["fujinmon", "raidenmon", "erlangmon", "dijiangmon"], foes: ["kuzuhamon", "ryugumon", "xiangpengmon", "seitengokuumon", "shagaramon", "nezhamon"] },
+      { id: "witchelny", name: "Witchelny", short: "Witchelny", boss: "chronomondestroymode", minis: ["dynasmon", "medievalgallantmon", "babamon", "ancientwisemon"], foes: ["medievalgallantmon", "dynasmon", "quantumon", "rasielmon", "lordknightmon", "mistymon"] },
+    ],
+    scenes: [
+      A2(0, "A Door Between Worlds", "Arc II · Prologue", [
+        ["n", "Three days after the Kernel reopened, every clock in the Digital World stopped.", "glitch"],
+        ["aegio", "Is anyone there?! Please, we need help!", "flash"],
+        ["rook", "Who's the kid with horns?"],
+        ["aegio", "I'm Aegiomon, from Iliad. Someone is stealing time from every Digital World."],
+        ["me", "Every world? There are more?"],
+        ["aegio", "Dozens. And mine falls first. Will you come?"],
+        ["vex", "Road trip!", "rise"],
+      ]),
+      A2(1, "Marble and Thunder", "Arc II · Iliad", [
+        ["n", "Iliad. Golden temples float above a sea of clouds, frozen mid-sunset."],
+        ["minerva", "Outsiders! ...Wait, you beat Merukimon? Okay, I'm impressed."],
+        ["juno", "The Olympos XII have been turned against each other. Forgive my kin. They aren't themselves."],
+        ["aegio", "Beat some sense into them and they'll remember who they are!"],
+      ]),
+      A2(3, "The Titan's Warning", "Arc II · Iliad", [
+        ["titan", "You fight well for mortals."],
+        ["titan", "The one pulling these strings wears a clock for a heart. It promised us an age that never ends."],
+        ["rook", "Let me guess. The fine print was bad."],
+        ["titan", "The fine print was oblivion.", "dark"],
+      ]),
+      A2(4, "Hound of the Underworld", "Boss · Plutomon", [
+        ["n", "The ground of Iliad splits, and a cold wind howls up from below.", "shake"],
+        ["pluto", "All things end in my domain. Why struggle?"],
+        ["aegio", "Because my home is worth struggling for!", "rise"],
+      ], true),
+      A2(5, "Judgment Restored", "Arc II · Iliad Complete", [
+        ["n", "Thunder rolls across Iliad as the sun finally sets.", "flash"],
+        ["jupiter", "You have my gratitude, travelers. Take the blessing of Olympus.", "gold"],
+        ["aegio", "The thief fled east, to Shambala. I'm coming with you!"],
+      ]),
+      A2(6, "Petals on the Wind", "Arc II · Shambala", [
+        ["n", "Beyond the gate, cherry blossoms hang motionless in the air."],
+        ["goku", "Finally, someone who moves! I've been stuck mid-sneeze for a week!"],
+        ["sanzo", "Patience, Gokuwmon. Travelers, our heavens are under siege."],
+        ["vex", "I like this guy already."],
+      ]),
+      A2(8, "The Third Eye", "Arc II · Shambala", [
+        ["erlang", "My third eye sees the truth now. I was deceived."],
+        ["kaguya", "The stolen time flows to the court of the dead. Enmamon guards the way."],
+        ["nezha", "Then we kick the door in!", "boom"],
+        ["rook", "Okay, I REALLY like this place."],
+      ]),
+      A2(9, "Court of Judgment", "Boss · Enmamon", [
+        ["enma", "Kneel. Every deed you have done is written in my ledger.", "red"],
+        ["if", "mercy", [["enma", "Mercy toward the one called NULL... How curious."]], [["enma", "You sealed NULL away without hesitation. Cold. Efficient."]]],
+        ["me", "Write this down too: we don't kneel.", "rise"],
+      ], true),
+      A2(10, "Sunrise Over Shambala", "Arc II · Shambala Complete", [
+        ["n", "Ten thousand petals fall at once.", "gold"],
+        ["amatera", "The light returns. The thief hides in Witchelny, the world of sorcery."],
+        ["goku", "Punch a wizard for me!"],
+      ]),
+      A2(11, "The World of Sorcery", "Arc II · Witchelny", [
+        ["n", "Towers drift through a violet sky, each one humming with spells."],
+        ["witch", "Visitors from the other side? How delightfully reckless."],
+        ["wiz", "Chronomon has seized the Great Grimoire. It intends to rewind all worlds to the moment before its defeat."],
+        ["me", "Then everything we saved would be undone."],
+      ]),
+      A2(13, "The Knight of Thorns", "Arc II · Witchelny", [
+        ["mediev", "Your resolve is genuine. My lance is yours."],
+        ["if", "trust", [["rook", "Hey. Whatever's up there, we face it together."], ["me", "Together."]], [["rook", "Try to keep up. I'm not losing to a clock."], ["me", "Neither am I."]]],
+        ["n", "At the top of the highest tower, a colossal gear begins to turn backward.", "shake"],
+      ]),
+      A2(14, "The Keeper of Time", "Final Boss · Chronomon", [
+        ["chrono", "I HAVE WATCHED EVERY ENDING. NONE SATISFY ME.", "glitch"],
+        ["chrono", "SO I WILL BEGIN AGAIN. AND AGAIN. AND AGAIN.", "red"],
+        ["aegio", "A story only matters because it moves forward!"],
+        ["n", "Olympus, Shambala, and the Royal Knights answer across the rift between worlds.", "gold"],
+        ["me", "This is our time. And we're keeping it!", "rise"],
+      ], true),
+      A2(15, "Tomorrow", "Arc II · Epilogue", [
+        ["n", "The great gear shatters into a rain of golden seconds.", "boom"],
+        ["holy", "...I was afraid of endings. So I tried to erase them."],
+        ["me", "Endings make room for new beginnings. Watch."],
+        ["n", "Across every Digital World, the clocks tick forward.", "flash"],
+        ["holy", "Then let me keep time properly. The roads between worlds will stay open.", "gold"],
+        ["rook", "Dozens of worlds, huh? Dibs on the next one."],
+        ["vex", "Race you there!"],
+      ]),
+    ],
+  };
+
+  global.DigiStory = { ARC, CAST, SCENES, VEX, ENDINGS, TRUST, MERCY, ALLIES, QUESTS, GENERIC };
 })(window);

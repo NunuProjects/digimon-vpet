@@ -69,10 +69,11 @@ async function run(maxHours, seed) {
     if (s.run.best > best) {
       best = s.run.best;
       A.autoEquip();
+      if (process.env.LEVELS) mark(`d${best}`, t);
       if (best % 5 === 0) { mark(`Z${best / 5}`, t); if (best < 30) A.travel(A.ZONES[best / 5].id); }
     }
     if (t % 5) continue;
-    for (const id of A.readyScans()) A.convert(id);
+    if (!process.env.NOCONVERT) for (const id of A.readyScans()) A.convert(id);
     // Keep the strongest partners in the party.
     const lead = s.partners[0];
     if (A.canEvolve(lead)) {
@@ -90,7 +91,7 @@ async function run(maxHours, seed) {
       A.train(true);
       for (const b of A.BUILDINGS) if (b.cost.code || s.data > 0) A.buyBuilding(b.id, false);
     }
-    if (t % 1800 === 0) mark(`[d${s.run.best} ${lead.stage} tr${s.run.train} n${s.partners.length} ${(A.teamPower() / A.bossNeed(s.run.best)).toFixed(2)}]`, t);
+    if (t % (process.env.LEVELS ? 300 : 1800) === 0) mark(`[d${s.run.best} ${lead.stage} w${lead.wins} $${Math.round(s.data)} tr${s.run.train} n${s.partners.length} ${(A.teamPower() / A.bossNeed(s.run.best)).toFixed(2)}]`, t);
   }
   losses = G.s.stats.losses;
   return `${log.join(" ")} | end d${G.s.run.best} ${(t / 60).toFixed(0)}m losses ${losses} team ${G.s.partners.length}`;

@@ -28,19 +28,19 @@ export function hash(str) {
 }
 
 // Minutes of active play to reach each depth, measured from simulated runs.
-const PACE = [[0, 0], [5, 10], [10, 18], [15, 32], [20, 62], [25, 70], [30, 110]];
+const PACE = [[0, 0], [5, 8], [10, 17], [15, 27], [20, 42], [25, 55], [30, 80]];
 export function depthAt(min) {
   for (let i = 1; i < PACE.length; i += 1) {
     const [d1, m1] = PACE[i];
     const [d0, m0] = PACE[i - 1];
     if (min < m1) return d0 + ((d1 - d0) * (min - m0)) / (m1 - m0);
   }
-  return 30 + 9 * Math.log2(1 + (min - 110) / 60);
+  return 30 + 9 * Math.log2(1 + (min - 80) / 60);
 }
 export function minutesFor(depth) {
-  if (depth >= 30) return 110 + 60 * (Math.pow(2, (depth - 30) / 9) - 1);
+  if (depth >= 30) return 80 + 60 * (Math.pow(2, (depth - 30) / 9) - 1);
   for (let i = 1; i < PACE.length; i += 1) if (depth <= PACE[i][0]) return PACE[i - 1][1] + ((PACE[i][1] - PACE[i - 1][1]) * (depth - PACE[i - 1][0])) / (PACE[i][0] - PACE[i - 1][0]);
-  return 110;
+  return 80;
 }
 export function tierAt(depth) {
   return depth < 1 ? 0 : depth < 4 ? 1 : depth < 8 ? 2 : depth < 13 ? 3 : depth < 18 ? 4 : 5;
