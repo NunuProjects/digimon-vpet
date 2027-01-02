@@ -5837,7 +5837,7 @@
       gameLoop((dt) => { G.x += G.dir * dt * (0.8 + G.n * 0.22); if (G.x > 1) { G.x = 1; G.dir = -1; } if (G.x < 0) { G.x = 0; G.dir = 1; } $("g5h").style.left = G.x * 100 + "%"; });
     } else if (k === "race") {
       const rivals = shuffle(catalog.byStage.rookie).slice(0, 2).map((s) => s.id);
-      Object.assign(G, { pos: [0, 0, 0], stam: 1, trip: 0, sp: [0.105 + Math.random() * 0.02, 0.09 + Math.random() * 0.02] });
+      Object.assign(G, { pos: [0, 0, 0], stam: 1, trip: 0, sp: [0.118 + Math.random() * 0.015, 0.1 + Math.random() * 0.02] });
       openModal(GAMES[k][1], `<div id="g5"><p id="g5i" class="center">Go!</p>${[lead, ...rivals].map((m, i) => `<div class="lane"><span id="g5r${i}">${portrait(m)}</span>🏁</div>`).join("")}
         <p class="small">Stamina</p><span class="vbar"><i id="g5s"></i></span><div class="row lacts"><button type="button" class="primary big5" data-v="g5">Run!</button></div></div>`);
       G.act = () => {

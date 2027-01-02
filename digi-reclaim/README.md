@@ -47,3 +47,5 @@ Live site: https://digi-reclaim.nunuprojects.workers.dev/
 The campaign in `js/story.js` has seven choices that lead to four endings, plus recruitable allies and partner side stories. The Glitch Depths roguelike dungeon, skill trees, nicknames, notifications, and the Root Access prestige layer live in `js/game.js`.
 
 `worker/more.js` adds weekly tournaments, live co-op raids, nemeses, and shared island decorations. Counters, team ultimates, two-phase bosses, daily missions, research, chip forging, care, seasonal events, bounties, and the stats dashboard live in `js/game.js`.
+
+`js/fx.js` draws battle effects, `js/audio.js` holds the composed soundtrack, and `js/field.js` paints each zone's landmarks and weather. Arc II lives in `js/story.js`. Run `LEVELS=1 node tools/simulate.js` to see per-level pacing.
