@@ -287,6 +287,7 @@
     initExtras();
     initExtras2();
     initExtras3();
+    initExtras4();
     if (state.goals.recruit) state.stats.recruits = Math.max(1, state.stats.recruits);
     [...state.partners, ...state.bank].forEach((p) => { state.stats.peak = Math.max(state.stats.peak, tierRank(tierOf(p))); });
     if (state.egg && state.partners.length) {
@@ -326,7 +327,7 @@
     v *= 1 + p.aptitude / 100;
     v *= 1 + (p.talent || 0) / 100;
     v *= 1 + chipVal(p, "income") / 100;
-    v *= (1 + skill(p, "income") / 100) * (1 + (p.lb || 0) * 0.1);
+    v *= (1 + skill(p, "income") / 100) * (1 + (p.lb || 0) * 0.1) * moodMult(p, "happy", 1.4);
     if (p.job === "striker") v *= 1.15;
     return v;
   }
@@ -361,6 +362,7 @@
     rate *= 1 + built("farm") * 0.1;
     if (state.weather.id === "coast-code") rate *= 1.25;
     if (holds("code")) rate *= 1.15;
+    rate *= 1 + lab("code") * 0.15;
     return rate;
   }
 
@@ -369,7 +371,7 @@
   }
 
   function syncRate(p) {
-    return 0.06 * (1 + built("hatchery") * 0.15) * (p.job === "scout" ? 1.5 : 1) * (1 + skill(p, "grow") / 100);
+    return 0.06 * (1 + built("hatchery") * 0.15) * (p.job === "scout" ? 1.5 : 1) * (1 + skill(p, "grow") / 100) * moodMult(p, "focused", 1.6);
   }
 
   function addSync(p, n) {
@@ -424,7 +426,7 @@
 
   // Percent bonus to power and income: 0 at 100% scan, rising to 50 at 200%.
   function scanGain(id) {
-    return Math.round(scanRate(id) * (1 + perk("scan") * 0.5) * (holds("scan") ? 1.25 : 1));
+    return Math.round(scanRate(id) * (1 + perk("scan") * 0.5) * (holds("scan") ? 1.25 : 1) * (1 + lab("scan") * 0.25));
   }
 
   function convertBonus(scan) {
@@ -751,13 +753,13 @@
   function partnerCard(p, i, banked) {
     const gate = GATES[nextTier(p)];
     const head = `<div class="mon-head"><button type="button" class="linkish" data-y="info:${p.species}" aria-label="${partnerName(p)} details">${portrait(p.species)}</button><div>
-      <h3>${partnerName(p)} ${!banked && i === 0 ? `<span class="tag">Lead</span>` : ""}</h3>
+      <h3>${partnerName(p)} ${!banked && i === 0 ? `<span class="tag">Lead</span>` : ""}${mood(p) ? ` <span title="${MOODS[mood(p)][1]}: ${MOODS[mood(p)][2]}">${MOODS[mood(p)][0]}</span>` : ""}</h3>
       <p class="muted">${p.nick ? catalog.species[p.species].name + " · " : ""}${tierName(tierOf(p))} · ${p.attribute} · Power ${fmt(partnerPower(p))}${p.talent ? ` · <span class="good">+${p.talent}% scan bonus</span>` : ""}</p>
       <p class="muted">Sync ${Math.floor(p.sync)} · Wins ${p.wins}${gate && gate.wins ? "/" + Math.round(gate.wins * (1 - proto("memory") * 0.2)) : ""} · Mistakes ${p.mistakes}</p>
       <p class="small"><b class="role ${roleOf(p)}">${ROLES[roleOf(p)].name}</b> ${ROLES[roleOf(p)].info}</p>
       ${allowed(p) ? "" : `<p class="bad small">Benched by the Virus only challenge.</p>`}
     </div></div>`;
-    const sheet = `<button type="button" class="${skillReady(p) ? "hint" : ""}" data-z="sheet:${p.uid}">${skillReady(p) ? "New skill!" : "Skills & name"}</button>`;
+    const sheet = `<button type="button" class="${skillReady(p) ? "hint" : ""}" data-z="sheet:${p.uid}">${skillReady(p) ? "New skill!" : "Care & skills"}</button>`;
     if (banked) {
       const full = livePartners().length >= partyCap();
       return `<div class="card">${head}<div class="row"><button type="button" data-withdraw="${p.uid}" ${state.egg || onTrip(p) ? "disabled" : ""}>${onTrip(p) ? "On expedition" : full ? "Swap with lead" : "Add to party"}</button>${sheet}</div></div>`;
@@ -812,7 +814,9 @@
         <p class="muted small">Each encounter adds scan data: Baby 5%, Rookie 4%, Champion 3%, Ultimate 2%, Mega 1%. Convert from 100%. Waiting up to 200% gives up to +50% power and income. Boss wins give 10x, rematches 4x.</p>
         ${filterHtml("guide")}<div id="results-guide">${guideResults()}</div>`;
     } else if (activeTab === "build") {
-      $("side-body").innerHTML = BUILDINGS.map((b) => {
+      const alt = { lab: labHtml, forge: forgeHtml, decor: decorHtml, auto: autosHtml }[sub.build];
+      if (alt) { $("side-body").innerHTML = subnav("build") + alt(); return; }
+      $("side-body").innerHTML = subnav("build") + BUILDINGS.map((b) => {
         const count = built(b.id);
         const cost = buildCost(b);
         const maxed = b.max && count >= b.max;
@@ -820,11 +824,12 @@
           <p class="muted small">${b.info}</p>
           ${maxed ? `<p class="muted">Maxed</p>` : `<div class="row"><button type="button" data-build="${b.id}">Build · ${cost.data ? fmt(cost.data) + " Data" : fmt(cost.code) + " Code"}</button>
           <button type="button" data-build-max="${b.id}">Buy max</button></div>`}</div>`;
-      }).join("") + autosHtml();
+      }).join("");
     } else {
       const payout = transferPayout();
       const ready = bossesDown() >= 2;
-      $("side-body").innerHTML = `<div class="card">
+      if (sub.prestige !== "reset") { $("side-body").innerHTML = subnav("prestige") + (sub.prestige === "shop" ? shopHtml() : challengeHtml()); return; }
+      $("side-body").innerHTML = `${subnav("prestige")}<div class="card">
         <h3>Generation ${state.generation}</h3>
         <p>Legacy Crests ${state.crests} <span class="muted">(+25% Data each)</span></p>
         <p class="muted small">Resets Data, Code, buildings, and zones. Your Digimon are reborn at the start of their lines with bonus aptitude and wait in the DigiBank. Discoveries stay.</p>
@@ -835,7 +840,7 @@
         <p>Kernel ${state.kernel} <span class="muted">(+50% Data, +20% power each)</span></p>
         <p class="muted small">Trades your Crests and generations for Kernel. Requires generation 3 and the Kernel Depths boss defeated in this run.</p>
         <button type="button" data-act="world-reset" ${canWorldReset() ? "" : "disabled"}>${canWorldReset() ? `World Reset for +${state.generation} Kernel` : "World Reset locked"}</button>
-      </div>${rootHtml()}${challengeHtml()}${shopHtml()}`;
+      </div>${rootHtml()}`;
     }
   }
 
@@ -851,6 +856,7 @@
     else if (!fight) spawnFoe();
     refreshVitals();
     renderBase();
+    festSky();
     refreshCombatUi();
     if (window.DigiField && window.DigiField.layout) window.DigiField.layout();
     requestAnimationFrame(placeLeadPlate);
@@ -876,7 +882,7 @@
 
   function inspect(kind) {
     const lines = livePartners().map((p) => `${partnerName(p)}: ${tierName(tierOf(p))}, Sync ${Math.round(p.sync)}, ${p.job}`);
-    openModal(kind.toUpperCase() + " inspector", `<p>Current rate ${fmt(kind === "data" ? dataRate() : kind === "code" ? codeRate() : energyRate())}/s</p><p>${lines.join("<br>") || "No partners yet."}</p><p>Total bonus x${globalMult().toFixed(2)} · Weather ${state.weather.text}</p>`);
+    openModal(kind.toUpperCase() + " inspector", `<p>Current rate ${fmt(kind === "data" ? dataRate() : kind === "code" ? codeRate() : energyRate())}/s</p><p>${lines.join("<br>") || "No partners yet."}</p><p>Total bonus x${globalMult().toFixed(2)} · Weather ${state.weather.text}</p><button type="button" data-w="stats">Open stats</button>`);
   }
 
   function hatch() {
@@ -919,6 +925,7 @@
 
   function clickPartner() {
     const now = Date.now();
+    bump("taps");
     combo = now < comboUntil ? combo + 1 : 1;
     comboUntil = now + 900;
     state.data += dataRate() * 0.2 + state.clickPower * Math.min(combo, 20);
@@ -1333,6 +1340,7 @@
       toast(`Training costs ${fmt(trainCost())} Data.${state.run.train >= trainCap() ? " Clearing a level makes it cheaper." : ""}`);
       return;
     }
+    bump("trains", bought);
     if (sprites[0]) sprites[0].play("buff");
     sfx("buy");
     state.tips.train = true;
@@ -1392,6 +1400,8 @@
     let f;
     if (daily && daily.duel) {
       f = duelFoe();
+    } else if (daily && daily.mode) {
+      f = modeFoe();
     } else if (daily && daily.delve) {
       f = delveFoe();
     } else if (daily && daily.raid) {
@@ -1436,7 +1446,8 @@
     el.classList.toggle("gold", f.rare === "gold");
     el.classList.toggle("glitch", f.rare === "glitch");
     el.classList.remove("down", "shielded");
-    const prefix = f.duel ? `${daily.duel.name}'s ` : f.delve ? ROOMS[f.delve][1] + " · " : f.boss ? "Boss · " : f.rare === "gold" ? "Golden " : f.rare === "glitch" ? "Glitched " : "";
+    setup4(fight);
+    const prefix = f.duel ? `${daily.duel.name}'s ` : f.delve ? ROOMS[f.delve][1] + " · " : f.mode ? (f.mode === "fest" ? "Event · " : "Wanted · ") : f.boss ? "Boss · " : f.rare === "gold" ? "Golden " : f.rare === "glitch" ? "Glitched " : "";
     $("foe-name").textContent = prefix + catalog.species[f.id].name;
     const lead = livePartners()[0];
     const adv = advantage(lead.attribute, catalog.species[f.id].attribute);
@@ -1531,6 +1542,7 @@
     growBonds();
     growTrust(f.boss ? 10 : 1);
     useHelper(f);
+    if (!f.duel) { addTokens(f.boss ? 3 : Math.random() < 0.25 ? 1 : 0); X().ult = Math.min(1, X().ult + 0.03); }
     $("foe").classList.add("down");
     if (foeSprite) foeSprite.play("ko");
     if (f.duel) {
@@ -1563,6 +1575,7 @@
     if (f.boss) addScan(f.id, scanGain(f.id) * (f.rematch || f.daily ? 4 : 10));
     checkHunt();
     if (f.raid) { bankRaid(); return; }
+    if (f.mode) { modeEnd(true); return; }
     if (f.boss && !f.daily && (!f.rematch || Math.random() < 0.15)) {
       rollChip(f.final ? 2 : 0);
       if (f.rematch) floatGain("Chip found!", "loot");
@@ -1609,6 +1622,7 @@
     endEncounter(f);
     if (f.raid) { bankRaid(); spawnFoe(); return; }
     if (f.delve) { sfx("lose"); endDelve(false); return; }
+    if (f.mode) { sfx("lose"); modeEnd(false); spawnFoe(); return; }
     if (f.duel) { sfx("lose"); endDuel(false); spawnFoe(); return; }
     state.stats.losses += 1;
     vitals = {};
@@ -1687,6 +1701,8 @@
     mechTick(f, dt);
     statusTick(f, dt);
     if (f.dead) { refreshCombatUi(); return; }
+    combat4(f, dt);
+    if (f.dead || fight !== f) { refreshCombatUi(); return; }
     supportTick(f, dt);
     if (!standing().length) { loseFight(); refreshCombatUi(); return; }
     charge = Math.min(1, charge + (dt / (12 - perk("charge") * 1.5)) * (1 + Math.min(100, teamChip("charge") + teamSkill("charge")) / 100 + relic("spark") * 0.4 + (holds("charge") ? 0.15 : 0)));
@@ -1743,6 +1759,7 @@
     if (daily && daily.raid) { bankRaid(); spawnFoe(); return; }
     if (daily && daily.duel) { endDuel(false); spawnFoe(); return; }
     if (daily && daily.delve) { endDelve(false); return; }
+    if (daily && daily.mode) { modeEnd(false); spawnFoe(); return; }
     if (daily) {
       daily = null;
       toast("Left the Daily Rift.");
@@ -1882,7 +1899,7 @@
     state.crests += 2;
     state.data += data;
     livePartners().forEach((p) => { p.aptitude = Math.min(100, p.aptitude + 5); });
-    openModal("Daily Rift cleared!", `<p>+2 Legacy Crests, +${fmt(data)} Data, and +5 aptitude for your team.</p><button type="button" class="primary" data-drawer="prestige">Visit the Crest shop</button>`);
+    openModal("Daily Rift cleared!", `<p>+2 Legacy Crests, +${fmt(data)} Data, and +5 aptitude for your team.</p><button type="button" class="primary" data-drawer="prestige" data-w="toshop">Visit the Crest shop</button>`);
     saveNow();
     render();
   }
@@ -1905,9 +1922,9 @@
     const info = depthInfo(run.depth);
     const front = run.depth === run.best;
     const inDaily = !!daily;
-    const need = inDaily ? (daily.raid || daily.duel || daily.delve ? 0 : 3) : killsNeeded();
+    const need = inDaily ? (daily.raid || daily.duel || daily.delve || daily.mode ? 0 : 3) : killsNeeded();
     const have = inDaily ? daily.wave : run.kills;
-    setText($("track-level"), inDaily ? (daily.delve ? `Depths ${state.delve.run.floor + 1}/${FLOORS}` : daily.duel ? "Duel" : daily.raid ? "Weekly Raid" : "Daily Rift") : info.rift ? depthName(run.depth) : `Level ${depthName(run.depth)}`);
+    setText($("track-level"), inDaily ? (daily.mode ? daily.rule.name : daily.delve ? `Depths ${state.delve.run.floor + 1}/${FLOORS}` : daily.duel ? "Duel" : daily.raid ? "Weekly Raid" : "Daily Rift") : info.rift ? depthName(run.depth) : `Level ${depthName(run.depth)}`);
     [...$("track-pips").children].forEach((pip, i) => {
       const isBoss = i === KILLS;
       pip.classList.toggle("hidden", !isBoss && i >= need);
@@ -1921,7 +1938,8 @@
     let status = `${run.farm || !front ? "Farming · " : ""}Power ${fmt(power)} · Boss needs ~${fmt(req)}`;
     const blocked = front && tierBlocked(run.depth);
     if (blocked && run.kills >= need) status = `Boss needs a ${tierName(blocked)} partner`;
-    if (inDaily && daily.delve) status = `${state.delve.run.relics.length} relic${state.delve.run.relics.length === 1 ? "" : "s"} · ${ROOMS[state.delve.run.room][1]}`;
+    if (inDaily && daily.mode) status = `Power ${fmt(power)}`;
+    else if (inDaily && daily.delve) status = `${state.delve.run.relics.length} relic${state.delve.run.relics.length === 1 ? "" : "s"} · ${ROOMS[state.delve.run.room][1]}`;
     else if (inDaily) status = daily.duel ? `vs ${daily.duel.name} · ${Math.min(daily.wave + 1, daily.duel.foes.length)}/${daily.duel.foes.length}` : daily.raid ? `${((1 - f.hp / f.max) * 100).toFixed(1)}% defeated` : daily.rule.name;
     else if (f.aid && state.helper) status = `With ${catalog.species[state.helper.species].name} · +${Math.round((f.aid - 1) * 100)}% power`;
     else if (state.hunt) status = `Hunting ${catalog.species[state.hunt].name} · ${Math.floor(state.scans[state.hunt] || 0)}/${state.huntGoal || 100}%`;
@@ -1965,6 +1983,7 @@
       pb.classList.toggle("hint", !fighting && ready && !blocked && power >= req);
     }
     refreshVitals();
+    ui4(f);
     const sb = $("special-btn");
     if (sb) {
       const pct = Math.round(charge * 50) * 2 + "%";
@@ -2313,8 +2332,8 @@
   function catchUp() {
     const elapsed = Math.min(8 * 3600, Math.max(0, (Date.now() - (state.lastSeen || Date.now())) / 1000));
     if (elapsed < 5 || !state.started) return;
-    const dataGain = dataRate() * elapsed * 0.5;
-    const codeGain = codeRate() * elapsed * 0.5;
+    const dataGain = dataRate() * elapsed * (0.5 + lab("off") * 0.05);
+    const codeGain = codeRate() * elapsed * (0.5 + lab("off") * 0.05);
     state.data += dataGain;
     state.code += codeGain;
     state.energy = Math.min(99, state.energy + energyRate() * elapsed);
@@ -2567,6 +2586,7 @@
     const ratio = Math.max(0.3, Math.min(3, (f.par || f.dps || 1) / Math.max(0.001, mine)));
     let dmg = (f.boss ? 7 : 9) * ratio * (1 + (up.length - 1) * 0.35);
     if (f.mech && f.mech.id === "enrage" && f.phase) dmg *= 1.5;
+    if (f.shifted) dmg *= 1.2;
     if (teamShield > 0) {
       const used = Math.min(teamShield, dmg);
       teamShield -= used;
@@ -2890,14 +2910,15 @@
       const plan = dailyPlan();
       const done = state.dailyDone === plan.key;
       const wait = Date.now() < r.next;
-      $("side-body").innerHTML = `
+      const g = sub.events;
+      if (g !== "battle" && g !== "away") { $("side-body").innerHTML = subnav("events") + (g === "story" ? talesHtml() : todayHtml()); return true; }
+      $("side-body").innerHTML = subnav("events") + (g === "battle" ? `${helperHtml()}${delveCard()}
         <div class="card"><h3>Daily Rift</h3><div class="mon-head">${portrait(plan.boss)}<p class="small"><strong>${plan.rule.name}</strong><br>${plan.rule.info}</p></div>
           <button type="button" data-act="daily" ${state.egg ? "disabled" : ""}>${done ? "Cleared today" : "View"}</button></div>
         <div class="card"><h3>Weekly Raid</h3><div class="mon-head">${portrait(raidBoss())}<p class="small"><strong>${catalog.species[raidBoss()].name}</strong><br>Damage carries over between 30s attempts. Rewards at every 25%.</p></div>
           ${bar(r.done)}<p class="muted small">${Math.floor(r.done * 100)}% defeated</p>
           <button type="button" data-x="raid" ${state.egg || r.done >= 1 || wait ? "disabled" : ""}>${r.done >= 1 ? "Defeated this week" : wait ? `Next attempt in ${minsLeft(r.next)}` : "Attack"}</button></div>
-        ${delveCard()}${helperHtml()}${talesHtml()}
-        ${breedHtml()}
+        ${bountyHtml()}` : `${breedHtml()}
         <h4 class="side-title">Expeditions ${state.trips.length}/3</h4>
         ${state.trips.map((t) => {
           const p = owned().find((x) => x.uid === t.uid);
@@ -2909,24 +2930,24 @@
         <p class="muted small">Sends your strongest free DigiBank Digimon (${freeBank().length} free). Scan data goes to your hunt target if you have one.</p>
         ${TRIPS.map((d) => `<div class="card"><h3>${d.name} · ${d.mins < 60 ? d.mins + " min" : d.mins / 60 + " hr"}</h3>
           <p class="muted small">${Math.round(d.data / 60)} min of Data, ${d.scan}x scan${d.chip ? `, ${d.chip} chip${d.chip > 1 ? "s" : ""}` : ""}</p>
-          <button type="button" data-x="trip:${d.id}" ${state.trips.length >= 3 || !freeBank().length ? "disabled" : ""}>Send</button></div>`).join("")}`;
+          <button type="button" data-x="trip:${d.id}" ${state.trips.length >= 3 || !freeBank().length ? "disabled" : ""}>Send</button></div>`).join("")}`);
       return true;
     }
     if (activeTab === "records") {
-      $("side-body").innerHTML = `${storyLog()}<h4 class="side-title">Achievements ${Object.keys(state.ach).length}/${ACHIEVEMENTS.length}</h4>
+      const g = sub.records;
+      $("side-body").innerHTML = subnav("records") + (g === "stats" ? statsHtml() : g === "story" ? storyLog() : g === "ach" ? `<h4 class="side-title">Achievements ${Object.keys(state.ach).length}/${ACHIEVEMENTS.length}</h4>
         ${ACHIEVEMENTS.map((a) => {
           const got = state.ach[a[0]];
           const v = Math.min(a[4], a[3]());
           return `<div class="card"><h3>${a[1]}</h3><p class="muted small">${a[2]} · ${fmt(v)}/${fmt(a[4])} · ${a[5]} Crest${a[5] > 1 ? "s" : ""}</p>${bar(v / a[4])}
             ${got ? `<div class="row"><button type="button" data-x="title:${a[0]}" class="${state.title === a[0] ? "hint" : ""}">${state.title === a[0] ? "Title in use" : "Use title"}</button></div>` : ""}</div>`;
-        }).join("")}
-        <h4 class="side-title">Collection sets</h4>
+        }).join("")}` : `<h4 class="side-title">Collection sets</h4>
         ${DigiContent.SETS.map((set) => {
           const ids = set.ids.filter((id) => catalog.species[id]);
           const n = ids.filter((id) => state.guide[id]).length;
           return `<div class="card"><h3>${set.name} · ${n}/${ids.length}</h3><p class="${n === ids.length ? "good" : "muted"} small">+${set.bonus}% ${set.kind}</p>
             <div class="preset-mons">${ids.map((id) => (state.guide[id] ? `<span title="${catalog.species[id].name}">${portrait(id)}</span>` : `<span class="unknown-mon">?</span>`)).join("")}</div></div>`;
-        }).join("")}`;
+        }).join("")}`);
       return true;
     }
     return false;
@@ -3509,7 +3530,7 @@
     if (!el) return;
     const built_ = BUILDINGS.filter((b) => built(b.id));
     const roam = state.egg ? [] : freeBank().slice(0, 4);
-    const key = built_.map((b) => b.id + Math.min(3, built(b.id))).join() + roam.map((p) => p.species).join();
+    const key = JSON.stringify(X().decor) + built_.map((b) => b.id + Math.min(3, built(b.id))).join() + roam.map((p) => p.species).join();
     if (el.dataset.key === key) return;
     el.dataset.key = key;
     el.innerHTML = built_.map((b) => {
@@ -3519,7 +3540,7 @@
       const y = 62 + (i - 4) * (i - 4) * 2.2;
       const size = 34 + Math.min(3, built(b.id)) * 7;
       return `<svg class="bldg" style="left:${x}%;top:${y}px;width:${size}px;height:${size * 1.25}px;color:${color}" viewBox="0 0 24 30"><title>${b.name}</title><path d="${d}"/></svg>`;
-    }).join("") + roam.map((p, i) => `<span class="roamer" style="left:${[42, 80, 18, 58][i]}%;top:${[70, 95, 120, 125][i]}px;animation-delay:-${i * 3.1}s;animation-duration:${12 + i * 2}s">${portrait(p.species)}</span>`).join("");
+    }).join("") + `<div class="basedeco">${decorItems(X().decor)}</div>` + roam.map((p, i) => `<span class="roamer" style="left:${[42, 80, 18, 58][i]}%;top:${[70, 95, 120, 125][i]}px;animation-delay:-${i * 3.1}s;animation-duration:${12 + i * 2}s">${portrait(p.species)}</span>`).join("");
   }
 
   // ---- Story ----
@@ -3693,6 +3714,9 @@
       <label><input type="checkbox" id="set-calm" ${st.calm ? "checked" : ""}/> Reduce motion and flashes</label><br>
       <label><input type="checkbox" id="set-notify" ${st.notify ? "checked" : ""}/> Notifications for expeditions, gifts, duels, and rank changes</label><br>
       ${st.notify ? `<p class="muted small">Alerts arrive while the game is open, including in a background tab.</p>` : ""}
+      <label><input type="checkbox" id="set-hold" ${st.hold ? "checked" : ""}/> Hold to attack</label><br>
+      <label><input type="checkbox" id="set-ult" ${st.autoUlt ? "checked" : ""}/> Auto ultimate in boss fights</label><br>
+      <p><button type="button" data-w="guide">Feature guide</button></p>
       ${installPrompt ? `<p><button type="button" data-y="install">Install app</button></p>` : ""}`;
   }
 
@@ -3704,6 +3728,8 @@
     on("set-sfx", "oninput", (t) => { st.sfx = Number(t.value); });
     on("set-text", "onchange", (t) => { st.text = Number(t.value); });
     on("set-calm", "onchange", (t) => { st.calm = t.checked; });
+    on("set-hold", "onchange", (t) => { st.hold = t.checked; });
+    on("set-ult", "onchange", (t) => { st.autoUlt = t.checked; });
     on("set-notify", "onchange", (t) => setNotify(t.checked));
     on("set-story", "onchange", (t) => { st.story = t.checked; });
   }
@@ -3847,7 +3873,8 @@
       if (d.revenge && r.won) grant(1, 10, 0, "Revenge");
       const note = document.createElement("p");
       note.className = r.delta >= 0 && !r.rejected ? "good" : "bad";
-      note.textContent = r.rejected ? "The server couldn't verify this win, so it was scored as a loss." : r.capped ? "Unrated: daily limit reached for this duel." : `Rating ${r.delta >= 0 ? "+" : ""}${r.delta} → ${r.rating} (${tierBadge(r.rating)})`;
+      if (r.tourney) { const back = document.createElement("button"); back.type = "button"; back.className = "primary"; back.dataset.drawer = "online"; back.textContent = "Back to bracket"; if ($("modal-title").textContent.startsWith("Duel")) $("modal-body").appendChild(back); }
+      note.textContent = r.rejected ? "The server couldn't verify this win, so it was scored as a loss." : r.tourney ? (r.won ? "You advance in the tournament!" : "You're out of this week's tournament.") : r.capped ? "Unrated: daily limit reached for this duel." : `Rating ${r.delta >= 0 ? "+" : ""}${r.delta} → ${r.rating} (${tierBadge(r.rating)})`;
       if ($("modal-title").textContent.startsWith("Duel")) $("modal-body").appendChild(note);
     } catch (e) { /* The result still counts locally. */ }
   }
@@ -3887,13 +3914,15 @@
 
   async function hubSync() {
     await syncProfile();
-    await api("o/sync", { best: bestDepth(), depth: state.run.best, found: Object.keys(state.guide).length, cup: cupScore(), island: { b: state.buildings, show: showcase(), gen: state.generation } }).then((r) => { hub.held = !!r.held; });
+    await api("o/sync", { best: bestDepth(), depth: state.run.best, found: Object.keys(state.guide).length, cup: cupScore(), island: { b: state.buildings, show: showcase(), gen: state.generation, decor: X().decor } }).then((r) => { hub.held = !!r.held; });
   }
 
   async function hubLoad() {
     hub.home = await api("o/home?board=" + hub.board);
     state.held = hub.home.held || [];
     alerts.n = hub.home.mail.length;
+    if (hub.tab === "rank") hub.nem = await api("o/nemesis");
+    if (hub.tab === "events") hub.tour = await api("o/tourney");
     if (hub.tab === "arena") [hub.arena, hub.history] = await Promise.all([api("o/arena"), api("o/history")]);
     if (hub.tab === "guild") { hub.guild = await api("o/guild"); hub.war = hub.guild.mine ? await api("o/war") : null; }
     if (hub.tab === "market") { hub.market = await api("o/market"); social.trades = (await api("trades")).trades; }
@@ -3932,7 +3961,7 @@
     let body = "";
     if (hub.tab === "rank") {
       const b = h.board;
-      body = `${hub.held ? `<p class="muted small">Some of your progress is still being verified and will appear over time.</p>` : ""}<div class="hubnav sub">${Object.entries(BOARD_NAMES).map(([k, n]) => `<button type="button" data-y="board:${k}" class="${b.key === k ? "active" : ""}">${n} #${h.ranks[k]}</button>`).join("")}</div>
+      body = `${hub.held ? `<p class="muted small">Some of your progress is still being verified and will appear over time.</p>` : ""}${nemesisHtml()}<div class="hubnav sub">${Object.entries(BOARD_NAMES).map(([k, n]) => `<button type="button" data-y="board:${k}" class="${b.key === k ? "active" : ""}">${n} #${h.ranks[k]}</button>`).join("")}</div>
         ${rankRows(b.top, b.key)}${b.near.length ? `<p class="muted center">···</p>${rankRows(b.near, b.key)}` : ""}
         ${h.feed.length ? `<h4 class="side-title">Around the world</h4>${h.feed.map((f) => `<p class="small feed">${catalog.species[f.lead] ? portrait(f.lead) : ""}<span>${who(f)} ${f.gen > 1 ? `is on generation ${Number(f.gen)}` : "is climbing"} · best ${scoreText("best", f.best)}</span></p>`).join("")}` : ""}`;
     } else if (hub.tab === "arena") {
@@ -3945,7 +3974,7 @@
       const bs = h.boss;
       const marks = Math.floor((bs.dmg / bs.hp) * 4);
       const got = state.wboss && state.wboss.wk === bs.wk ? state.wboss.got : 0;
-      body = `${h.reward ? `<div class="card"><h3>Last week's cup: #${h.reward}</h3><button type="button" class="primary" data-y="cupclaim">Claim reward</button></div>` : ""}
+      body = `${h.reward ? `<div class="card"><h3>Last week's cup: #${h.reward}</h3><button type="button" class="primary" data-y="cupclaim">Claim reward</button></div>` : ""}${tourneyHtml()}
         <div class="card"><h3>${esc(c.name)}</h3><p class="small">${esc(c.goal)} for points. Ends in ${Math.ceil((c.ends - Date.now()) / 3600000)}h. Top 3 win the most Crests.</p>${rankRows(c.rows, "cup")}</div>
         <div class="card"><h3>World Boss</h3><div class="mon-head">${portrait(RAID_BOSSES[(bs.wk + 3) % RAID_BOSSES.length])}<p class="small">Every tamer chips away at one shared health bar. Strike every 10 minutes.</p></div>
           ${bar(1 - bs.dmg / bs.hp)}<p class="muted small">${fmt(bs.hp - bs.dmg)} HP left · your damage ${fmt(bs.mine)}</p>
@@ -3965,7 +3994,7 @@
           <h4 class="side-title">Guild standings</h4>${hub.guild.list.slice(0, 8).map((x, i) => `<p class="small spread row"><span>${i + 1}. ${esc(x.name)}</span><b>${fmt(x.score)}</b></p>`).join("")}`;
       }
     } else if (hub.tab === "friends") {
-      const line = (m) => m.kind === "gift" ? "sent you a gift 🎁" : m.kind === "cheer" ? `says “${CHEERS[m.body.msg] || "gg!"}”` : m.kind === "lent" ? `borrowed your ${catalog.species[m.body.mon] ? catalog.species[m.body.mon].name : "Digimon"} and sent thanks.` : m.kind === "like" ? "liked your island ♥" : m.kind === "duel" ? (m.body.won ? "challenged your team and lost." : "beat your team in the arena.") : `added you as a friend (#${esc(m.body.tag)}).`;
+      const line = (m) => m.kind === "gift" ? "sent you a gift 🎁" : m.kind === "cheer" ? `says “${CHEERS[m.body.msg] || "gg!"}”` : m.kind === "lent" ? `borrowed your ${catalog.species[m.body.mon] ? catalog.species[m.body.mon].name : "Digimon"} and sent thanks.` : m.kind === "passed" ? "passed you as their nemesis!" : m.kind === "like" ? "liked your island ♥" : m.kind === "duel" ? (m.body.won ? "challenged your team and lost." : "beat your team in the arena.") : `added you as a friend (#${esc(m.body.tag)}).`;
       body = `${h.mail.length ? `<div class="card"><h3>Inbox</h3>${h.mail.map((m) => `<p class="small"><b>${who({ name: m.src, ai: m.body.ai })}</b> ${line(m)}</p>`).join("")}<button type="button" class="primary" data-y="mail">Collect all</button></div>` : ""}
         <div class="row"><input id="friend-tag" maxlength="8" placeholder="Add by tag" aria-label="Friend tag"><button type="button" data-y="fadd">Add</button></div>
         ${helperHtml()}<h4 class="side-title">Friends ${h.friends.length}</h4>
@@ -4176,16 +4205,16 @@
   const proto = (id) => (state.root && state.root.up[id]) || 0;
   const holds = (k) => (state.held || []).some((i) => TERRITORY[i][1] === k);
   const relic = (k) => (daily && daily.delve && state.delve.run ? state.delve.run.relics.filter((r) => r === k).length : 0);
-  const monBoost = (p) => (1 + skill(p, "power") / 100) * (1 + (p.lb || 0) * 0.1);
-  const worldPower = () => (1 + proto("overclock") * 0.5) * (holds("power") ? 1.1 : 1);
-  const worldIncome = () => (1 + proto("overclock")) * (holds("income") ? 1.1 : 1);
+  const monBoost = (p) => (1 + skill(p, "power") / 100) * (1 + (p.lb || 0) * 0.1) * moodMult(p, "fed", 1.25);
+  const worldPower = () => (1 + lab("atk") * 0.08) * (1 + proto("overclock") * 0.5) * (holds("power") ? 1.1 : 1);
+  const worldIncome = () => (1 + lab("eco") * 0.15) * (1 + proto("overclock")) * (holds("income") ? 1.1 : 1);
   const delveDmg = () => (1 + relic("blade") * 0.25 + relic("glass") * 0.6);
   const delveHp = () => Math.max(0.4, 1 + relic("heart") * 0.3 - relic("glass") * 0.25);
 
   function growTrust(n) {
     livePartners().forEach((p) => {
       const before = p.xp || 0;
-      p.xp = before + n * (1 + skill(p, "grow") / 100);
+      p.xp = before + n * (1 + skill(p, "grow") / 100) * moodMult(p, "focused", 1.6);
       const s = SKILLS.findIndex((t, i) => before < t.at && p.xp >= t.at && !(p.skills || [])[i]);
       if (s >= 0) toast(`${partnerName(p)} can learn a new skill. Open Party to choose.`);
       else if (QUEST_AT.some((q, i) => before < q && p.xp >= q && (state.quests[questOf(p).id] || 0) === i)) notify(`${partnerName(p)} has a story to share. Check Events.`);
@@ -4203,6 +4232,7 @@
     const xp = Math.floor(p.xp || 0);
     openModal(partnerName(p), `<div class="mon-head">${portrait(p.species)}<p>${catalog.species[p.species].name} · ${tierName(tierOf(p))}<br><span class="muted small">Trust ${xp} · grows with every win together</span></p></div>
       <div class="row"><input id="nick" maxlength="16" placeholder="Nickname" aria-label="Nickname" value="${cleanNick(p.nick)}"><button type="button" data-z="nick:${p.uid}">Rename</button></div>
+      ${careHtml(p)}
       <h4 class="side-title">Skill tree</h4>
       <div class="tree">${SKILLS.map((t, i) => {
         const have = p.skills[i];
@@ -4533,6 +4563,7 @@
     try {
       const r = await api("o/ping");
       state.held = r.held || [];
+      onPing4(r);
       alerts.n = r.count;
       const m = once("mail", Math.max(r.mail, state.seenAlert.mail || 0));
       if (m !== null && r.mail > m) notify(r.gifts ? "You have a gift waiting in your inbox." : "New message in your inbox.");
@@ -4550,6 +4581,7 @@
     poll.busy = false;
   }
   function slowTick(now) {
+    tick4();
     state.trips.forEach((t) => { if (now >= t.end && !t.told) { t.told = true; notify("An expedition has returned."); } });
     if (state.breed && now >= state.breed.end && !state.breed.told) { state.breed.told = true; notify("Your egg in the Nursery is ready to hatch."); }
     if (now - (slowTick.at || 0) > (document.hidden ? 90000 : 30000)) { slowTick.at = now; if (!document.hidden || state.settings.notify) poll(); }
@@ -4696,7 +4728,7 @@
     const b = isl.b || {};
     const show = (isl.show && isl.show.length ? isl.show : (r.team || []).map((m) => m.species)).filter((m) => catalog.species[m]).slice(0, 4);
     const list = BUILDINGS.filter((d) => b[d.id]);
-    return `<div class="isle" id="isle">${list.map((d) => {
+    return `<div class="isle" id="isle">${decorItems(isl.decor)}${list.map((d) => {
       const i = BUILDINGS.indexOf(d);
       const [color, path] = BASE_ART[d.id];
       const size = 24 + Math.min(4, b[d.id]) * 4;
@@ -4804,14 +4836,692 @@
     }
   }
 
+  // ---- Fourth expansion ----
+  const NEWS = 4;
+  const PHASE2 = { devimon: ["myotismon", "regen"], dragomon: ["leviamon", "shield"], machinedramon: ["chaosdramon", "enrage"], piedmon: [null, "regen"], venommyotismon: [null, "shield"], apocalymon: [null, "enrage"] };
+  const ULTS = { Vaccine: "Judgment of Dawn", Virus: "Cataclysm Protocol", Data: "Infinite Overwrite", Free: "Primal Genesis" };
+  const CAL = [[0, 10, 0], [0, 15, 1], [1, 10, 0], [0, 20, 1], [1, 15, 1], [0, 30, 2], [4, 45, 2]];
+  const MISSIONS = [["wins", "Win 60 battles", 60], ["bosses", "Defeat 3 bosses", 3], ["specials", "Use Special 15 times", 15], ["taps", "Attack 150 times", 150], ["counters", "Counter 2 boss attacks", 2], ["ults", "Unleash 2 team ultimates", 2], ["care", "Care for partners 3 times", 3], ["recruits", "Convert a Digimon", 1], ["trains", "Train 10 times", 10]];
+  const RESEARCH = [
+    { id: "atk", name: "Combat Theory", info: "+8% power", max: 10 },
+    { id: "eco", name: "Data Compression", info: "+15% Data", max: 10 },
+    { id: "code", name: "Compiler Design", info: "+15% Code", max: 10 },
+    { id: "off", name: "Night Shift", info: "+10% offline income", max: 5 },
+    { id: "ult", name: "Resonance", info: "+15% ultimate charge", max: 5 },
+    { id: "care", name: "Nutrition", info: "Moods last 50% longer", max: 4 },
+    { id: "scan", name: "Spectroscopy", info: "+25% scan data", max: 4 },
+    { id: "forge", name: "Metallurgy", info: "Crafted chips are 10% stronger", max: 5 },
+  ];
+  const MOODS = { fed: ["🍖", "Well fed", "+25% power"], happy: ["♪", "Happy", "+40% Data"], focused: ["◎", "Focused", "+60% Sync and trust"] };
+  const CARE = { feed: ["Feed", "fed", 60], play: ["Play", "happy", 0], drill: ["Drill", "focused", 30] };
+  // [id, name, icon, start m/d, end m/d, boss, decor, token, color]
+  const FESTS = [
+    ["newyear", "New Year Spark", "🎆", [1, 1], [1, 14], "kingetemon", "crystal", "Sparks", "#ffd36b"],
+    ["heart", "Heartlink Festival", "♥", [2, 7], [2, 21], "marineangemon", "flower", "Hearts", "#ff8fc0"],
+    ["bloom", "Spring Bloom", "✿", [3, 20], [4, 20], "bloomlordmon", "blossom", "Petals", "#ffb7d5"],
+    ["summer", "Midsummer Blaze", "☀", [6, 20], [7, 20], "marsmon", "torch", "Embers", "#ff9a4a"],
+    ["odaiba", "Odaiba Memorial", "◆", [8, 1], [8, 14], "diaboromon", "statue", "Crests of Light", "#7fd4ff"],
+    ["spooky", "Haunted Network", "🎃", [10, 15], [11, 5], "pumpkinmon", "pumpkin", "Candy", "#ff8a2a"],
+    ["frost", "Frostfall", "❄", [12, 10], [12, 31], "frigimon", "snowman", "Snowflakes", "#bfe8ff"],
+  ];
+  const DECOR = { tree: ["🌳", "Tree", 2], pine: ["🌲", "Pine", 2], flower: ["🌷", "Flowers", 1], lamp: ["🏮", "Lantern", 2], bench: ["🪑", "Seat", 1], fountain: ["⛲", "Fountain", 5], path: ["🟫", "Path", 0.5], statue: ["🗿", "Statue", 6], tent: ["⛺", "Tent", 3], pond: ["🪷", "Lily pond", 3], flag: ["🚩", "Flag", 1], crystal: ["💎", "Crystal", 0], snowman: ["⛄", "Snowman", 0], pumpkin: ["🎃", "Pumpkin", 0], blossom: ["🌸", "Blossom", 0], torch: ["🔥", "Brazier", 0] };
+  const GROUPS = {
+    events: [["today", "Today"], ["battle", "Battles"], ["story", "Stories"], ["away", "Away"]],
+    build: [["base", "Buildings"], ["lab", "Research"], ["forge", "Forge"], ["decor", "Decorate"], ["auto", "Automation"]],
+    records: [["stats", "Stats"], ["story", "Story"], ["ach", "Achievements"], ["sets", "Sets"]],
+    prestige: [["reset", "Reset"], ["shop", "Shop"], ["chal", "Challenges"]],
+  };
+  const sub = { events: "today", build: "base", records: "stats", prestige: "reset" };
+  let hold = null;
+  let coop = null;
+  let decorPick = "tree";
+  let forgePick = [];
+
+  function initExtras4() {
+    const o = obj(state.x4);
+    state.x4 = {
+      cal: obj(o.cal), mis: obj(o.mis), lab: obj(o.lab), job: o.job && RESEARCH.some((r) => r.id === o.job.id) ? o.job : null,
+      fest: obj(o.fest), decor: (Array.isArray(o.decor) ? o.decor : []).filter((d) => Array.isArray(d) && DECOR[d[0]]).slice(0, 30),
+      unlocked: obj(o.unlocked), bounty: obj(o.bounty), hist: (Array.isArray(o.hist) ? o.hist : []).filter(Array.isArray).slice(-120),
+      ult: Math.max(0, Math.min(1, Number(o.ult) || 0)), news: Number(o.news) || 0, marks: (Array.isArray(o.marks) ? o.marks : []).slice(-30),
+    };
+    if (!state.started && !state.stats.wins) state.x4.news = NEWS;
+    if (state.settings.hold === undefined) state.settings.hold = true;
+    if (state.settings.autoUlt === undefined) state.settings.autoUlt = true;
+  }
+  const X = () => state.x4 || { lab: {}, cal: {}, mis: {}, fest: {}, decor: [], unlocked: {}, bounty: {}, hist: [], marks: [], ult: 0 };
+  const lab = (id) => X().lab[id] || 0;
+  const dayNo = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); };
+  const seeded = (n) => { let s = n * 2654435761 % 4294967296; return () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296); };
+
+  // ---- Hold to attack ----
+  function stopHold() {
+    if (!hold) return;
+    clearTimeout(hold.t);
+    clearInterval(hold.i);
+    if (hold.fired) stopHold.until = Date.now() + 350;
+    hold = null;
+    document.body.classList.remove("holding");
+  }
+  function bindHold() {
+    document.body.addEventListener("pointerdown", (e) => {
+      if (!state.settings.hold || e.button > 0 || state.egg) return;
+      const t = e.target.closest('[data-act="click"], [data-partner], #foe');
+      if (!t || (e.target.closest("button") && !e.target.closest('[data-act="click"]'))) return;
+      stopHold();
+      hold = { fired: false };
+      hold.t = setTimeout(() => {
+        if (!hold) return;
+        hold.fired = true;
+        document.body.classList.add("holding");
+        clickPartner();
+        hold.i = setInterval(() => { if (state.settings.paused || scene || !$("modal").classList.contains("hidden")) return stopHold(); clickPartner(); }, 160);
+      }, 300);
+    });
+    ["pointerup", "pointercancel", "blur"].forEach((k) => window.addEventListener(k, stopHold));
+    document.body.addEventListener("contextmenu", (e) => { if (e.target.closest('[data-act="click"], [data-partner], #foe')) e.preventDefault(); });
+  }
+
+  // ---- Counters, ultimates, phases ----
+  const bigFight = (f) => f && f.boss && !f.duel;
+  function combat4(f, dt) {
+    if (!f.duel) X().ult = Math.min(1, X().ult + (dt / 60) * (1 + lab("ult") * 0.15));
+    if (bigFight(f)) {
+      f.clock4 = (f.clock4 || 0) + dt;
+      if (f.warn > 0) {
+        f.warn -= dt;
+        if (f.warn <= 0) {
+          f.warn = 0;
+          f.nextWarn = f.clock4 + 9;
+          if (foeSprite) foeSprite.play("special");
+          floatGain("Crushing blow!", "call");
+          sfx("boom");
+          standing().forEach((p) => { vitals[p.uid] = Math.max(1, hpOf(p) - maxHp(p) * 0.12); });
+        }
+      } else if (f.clock4 >= (f.nextWarn || 5) && f.limit - f.time > 3) {
+        f.warn = 2.2;
+        sfx("glitch");
+      }
+    }
+    if (f.p2 && !f.shifted && f.hp < f.max / 2) shiftPhase(f);
+    if (X().ult >= 1 && state.settings.autoUlt && bigFight(f) && f.time > 2) useUlt();
+  }
+  function counter() {
+    const f = fight;
+    if (!f || f.dead || !(f.warn > 0)) return;
+    const perfect = f.warn < 1.1;
+    f.warn = 0;
+    f.nextWarn = f.clock4 + 8;
+    f.stun = Math.max(f.stun || 0, perfect ? 2.5 : 1.5);
+    bump("counters");
+    sfx("crit");
+    if (sprites[0]) sprites[0].play("attack");
+    floatGain(perfect ? "PERFECT COUNTER!" : "Counter!", "call special");
+    hitFoe(f.dps * (perfect ? 4 : 2.5), "special");
+    refreshCombatUi();
+  }
+  function shiftPhase(f) {
+    f.shifted = true;
+    const [form, mech] = f.p2;
+    f.mech = MECHS.find((m) => m.id === mech && (!f.mech || m.id !== f.mech.id)) || MECHS.find((m) => !f.mech || m.id !== f.mech.id);
+    f.phase = 0; f.shield = 0; f.shieldMax = 0; f.broken = 0;
+    f.limit += 6;
+    f.time = Math.max(0, f.time);
+    $("foe").classList.add("phase2");
+    sfx("boom");
+    const name = catalog.species[form || f.id].name;
+    floatGain(form ? `Phase 2: ${name}!` : `Phase 2: ${name} awakens!`, "call special");
+    $("foe-name").textContent = `Phase 2 · ${name}`;
+    if (form && window.DigimonAnimations) {
+      markGuide(form);
+      const token = ++foeToken;
+      if (foeSprite) foeSprite.destroy();
+      foeSprite = null;
+      $("foe-sprite").innerHTML = "";
+      DigimonAnimations.create($("foe-sprite"), form, { loop: "battle_idle", facing: "left" }).then((s) => { if (token !== foeToken) s.destroy(); else foeSprite = s; }).catch(() => {});
+    }
+  }
+  function setup4(f) {
+    $("foe").classList.remove("phase2");
+    if (f.boss && !f.daily && isFinal(state.run.depth)) {
+      const p = PHASE2[f.id];
+      if (p) f.p2 = [p[0] && catalog.species[p[0]] ? p[0] : null, p[1]];
+    }
+    if (f.mode === "fest") f.p2 = [null, "enrage"];
+  }
+  function useUlt() {
+    const f = fight;
+    if (!f || f.dead || f.duel || evolving) return;
+    if (X().ult < 1) return toast("The team ultimate is still charging.");
+    X().ult = 0;
+    bump("ults");
+    const team = livePartners();
+    const name = ULTS[team[0].attribute] || ULTS.Free;
+    sprites.forEach((s) => s.play("special"));
+    sfx("boom");
+    if (!state.settings.calm) {
+      const el = document.createElement("div");
+      el.className = "ult-cut " + team[0].attribute;
+      el.innerHTML = `<div>${team.map((p, i) => `<span style="animation-delay:${i * 0.07}s">${portrait(p.species)}</span>`).join("")}</div><b>${name}</b>`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1600);
+    }
+    healTeam(0.25);
+    f.shield = 0;
+    hitFoe(f.dps * damageMult() * 12, "special");
+    refreshCombatUi();
+  }
+  function ui4(f) {
+    const u = $("ult-btn");
+    const c = $("counter-btn");
+    if (!u || !c) return;
+    const pct = Math.floor(X().ult * 100);
+    u.classList.toggle("hidden", !!f.duel);
+    u.classList.toggle("ready", pct >= 100);
+    setText(u, pct >= 100 ? "✦ ULTIMATE" : `✦ ${pct}%`);
+    if (u.dataset.c !== String(pct)) { u.dataset.c = pct; u.style.setProperty("--u", pct + "%"); }
+    const warn = f.warn > 0 && !f.dead;
+    c.classList.toggle("hidden", !warn);
+    if (warn) { c.classList.toggle("perfect", f.warn < 1.1); setText(c, f.warn < 1.1 ? "NOW! Counter" : "⚠ Counter!"); }
+    $("foe").classList.toggle("warning", warn);
+  }
+
+  // ---- Calendar and missions ----
+  const calReady = () => X().cal.last !== dayNo();
+  const calStreak = () => { const c = X().cal; return c.last >= dayNo() - 1 ? c.streak || 0 : 0; };
+  const prizeText = ([cr, m, ch]) => [cr ? `${cr} Crest${cr > 1 ? "s" : ""}` : "", `${m}m Data`, ch ? `${ch} chip${ch > 1 ? "s" : ""}` : ""].filter(Boolean).join(", ");
+  function claimCal() {
+    if (!calReady()) return;
+    const n = calStreak();
+    X().cal = { last: dayNo(), streak: n + 1 };
+    grant(...CAL[n % 7], `Day ${(n % 7) + 1}`);
+    renderSide();
+  }
+  function missions() {
+    const x = X();
+    if (x.mis.day !== dayNo() || !Array.isArray(x.mis.list)) {
+      const r = seeded(dayNo());
+      const pool = MISSIONS.slice().sort(() => 0).map((m) => [r(), m]).sort((a, b) => a[0] - b[0]).slice(0, 3);
+      x.mis = { day: dayNo(), list: pool.map(([, m]) => ({ k: m[0], base: stat(m[0]), got: false })), bonus: false };
+    }
+    return x.mis;
+  }
+  const misDef = (m) => MISSIONS.find((d) => d[0] === m.k) || MISSIONS[0];
+  const misHave = (m) => Math.max(0, Math.min(misDef(m)[2], stat(m.k) - m.base));
+  const misReady = () => missions().list.some((m) => !m.got && misHave(m) >= misDef(m)[2]);
+  function claimMis(i) {
+    const ms = missions();
+    const m = ms.list[i];
+    if (!m || m.got || misHave(m) < misDef(m)[2]) return;
+    m.got = true;
+    addTokens(10);
+    grant(0, 10, 1, "Mission complete");
+    if (ms.list.every((q) => q.got) && !ms.bonus) { ms.bonus = true; grant(2, 15, 0, "All missions done"); }
+    renderSide();
+  }
+  function todayHtml() {
+    const streak = calStreak();
+    const ready = calReady();
+    const at = ready ? streak % 7 : (streak - 1) % 7;
+    const ms = missions();
+    return `<div class="card"><div class="row spread"><h3>Login calendar</h3><span class="small">🔥 ${streak} day streak</span></div>
+      <div class="cal">${CAL.map((c, i) => `<div class="${i < at || (i === at && !ready) ? "got" : i === at ? "now" : ""}"><b>${i + 1}</b><span>${prizeText(c)}</span></div>`).join("")}</div>
+      <button type="button" class="${ready ? "primary" : ""}" data-w="cal" ${ready ? "" : "disabled"}>${ready ? `Claim day ${at + 1}` : "Come back tomorrow"}</button></div>
+      <div class="card"><h3>Daily missions</h3>${ms.list.map((m, i) => {
+        const [, label, need] = misDef(m);
+        const v = misHave(m);
+        return `<div class="mis"><div class="row spread"><span class="small">${label}</span><span class="muted small">${v}/${need}</span></div>${bar(v / need)}
+          ${m.got ? `<span class="good small">✓ Claimed</span>` : v >= need ? `<button type="button" class="primary" data-w="mis:${i}">Claim</button>` : ""}</div>`;
+      }).join("")}<p class="muted small">${ms.bonus ? "All done for today!" : "Finish all three for +2 Crests."}</p></div>${festHtml()}`;
+  }
+
+  // ---- Seasonal events ----
+  function fest() {
+    const d = new Date();
+    const md = (d.getMonth() + 1) * 100 + d.getDate();
+    const f = FESTS.find((e) => md >= e[3][0] * 100 + e[3][1] && md <= e[4][0] * 100 + e[4][1]);
+    if (!f) return null;
+    const key = f[0] + d.getFullYear();
+    if (X().fest.key !== key) X().fest = { key, tok: 0, tries: 0, day: 0, bought: {} };
+    const s = X().fest;
+    s.bought = obj(s.bought);
+    if (s.day !== dayNo()) { s.day = dayNo(); s.tries = 0; }
+    return { id: f[0], name: f[1], icon: f[2], end: f[4], boss: catalog.species[f[5]] ? f[5] : "etemon", decor: f[6], token: f[7], color: f[8], s };
+  }
+  function addTokens(n) { const f = fest(); if (f) f.s.tok += n; }
+  const FEST_SHOP = [["decor", 40, 1], ["chip", 30, 5], ["crest", 50, 3], ["mon", 150, 1]];
+  function festHtml() {
+    const f = fest();
+    if (!f) {
+      const d = new Date();
+      const md = (d.getMonth() + 1) * 100 + d.getDate();
+      const n = FESTS.find((e) => e[3][0] * 100 + e[3][1] > md) || FESTS[0];
+      return `<div class="card"><h3>${n[2]} Next event: ${n[1]}</h3><p class="muted small">Starts ${new Date(2000, n[3][0] - 1, n[3][1]).toLocaleDateString(undefined, { month: "long", day: "numeric" })}.</p></div>`;
+    }
+    const label = { decor: `${DECOR[f.decor][0]} ${DECOR[f.decor][1]} decoration`, chip: "Epic or better chip", crest: "2 Crests", mon: `${catalog.species[f.boss].name} (+40%)` };
+    return `<div class="card fest" style="--fc:${f.color}"><h3>${f.icon} ${f.name}</h3><div class="mon-head">${portrait(f.boss)}<p class="small">Limited event until ${f.end[0]}/${f.end[1]}. Earn ${f.token} from battles, missions, and the event boss.<br><b>${f.s.tok} ${f.token}</b></p></div>
+      <button type="button" class="primary" data-w="fest" ${state.egg || f.s.tries >= 3 ? "disabled" : ""}>Challenge ${catalog.species[f.boss].name} (${3 - f.s.tries} left)</button>
+      ${FEST_SHOP.map(([k, cost, max]) => { const left = max - (f.s.bought[k] || 0); return `<div class="row spread"><span class="small">${label[k]} <span class="muted">×${left}</span></span><button type="button" data-w="fbuy:${k}" ${left > 0 && f.s.tok >= cost ? "" : "disabled"}>${cost}</button></div>`; }).join("")}</div>`;
+  }
+  function festBuy(k) {
+    const f = fest();
+    const it = FEST_SHOP.find((i) => i[0] === k);
+    if (!f || !it || f.s.tok < it[1] || (f.s.bought[k] || 0) >= it[2]) return;
+    f.s.tok -= it[1];
+    f.s.bought[k] = (f.s.bought[k] || 0) + 1;
+    if (k === "decor") { X().unlocked[f.decor] = true; toast("Decoration unlocked in Build → Decorate."); }
+    if (k === "chip") { const c = rollChip(6); toast(`${CHIP_TIERS[c.tier][0]} chip received.`); }
+    if (k === "crest") { state.crests += 2; toast("+2 Crests"); }
+    sfx("buy");
+    saveNow();
+    if (k === "mon" && !state.egg) return recruit(makePartner(f.boss, { talent: 40, sync: 40 }));
+    if (k === "mon") stash(makePartner(f.boss, { talent: 40, sync: 40 }));
+    render();
+  }
+  function festSky() {
+    const f = fest();
+    let el = $("fest-sky");
+    const key = f ? f.id : "";
+    if (!el) { el = document.createElement("div"); el.id = "fest-sky"; el.setAttribute("aria-hidden", "true"); document.body.appendChild(el); }
+    if (el.dataset.k === key) return;
+    el.dataset.k = key;
+    el.style.color = f ? f.color : "";
+    el.innerHTML = f ? Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:-${i * 1.3}s;animation-duration:${10 + (i % 5) * 2}s">${f.icon}</i>`).join("") : "";
+  }
+
+  // ---- Bounties and one-off fights ----
+  function bounties() {
+    const x = X();
+    if (x.bounty.day !== dayNo() || !Array.isArray(x.bounty.list)) {
+      const r = seeded(dayNo() + 77);
+      const d = Math.max(0, Math.min(state.run.best, 40));
+      const stage = foeStage(d);
+      const up = LINE[Math.min(5, LINE.indexOf(stage) + 1)];
+      x.bounty = { day: dayNo(), list: [0, 1, 2].map((i) => { const pool = catalog.byStage[i === 2 ? up : stage]; return { id: pool[Math.floor(r() * pool.length)].id, lv: i, done: false }; }) };
+    }
+    x.bounty.list = x.bounty.list.filter((b) => catalog.species[b.id]);
+    return x.bounty.list;
+  }
+  function bountyHtml() {
+    return `<h4 class="side-title">Bounty board</h4>${bounties().map((b, i) => `<div class="card bounty"><div class="mon-head">${portrait(b.id)}<p><small>WANTED</small><br><b>${catalog.species[b.id].name}</b> ${"★".repeat(b.lv + 1)}<br><span class="muted small">+${(b.lv + 1) * 15}% scan · ${b.lv ? `${b.lv} Crest${b.lv > 1 ? "s" : ""} · ` : ""}${b.lv + 1 > 1 ? "2 chips" : "1 chip"}</span></p></div>
+      <button type="button" data-w="bounty:${i}" ${b.done || state.egg ? "disabled" : ""}>${b.done ? "Claimed" : "Hunt"}</button></div>`).join("")}`;
+  }
+  function startMode(mode, id, secs, extra) {
+    if (state.egg) return;
+    leaveModes();
+    state.hunt = null;
+    daily = { mode, id, secs, wave: 3, rule: { name: mode === "fest" ? fest().name : "Bounty hunt" }, power: Math.max(1, teamPower()), ...extra };
+    closeModal();
+    setDrawer(false);
+    spawnFoe();
+  }
+  function modeFoe() {
+    return { id: daily.id, boss: true, daily: true, mode: daily.mode, mech: pick(MECHS), hp: daily.power * daily.secs, limit: bossTime() + 5, gained: 0, par: daily.power * 0.9 };
+  }
+  function modeEnd(won) {
+    const d = daily;
+    daily = null;
+    vitals = {};
+    if (!won) { toast(d.mode === "fest" ? "The event boss held on. Try again!" : "Your target escaped. The bounty is still open."); return; }
+    if (d.mode === "fest") {
+      const f = fest();
+      if (f) { f.s.tries += 1; f.s.tok += 40; }
+      addScan(d.id, 10);
+      grant(1, 10, 1, f ? `+40 ${f.token}` : "Event boss");
+    } else {
+      const b = bounties()[d.i];
+      if (b && b.id === d.id && !b.done) {
+        b.done = true;
+        bump("bounties");
+        addScan(d.id, (b.lv + 1) * 15);
+        addTokens(10);
+        grant(b.lv, 8 + b.lv * 5, b.lv ? 2 : 1, "Bounty claimed");
+      }
+    }
+    saveNow();
+  }
+
+  // ---- Research ----
+  const labCost = (r) => Math.round(300 * Math.pow(2.6, lab(r.id)));
+  const labMins = (r) => Math.round(3 * Math.pow(1.9, lab(r.id)));
+  function checkLab() {
+    const j = X().job;
+    if (!j || Date.now() < j.end) return;
+    X().lab[j.id] = lab(j.id) + 1;
+    X().job = null;
+    const r = RESEARCH.find((q) => q.id === j.id);
+    const msg = `Research complete: ${r.name} ${lab(j.id)}.`;
+    if (state.settings.notify) notify(msg); else toast(msg);
+    saveNow();
+    if (activeTab === "build" && sub.build === "lab") renderSide();
+  }
+  function labHtml() {
+    const j = X().job;
+    const cur = j && RESEARCH.find((r) => r.id === j.id);
+    return `<p class="muted small">Research runs in real time, even while you're away, and survives every reset.</p>
+      ${cur ? `<div class="card"><h3>Researching ${cur.name}</h3>${bar(1 - (j.end - Date.now()) / (j.len || 1))}<p class="small">${minsLeft(j.end)} left</p></div>` : ""}
+      ${RESEARCH.map((r) => `<div class="card"><h3>${r.name} · ${lab(r.id)}/${r.max}</h3><p class="muted small">${r.info} per level.</p>
+        ${lab(r.id) >= r.max ? `<p class="muted">Complete</p>` : `<button type="button" data-w="lab:${r.id}" ${j ? "disabled" : ""}>${fmt(labCost(r))} Code · ${labMins(r) < 90 ? labMins(r) + "m" : (labMins(r) / 60).toFixed(1) + "h"}</button>`}</div>`).join("")}`;
+  }
+
+  // ---- Forge ----
+  const spare = () => { const used = new Set(owned().map((p) => p.chip)); return state.chips.filter((c) => !used.has(c.id)); };
+  const rerollCost = (c) => 100 * (c.tier + 1) * (c.tier + 1);
+  function makeChip(tier, k) {
+    const boost = (k === "crit" || k === "charge" ? 1 : 1 + Math.min(30, bestDepth()) / 30) * (1 + lab("forge") * 0.1);
+    return { id: uid(), stat: k, tier, val: Math.max(1, Math.round(CHIP_BASE[k] * CHIP_TIERS[tier][1] * boost * (0.9 + Math.random() * 0.3))) };
+  }
+  function forgeHtml() {
+    const list = spare().sort((a, b) => chipScore(b) - chipScore(a));
+    forgePick = forgePick.filter((id) => list.some((c) => c.id === id));
+    const sel = forgePick.map((id) => list.find((c) => c.id === id));
+    const can = sel.length === 3 && sel[0].tier < 3;
+    return `<div class="card"><h3>Chip forge</h3><p class="muted small">Fuse three spare chips of the same tier into one of the next tier. It keeps the first chip's stat. Equipped chips are hidden.</p>
+      <div class="row"><button type="button" class="primary" data-w="fuse" ${can ? "" : "disabled"}>Fuse ${sel.length}/3</button>
+      <button type="button" data-w="reroll" ${sel.length === 1 ? "" : "disabled"}>Reroll${sel.length === 1 ? ` · ${rerollCost(sel[0])} Code` : ""}</button>
+      <button type="button" data-w="fuseall">Fuse all</button></div></div>
+      <div class="forge">${list.map((c) => `<button type="button" class="${forgePick.includes(c.id) ? "on" : ""}" data-w="fpick:${c.id}">${chipName(c)}</button>`).join("") || `<p class="muted small">No spare chips.</p>`}</div>`;
+  }
+  function fuseChips(three) {
+    const c = makeChip(three[0].tier + 1, three[0].stat);
+    state.chips = state.chips.filter((x) => !three.includes(x));
+    state.chips.push(c);
+    return c;
+  }
+
+  // ---- Care ----
+  const mood = (p) => (p.mood && MOODS[p.mood.k] && p.mood.until > Date.now() ? p.mood.k : "");
+  const moodMult = (p, k, v) => (mood(p) === k ? v : 1);
+  const careCost = (k) => (CARE[k][2] ? Math.max(10, Math.round(codeRate() * CARE[k][2])) : 0);
+  function careHtml(p) {
+    const m = mood(p);
+    const wait = (p.careAt || 0) > Date.now();
+    return `<h4 class="side-title">Care</h4><p class="small">${m ? `<b class="good">${MOODS[m][0]} ${MOODS[m][1]}</b> · ${MOODS[m][2]} · ${minsLeft(p.mood.until)} left` : `<span class="muted">Feeling calm.</span>`}</p>
+      <div class="row">${Object.entries(CARE).map(([k, [n, mk]]) => `<button type="button" data-w="care:${p.uid}:${k}" title="${MOODS[mk][2]}" ${wait ? "disabled" : ""}>${MOODS[mk][0]} ${n}${careCost(k) ? ` · ${fmt(careCost(k))} Code` : ""}</button>`).join("")}</div>
+      <p class="muted small">${wait ? `Ready again in ${minsLeft(p.careAt)}. ` : ""}Feed: +25% power. Play: +40% Data. Drill: +60% Sync and trust. Each adds 15 trust.</p>`;
+  }
+  function care(p, k) {
+    if (!p || !CARE[k] || (p.careAt || 0) > Date.now()) return;
+    const cost = careCost(k);
+    if (state.code < cost) return toast(`You need ${fmt(cost)} Code.`);
+    state.code -= cost;
+    p.mood = { k: CARE[k][1], until: Date.now() + 20 * 60000 * (1 + lab("care") * 0.5) };
+    p.careAt = Date.now() + 10 * 60000;
+    p.xp = (p.xp || 0) + 15;
+    bump("care");
+    sfx("heal");
+    const s = sprites[livePartners().indexOf(p)];
+    if (s) s.play("happy");
+    toast(`${partnerName(p)} ${{ feed: "gobbles it up!", play: "had a great time!", drill: "is fired up!" }[k]}`);
+    saveNow();
+    render();
+    openSheet(p.uid);
+  }
+
+  // ---- Decor ----
+  const decorCost = (k) => (DECOR[k][2] ? Math.max(20, Math.round(Math.max(1, codeRate()) * 60 * DECOR[k][2])) : 0);
+  const decorOk = (k) => DECOR[k][2] > 0 || X().unlocked[k];
+  const decorItems = (list, edit) => (list || []).filter((d) => DECOR[d[0]]).map(([k, x, y], i) => (edit ? `<button type="button" class="deco" style="left:${x}%;top:${y}%" data-w="undeco:${i}" aria-label="Remove ${DECOR[k][1]}">${DECOR[k][0]}</button>` : `<span class="deco" style="left:${Number(x)}%;top:${Number(y)}%">${DECOR[k][0]}</span>`)).join("");
+  function decorHtml() {
+    return `<div class="card"><h3>Decorate your island · ${X().decor.length}/30</h3><p class="muted small">Pick an item, then tap the island to place it. Tap a placed item to remove it. Visitors see your design.</p>
+      <div class="palette">${Object.entries(DECOR).map(([k, [ic, n]]) => `<button type="button" class="${decorPick === k ? "on" : ""}" data-w="dpick:${k}" ${decorOk(k) ? "" : "disabled"} title="${n}"><span>${ic}</span><small>${decorOk(k) ? (decorCost(k) ? fmt(decorCost(k)) : "Free") : "Event"}</small></button>`).join("")}</div>
+      <p class="small">${DECOR[decorPick][1]} · costs Code</p>
+      <div class="isle edit" id="dedit">${decorItems(X().decor, true)}</div></div>`;
+  }
+  function placeDecor(e) {
+    const box = e.target.closest("#dedit");
+    if (!box || e.target.closest("button")) return;
+    if (X().decor.length >= 30) return toast("Your island is full.");
+    const cost = decorCost(decorPick);
+    if (!decorOk(decorPick)) return;
+    if (state.code < cost) return toast(`You need ${fmt(cost)} Code.`);
+    const r = box.getBoundingClientRect();
+    state.code -= cost;
+    X().decor.push([decorPick, Math.round(Math.max(5, Math.min(95, ((e.clientX - r.left) / r.width) * 100))), Math.round(Math.max(15, Math.min(92, ((e.clientY - r.top) / r.height) * 100)))]);
+    sfx("buy");
+    saveNow();
+    render();
+  }
+
+  // ---- Stats ----
+  function sample() {
+    const h = X().hist;
+    const now = Date.now();
+    if (state.egg || (h.length && now - h[h.length - 1][0] < 60000)) return;
+    const prev = h[h.length - 1];
+    if (prev && state.run.best > prev[3]) { X().marks.push([now, state.run.best - prev[3]]); X().marks = X().marks.slice(-30); }
+    h.push([now, dataRate(), teamPower(), state.run.best]);
+    if (h.length > 120) X().hist = h.filter((_, i) => i % 2 === 0 || i > 60);
+  }
+  function chart(i, label, color) {
+    const h = X().hist;
+    if (h.length < 2) return `<div class="card"><h3>${label}</h3><p class="muted small">Collecting data. Check back in a couple of minutes.</p></div>`;
+    const v = h.map((r) => (i === 3 ? r[i] : Math.log10(Math.max(1, r[i]))));
+    const lo = Math.min(...v);
+    const hi = Math.max(...v);
+    const pts = v.map((y, k) => `${((k / (v.length - 1)) * 300).toFixed(1)},${(76 - ((y - lo) / (hi - lo || 1)) * 70).toFixed(1)}`).join(" ");
+    const show = (n) => (i === 3 ? (n ? depthName(n - 1) : "Start") : fmt(n));
+    return `<div class="card"><div class="row spread"><h3>${label}</h3><b>${show(h[h.length - 1][i])}</b></div>
+      <svg class="chart" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="${label} over time"><polygon points="0,80 ${pts} 300,80" fill="${color}" opacity="0.15"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+      <div class="row spread muted small"><span>${ago(h[0][0])}</span><span>now</span></div></div>`;
+  }
+  const dur = (s) => (!isFinite(s) ? "—" : s <= 0 ? "Ready" : s < 60 ? `${Math.ceil(s)}s` : s < 3600 ? `${Math.ceil(s / 60)}m` : s < 172800 ? `${(s / 3600).toFixed(1)}h` : `${Math.round(s / 86400)}d`);
+  function statsHtml() {
+    const rate = dataRate();
+    const eta = (cost) => dur((cost - state.data) / (rate || 1e-9));
+    const lead = livePartners()[0];
+    const recent = X().marks.filter((m) => Date.now() - m[0] < 3600000);
+    const per = recent.reduce((s, m) => s + m[1], 0);
+    const span = X().hist.length ? Math.min(3600000, Date.now() - X().hist[0][0]) : 0;
+    const left = LEVELS - (state.run.best % LEVELS);
+    const rows = [["Next training", eta(trainCost())]];
+    if (lead && nextTier(lead)) rows.push([`Data for ${partnerName(lead)}'s digivolution`, eta(evolveCost(lead))]);
+    if (state.slots < 6) rows.push(["Next party slot", eta(slotCost())]);
+    rows.push([state.run.best < 30 ? `Clear ${depthInfo(state.run.best).zone.name}` : "Next 5 Rift floors", per && span > 60000 ? "~" + dur(((span / 1000) / per) * left) : "Keep playing"]);
+    const tot = [["Battles won", stat("wins")], ["Bosses", stat("bosses")], ["Recruited", stat("recruits")], ["Discovered", Object.keys(state.guide).length], ["Counters", stat("counters")], ["Ultimates", stat("ults")], ["Bounties", stat("bounties")], ["Duels won", stat("duels")]];
+    return `<div class="card"><h3>Coming up</h3><ul class="checks near">${rows.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("")}</ul></div>
+      ${chart(1, "Data per second", "#5dffc2")}${chart(2, "Team power", "#ff8a8a")}${chart(3, "Progress", "#ffd27a")}
+      <div class="tiles">${tot.map(([a, b]) => `<div><b>${fmt(b)}</b><small>${a}</small></div>`).join("")}</div>`;
+  }
+
+  // ---- Menus and guide ----
+  function subnav(tab) {
+    const dots = { today: calReady() || misReady(), story: tab === "events" && (alliesReady().length > 0 || questList().some(questReady)), away: state.trips.some((t) => Date.now() >= t.end) || !!(state.breed && Date.now() >= state.breed.end) };
+    return `<div class="hubnav subnav">${GROUPS[tab].map(([k, n]) => `<button type="button" data-w="sub:${tab}:${k}" class="${sub[tab] === k ? "active" : ""}">${n}${dots[k] ? `<i class="pip"></i>` : ""}</button>`).join("")}</div>`;
+  }
+  const GUIDE = [
+    ["Combat", [["Hold to attack", "Press and hold Attack, your partner, or the enemy."], ["Counters", "When ⚠ Counter appears in a boss fight, tap it. Waiting for NOW! hits harder."], ["Team ultimate", "The ✦ gauge under the level bar fills over a minute."], ["Phase 2 bosses", "Zone bosses transform or change tactics at half health."]]],
+    ["Events", [["Today", "Login calendar, daily missions, and seasonal events."], ["Battles", "Bounties, Daily Rift, Weekly Raid, and Glitch Depths."], ["Stories", "Side stories and recruitable allies."], ["Away", "Nursery and expeditions."]]],
+    ["Party and Build", [["Care, skills, nicknames", "Party → Care & skills on any Digimon."], ["Research, forge, decorating", "Build tab."]]],
+    ["Online", [["Nemesis", "Online → Ranks."], ["Tournament and co-op raid", "Online → Events."], ["Live duels and borrowing", "Online → Friends."]]],
+    ["Progress", [["Stats and estimates", "Records → Stats, or tap your Data."], ["Root Access", "Prestige tab."]]],
+  ];
+  function openGuide(fresh) {
+    X().news = NEWS;
+    saveNow();
+    openModal(fresh ? "What's new" : "Feature guide", `${fresh ? `<p>Counters, team ultimates, daily missions, research, chip forging, decorating, tournaments, co-op raids, and more. Menus are now grouped into tabs.</p>` : ""}
+      ${GUIDE.map(([g, items]) => `<h4 class="side-title">${g}</h4><ul class="guide4">${items.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("")}</ul>`).join("")}
+      <button type="button" class="primary" data-act="close">Got it</button>`);
+  }
+
+  // ---- Online ----
+  function nemesisHtml() {
+    const n = hub.nem;
+    if (!n || !n.foe) return "";
+    const diff = n.foe.best - n.mine;
+    return `<div class="card nemesis"><div class="row spread"><small>YOUR NEMESIS</small><span class="small">${Number(n.wins)} passed</span></div>
+      <div class="mon-head">${n.foe.team[0] && validMon(n.foe.team[0]) ? portrait(n.foe.team[0].species) : ""}<p><b>${who(n.foe)}</b><br><span class="small">${scoreText("best", n.foe.best)} vs your ${scoreText("best", n.mine)} · ${n.passed ? "You passed them!" : diff > 0 ? `${diff} level${diff > 1 ? "s" : ""} ahead` : "Neck and neck"}</span></p></div>
+      ${n.ready ? `<button type="button" class="primary" data-w="nem">Claim bounty</button>` : `<p class="muted small">${n.passed ? "Next bounty available tomorrow." : "Pass them on the Progress board for 3 Crests."}</p>`}</div>`;
+  }
+  function tourneyHtml() {
+    const t = hub.tour;
+    const co = `<div class="card"><h3>Co-op raid</h3><p class="muted small">Team up live with up to three tamers. Online friends get an invite, and AI fills empty seats. Guard before the boss slams. Five rewarded clears a day.</p><button type="button" class="primary" data-w="coop" ${state.egg ? "disabled" : ""}>Find a raid</button></div>`;
+    if (!t) return co;
+    const b = t.b;
+    if (!b) return co + `<div class="card"><h3>Weekly tournament</h3><p class="muted small">Eight tamers, single elimination. One bracket per week.</p><button type="button" class="primary" data-w="tjoin" ${state.egg ? "disabled" : ""}>Enter</button></div>`;
+    const me = hub.home.me.tag;
+    const names = ["Quarterfinals", "Semifinals", "Final"];
+    const rounds = b.rounds.slice(0, 3).map((r, i) => {
+      const nx = (b.rounds[i + 1] || []).map((e) => e.tag);
+      const side = (e) => `<span class="${nx.length ? (nx.includes(e.tag) ? "won" : "lost") : ""} ${e.tag === me ? "me" : ""}">${catalog.species[e.lead] ? portrait(e.lead) : ""}${who(e)}</span>`;
+      return `<div class="tround"><small>${names[i]}</small>${Array.from({ length: r.length / 2 }, (_, k) => `<div class="tmatch">${side(r[k * 2])}${side(r[k * 2 + 1])}</div>`).join("")}</div>`;
+    }).join("");
+    const place = { 1: "Champion!", 2: "Runner-up", 4: "Semifinalist", 8: "Quarterfinalist" }[b.place];
+    return co + `<div class="card"><h3>Weekly tournament</h3>${rounds}
+      ${!b.done ? `<button type="button" class="primary" data-w="tfight" ${state.egg ? "disabled" : ""}>Fight ${esc(b.rounds[b.round][1].name)}</button>` : `<p><b>${place}</b> · Winner: ${who(b.rounds[3][0])}</p>${b.claimed ? `<p class="muted small">A new bracket opens next week.</p>` : `<button type="button" class="primary" data-w="tclaim">Claim prize</button>`}`}</div>`;
+  }
+  async function tourneyFight() {
+    const b = hub.tour.b;
+    const r = b.rounds[b.round][1];
+    await hubSync();
+    const t = await api("o/duel/start", { tourney: true });
+    social.rivals = [{ ...r, team: t.team, ticket: t.id }];
+    startDuel(0);
+  }
+  function openCoop(id) {
+    if (coop) clearInterval(coop.timer);
+    setDrawer(false);
+    coop = { id, busy: false };
+    openModal("Co-op raid", `<div id="coopbox"><p>Joining…</p></div>`);
+    coop.timer = setInterval(() => coopSend(""), 1000);
+    coopSend("");
+  }
+  function stopCoop() { if (coop) clearInterval(coop.timer); coop = null; }
+  async function coopSend(act) {
+    const C = coop;
+    if (!C) return;
+    if (!$("coopbox") || $("modal").classList.contains("hidden")) return stopCoop();
+    if (C.busy) { if (act) C.queue = act; return; }
+    C.busy = true;
+    try {
+      const v = await api("o/coop", { id: C.id, act });
+      if (v.reward) {
+        const r = v.reward;
+        if (r.capped) toast("Daily co-op rewards are used up.");
+        else if (r.won) grant(2, 20, 1, "Co-op raid cleared");
+        else grant(0, Math.max(2, Math.round(r.share / 8)), 0, `Raid ${r.share}% down`);
+      }
+      if (coop !== C) return;
+      if (act === "hit") sfx("hit"); else if (act === "special") sfx("special");
+      paintCoop(v);
+    } catch (e) { C.errs = (C.errs || 0) + 1; if (C.errs > 5 && coop === C) { stopCoop(); if ($("coopbox")) $("coopbox").textContent = e.message; } }
+    C.busy = false;
+    if (C.queue && coop === C) { const q = C.queue; C.queue = null; coopSend(q); }
+  }
+  function paintCoop(v) {
+    const box = $("coopbox");
+    const boss = RAID_BOSSES[v.boss % RAID_BOSSES.length];
+    if (box.dataset.s !== v.state) {
+      box.dataset.s = v.state;
+      box.innerHTML = `<div class="coopboss">${portrait(boss)}<b>${catalog.species[boss].name}</b></div><span class="vbar boss"><i id="chp"></i></span><p id="cinfo" class="center"></p><div id="cteam" class="cteam"></div>
+        <div class="row lacts">${v.state === "wait" ? `<button type="button" class="primary" data-w="cact:start">Start now</button>` : v.state === "on" ? `<button type="button" class="primary" data-w="cact:hit">Attack</button><button type="button" data-w="cact:special" id="csp">Special</button><button type="button" data-w="cact:guard" id="cgd">Guard</button>` : `<button type="button" class="primary" data-drawer="online">Back to Online</button>`}</div>`;
+      if (v.state === "done") sfx(v.won ? "boss" : "lose");
+    }
+    $("chp").style.width = v.hp * 100 + "%";
+    const warn = v.state === "on" && v.slam < 2.5;
+    box.classList.toggle("warning", warn);
+    $("cinfo").textContent = v.state === "wait" ? `Gathering tamers… ${v.left}s` : v.state === "done" ? (v.won ? "Victory! The boss is down." : "Time's up.") : warn ? "⚠ SLAM INCOMING! Guard!" : `${v.left}s${v.last && v.last.k === "special" ? ` · ${v.last.by} used Special!` : ""}`;
+    $("cteam").innerHTML = v.m.map((m) => `<div class="${m.guard ? "guarding" : ""} ${m.hp <= 0 ? "ko" : ""}">${catalog.species[m.lead] ? portrait(m.lead) : ""}<span>${m.me ? "You" : who(m)}<span class="vbar"><i style="width:${m.hp}%"></i></span></span><b>${fmt(m.dmg)}</b></div>`).join("");
+    const me = v.m.find((m) => m.me);
+    if (v.state === "on" && me) {
+      $("csp").disabled = me.charge < 100 || me.hp <= 0;
+      $("csp").textContent = me.charge < 100 ? `Special ${me.charge}%` : "Special!";
+      $("cgd").disabled = me.guardIn > 0 || me.hp <= 0;
+      $("cgd").textContent = me.guardIn > 0 ? `Guard ${me.guardIn}s` : "Guard";
+    }
+    if (v.state === "done") stopCoop();
+  }
+  function onPing4(r) {
+    if (r.coop && alerts.coop !== r.coop.id) {
+      alerts.coop = r.coop.id;
+      const msg = `${esc(r.coop.name)} started a co-op raid!`;
+      if (state.settings.notify) notify(msg); else toast(msg);
+      if (!coop && !live && !scene && $("modal").classList.contains("hidden")) openModal("Co-op raid", `<p>${msg}</p><button type="button" class="primary" data-w="coop:${esc(r.coop.id)}">Join</button>`);
+    }
+  }
+
+  function tick4() {
+    checkLab();
+    sample();
+    if (X().news < NEWS && !state.egg && !scene && !evolving && !daily && $("modal").classList.contains("hidden") && $("drawer").classList.contains("hidden")) openGuide(true);
+    if (activeTab === "build" && sub.build === "lab" && X().job && !$("drawer").classList.contains("hidden") && Math.random() < 0.2) renderSide();
+  }
+
+  function extraAction4(cmd) {
+    const [a, b, c] = cmd.split(":");
+    const safe = (fn) => fn().catch((e) => toast(e.message));
+    const go = (fn) => socialDo(async () => { await fn(); await hubLoad(); });
+    const done = () => { saveNow(); renderSide(); };
+    switch (a) {
+      case "sub": sub[b] = c; renderSide(); $("side-body").scrollTop = 0; $("drawer").scrollTop = 0; return;
+      case "toshop": sub.prestige = "shop"; return;
+      case "guide": return openGuide(false);
+      case "stats": sub.records = "stats"; closeModal(); return setDrawer(true, "records");
+      case "ult": return useUlt();
+      case "counter": return counter();
+      case "cal": return claimCal();
+      case "mis": return claimMis(Number(b));
+      case "fest": { const f = fest(); if (f && f.s.tries < 3) startMode("fest", f.boss, 26); return; }
+      case "fbuy": return festBuy(b);
+      case "bounty": { const q = bounties()[Number(b)]; if (q && !q.done) startMode("bounty", q.id, 14 + q.lv * 6, { i: Number(b) }); return; }
+      case "lab": {
+        const r = RESEARCH.find((q) => q.id === b);
+        if (!r || X().job || lab(b) >= r.max) return;
+        if (state.code < labCost(r)) return toast(`You need ${fmt(labCost(r))} Code.`);
+        state.code -= labCost(r);
+        const len = labMins(r) * 60000;
+        X().job = { id: b, end: Date.now() + len, len };
+        sfx("buy");
+        return done();
+      }
+      case "fpick": {
+        const list = spare();
+        const ch = list.find((q) => q.id === b);
+        if (!ch) return;
+        if (forgePick.includes(b)) forgePick = forgePick.filter((i) => i !== b);
+        else { const first = list.find((q) => q.id === forgePick[0]); forgePick = first && first.tier === ch.tier ? [...forgePick, b].slice(0, 3) : [b]; }
+        return renderSide();
+      }
+      case "fuse": { const three = forgePick.map((i) => spare().find((q) => q.id === i)).filter(Boolean); if (three.length === 3 && three[0].tier < 3) { const n = fuseChips(three); forgePick = [n.id]; sfx("rare"); toast(`Forged a ${CHIP_TIERS[n.tier][0]} chip!`); done(); } return; }
+      case "fuseall": {
+        let n = 0;
+        for (let t = 0; t < 3; t += 1) { const l = spare().filter((q) => q.tier === t); for (let i = 0; i + 2 < l.length; i += 3) { fuseChips(l.slice(i, i + 3)); n += 1; } }
+        forgePick = [];
+        toast(n ? `Fused ${n} time${n > 1 ? "s" : ""}.` : "You need three spare chips of one tier.");
+        return done();
+      }
+      case "reroll": {
+        const ch = spare().find((q) => q.id === forgePick[0]);
+        if (!ch) return;
+        if (state.code < rerollCost(ch)) return toast(`You need ${rerollCost(ch)} Code.`);
+        state.code -= rerollCost(ch);
+        const n = makeChip(ch.tier, pick(Object.keys(CHIP_STATS).filter((k) => k !== ch.stat)));
+        Object.assign(ch, { stat: n.stat, val: n.val });
+        sfx("buy");
+        return done();
+      }
+      case "care": return care(owned().find((p) => p.uid === b), c);
+      case "dpick": decorPick = b; return renderSide();
+      case "undeco": X().decor.splice(Number(b), 1); saveNow(); return render();
+      case "nem": return go(async () => { await api("o/nemesis/claim", {}); grant(3, 20, 1, "Nemesis passed"); });
+      case "tjoin": return go(async () => { await hubSync(); await api("o/tourney/join", {}); });
+      case "tfight": return safe(tourneyFight);
+      case "tclaim": return go(async () => { const { place } = await api("o/tourney/claim", {}); const k = { 1: 8, 2: 5, 4: 3, 8: 1 }[place] || 1; grant(k, k * 6, place <= 2 ? 2 : 1, "Tournament prize"); });
+      case "coop": return safe(async () => { await hubSync(); openCoop((await api("o/coop/join", { room: b || "" })).id); });
+      case "cact": return coopSend(b);
+      default: return undefined;
+    }
+  }
+
   function refreshDock() {
     const b = document.querySelector('.dock [data-drawer="events"]');
     const o = document.querySelector('.dock [data-drawer="online"]');
     if (o) o.classList.toggle("hint", alerts.n > 0 || !!alerts.invite);
-    if (b) b.classList.toggle("hint", (!state.egg && (state.dailyDone !== today() || alliesReady().length > 0)) || state.trips.some((t) => Date.now() >= t.end) || !!(state.breed && Date.now() >= state.breed.end));
+    if (b) b.classList.toggle("hint", (!state.egg && (state.dailyDone !== today() || calReady() || misReady() || alliesReady().length > 0)) || state.trips.some((t) => Date.now() >= t.end) || !!(state.breed && Date.now() >= state.breed.end));
   }
 
   function bind() {
+    bindHold();
     $("hatch-btn").onclick = hatch;
     $("egg-visual").onclick = hatch;
     $("drawer-close").onclick = () => setDrawer(false);
@@ -4860,6 +5570,8 @@
       else if (e.key === " " || e.key === "Enter") { e.preventDefault(); nextBeat(); }
     });
     document.body.addEventListener("click", (event) => {
+      if (stopHold.until > Date.now() && event.target.closest('[data-act="click"], [data-partner], #foe')) { stopHold.until = 0; return; }
+      placeDecor(event);
       const partnerHit = event.target.closest("[data-partner], #foe");
       if (partnerHit && !event.target.closest("button")) {
         clickPartner();
@@ -4875,6 +5587,7 @@
       if (d.x) extraAction(d.x);
       if (d.y) extraAction2(d.y);
       if (d.z) extraAction3(d.z);
+      if (d.w) extraAction4(d.w);
       if (d.tab === "online" || d.drawer === "online") refreshSocial();
       if (d.equip) equipChip(d.uid, d.equip);
       if (d.inspect) inspect(d.inspect);

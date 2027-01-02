@@ -1,4 +1,4 @@
-const CACHE = "digi-reclaim-v3";
+const CACHE = "digi-reclaim-v4";
 const CORE = ["./", "styles.css", "manifest.webmanifest", "icon-192.png", "js/content.js", "js/story.js", "js/audio.js", "js/numbers.js", "js/catalog.js", "js/save.js", "js/field.js", "js/game.js",
   "data/digimon.json", "assets/animations/player.js", "assets/animations/player.js?v=64", "assets/animations/runtime.js?v=64", "assets/animations/index.json", "assets/animations/index.json?v=64", "assets/animations/motions.json?v=64"];
 

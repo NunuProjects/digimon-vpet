@@ -1,4 +1,5 @@
 // Seasons, territory wars, duel records, live duels, lending, islands, tamer cards, and fair-play checks.
+import { MORE_TABLES, handleMore, cleanDecor, botDecor, tourneyFoe, tourneyResult, coopInvite } from "./more.js";
 import { GUILDS, hash, weekOf, seasonOf, seasonStart, depthAt, monPower } from "./ai.js";
 
 const STAGES = ["baby", "baby2", "rookie", "champion", "ultimate", "mega"];
@@ -24,6 +25,7 @@ export const PLUS_TABLES = [
   "CREATE TABLE IF NOT EXISTS live (id TEXT PRIMARY KEY, a TEXT NOT NULL, b TEXT NOT NULL, state TEXT NOT NULL, body TEXT NOT NULL, rev INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL)",
   "CREATE INDEX IF NOT EXISTS live_a ON live(a, at)",
   "CREATE INDEX IF NOT EXISTS live_b ON live(b, at)",
+  ...MORE_TABLES,
 ];
 
 // ---- Fair play ----
@@ -170,6 +172,7 @@ export async function saveSync(db, me, t, x, body, now, cupId) {
     b: Object.fromEntries(BUILDINGS.map((k) => [k, int(isl.b && isl.b[k], 0, 99)]).filter(([, v]) => v)),
     show: (Array.isArray(isl.show) ? isl.show : []).slice(0, 4).filter((m) => typeof m === "string" && /^[a-z0-9]{2,60}$/.test(m)),
     gen: int(isl.gen, 1, 999),
+    decor: cleanDecor(isl.decor),
   };
   await db.batch([
     db.prepare("UPDATE tamers SET best = ?, depth = ?, found = ?, cup = MAX(cup, ?), seen = ?, sync_at = ? WHERE id = ?").bind(r.best, Math.min(r.best, int(body.depth, 0, 530)), r.found, r.cup, now, now, me.id),
@@ -199,7 +202,7 @@ function botIsland(r) {
   const n = Math.min(9, 1 + Math.floor(r.best / 3));
   const b = {};
   BUILDINGS.slice().sort((p, q) => hash(r.tag + p) - hash(r.tag + q)).slice(0, n).forEach((k) => { b[k] = 1 + Math.floor(hash(r.tag + k + "n") * (1 + r.best / 4)); });
-  return { b, show: r.team.slice(0, 4).map((m) => m.species), gen: r.gen, likes: Math.floor(r.minutes / 25 + hash(r.tag) * 6) };
+  return { b, decor: botDecor(r.tag), show: r.team.slice(0, 4).map((m) => m.species), gen: r.gen, likes: Math.floor(r.minutes / 25 + hash(r.tag) * 6) };
 }
 
 async function once(db, k, now) {
@@ -259,7 +262,9 @@ export async function handlePlus(c) {
 
   // ---- Ranked duels with tickets ----
   if (route === "duel/start" && post) {
-    const foe = find(body.tag);
+    const cup = body.tourney ? await tourneyFoe(db, me, now) : null;
+    if (body.tourney && !cup) return err("You have no tournament match waiting.");
+    const foe = find(cup ? cup.tag : body.tag);
     if (!foe || foe.tag === me.tag || !foe.team.length) return err("That tamer wasn't found.", 404);
     const mine = w.self.team;
     if (!mine.length) return err("Your team can't enter ranked duels.");
@@ -267,13 +272,17 @@ export async function handlePlus(c) {
       // Walking away from a started duel counts as a loss.
       const old = JSON.parse(x.ticket);
       const res = await db.prepare("UPDATE plus SET ticket = '' WHERE id = ? AND ticket = ?").bind(me.id, x.ticket).run();
+      if (res.meta.changes && old.round !== undefined) {
+        await tourneyResult(db, me, old.round, false, now);
+        if (cup) return err("Your abandoned tournament match counted as a loss.", 409);
+      }
       if (res.meta.changes && old.rated) {
         await db.prepare("UPDATE tamers SET rating = MAX(100, rating - 10) WHERE id = ?").bind(me.id).run();
         t.rating = Math.max(100, t.rating - 10);
       }
     }
-    const rated = (await allow(db, `rk:${me.id}:${foe.tag}`, 2, now)) && (await allow(db, "rk:" + me.id, 15, now));
-    const ticket = { id: crypto.randomUUID(), foe: foe.tag, at: now, rated, mine, theirs: foe.team, revenge: int(body.revenge, 0, 1e12) };
+    const rated = !cup && (await allow(db, `rk:${me.id}:${foe.tag}`, 2, now)) && (await allow(db, "rk:" + me.id, 15, now));
+    const ticket = { id: crypto.randomUUID(), foe: foe.tag, at: now, rated, mine, theirs: foe.team, revenge: int(body.revenge, 0, 1e12), round: cup ? cup.round : undefined };
     await db.prepare("UPDATE plus SET ticket = ? WHERE id = ?").bind(JSON.stringify(ticket), me.id).run();
     return json({ id: ticket.id, rated, team: foe.team });
   }
@@ -293,6 +302,7 @@ export async function handlePlus(c) {
     let rejected = false;
     if (won && (mine * 3 < theirs || secs < fastest || secs > 60 * 15)) { won = false; rejected = true; }
     if (rejected) await db.prepare("UPDATE plus SET flags = flags + 1 WHERE id = ?").bind(me.id).run();
+    if (tk.round !== undefined) await tourneyResult(db, me, tk.round, won, now);
     const expect = 1 / (1 + Math.pow(10, (foe.rating - t.rating) / 400));
     const delta = tk.rated ? Math.round(32 * ((won ? 1 : 0) - expect)) : 0;
     const rating = Math.max(100, t.rating + delta);
@@ -310,7 +320,7 @@ export async function handlePlus(c) {
     }
     ops.push(db.prepare("DELETE FROM duels WHERE owner = ? AND n NOT IN (SELECT n FROM duels WHERE owner = ? ORDER BY n DESC LIMIT 30)").bind(me.id, me.id));
     await db.batch(ops);
-    return json({ delta, rating, won, rejected, capped: !tk.rated });
+    return json({ delta, rating, won, rejected, capped: !tk.rated, tourney: tk.round !== undefined });
   }
   if (route === "history") {
     await whileAway(c);
@@ -433,7 +443,7 @@ export async function handlePlus(c) {
     const inv = await db.prepare("SELECT id, body FROM live WHERE b = ? AND state = 'wait' AND at > ? ORDER BY at DESC LIMIT 1").bind(me.id, now - 60000).first();
     const rank = w.all.filter((r) => r.best > w.self.best).length + 1;
     const above = w.all.filter((r) => r.best > w.self.best).sort((a, b) => a.best - b.best)[0];
-    return json({ mail: m.n || 0, count: m.c, gifts: m.g || 0, def: d.n || 0, rank, above: above ? above.name : "", invite: inv ? { id: inv.id, name: JSON.parse(inv.body).a.name } : null, held: t.guild ? (await territory(db, w, t, now)).held : [] });
+    return json({ mail: m.n || 0, count: m.c, gifts: m.g || 0, def: d.n || 0, rank, above: above ? above.name : "", coop: await coopInvite(db, me.tag, now), invite: inv ? { id: inv.id, name: JSON.parse(inv.body).a.name } : null, held: t.guild ? (await territory(db, w, t, now)).held : [] });
   }
-  return null;
+  return handleMore(c);
 }

@@ -1225,3 +1225,65 @@ button.namelink:hover, button.namelink:focus-visible { text-decoration: underlin
 /* Fast taps attack repeatedly, so turn off double-tap zoom while keeping pinch zoom. */
 html, body, body * { touch-action: manipulation; }
 button, [data-partner], #foe, .party-chip { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+
+/* Fourth expansion */
+body.holding [data-act="click"] { filter: brightness(1.25); transform: scale(0.97); }
+.track-acts { display: flex; gap: 8px; justify-content: center; margin-top: 4px; }
+.track .track-acts button { width: auto; height: auto; padding: 5px 14px; border-radius: 99px; font: 700 12px "Oxanium", sans-serif; }
+#ult-btn { background: linear-gradient(90deg, rgba(190, 120, 255, 0.55) var(--u, 0%), rgba(10, 10, 30, 0.7) var(--u, 0%)); }
+#ult-btn.ready { background: linear-gradient(90deg, #b46bff, #ff6bd5); color: #fff; box-shadow: 0 0 14px #d07bff; animation: bob 0.8s infinite; }
+.track #counter-btn { background: #c2410c; color: #fff; border-color: #ffb36b; font-size: 15px; padding: 8px 20px; animation: bob 0.4s infinite; }
+.track #counter-btn.perfect { background: #ffd23f; color: #2a1500; box-shadow: 0 0 20px #ffd23f; }
+.foe.warning #foe-sprite { filter: drop-shadow(0 0 14px #ff3b30); }
+.foe.phase2 #foe-sprite { scale: 1.12; filter: drop-shadow(0 0 16px #c04bff) saturate(1.4); }
+.ult-cut { position: fixed; inset: 0; z-index: 40; pointer-events: none; display: grid; place-content: center; justify-items: center; gap: 10px; --uc: 120, 200, 255; background: linear-gradient(170deg, transparent 30%, rgba(var(--uc), 0.55) 31%, rgba(10, 5, 30, 0.9) 40% 60%, rgba(var(--uc), 0.55) 69%, transparent 70%); animation: ultcut 1.6s both; }
+.ult-cut.Virus { --uc: 200, 80, 255; } .ult-cut.Data { --uc: 90, 255, 180; } .ult-cut.Free { --uc: 255, 190, 80; }
+.ult-cut div { display: flex; }
+.ult-cut span { animation: ultin 0.4s both; }
+.ult-cut .thumb { width: min(16vw, 120px); height: min(16vw, 120px); }
+.ult-cut b { font: italic 800 clamp(24px, 6vw, 56px) "Oxanium", sans-serif; text-transform: uppercase; text-shadow: 0 0 20px rgb(var(--uc)), 0 4px 0 #000; text-align: center; }
+@keyframes ultcut { 0% { opacity: 0; clip-path: inset(50% 0); } 15%, 80% { opacity: 1; clip-path: inset(0); } 100% { opacity: 0; } }
+@keyframes ultin { from { transform: translateX(-80px); opacity: 0; } }
+.subnav { position: sticky; top: 0; z-index: 3; padding: 4px 0; background: rgba(10, 18, 30, 0.96); }
+.pip { display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--gold); }
+.cal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 8px 0; }
+.cal div { display: grid; text-align: center; padding: 6px 3px; border-radius: 10px; background: rgba(255,255,255,0.06); font-size: 10px; }
+.cal div:last-child { grid-column: span 2; }
+.cal .got { opacity: 0.45; } .cal .got b::after { content: " ✓"; }
+.cal .now { outline: 2px solid var(--gold); background: rgba(255, 210, 122, 0.18); }
+.mis { margin: 8px 0; } .mis button { margin-top: 4px; }
+.card.fest { border-color: var(--fc); background: linear-gradient(160deg, color-mix(in srgb, var(--fc) 22%, transparent), transparent); }
+#fest-sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+#fest-sky i { position: absolute; top: -30px; font-style: normal; font-size: 16px; opacity: 0.55; animation: fall linear infinite; }
+@keyframes fall { to { transform: translate(60px, 110vh) rotate(200deg); } }
+body.calm #fest-sky { display: none; }
+.bounty small { color: #ff8a8a; letter-spacing: 0.2em; font-weight: 800; }
+.forge { display: flex; flex-wrap: wrap; gap: 5px; }
+.forge button.on, .palette button.on { border-color: var(--accent); background: rgba(93,255,194,0.22); }
+.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 4px; }
+.palette button { display: grid; padding: 4px 2px; } .palette span { font-size: 20px; } .palette small { font-size: 10px; }
+.deco { position: absolute; transform: translate(-50%, -50%); font-size: 26px; line-height: 1; }
+.isle .deco { pointer-events: none; } .isle.edit .deco { pointer-events: auto; font-size: 26px; }
+.isle.edit { cursor: crosshair; }
+.basedeco { position: absolute; inset: 0 0 -60px; }
+.basedeco .deco { font-size: 20px; opacity: 0.85; }
+.chart { width: 100%; height: 90px; display: block; margin: 6px 0; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.tiles div { display: grid; text-align: center; padding: 8px; border-radius: 12px; background: rgba(255,255,255,0.05); }
+.tiles b { font: 800 18px "Oxanium", sans-serif; } .tiles small { color: var(--muted); }
+.guide4 { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 6px; font-size: 13px; }
+.guide4 li { display: grid; } .guide4 span { color: var(--muted); }
+.card.nemesis { border-color: rgba(255, 90, 110, 0.6); background: linear-gradient(160deg, rgba(255, 60, 90, 0.18), transparent); }
+.nemesis small { color: #ff8a9a; letter-spacing: 0.15em; font-weight: 800; }
+.tround { margin: 8px 0; display: grid; gap: 4px; } .tround small { color: var(--muted); }
+.tmatch { display: grid; border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.05); font-size: 12px; }
+.tmatch > span { display: flex; align-items: center; gap: 6px; padding: 3px 8px; }
+.tmatch .thumb { width: 22px; height: 22px; flex: none; }
+.tmatch .me { color: var(--accent); font-weight: 700; } .tmatch .lost { opacity: 0.4; text-decoration: line-through; } .tmatch .won { background: rgba(255, 210, 122, 0.12); }
+.coopboss { display: grid; justify-items: center; } .coopboss .thumb { width: 110px; height: 110px; }
+.vbar.boss { height: 14px; margin-top: 6px; } .vbar.boss i { background: linear-gradient(90deg, #ff4f7a, #ff9a6a); }
+#coopbox.warning #cinfo { color: #ff6b6b; font-weight: 800; } #coopbox.warning .coopboss { filter: drop-shadow(0 0 12px red); }
+.cteam { display: grid; gap: 5px; }
+.cteam > div { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; font-size: 12px; padding: 3px 6px; border-radius: 10px; }
+.cteam .thumb { width: 32px; height: 32px; } .cteam .vbar { height: 6px; margin-top: 3px; }
+.cteam .guarding { box-shadow: inset 0 0 0 2px #6cc8ff; } .cteam .ko { opacity: 0.4; }
